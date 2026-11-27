@@ -1,0 +1,86 @@
+{
+  "schema": "sceneagent.complete_gaussian_spz_export.v1",
+  "source": {
+    "path": "/Users/lrh/.gemini/antigravity/brain/fbc337ba-117c-4721-a515-7f679ebec777/scratch/mr_ur5e_workcell/3dgs/mr_ur5e_workcell_background_only.ply",
+    "sha256": "a7cd343e1ce169f4e27630c08671dbccbca6d0b96b6c83529b3f9265e0562015",
+    "bytes": 134311337
+  },
+  "output": {
+    "file": "mr-ur5e-workcell.spz",
+    "format": "spz",
+    "version": 3,
+    "sha256": "e3ee9bbb9295ff31484e28e950c1d5372f3cc1be69d10f9666cd3491945d443e",
+    "bytes": 19594493
+  },
+  "gaussianCount": 541571,
+  "shDegree": 3,
+  "shCoefficientsPerGaussian": 45,
+  "allGaussiansRetainedInOriginalOrder": true,
+  "crop": false,
+  "decimation": false,
+  "encoding": "SPZ v3; full SH3 with no optional 5/4-bit SH reduction; 16 fractional position bits. Numerical quantization is explicit; the original PLY is unchanged.",
+  "position": {
+    "fractionalBits": 16,
+    "sourceUnitsPerStep": 1.52587890625e-05,
+    "absoluteAxisError": {
+      "p50": 3.814697265625e-06,
+      "p95": 7.241964340209961e-06,
+      "p99": 7.564770057797419e-06,
+      "max": 7.62939453125e-06
+    }
+  },
+  "scale": {
+    "logStep": 0.0625,
+    "clippedComponents": 64,
+    "affectedGaussians": 64,
+    "sourceMinimumSigma": 2.3324525962639726e-05,
+    "decodedMinimumNonzeroSigma": 4.5399929762484854e-05,
+    "nonclippedRelativeError": {
+      "p50": 0.01895729657141454,
+      "p95": 0.02933854436450467,
+      "p99": 0.030948684404262794,
+      "max": 0.03174340749910276
+    }
+  },
+  "dcColor": {
+    "clippedComponents": 2375,
+    "affectedGaussians": 984,
+    "coefficientAbsoluteError": {
+      "p50": 0.00654979858523097,
+      "p95": 0.012445557351205866,
+      "p99": 0.012960817802186102,
+      "max": 3.453535715738932
+    },
+    "decodedCoefficientRange": [
+      -3.3333333333333335,
+      3.3333333333333335
+    ]
+  },
+  "higherOrderSh": {
+    "clippedComponents": 0,
+    "affectedGaussians": 0,
+    "coefficientAbsoluteError": {
+      "p50": 0.0015228260308504105,
+      "p95": 0.003669828176498413,
+      "p99": 0.0038586556911468506,
+      "max": 0.00390625
+    }
+  },
+  "opacityAbsoluteError": {
+    "p50": 0.00039215893590749396,
+    "p95": 0.0017815341609210885,
+    "p99": 0.0019246742192447217,
+    "max": 0.0019607833784583417
+  },
+  "orientationErrorDegrees": {
+    "p50": 0.08654752310170415,
+    "p95": 0.13168397562296483,
+    "p99": 0.14819536291988405,
+    "max": 0.24075592042825947
+  },
+  "validation": "Decoded all Gaussians and every SH coefficient; count, order, degree and finite values checked. Visual equivalence requires a same-view browser comparison before manifest promotion.",
+  "encoder": {
+    "scriptSha256": "bd70466b6a5a18bb88f7d02f5b03206584e24dbb2dd6899d73af5657d6079d6c",
+    "packingModuleSha256": "45e0cdc2946a05f85f53c3317eb676d6d5f3326333b21651f527293f2f60c979"
+  }
+}

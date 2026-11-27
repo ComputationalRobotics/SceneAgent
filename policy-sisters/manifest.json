@@ -1,1077 +1,2056 @@
 {
   "schema": "sceneagent.policy_sisters_export_provenance.v2",
-  "experiment_id": "pi05_raw_camera_sisters_20260925--0e047ee371",
-  "source_run": "/home/prime/Research/computational_robotics/lerobot_agent_guide/runs/pi05_raw_camera_sisters_20260925",
-  "source_report_utc": "2026-10-07T20:00:02.832057+00:00",
-  "status": "complete_automatic_scores_visual_review_separate",
-  "native_snapshot_sha256": "48508bae78cd958139f1081911bae631ea9d308b0bcd186d032e6114bb2b92a5",
-  "rebuild": "python3 website/scripts/sync_policy_sisters.py",
-  "refresh": "python3 website/scripts/sync_policy_sisters.py --refresh-source",
-  "verify": "python3 website/scripts/sync_policy_sisters.py --check",
-  "source_snapshot_sha256": "e291cf8d8b2e3004df5cf03232cb5ece081fb5f5b46606f5540f81aff0aa49f9",
-  "script_sha256": "ae5c9acfb4f06b61359d0c4103cda22f32b9332a53323f7789b8fa7f5708b296",
-  "palette_source_sha256": "e9178b14f50b81f00a7b3a321e960546ab6149c416e8c370ec63d81cedc190c1",
-  "data_sha256": "27c9b77008efd66f3411010f4696bf657f45b40ed8a8267663e5b4579b62411b",
+  "experiment_id": "ur5e_pi05_box_bowl_sisters_20261126",
+  "source_run": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126",
+  "source_report_utc": "2026-11-27T03:16:39Z",
+  "status": "completed",
+  "native_snapshot_sha256": "f1b175a1e02ca47d72eb122c78f7a5558891c1a11aa3bdaf9ffc46bb42b9ab3b",
+  "rebuild": "uv run python3 website/scripts/sync_policy_sisters.py",
+  "refresh": "uv run python3 website/scripts/sync_policy_sisters.py --refresh-source",
+  "verify": "uv run python3 website/scripts/sync_policy_sisters.py --check",
+  "source_snapshot_sha256": "8f3be8215e27073eb4e5862e50b8bc04f5f7612238ded493205d2d3b7177fe15",
+  "script_sha256": "3637fd3ff6c46989c51f38abdfdccecb9d4c740ea36a726ea50f904149a2b87c",
+  "data_sha256": "9995a5a2e585b0b98b685b5b26deb9b147422229bf8ea478bb6dbe01a4a1e339",
   "source_files": {
-    "previews/baseline/external_left.jpg": {
-      "sha256": "890ff4911710217bc446f3112c99f27f0817d7b927abc3e54ec59922dd63a965",
-      "bytes": 51314,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/baseline.jpg"
+    "ur5e_sisters_snapshot.json": {
+      "sha256": "f1b175a1e02ca47d72eb122c78f7a5558891c1a11aa3bdaf9ffc46bb42b9ab3b",
+      "bytes": 105336,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/ur5e_sisters_snapshot.json"
     },
-    "previews/warm/external_left.jpg": {
-      "sha256": "3d8c31747fe6a790c2d9b5cf856f3c5b4ad186599091dfa78180bc3f589dc4bd",
-      "bytes": 54299,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/warm.jpg"
+    "protocol.json": {
+      "sha256": "3e76c6a0b5880112e421d83e836bcb0ffcad13f1f90d6eaf171589ba4fb48c25",
+      "bytes": 68319,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/protocol.json"
     },
-    "previews/cool/external_left.jpg": {
-      "sha256": "8805ce99a7076a55cf11c5137391fadad47f10949c44e597c3572ff8a8754528",
-      "bytes": 51965,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/cool.jpg"
-    },
-    "previews/dim/external_left.jpg": {
-      "sha256": "6341d707ad0f20826e2749b4c1a57a17fa066e0f293b7438a5462ddd635e37d8",
-      "bytes": 36886,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/dim.jpg"
-    },
-    "previews/bright/external_left.jpg": {
-      "sha256": "8a3c3b83bafa89fcc52f1e9a320a1055dd25a56832d9fb4ff3511656cc2ebaa7",
-      "bytes": 49543,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/bright.jpg"
-    },
-    "previews/key_left/external_left.jpg": {
-      "sha256": "08372ff01df099f9d301ce8d5ce86fc976a5c34599e57ed407196b4fd7660e3d",
-      "bytes": 44624,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/key_left.jpg"
-    },
-    "previews/key_right/external_left.jpg": {
-      "sha256": "7fb535e9e5a230e1c09b227a010963b0586b1e194c67c75c9a1cc803344741f1",
-      "bytes": 46250,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/key_right.jpg"
-    },
-    "previews/backlit/external_left.jpg": {
-      "sha256": "c64cf793083ee6d61cba83549acca01909c9cc284a61c61400f7af33abdc7860",
-      "bytes": 52786,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/backlit.jpg"
-    },
-    "previews/spotlight/external_left.jpg": {
-      "sha256": "788ff2367aa9547d63abbe8b7d71f07658b046308bb6d2daf13cf99832ada766",
-      "bytes": 44036,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/spotlight.jpg"
-    },
-    "previews/box_length_-5pct/external_left.jpg": {
-      "sha256": "0ecba4eafdb6942059ed986bed98ae0b97ec56da838ec514b233017d57802b30",
-      "bytes": 51331,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_-5pct.jpg"
-    },
-    "previews/box_length_-5pct__warm/external_left.jpg": {
-      "sha256": "09c0f31b074d27683ab9e53ab3c57fd4628f422ee0c06e936f3e4a5d8b5beb60",
-      "bytes": 54363,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_-5pct__warm.jpg"
-    },
-    "previews/box_length_-5pct__cool/external_left.jpg": {
-      "sha256": "94520f25d7fe2f34c8a7519fb37a27d3e43b814c42ce051edff20a149255d0c9",
-      "bytes": 51872,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_-5pct__cool.jpg"
-    },
-    "previews/box_length_-5pct__dim/external_left.jpg": {
-      "sha256": "33da2e7b894efe78f12d2fb3b51c40e763b09b5b5426d6ffa67e373d1344c282",
-      "bytes": 35868,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_-5pct__dim.jpg"
-    },
-    "previews/box_length_-5pct__bright/external_left.jpg": {
-      "sha256": "abf3fa7efe9aace0f63ed2eb2cfc5e95ffacd2d97f74efe36621f08f3ed06ba1",
-      "bytes": 49579,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_-5pct__bright.jpg"
-    },
-    "previews/box_length_-5pct__key_left/external_left.jpg": {
-      "sha256": "ba9d35c5d8a84496ec71318a58ad36c9ff0fae081a60a56957686c6fbda27d90",
-      "bytes": 44661,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_-5pct__key_left.jpg"
-    },
-    "previews/box_length_-5pct__key_right/external_left.jpg": {
-      "sha256": "e01f38fc8d834293ddd20cac5f3b59b0eeaa023b403479c2aa8185d415687955",
-      "bytes": 46099,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_-5pct__key_right.jpg"
-    },
-    "previews/box_length_-5pct__backlit/external_left.jpg": {
-      "sha256": "e776309ba3c005be5a94bc8dbf8389183e5354d3591da1f180d7288175f4cd41",
-      "bytes": 52735,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_-5pct__backlit.jpg"
-    },
-    "previews/box_length_-5pct__spotlight/external_left.jpg": {
-      "sha256": "32668095fbed5024c77113efc03a42c6e841c32ca9831ea72d3a96ba49125019",
-      "bytes": 43996,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_-5pct__spotlight.jpg"
-    },
-    "previews/box_length_+5pct/external_left.jpg": {
-      "sha256": "d708a1f07fcb6deb418710d4b6b767e78817fc1b4a2f57f0e36fa2a599a38659",
-      "bytes": 51381,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_+5pct.jpg"
-    },
-    "previews/box_length_+5pct__warm/external_left.jpg": {
-      "sha256": "77dc0a127886af1ebc6a0d8e0cf2b5826880672aa6502618b1f31745e9dda606",
-      "bytes": 54377,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_+5pct__warm.jpg"
-    },
-    "previews/box_length_+5pct__cool/external_left.jpg": {
-      "sha256": "530ff4b83bcff39b22ca3b31d63d77a459a96ab83fb12c0dac860362a50299e7",
-      "bytes": 51917,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_+5pct__cool.jpg"
-    },
-    "previews/box_length_+5pct__dim/external_left.jpg": {
-      "sha256": "55bd96f70b617d03972e9f2ab90eb3d56b180bee3eb97bf9e13c18e775318bf6",
-      "bytes": 35900,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_+5pct__dim.jpg"
-    },
-    "previews/box_length_+5pct__bright/external_left.jpg": {
-      "sha256": "6f9e18178e7d29d1cb93c02c0107f0eeb0249dfa52dadd3cbb727ff852da40dc",
-      "bytes": 49584,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_+5pct__bright.jpg"
-    },
-    "previews/box_length_+5pct__key_left/external_left.jpg": {
-      "sha256": "578a9cb6a4f9b9d2e10ae8ebdee8bb1ed196446f53a818344fbb34568c9daf2b",
-      "bytes": 44941,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_+5pct__key_left.jpg"
-    },
-    "previews/box_length_+5pct__key_right/external_left.jpg": {
-      "sha256": "10d3c2990d4d0fcfdde08e4b774130bcec69fec0c184a68ef2e31735f615747c",
-      "bytes": 45892,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_+5pct__key_right.jpg"
-    },
-    "previews/box_length_+5pct__backlit/external_left.jpg": {
-      "sha256": "b47e9c41b68154d35ae54b1e02c9df295540b8dbbe20bc23140903a39ca6762c",
-      "bytes": 52762,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_+5pct__backlit.jpg"
-    },
-    "previews/box_length_+5pct__spotlight/external_left.jpg": {
-      "sha256": "ecbf49d01b970b769c755c221ae4ea6632b8ffe2b1aa0760ab0ebd34274f4f3e",
-      "bytes": 44042,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_length_+5pct__spotlight.jpg"
-    },
-    "previews/box_width_-5pct/external_left.jpg": {
-      "sha256": "99894882836b395a59a71c2dfeef68ea1779b52e616fdc4841f9bfc494811406",
-      "bytes": 51328,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_-5pct.jpg"
-    },
-    "previews/box_width_-5pct__warm/external_left.jpg": {
-      "sha256": "92d8eae13c3bd01ccf991b39239302b0335da2cd13b34134c685fcc6143b9b77",
-      "bytes": 54396,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_-5pct__warm.jpg"
-    },
-    "previews/box_width_-5pct__cool/external_left.jpg": {
-      "sha256": "cdd1a2b90af6740ef7c352c986666042b67bda133069961f54d85d49bae3897f",
-      "bytes": 51911,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_-5pct__cool.jpg"
-    },
-    "previews/box_width_-5pct__dim/external_left.jpg": {
-      "sha256": "81bd4fda939613c0302fd62c0f714dfdbd85773e651031b40215f9c2de082f11",
-      "bytes": 36373,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_-5pct__dim.jpg"
-    },
-    "previews/box_width_-5pct__bright/external_left.jpg": {
-      "sha256": "108a972fb2de42b8134f94a5e3bcb461b617ba6ca130a973e267b44774e8f160",
-      "bytes": 49494,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_-5pct__bright.jpg"
-    },
-    "previews/box_width_-5pct__key_left/external_left.jpg": {
-      "sha256": "3ed5e89cb15290b442bca3f34fd428906934eda36ddf4a7af363fffd379951bc",
-      "bytes": 44717,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_-5pct__key_left.jpg"
-    },
-    "previews/box_width_-5pct__key_right/external_left.jpg": {
-      "sha256": "889a5084993390828bb16c3936a7867413475afd3d61e9301b8695dea0107c49",
-      "bytes": 46470,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_-5pct__key_right.jpg"
-    },
-    "previews/box_width_-5pct__backlit/external_left.jpg": {
-      "sha256": "2e852c4870c74cf52132ac4445ec7e2bf6adddc363a1914afcdc2eacb2b73a59",
-      "bytes": 52700,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_-5pct__backlit.jpg"
-    },
-    "previews/box_width_-5pct__spotlight/external_left.jpg": {
-      "sha256": "3c12b34691967a503e9a2f30cd432c9c0ee4eaf9ae2dbc2559292b32a2a68cf3",
-      "bytes": 44051,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_-5pct__spotlight.jpg"
-    },
-    "previews/box_width_+5pct/external_left.jpg": {
-      "sha256": "1e5348cb6eeb160f2dec63172713b7a702e35a065b1e225bd0ba2bbde6143ff3",
-      "bytes": 51447,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_+5pct.jpg"
-    },
-    "previews/box_width_+5pct__warm/external_left.jpg": {
-      "sha256": "53c74fb4b97231e5999f2fd1e077aa2353de5037c246f1a147440bba5d137665",
-      "bytes": 54323,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_+5pct__warm.jpg"
-    },
-    "previews/box_width_+5pct__cool/external_left.jpg": {
-      "sha256": "b4e9f72182cd67c8a09bc00058fe870b9969229ca349fd5a12215552cb866b01",
-      "bytes": 51927,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_+5pct__cool.jpg"
-    },
-    "previews/box_width_+5pct__dim/external_left.jpg": {
-      "sha256": "f0c1519e2d2d29105e2a04caa93e56a814e42133018a312bd0cee72130ed6b48",
-      "bytes": 37867,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_+5pct__dim.jpg"
-    },
-    "previews/box_width_+5pct__bright/external_left.jpg": {
-      "sha256": "25f0a329ef7fcabcdff828d323d9111d7ee0d664b883eba7a3fdf7a0eddd5624",
-      "bytes": 49505,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_+5pct__bright.jpg"
-    },
-    "previews/box_width_+5pct__key_left/external_left.jpg": {
-      "sha256": "91b79d4fbe9845611a9c3b08cbd21a18962de75514bed358a4450c7ae84b4296",
-      "bytes": 44801,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_+5pct__key_left.jpg"
-    },
-    "previews/box_width_+5pct__key_right/external_left.jpg": {
-      "sha256": "8f938ba2130f279317c242c6dba0cdc36f052487feacb5785142ee4511561687",
-      "bytes": 45790,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_+5pct__key_right.jpg"
-    },
-    "previews/box_width_+5pct__backlit/external_left.jpg": {
-      "sha256": "8c67fbb02bc46567e18b76a19bccc0016394126a1489d915b83b2b51ee9fc599",
-      "bytes": 52763,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_+5pct__backlit.jpg"
-    },
-    "previews/box_width_+5pct__spotlight/external_left.jpg": {
-      "sha256": "5b9a646f13b33398c65c21a35d4b6bb0c443f891f1e8a852d87b2c65aa4b8a41",
-      "bytes": 44435,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_width_+5pct__spotlight.jpg"
-    },
-    "previews/box_height_-5pct/external_left.jpg": {
-      "sha256": "c6484052336b70cf4a8798034caebeb94c155a284696ad97008597c01329294c",
-      "bytes": 51445,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_height_-5pct.jpg"
-    },
-    "previews/box_height_-5pct__warm/external_left.jpg": {
-      "sha256": "8e07bf1a8cd7223826ef6297845eddf848249ff59ba419e2a760a392fe98f33b",
-      "bytes": 54293,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_height_-5pct__warm.jpg"
-    },
-    "previews/box_height_-5pct__cool/external_left.jpg": {
-      "sha256": "b4a02ea8c7ea83ccfcd1a10b297e72934efdd7daf0b6ca54c91a861e5489445c",
-      "bytes": 51876,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_height_-5pct__cool.jpg"
-    },
-    "previews/box_height_-5pct__dim/external_left.jpg": {
-      "sha256": "b57e4af558de6d4d90e6f2ba1d7272bb45cb2849f947cfd009a412053eb8ea25",
-      "bytes": 36000,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_height_-5pct__dim.jpg"
-    },
-    "previews/box_height_-5pct__bright/external_left.jpg": {
-      "sha256": "676f985ad94dcbcdf829b6d583aac664d90b6e93996fad093058c954a2c24b02",
-      "bytes": 49566,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_height_-5pct__bright.jpg"
-    },
-    "previews/box_height_-5pct__key_left/external_left.jpg": {
-      "sha256": "098981db73d29500b1e6a8a393bc23416b83cc36d960a02abb1117109e0f23e1",
-      "bytes": 45359,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_height_-5pct__key_left.jpg"
-    },
-    "previews/box_height_-5pct__key_right/external_left.jpg": {
-      "sha256": "922ca52bccec863e00f074cf28271631b0dfe7dcce1f7773e603f30210e0762c",
-      "bytes": 46541,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_height_-5pct__key_right.jpg"
-    },
-    "previews/box_height_-5pct__backlit/external_left.jpg": {
-      "sha256": "eae1d805af37500a6180cdc09a60ed80044829d226afed00fe0278e809251173",
-      "bytes": 52715,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_height_-5pct__backlit.jpg"
-    },
-    "previews/box_height_-5pct__spotlight/external_left.jpg": {
-      "sha256": "e15776d3d01883e5b2720b6db564d2386402b79da90686824e08599abef3cd36",
-      "bytes": 44032,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_height_-5pct__spotlight.jpg"
+    "asset_manifest.json": {
+      "sha256": "967e58a4c8652031d0a0e68ae1ee6608f84d244cc9860d9c5513f1575838d54f",
+      "bytes": 7061,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/asset_manifest.json"
     },
     "scenes/baseline.json": {
-      "sha256": "3ec6c49b1514d0fdab1c35fb19e8bf82587437ae77bd1964c37ba31cdd02b7c2",
-      "bytes": 11814,
-      "source_path": "prime:/home/prime/Research/computational_robotics/lerobot_agent_guide/runs/so101_policy_autoresearch_20261007/operations/lehome_pretrained_transfer_001/offline_inference_001/full_native_learned_candidate_003/workspace/lerobot_agent_guide/runs/pi05_raw_camera_sisters_20260925/scenes/baseline.json",
-      "read_method": "Read-only SSH cat; exact SHA matches native Scope snapshot."
+      "sha256": "44bab2d76e3a292311ff200e6556edce30c55cfd15aaadfeaac6e108503e6cc5",
+      "bytes": 4462,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/baseline.json"
     },
-    "scope_snapshot.json": {
-      "sha256": "48508bae78cd958139f1081911bae631ea9d308b0bcd186d032e6114bb2b92a5",
-      "bytes": 536482,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/.cache/experiment.json"
+    "previews/baseline/zed_left.jpg": {
+      "sha256": "412b42d8381e4fbe65d12c43263641a02a6418a4b996015ebaf80cb59294939d",
+      "bytes": 63023,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/baseline/zed_left.jpg"
     },
-    "slide_manifest.json": {
-      "sha256": "bff9d9a7f935a3554eb3ba6d964418632073776468adba5b3b274a60fdd43cfa",
-      "bytes": 15680,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/manifest.json"
+    "previews/baseline/zed_right.jpg": {
+      "sha256": "e912ea583ba317e2eb3f896a407895adbb145fffb148d579addb062bb5a5100e",
+      "bytes": 51462,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/baseline/zed_right.jpg"
     },
-    "slide_exporter.py": {
-      "sha256": "fdbfce62e7f342a3488f6ce397698b6f257454825402311dac076a9cf5549ca7",
-      "bytes": 6437,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/scripts/build-joint-assets.py"
+    "scenes/warm.json": {
+      "sha256": "38cc8e702f06af4e7b2ebdde91bd5a619b2f3eb531c276b3277a3e9cd9cac18b",
+      "bytes": 4452,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/warm.json"
     },
-    "run_reference.md": {
-      "sha256": "a92df68e19d61de35ce13aa44297f97fc0d743b4a0edef3646d0dc82614bada5",
-      "bytes": 14770,
-      "source_path": "/Users/lrh/Research/computational_robotics/lerobot_agent_guide/references/pi05-raw-camera-sisters-20260925.md"
+    "previews/warm/zed_left.jpg": {
+      "sha256": "4807bc6349cdd9b24f552316281d6995273b06129986c8fa099de82d3547064b",
+      "bytes": 70131,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/warm/zed_left.jpg"
     },
-    "digital_sisters_full_results_with_real.pdf": {
-      "sha256": "1d3c2a6366683f6d55f0085fbfa6902104c77dacac2925b379a1f7a730bf3919",
-      "bytes": 1839251,
-      "source_path": "/Users/lrh/Downloads/digital_sisters_full_results_with_real.pdf"
+    "previews/warm/zed_right.jpg": {
+      "sha256": "859cd166931be5c3ac786027e3e0151183160eee50238bed43606e17c19f90c9",
+      "bytes": 59398,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/warm/zed_right.jpg"
     },
-    "previews/box_cool/external_left.jpg": {
-      "sha256": "a0f6092383875bf84c8aa02b8962ecb9985e6fe0280863c24125cb2820ee2d7c",
-      "bytes": 51322,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_cool.jpg"
+    "scenes/cool.json": {
+      "sha256": "733c942bcc1ba9cba189fd08803d77146ece08c0d9a161e32f0439ad7075a5aa",
+      "bytes": 4463,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/cool.json"
     },
-    "previews/box_cool__warm/external_left.jpg": {
-      "sha256": "6f7c62f2118523cda588ecb02870c480ebf5b041afc0769a0aa8b76a371de57e",
-      "bytes": 54351,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_cool__warm.jpg"
+    "previews/cool/zed_left.jpg": {
+      "sha256": "5b07d2b48e998a34c53d4a751f470eafdae61d2df7284dd7e48dfeb25e444eac",
+      "bytes": 64452,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/cool/zed_left.jpg"
     },
-    "previews/box_cool__cool/external_left.jpg": {
-      "sha256": "0e0fec3f30d8372872fd8623287e48299dc6563596c654244237edff61f63c18",
-      "bytes": 51825,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_cool__cool.jpg"
+    "previews/cool/zed_right.jpg": {
+      "sha256": "a066c6d78f6d4aed9ecd4ab26664458f173f9f1915e005d834e976324e5f107b",
+      "bytes": 54586,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/cool/zed_right.jpg"
     },
-    "previews/box_cool__dim/external_left.jpg": {
-      "sha256": "abf9163c4288264b00ec58726f38c91582160b925c1b83830d5a86c41b4a4204",
-      "bytes": 36400,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_cool__dim.jpg"
+    "scenes/dim.json": {
+      "sha256": "22846cd2a996bcf396810a8024c2582edc143788f12afa92e222cd25d29dae57",
+      "bytes": 4448,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/dim.json"
     },
-    "previews/box_cool__bright/external_left.jpg": {
-      "sha256": "4da0bb9721478e10670366ed1d72826d89a0684306066abd47961c02ea1fef50",
-      "bytes": 49452,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_cool__bright.jpg"
+    "previews/dim/zed_left.jpg": {
+      "sha256": "951cd040213ea465a9b09ce91532fcff8e64289a7251412ff8987d23d6152246",
+      "bytes": 42500,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/dim/zed_left.jpg"
     },
-    "previews/box_cool__key_left/external_left.jpg": {
-      "sha256": "868fefbcde637a86b5756ab8dc1b88dc6732b0b45baeff248398c8fb535ce803",
-      "bytes": 44892,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_cool__key_left.jpg"
+    "previews/dim/zed_right.jpg": {
+      "sha256": "4132b1aa86c233921b24e0af1d81d1c197c813bd00deea853e482ddb4c7e9a05",
+      "bytes": 37095,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/dim/zed_right.jpg"
     },
-    "previews/box_cool__key_right/external_left.jpg": {
-      "sha256": "ad0c5660750c514f1cd2454019169bf30976aa91adc40712b18e169c9943ce7c",
-      "bytes": 46056,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_cool__key_right.jpg"
+    "scenes/bright.json": {
+      "sha256": "f05220e880bb35fdfe192c1c120b1c42ef965e33d52e97ce4c55b4934ff8f6f4",
+      "bytes": 4460,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/bright.json"
     },
-    "previews/box_cool__backlit/external_left.jpg": {
-      "sha256": "6fe6d6530eb114b116e583015ddfa8b7bd1cd03e6088e3d6c61602e9c73b4254",
-      "bytes": 52801,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_cool__backlit.jpg"
+    "previews/bright/zed_left.jpg": {
+      "sha256": "68d292aacb3b4f73afc4d6006e0704329c04fae4e8e863787b380ea366da7c5a",
+      "bytes": 51319,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/bright/zed_left.jpg"
     },
-    "previews/box_cool__spotlight/external_left.jpg": {
-      "sha256": "9695a3e42e2b76ed1647f5032d6af04a929aaadcc5a7ccc5c643238245c6b2d2",
-      "bytes": 43997,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_cool__spotlight.jpg"
+    "previews/bright/zed_right.jpg": {
+      "sha256": "a38e14b3e6fe4888f9d20b9c36454b8d6c6127badc182fce097c21eb154ff0b5",
+      "bytes": 41307,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/bright/zed_right.jpg"
     },
-    "previews/box_fiber/external_left.jpg": {
-      "sha256": "05a2b55658d6a9a783e5a590f3d55971ef4ee1b2efc2e44eb4543f9630a35a00",
-      "bytes": 51151,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_fiber.jpg"
+    "scenes/key_left.json": {
+      "sha256": "597ea5038e5dc035a4c42eaffa50450931290351892c14596b6722fb359ee56b",
+      "bytes": 4468,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/key_left.json"
     },
-    "previews/box_fiber__warm/external_left.jpg": {
-      "sha256": "772335ff835592469661228241f8e398d15ed20117a757f451626f119d342a47",
-      "bytes": 54110,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_fiber__warm.jpg"
+    "previews/key_left/zed_left.jpg": {
+      "sha256": "b4040337880012bb7d37255b119e86fd062c96c88f5ff6576f1c094a29de3e4b",
+      "bytes": 51492,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/key_left/zed_left.jpg"
     },
-    "previews/box_fiber__cool/external_left.jpg": {
-      "sha256": "0588ead5b384b6db669f0e490a1ae5bbcc63dad05bc2a8794923dc4be609528f",
-      "bytes": 51769,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_fiber__cool.jpg"
+    "previews/key_left/zed_right.jpg": {
+      "sha256": "9d8f1605393e833c7c81cf7fcdf8c1d59c87553b213d9f99bb73710fc192c56c",
+      "bytes": 51460,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/key_left/zed_right.jpg"
     },
-    "previews/box_fiber__dim/external_left.jpg": {
-      "sha256": "df0d91aac98be9ee607b1230bce81e2714663e3a42ffac2ec2bf0302c649029f",
-      "bytes": 37006,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_fiber__dim.jpg"
+    "scenes/key_right.json": {
+      "sha256": "803c8d33a37d201123804ea21d20ed7ad0fda307cea61e05ae0944e76d870588",
+      "bytes": 4474,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/key_right.json"
     },
-    "previews/box_fiber__bright/external_left.jpg": {
-      "sha256": "3f469875b535529c4259116be319261af8e2fa58ee6653c8a7060ecc5304695d",
-      "bytes": 49347,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_fiber__bright.jpg"
+    "previews/key_right/zed_left.jpg": {
+      "sha256": "57f1aeced94bf53b7c076ea394e1a5fc1c73154d8ceb2c19c30e9479759672b2",
+      "bytes": 56537,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/key_right/zed_left.jpg"
     },
-    "previews/box_fiber__key_left/external_left.jpg": {
-      "sha256": "8f7425e800e24e5f1c9243dd43bf03cd45a8cb386a9e3da69a7873064d1aeb7e",
-      "bytes": 44575,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_fiber__key_left.jpg"
+    "previews/key_right/zed_right.jpg": {
+      "sha256": "bc4dd999ae471eabef5e9ca32ecec968366891d090b4348694039143a3614f9c",
+      "bytes": 48990,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/key_right/zed_right.jpg"
     },
-    "previews/box_fiber__key_right/external_left.jpg": {
-      "sha256": "73711682c0f11ae1a5ca5165aa82ccfe0772e474b40ed57d43d84fb8d7de975b",
-      "bytes": 46080,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_fiber__key_right.jpg"
+    "scenes/backlit.json": {
+      "sha256": "2e7ed086f412c0974964d1748c2ff96733f5e3f17557b0ac8bfac4a532d2d42a",
+      "bytes": 4466,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/backlit.json"
     },
-    "previews/box_fiber__backlit/external_left.jpg": {
-      "sha256": "1802beb2d257ae9365aff0bd04cb6df351d2ba842aba1aee574d9e3d0b2926cc",
-      "bytes": 52515,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_fiber__backlit.jpg"
+    "previews/backlit/zed_left.jpg": {
+      "sha256": "290fdf950d27dbc0899b23ca52d816f482242444e004cd31721b57653aab1b00",
+      "bytes": 50292,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/backlit/zed_left.jpg"
     },
-    "previews/box_fiber__spotlight/external_left.jpg": {
-      "sha256": "85a7e901fb834721b4cddd4eb9aa6864926aa1b977274ae6eac34b6e6151410a",
-      "bytes": 43322,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_fiber__spotlight.jpg"
+    "previews/backlit/zed_right.jpg": {
+      "sha256": "66a148dbd5e5ef08b2aa23e27d14eb9fb3bc4ce38f2ae6eb6fc45c6846d40622",
+      "bytes": 47863,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/backlit/zed_right.jpg"
     },
-    "previews/box_print/external_left.jpg": {
-      "sha256": "138146702df1180434f8026e84ad27bb0e915bee23cb9f76b5d40dc4051f1004",
-      "bytes": 51136,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_print.jpg"
+    "scenes/spotlight.json": {
+      "sha256": "98ae930e84ca0b39a7b3906e3103bfee3f5e33e7f49e397aa7747c163d578715",
+      "bytes": 4572,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/spotlight.json"
     },
-    "previews/box_print__warm/external_left.jpg": {
-      "sha256": "c5795a924e32db4546893b766ab81326bdc708ce3342a28b072f6f81c697a11d",
-      "bytes": 54106,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_print__warm.jpg"
+    "previews/spotlight/zed_left.jpg": {
+      "sha256": "cd1c00a184336c5d541892f491179657dab94ae7b01c1e5efc83a324924679e3",
+      "bytes": 41402,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/spotlight/zed_left.jpg"
     },
-    "previews/box_print__cool/external_left.jpg": {
-      "sha256": "4c65d93b6ec27299854975ca3324c6e8e724476feb3c79ba87f98c93242c8e61",
-      "bytes": 51630,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_print__cool.jpg"
+    "previews/spotlight/zed_right.jpg": {
+      "sha256": "8e48a07d4d767032fd22d21896a5aaa70e683c805ed1fa8e70b143cb9a56d12d",
+      "bytes": 38023,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/spotlight/zed_right.jpg"
     },
-    "previews/box_print__dim/external_left.jpg": {
-      "sha256": "144c053f37736601fb66d9d3bb4de1fb91c917da5b208f317fbe9592ab97a889",
-      "bytes": 35940,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_print__dim.jpg"
+    "scenes/box_length_-5pct.json": {
+      "sha256": "459dbb4616d03cf0fff8189093fea55655303100768551e469c133cb1ec38c95",
+      "bytes": 4473,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_-5pct.json"
     },
-    "previews/box_print__bright/external_left.jpg": {
-      "sha256": "fe284d3e2d52fed2735786dd6ef41dab0117320c229709675ea1ddcbf991a8ef",
-      "bytes": 49302,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_print__bright.jpg"
+    "previews/box_length_-5pct/zed_left.jpg": {
+      "sha256": "99359aab041ae43fafb0cfe62aae5254a1d07686ff9857ea52da28a47204ea76",
+      "bytes": 62986,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct/zed_left.jpg"
     },
-    "previews/box_print__key_left/external_left.jpg": {
-      "sha256": "22c25769d0dcb71d6111e36aa80aa436a2d6f32d76f819d8df70d32197c5d8fa",
-      "bytes": 45115,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_print__key_left.jpg"
+    "previews/box_length_-5pct/zed_right.jpg": {
+      "sha256": "4fda00673019bd25164e31998077598858180358509c2757142a50cce6f27889",
+      "bytes": 51562,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct/zed_right.jpg"
     },
-    "previews/box_print__key_right/external_left.jpg": {
-      "sha256": "f6e9d9fcbe3656cf29ba037de02c14d29c19da539467b4c3ba0a1ec9d00cf6c9",
-      "bytes": 45820,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_print__key_right.jpg"
+    "scenes/box_length_-5pct__warm.json": {
+      "sha256": "87e33d9886ab4c1806061eb96d55ba9c488aefecfd2e3082b454eab3498ea2d9",
+      "bytes": 4473,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_-5pct__warm.json"
     },
-    "previews/box_print__backlit/external_left.jpg": {
-      "sha256": "e071fcd59dedd976703541576e66af198b3a008748d903d4355a12e03de4ba1e",
-      "bytes": 52640,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_print__backlit.jpg"
+    "previews/box_length_-5pct__warm/zed_left.jpg": {
+      "sha256": "198c066bc0cc62cc7ec4de5d83c599b754e23444391772afdf20071af2ff9cd3",
+      "bytes": 70230,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__warm/zed_left.jpg"
     },
-    "previews/box_print__spotlight/external_left.jpg": {
-      "sha256": "104c5b5b100f2666573a2ef96df5b55dc242bfd89f712806864decefe53faf1d",
-      "bytes": 43330,
-      "source_path": "/Users/lrh/Research/computational_robotics/slides/public/joint/sisters/box_print__spotlight.jpg"
+    "previews/box_length_-5pct__warm/zed_right.jpg": {
+      "sha256": "f42189950bc206aa54c4c9ccf3d10c5886a0947a54272e85f845ade35e0aa7eb",
+      "bytes": 59436,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__warm/zed_right.jpg"
+    },
+    "scenes/box_length_-5pct__cool.json": {
+      "sha256": "48dccaff278f508d1cc99b48ae97312f16c175e39da37dacb93cd307e9edb606",
+      "bytes": 4484,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_-5pct__cool.json"
+    },
+    "previews/box_length_-5pct__cool/zed_left.jpg": {
+      "sha256": "7d0125480cc96864783bed30634079d79b6a4ce868c2ae7d32af535d69aca45d",
+      "bytes": 64357,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__cool/zed_left.jpg"
+    },
+    "previews/box_length_-5pct__cool/zed_right.jpg": {
+      "sha256": "9c8875fd227b68b94e88272c4615ae94839610aecdfb71d9a7a1eeb61ac5c060",
+      "bytes": 54577,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__cool/zed_right.jpg"
+    },
+    "scenes/box_length_-5pct__dim.json": {
+      "sha256": "d5bb5d86762f2d22b94fa9196e722a080ed8d39995b646df631136b2633688fc",
+      "bytes": 4469,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_-5pct__dim.json"
+    },
+    "previews/box_length_-5pct__dim/zed_left.jpg": {
+      "sha256": "1ecaa8645a6f103fc57eeb1587da93d92c84ee9c4b41f477b413ca33ddd9073b",
+      "bytes": 42489,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__dim/zed_left.jpg"
+    },
+    "previews/box_length_-5pct__dim/zed_right.jpg": {
+      "sha256": "a97cdf88b909dfc0bf4d1c972fae2d1b1ebfdfca8a6da3e9dfb52d72f87ad24a",
+      "bytes": 37053,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__dim/zed_right.jpg"
+    },
+    "scenes/box_length_-5pct__bright.json": {
+      "sha256": "380fd97c01b3f05c5218a7ad7d88a1b462bd56de5eff7987c21627472c7280db",
+      "bytes": 4481,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_-5pct__bright.json"
+    },
+    "previews/box_length_-5pct__bright/zed_left.jpg": {
+      "sha256": "0f71110a5834393d877f5e82ec974ad642c27d4fab897ea59fa985dee8504823",
+      "bytes": 51309,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__bright/zed_left.jpg"
+    },
+    "previews/box_length_-5pct__bright/zed_right.jpg": {
+      "sha256": "33da5bb7657347848291e6b14e592a48becb621909ed45a0bcef2106d5855ae0",
+      "bytes": 41268,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__bright/zed_right.jpg"
+    },
+    "scenes/box_length_-5pct__key_left.json": {
+      "sha256": "c8f609e2aea455dd6b880dfe04eb63b0b14b5b1e127358ee93ea2ed2b2ba718d",
+      "bytes": 4489,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_-5pct__key_left.json"
+    },
+    "previews/box_length_-5pct__key_left/zed_left.jpg": {
+      "sha256": "c97a0d1c641802aba8caf692fbefca1d63cd1ac0c7de10f443cf47790887eb49",
+      "bytes": 51509,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__key_left/zed_left.jpg"
+    },
+    "previews/box_length_-5pct__key_left/zed_right.jpg": {
+      "sha256": "4083908c33c756bbcbda795a8a1b7afef9eaf5fc3e5efbc881574041cd142da3",
+      "bytes": 51530,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__key_left/zed_right.jpg"
+    },
+    "scenes/box_length_-5pct__key_right.json": {
+      "sha256": "eb1f7827574644222fe1ce7370946de890465f95ec5adabeefd46e0eafcb4e09",
+      "bytes": 4495,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_-5pct__key_right.json"
+    },
+    "previews/box_length_-5pct__key_right/zed_left.jpg": {
+      "sha256": "a7b7b2058b7ee18e7a8e8ab557999fab7a3eb87b36e1073bab24f82ad1b6fa38",
+      "bytes": 56561,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__key_right/zed_left.jpg"
+    },
+    "previews/box_length_-5pct__key_right/zed_right.jpg": {
+      "sha256": "dec343e3e4a8cce456de05e1eb3366abe3332214d193cabba2ad1b4178c28cde",
+      "bytes": 49020,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__key_right/zed_right.jpg"
+    },
+    "scenes/box_length_-5pct__backlit.json": {
+      "sha256": "0809c28a09ab7b91fcc2da8f1a183fcc171cc8dc73af3d59bf1098943ab3aff3",
+      "bytes": 4487,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_-5pct__backlit.json"
+    },
+    "previews/box_length_-5pct__backlit/zed_left.jpg": {
+      "sha256": "bc6b306ceea2b2ba517fdc03de22aaec75195d7a378b06e7c49fff77e0454313",
+      "bytes": 50282,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__backlit/zed_left.jpg"
+    },
+    "previews/box_length_-5pct__backlit/zed_right.jpg": {
+      "sha256": "61a87509db981c4e80ad021fae407f70948967d6a6c2fffaab3e64a8a6214ab5",
+      "bytes": 47896,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__backlit/zed_right.jpg"
+    },
+    "scenes/box_length_-5pct__spotlight.json": {
+      "sha256": "95164733f2ae868f548e7b33062bd3d04ed19e04dfa3107c217d10d8e1a343a0",
+      "bytes": 4593,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_-5pct__spotlight.json"
+    },
+    "previews/box_length_-5pct__spotlight/zed_left.jpg": {
+      "sha256": "e8da2fe1af1e592329f67b5522696aba60a8eacf7ed0a5d3b5b29590aa21eb1b",
+      "bytes": 41428,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__spotlight/zed_left.jpg"
+    },
+    "previews/box_length_-5pct__spotlight/zed_right.jpg": {
+      "sha256": "80e1de6a1b3171890408805eab7a74123a4182494af48f60ea298a22cffe128d",
+      "bytes": 38061,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_-5pct__spotlight/zed_right.jpg"
+    },
+    "scenes/box_length_+5pct.json": {
+      "sha256": "1ab2bd67bf4cfc5e448d5089f8ce5a8a12f0b4cc600a65288af4a0232fb821e0",
+      "bytes": 4473,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_+5pct.json"
+    },
+    "previews/box_length_+5pct/zed_left.jpg": {
+      "sha256": "608ca8cc9d9f03effc20c59dcd0d727caececb029362d7e0226d6d411fcc1d1c",
+      "bytes": 63058,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct/zed_left.jpg"
+    },
+    "previews/box_length_+5pct/zed_right.jpg": {
+      "sha256": "1579d729c9880628ebe1912932c0fe430535750b134fa7ff5c256d5602a7a8f4",
+      "bytes": 51628,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct/zed_right.jpg"
+    },
+    "scenes/box_length_+5pct__warm.json": {
+      "sha256": "29b325a25907ddaba3700a559b0440c0a7296c7853d3ed36d9ad7655c5ab7e13",
+      "bytes": 4473,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_+5pct__warm.json"
+    },
+    "previews/box_length_+5pct__warm/zed_left.jpg": {
+      "sha256": "b1ea2617d47f1523f103ccdab6aceba86bb1f94eca0f186db0fafadd517e9f94",
+      "bytes": 70303,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__warm/zed_left.jpg"
+    },
+    "previews/box_length_+5pct__warm/zed_right.jpg": {
+      "sha256": "b78d6766e52491a37a03085da38153f679e5e233bfa01c85e37428d480ab5f12",
+      "bytes": 59456,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__warm/zed_right.jpg"
+    },
+    "scenes/box_length_+5pct__cool.json": {
+      "sha256": "005f0c38cf22a8313a366e98e3f307857c2110b9118cc8dcd117051bcd42d4d2",
+      "bytes": 4484,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_+5pct__cool.json"
+    },
+    "previews/box_length_+5pct__cool/zed_left.jpg": {
+      "sha256": "28d3581828cd01405faeb46a315c8146845547aa27e1383e28afe04987ed401b",
+      "bytes": 64320,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__cool/zed_left.jpg"
+    },
+    "previews/box_length_+5pct__cool/zed_right.jpg": {
+      "sha256": "c695e56e0128d7b8e7f0b3ceb901a1e8bab26fb6bd994e659eb3ff92124f7cc9",
+      "bytes": 54546,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__cool/zed_right.jpg"
+    },
+    "scenes/box_length_+5pct__dim.json": {
+      "sha256": "5145c55f2c273c0f7b7d550668a6521c5835a152d10edfb5ed75509559e95414",
+      "bytes": 4469,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_+5pct__dim.json"
+    },
+    "previews/box_length_+5pct__dim/zed_left.jpg": {
+      "sha256": "49ac3d083c5870e61f25d3867789c453c2aa83137757ba3e784be88f98c1a80e",
+      "bytes": 42446,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__dim/zed_left.jpg"
+    },
+    "previews/box_length_+5pct__dim/zed_right.jpg": {
+      "sha256": "77d1ac6e3502169486cd7d17c4d7fa173dbf61f61dda067010178a84dc530c34",
+      "bytes": 37114,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__dim/zed_right.jpg"
+    },
+    "scenes/box_length_+5pct__bright.json": {
+      "sha256": "fd6a638060f08f5e9cc143d997ab35c17c2477dc9f7d3603db52e161c9289fb1",
+      "bytes": 4481,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_+5pct__bright.json"
+    },
+    "previews/box_length_+5pct__bright/zed_left.jpg": {
+      "sha256": "8cff5720585212cb3c4cc0900c8997bc9e42157b18e226cedd4653b518c330a1",
+      "bytes": 51384,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__bright/zed_left.jpg"
+    },
+    "previews/box_length_+5pct__bright/zed_right.jpg": {
+      "sha256": "e81e3f9a737c927a5a8038a778416ae0e0130987fa017c334a8ed0ac78cd4749",
+      "bytes": 41259,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__bright/zed_right.jpg"
+    },
+    "scenes/box_length_+5pct__key_left.json": {
+      "sha256": "4ad87a0b5661524bf768344709bcdac7fffe5f889df33c3e608ab528d5f38019",
+      "bytes": 4489,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_+5pct__key_left.json"
+    },
+    "previews/box_length_+5pct__key_left/zed_left.jpg": {
+      "sha256": "b97f8ccf02db5bbf2338797a9994ca5c93941da882dd0df9c6219dc069f32d82",
+      "bytes": 51560,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__key_left/zed_left.jpg"
+    },
+    "previews/box_length_+5pct__key_left/zed_right.jpg": {
+      "sha256": "cc3337f712de24a6f939f86f0689a6c3787c3fdb530287fd69585b99ccd594ec",
+      "bytes": 51587,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__key_left/zed_right.jpg"
+    },
+    "scenes/box_length_+5pct__key_right.json": {
+      "sha256": "d3bf25f104a78387b11002b821b4328adc21e34839509d1d1519938e78caed40",
+      "bytes": 4495,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_+5pct__key_right.json"
+    },
+    "previews/box_length_+5pct__key_right/zed_left.jpg": {
+      "sha256": "be44c5dc8a7eb48ebe28bf4ee76e1b7e589bbfd2bade6464f1c86e78766fda5d",
+      "bytes": 56638,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__key_right/zed_left.jpg"
+    },
+    "previews/box_length_+5pct__key_right/zed_right.jpg": {
+      "sha256": "42e93c4da52ed7ffe8af012559efc31b73fb5195b43354832d8df3552e29e91e",
+      "bytes": 48986,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__key_right/zed_right.jpg"
+    },
+    "scenes/box_length_+5pct__backlit.json": {
+      "sha256": "22f1a34e5d5feb6540f9b2a5edcf9a965899e504b8d5b9d3c64bff022687e689",
+      "bytes": 4487,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_+5pct__backlit.json"
+    },
+    "previews/box_length_+5pct__backlit/zed_left.jpg": {
+      "sha256": "136edba0bd96b9227f6ae5606279f02edd2b16175c9dfe440c92617403996d7b",
+      "bytes": 50343,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__backlit/zed_left.jpg"
+    },
+    "previews/box_length_+5pct__backlit/zed_right.jpg": {
+      "sha256": "60cb115eee9c6fbf6a532c8d6c843dfd12e475f28ea305430053ae509a7d8fb5",
+      "bytes": 47899,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__backlit/zed_right.jpg"
+    },
+    "scenes/box_length_+5pct__spotlight.json": {
+      "sha256": "979a33fb7210d3914f61a95945593dd4d7152d0a7b7d30854670a4ab818ac4d7",
+      "bytes": 4593,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_length_+5pct__spotlight.json"
+    },
+    "previews/box_length_+5pct__spotlight/zed_left.jpg": {
+      "sha256": "8015a07555aeb9f93bf4dea7869b8bb75b763002f6a3a84396b453aecca7b868",
+      "bytes": 41393,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__spotlight/zed_left.jpg"
+    },
+    "previews/box_length_+5pct__spotlight/zed_right.jpg": {
+      "sha256": "b63562946916ad497d86e7cbaa40647ab610f21f433bda149262e0ae298a8ec4",
+      "bytes": 38059,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_length_+5pct__spotlight/zed_right.jpg"
+    },
+    "scenes/box_cool.json": {
+      "sha256": "c5b3fb19f41bfa4b9c60dd430c13c32e16746da67854e404ebd558bc916e0bd5",
+      "bytes": 4448,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_cool.json"
+    },
+    "previews/box_cool/zed_left.jpg": {
+      "sha256": "aa75ee3adfa42d43b6ffa1ebe02c88a3b5bfb6a8212748122b2a2fa129c08b59",
+      "bytes": 63051,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool/zed_left.jpg"
+    },
+    "previews/box_cool/zed_right.jpg": {
+      "sha256": "4f72bb537b3c7a96fc7e8795c9f20fab7053f8eff1e2327077c1ce32d0c56d01",
+      "bytes": 51681,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool/zed_right.jpg"
+    },
+    "scenes/box_cool__warm.json": {
+      "sha256": "49fa1e6911f1c65b63a316a88596b7c46802073ed0334e8025bfe07831810904",
+      "bytes": 4448,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_cool__warm.json"
+    },
+    "previews/box_cool__warm/zed_left.jpg": {
+      "sha256": "76ddb9f3d1a85e9fcb6098c0cdfa41676a342f3f998204edea0f784cc9175f19",
+      "bytes": 70260,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__warm/zed_left.jpg"
+    },
+    "previews/box_cool__warm/zed_right.jpg": {
+      "sha256": "33b5299e4f6e2bf3dbce1fde9ecb5c872e366229ac7200fb562c530e26c65675",
+      "bytes": 59550,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__warm/zed_right.jpg"
+    },
+    "scenes/box_cool__cool.json": {
+      "sha256": "31c391238f6ef24b05d1cd1073e3896628c628c29e953aa1406c04de8bef24f9",
+      "bytes": 4459,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_cool__cool.json"
+    },
+    "previews/box_cool__cool/zed_left.jpg": {
+      "sha256": "feee77caf1b9d97a85f44930f0c0234cd4a1d30aa72673455a129514b7a76807",
+      "bytes": 64361,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__cool/zed_left.jpg"
+    },
+    "previews/box_cool__cool/zed_right.jpg": {
+      "sha256": "7bb43a1652e3ec013d50d6b765b57a9d2cd8fdc26833f47b4313b02cbcdf688f",
+      "bytes": 54613,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__cool/zed_right.jpg"
+    },
+    "scenes/box_cool__dim.json": {
+      "sha256": "5fa6f69230340ec1ebf03fd83618a153eb3c5dba05e4dad173c49eddab2ede0b",
+      "bytes": 4444,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_cool__dim.json"
+    },
+    "previews/box_cool__dim/zed_left.jpg": {
+      "sha256": "5c31ab8ae9a2a5c3ca576d49231477f3979b78c24c1d2749d7bb842ce3e8926e",
+      "bytes": 42481,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__dim/zed_left.jpg"
+    },
+    "previews/box_cool__dim/zed_right.jpg": {
+      "sha256": "4094231397ff22f7c2a59057e83a21b7be51c9234ece54634be1139712198c29",
+      "bytes": 37010,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__dim/zed_right.jpg"
+    },
+    "scenes/box_cool__bright.json": {
+      "sha256": "a44c5bcdb4cd12e4b6bb4642919a8578e6a1e62fc70a4bc6d941984cf0243666",
+      "bytes": 4456,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_cool__bright.json"
+    },
+    "previews/box_cool__bright/zed_left.jpg": {
+      "sha256": "3a84d6c28bf7276bc45a01173249180ffc113ed9a2c607d0bbbb67acd189000d",
+      "bytes": 51294,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__bright/zed_left.jpg"
+    },
+    "previews/box_cool__bright/zed_right.jpg": {
+      "sha256": "324189929b12fca18b2e301f6295e5800204da04113149c1bf7585c0f2dd8e74",
+      "bytes": 41337,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__bright/zed_right.jpg"
+    },
+    "scenes/box_cool__key_left.json": {
+      "sha256": "6da291629c6cb379eff9b584c4a7170562d625320cad3c08b0b1244e4c126953",
+      "bytes": 4464,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_cool__key_left.json"
+    },
+    "previews/box_cool__key_left/zed_left.jpg": {
+      "sha256": "3c18e7efbe0614e22b16e9e1ea6d4f2a0c74f1d861e8c4c8e766c4ef836e6b8a",
+      "bytes": 51540,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__key_left/zed_left.jpg"
+    },
+    "previews/box_cool__key_left/zed_right.jpg": {
+      "sha256": "4a61a4764ded09de584d3a14797df71ac8bb9b171b2da834c262575a7b2854b2",
+      "bytes": 51521,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__key_left/zed_right.jpg"
+    },
+    "scenes/box_cool__key_right.json": {
+      "sha256": "1b497cad42f449552bad32e672ac6b97ebccf59ae829c688804b103ece6ee53f",
+      "bytes": 4470,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_cool__key_right.json"
+    },
+    "previews/box_cool__key_right/zed_left.jpg": {
+      "sha256": "e1f40803d96a7ad00db4a17a1b8b967355e73eeb0488be36afa7f41f202d7ee2",
+      "bytes": 56631,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__key_right/zed_left.jpg"
+    },
+    "previews/box_cool__key_right/zed_right.jpg": {
+      "sha256": "4cbf4e584514dc6e484ce0a122e3a5c09845ec5b7b64ce17f409bd4256cc7a9b",
+      "bytes": 49066,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__key_right/zed_right.jpg"
+    },
+    "scenes/box_cool__backlit.json": {
+      "sha256": "84491d8bfc58f9a1fa51b2198ba3d659a1cdc54c8930d89ec5f662c35e931e9f",
+      "bytes": 4462,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_cool__backlit.json"
+    },
+    "previews/box_cool__backlit/zed_left.jpg": {
+      "sha256": "5038632196807ff9f6f5bfca3698c58a11dcd720fb0f5dc1737832c7e0deda36",
+      "bytes": 50332,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__backlit/zed_left.jpg"
+    },
+    "previews/box_cool__backlit/zed_right.jpg": {
+      "sha256": "6fbea7cc9ae8cfa32f5d9c2edc13280d857df40e500d38dcd89cfb8c85678543",
+      "bytes": 47848,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__backlit/zed_right.jpg"
+    },
+    "scenes/box_cool__spotlight.json": {
+      "sha256": "95aea53e3d7efd5e9f0a5ce159fdec6ffa06d67137e1df893adc188c7f843d46",
+      "bytes": 4568,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_cool__spotlight.json"
+    },
+    "previews/box_cool__spotlight/zed_left.jpg": {
+      "sha256": "db443b015fe413911d2679a5545cb86e0aade986cbf63b3837018abb830e7456",
+      "bytes": 41453,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__spotlight/zed_left.jpg"
+    },
+    "previews/box_cool__spotlight/zed_right.jpg": {
+      "sha256": "486e92985c81973b2e2f03e9e72fcda1f178ed2d069dd34f4dd4e4d05179dde4",
+      "bytes": 38059,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_cool__spotlight/zed_right.jpg"
+    },
+    "scenes/box_fiber.json": {
+      "sha256": "fad2cc2738d32c9b0b55b706561d0f9278816600acac2b84971ea1123c61bd6a",
+      "bytes": 4451,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_fiber.json"
+    },
+    "previews/box_fiber/zed_left.jpg": {
+      "sha256": "bd42b8b3cb4f75eed2360dbd37117c1e66cf28bc9e9895fd2ae5089fc9d748fc",
+      "bytes": 63076,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber/zed_left.jpg"
+    },
+    "previews/box_fiber/zed_right.jpg": {
+      "sha256": "90370547072dc8fad480e37a1a0aeb6924c69c91ed54a14e8a842ca9280ed544",
+      "bytes": 51692,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber/zed_right.jpg"
+    },
+    "scenes/box_fiber__warm.json": {
+      "sha256": "032dcecfd5aa9871aecab3a4ac1f1a213900f72c86e0693502d59e00c63e89ea",
+      "bytes": 4451,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_fiber__warm.json"
+    },
+    "previews/box_fiber__warm/zed_left.jpg": {
+      "sha256": "c16de6f9b2215aac4a39754981949a2547cd643e0c45524a1a71eaf9ff4d9ef2",
+      "bytes": 70331,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__warm/zed_left.jpg"
+    },
+    "previews/box_fiber__warm/zed_right.jpg": {
+      "sha256": "edfabfc46e3e0b95cbb5508eb2fbbfb0d3916d9f51d10ad313917f492d8cd6db",
+      "bytes": 59591,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__warm/zed_right.jpg"
+    },
+    "scenes/box_fiber__cool.json": {
+      "sha256": "1df1f60da08284ac0f8f7b2715847aeea3f9783dd81bb00cdee49b2d8cfbde26",
+      "bytes": 4462,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_fiber__cool.json"
+    },
+    "previews/box_fiber__cool/zed_left.jpg": {
+      "sha256": "556e3f8b015439f6542b87077cc9608d183f4d9322c7aeea04f285b55c375281",
+      "bytes": 64347,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__cool/zed_left.jpg"
+    },
+    "previews/box_fiber__cool/zed_right.jpg": {
+      "sha256": "768105d1d632dc3e6a2a063140b6839a62862118c8622ac6b120eeedbd94c254",
+      "bytes": 54675,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__cool/zed_right.jpg"
+    },
+    "scenes/box_fiber__dim.json": {
+      "sha256": "4bf5f1f2573f1bd565af5fc1e2d8aee6f0c9c38748c09feff8b1ae74422e1a1b",
+      "bytes": 4447,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_fiber__dim.json"
+    },
+    "previews/box_fiber__dim/zed_left.jpg": {
+      "sha256": "78ebac80984798e86ef4d46b7928c60fe70bd58b11b63935d12b6b9aaafeac90",
+      "bytes": 42585,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__dim/zed_left.jpg"
+    },
+    "previews/box_fiber__dim/zed_right.jpg": {
+      "sha256": "e99f40054e17c2f01a01b36ccde3d6357d7523f8fa5eb5e59bf641e70cb682e2",
+      "bytes": 37193,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__dim/zed_right.jpg"
+    },
+    "scenes/box_fiber__bright.json": {
+      "sha256": "9ecf4c89f629baeb2bf4ae182ed7cd1be10361a12fbc647f01aae6d76457313a",
+      "bytes": 4459,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_fiber__bright.json"
+    },
+    "previews/box_fiber__bright/zed_left.jpg": {
+      "sha256": "d9d94398fd20c4568bdd463072e7891241eddb395e7d77476afac4b1e1847215",
+      "bytes": 51211,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__bright/zed_left.jpg"
+    },
+    "previews/box_fiber__bright/zed_right.jpg": {
+      "sha256": "0b8dce9a918888b9895861773c7e0ece200acec9b8af12bdd8734a5b05f83cfc",
+      "bytes": 41219,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__bright/zed_right.jpg"
+    },
+    "scenes/box_fiber__key_left.json": {
+      "sha256": "07364a909c4b1a63489d2a692f33d242ed249af53b706b5643169572f2eeadec",
+      "bytes": 4467,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_fiber__key_left.json"
+    },
+    "previews/box_fiber__key_left/zed_left.jpg": {
+      "sha256": "3e2bfef45712e433d2b2f8346eb98587b4bead4e72a8429e0e3390244c9ffb09",
+      "bytes": 51372,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__key_left/zed_left.jpg"
+    },
+    "previews/box_fiber__key_left/zed_right.jpg": {
+      "sha256": "ca14c23b2e4c763ef571d51ccc5530670b256233873c0908e666d95921ed6357",
+      "bytes": 51314,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__key_left/zed_right.jpg"
+    },
+    "scenes/box_fiber__key_right.json": {
+      "sha256": "f10e5bb313839c3f3b9675edc8ac8bc4805cbfca6ed5a31db41763c45224be21",
+      "bytes": 4473,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_fiber__key_right.json"
+    },
+    "previews/box_fiber__key_right/zed_left.jpg": {
+      "sha256": "be19f3832fb15ec5eb13c011eb0f566bf8c7214dbbb35f12e81a8198b3bdc631",
+      "bytes": 56522,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__key_right/zed_left.jpg"
+    },
+    "previews/box_fiber__key_right/zed_right.jpg": {
+      "sha256": "275138886c115aa69badcf91bccf796a90a5250dffd47711452f95b8e1426684",
+      "bytes": 48855,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__key_right/zed_right.jpg"
+    },
+    "scenes/box_fiber__backlit.json": {
+      "sha256": "8f7045612fcd92263077362fb35f9f7937b0c04298d2c652fa6d2e272075e961",
+      "bytes": 4465,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_fiber__backlit.json"
+    },
+    "previews/box_fiber__backlit/zed_left.jpg": {
+      "sha256": "8d6c5a4a1b93f7db9c093cb1dfefa3bcca075a638eb5d34ba30bc8416c2a7ab2",
+      "bytes": 50250,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__backlit/zed_left.jpg"
+    },
+    "previews/box_fiber__backlit/zed_right.jpg": {
+      "sha256": "c29434132b8a3f362e31c1fb18b08d9a611a7444e18d37355c96a0e7bb08237e",
+      "bytes": 47886,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__backlit/zed_right.jpg"
+    },
+    "scenes/box_fiber__spotlight.json": {
+      "sha256": "5ce83e485182f44a6d9e4e3f48489710889253b38cf15e9090fe7a52b69b35ab",
+      "bytes": 4571,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_fiber__spotlight.json"
+    },
+    "previews/box_fiber__spotlight/zed_left.jpg": {
+      "sha256": "161f92895f38187062bc5052bf5909edc3472a5518a072f44591d519004a7c15",
+      "bytes": 41297,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__spotlight/zed_left.jpg"
+    },
+    "previews/box_fiber__spotlight/zed_right.jpg": {
+      "sha256": "1b0bcecb7b8011ab0e7353709091773f395bdaba32ac5026c72a3e7fbd6ec73d",
+      "bytes": 37915,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_fiber__spotlight/zed_right.jpg"
+    },
+    "scenes/box_print.json": {
+      "sha256": "3a40f0b038cb6ed61e8ce92c04b56a69bedbcf212794bf575a4c13493c11f153",
+      "bytes": 4451,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_print.json"
+    },
+    "previews/box_print/zed_left.jpg": {
+      "sha256": "d6080ae6e8e353142740507e339f1e23c5a140c7bc48f377fb0abe9f9db62ce1",
+      "bytes": 62997,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print/zed_left.jpg"
+    },
+    "previews/box_print/zed_right.jpg": {
+      "sha256": "80a39951dc90268addedc8d681c8a34fd0ac751810e74752bd66f42fadcda4a0",
+      "bytes": 51683,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print/zed_right.jpg"
+    },
+    "scenes/box_print__warm.json": {
+      "sha256": "6ad0760db949cdd76ff894122606864662b9e504cc5c84e990ace6bdfc2cdaba",
+      "bytes": 4451,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_print__warm.json"
+    },
+    "previews/box_print__warm/zed_left.jpg": {
+      "sha256": "93daaaba50026607098b728b3d9498537934110a118e3b4cd039af50e031d8d4",
+      "bytes": 70189,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__warm/zed_left.jpg"
+    },
+    "previews/box_print__warm/zed_right.jpg": {
+      "sha256": "60f247a2981fed8b1be364a7214298d3c426face7da14af8eb1e8b1a18d825ba",
+      "bytes": 59464,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__warm/zed_right.jpg"
+    },
+    "scenes/box_print__cool.json": {
+      "sha256": "82002a11f01d98fbc8b84d3afeb7c9bfeb580ff16e3c742aba6906bbc911a6d6",
+      "bytes": 4462,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_print__cool.json"
+    },
+    "previews/box_print__cool/zed_left.jpg": {
+      "sha256": "10d952b5cc37b5d8c48d1586f2907dad245edc13e231a0ec512eebc54cb4f07a",
+      "bytes": 64391,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__cool/zed_left.jpg"
+    },
+    "previews/box_print__cool/zed_right.jpg": {
+      "sha256": "7cff274e5e451519f9e6a15bb8faf757256ea45f05091a12d0c2af2ed383ac52",
+      "bytes": 54680,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__cool/zed_right.jpg"
+    },
+    "scenes/box_print__dim.json": {
+      "sha256": "fa268acce06c5d04d010bc722a7087c4a71c7beff427b1eba533d6ce96cda9d0",
+      "bytes": 4447,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_print__dim.json"
+    },
+    "previews/box_print__dim/zed_left.jpg": {
+      "sha256": "909226936b4144604b35cfa362d4a94d806aa0bd786da7d2986800a71c8dfefc",
+      "bytes": 42504,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__dim/zed_left.jpg"
+    },
+    "previews/box_print__dim/zed_right.jpg": {
+      "sha256": "804fa8a4a88115e57a3789c5480c0a14b3b8693a9c59c4954980bf2f7769553f",
+      "bytes": 37103,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__dim/zed_right.jpg"
+    },
+    "scenes/box_print__bright.json": {
+      "sha256": "4d72af869f73c292d181d0439c140cc92c7907277ab97430faded3e04315b679",
+      "bytes": 4459,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_print__bright.json"
+    },
+    "previews/box_print__bright/zed_left.jpg": {
+      "sha256": "c06e943ee851b36bed6c75016e4062041db066b635907f68fc8b627c5d8acffd",
+      "bytes": 51253,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__bright/zed_left.jpg"
+    },
+    "previews/box_print__bright/zed_right.jpg": {
+      "sha256": "cd50878e53d7bcc9c27d7a4156ffaa7292deb7aece652b3082fe03b360b6edd3",
+      "bytes": 41272,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__bright/zed_right.jpg"
+    },
+    "scenes/box_print__key_left.json": {
+      "sha256": "beb4b0598a9f74e6e7baed25235ecb2ed7adef32e338810bc99974c886d6bcf9",
+      "bytes": 4467,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_print__key_left.json"
+    },
+    "previews/box_print__key_left/zed_left.jpg": {
+      "sha256": "f3339e5fec137998febb99493b8506acc64675413369b22c2aa6267256b8aec7",
+      "bytes": 51426,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__key_left/zed_left.jpg"
+    },
+    "previews/box_print__key_left/zed_right.jpg": {
+      "sha256": "7740ee5eac0fc8ceaba654a5db12bf0d151679d88d8e2e158f5256600fc7b8ec",
+      "bytes": 51483,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__key_left/zed_right.jpg"
+    },
+    "scenes/box_print__key_right.json": {
+      "sha256": "758940d6141f48dd23f7079fcd37e75a16290906fbab13ccf70a00fd0f1ccb45",
+      "bytes": 4473,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_print__key_right.json"
+    },
+    "previews/box_print__key_right/zed_left.jpg": {
+      "sha256": "77303ad5d736dc174e0c28adcb820a0b63b0c46e85b69be5364af685cc3d1add",
+      "bytes": 56550,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__key_right/zed_left.jpg"
+    },
+    "previews/box_print__key_right/zed_right.jpg": {
+      "sha256": "cc07e3aad1f0b00ae1919247eb7ce42868314cbbc108577c375c8c040cfd44c8",
+      "bytes": 48962,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__key_right/zed_right.jpg"
+    },
+    "scenes/box_print__backlit.json": {
+      "sha256": "8be65ea7236dc8d2e6067296e5a8cf1161aa5faea159b385402b4c371bc2ff4f",
+      "bytes": 4465,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_print__backlit.json"
+    },
+    "previews/box_print__backlit/zed_left.jpg": {
+      "sha256": "fc64e8a4be7f17241e7dbe74cf109854d3a1c210509fffe43d6de67dd145e8cb",
+      "bytes": 50217,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__backlit/zed_left.jpg"
+    },
+    "previews/box_print__backlit/zed_right.jpg": {
+      "sha256": "009137391370933f036358a2a9d6f055cca8f6ee68e3f2339d3a73dbcb214f64",
+      "bytes": 47760,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__backlit/zed_right.jpg"
+    },
+    "scenes/box_print__spotlight.json": {
+      "sha256": "ccde97da8876b24e3c9ab84f679fc3b894f3ba30e6ba4245bad9d6d9f17a7db5",
+      "bytes": 4571,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/scenes/box_print__spotlight.json"
+    },
+    "previews/box_print__spotlight/zed_left.jpg": {
+      "sha256": "1eba9e470a4c771f9294d053876b3680033c98f89e47458f5d4a96a637ddb9b4",
+      "bytes": 41297,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__spotlight/zed_left.jpg"
+    },
+    "previews/box_print__spotlight/zed_right.jpg": {
+      "sha256": "dfbbbda8e23cd664da9c726ff98adc437e1a61fbfd28e623a31cd57b9a93ddd1",
+      "bytes": 37938,
+      "source_path": "/home/prime/Research/computational_robotics/runs/ur5e_pi05_box_bowl_sisters_20261126/previews/box_print__spotlight/zed_right.jpg"
     }
   },
   "derived_previews": {
-    "previews/baseline/external_left.webp": {
-      "sha256": "61571feee4c003e3b3e6f4b49c8e3cd7d77b962dee5a5d69c3ac7b662b7afb86",
-      "bytes": 16916,
+    "previews/baseline/zed_left.webp": {
+      "sha256": "c20919f27fd786c01a88ae4e0dd44bf8468ccdc221e254857a954c24a05ae01b",
+      "bytes": 24910,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/baseline/external_left.jpg",
-      "source_sha256": "890ff4911710217bc446f3112c99f27f0817d7b927abc3e54ec59922dd63a965"
+      "camera": "zed_left",
+      "source": "previews/baseline/zed_left.jpg",
+      "source_sha256": "412b42d8381e4fbe65d12c43263641a02a6418a4b996015ebaf80cb59294939d"
     },
-    "previews/warm/external_left.webp": {
-      "sha256": "44a7a4e0948a2e1c0c99058e8d10ddceb4eaf794477a749a6acc1513e4d00999",
-      "bytes": 19074,
+    "previews/baseline/zed_right.webp": {
+      "sha256": "bced6cc39f033ba877469c27f78fb58f0a32b97d79dc267d2a2ab01b39254732",
+      "bytes": 18544,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/warm/external_left.jpg",
-      "source_sha256": "3d8c31747fe6a790c2d9b5cf856f3c5b4ad186599091dfa78180bc3f589dc4bd"
+      "camera": "zed_right",
+      "source": "previews/baseline/zed_right.jpg",
+      "source_sha256": "e912ea583ba317e2eb3f896a407895adbb145fffb148d579addb062bb5a5100e"
     },
-    "previews/cool/external_left.webp": {
-      "sha256": "258317711f891a8058b39749ac5e5cb8589e21137de14cb579c65ed8f3fe4c0d",
+    "previews/warm/zed_left.webp": {
+      "sha256": "abab17a18ba3f6cc795184a567d00575a24f3c06e82dac6e09f6788ff1089c50",
+      "bytes": 29112,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/warm/zed_left.jpg",
+      "source_sha256": "4807bc6349cdd9b24f552316281d6995273b06129986c8fa099de82d3547064b"
+    },
+    "previews/warm/zed_right.webp": {
+      "sha256": "879b64845e03e22325d988ee0a85cac8e6d64f6398b62ca8592946386d3a3a1c",
+      "bytes": 22948,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/warm/zed_right.jpg",
+      "source_sha256": "859cd166931be5c3ac786027e3e0151183160eee50238bed43606e17c19f90c9"
+    },
+    "previews/cool/zed_left.webp": {
+      "sha256": "bc55f0f60b6fe9f82e90cdd4b035a04a80f990c165fc5bc821ede49ad65695ee",
+      "bytes": 25394,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/cool/zed_left.jpg",
+      "source_sha256": "5b07d2b48e998a34c53d4a751f470eafdae61d2df7284dd7e48dfeb25e444eac"
+    },
+    "previews/cool/zed_right.webp": {
+      "sha256": "1ad619b092050cc2adf4fd6d213731afd7089c893b3442a0951a67abc011a94a",
+      "bytes": 20196,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/cool/zed_right.jpg",
+      "source_sha256": "a066c6d78f6d4aed9ecd4ab26664458f173f9f1915e005d834e976324e5f107b"
+    },
+    "previews/dim/zed_left.webp": {
+      "sha256": "2f400d8a4b407d2d83280104613a23b4860e65aec2965283fc4c891c666f65b9",
+      "bytes": 13866,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/dim/zed_left.jpg",
+      "source_sha256": "951cd040213ea465a9b09ce91532fcff8e64289a7251412ff8987d23d6152246"
+    },
+    "previews/dim/zed_right.webp": {
+      "sha256": "7c1b5554db3a3ef5e65ca334c20dec7f7d238b072390bc5f0753ee11c29f3ded",
+      "bytes": 11482,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/dim/zed_right.jpg",
+      "source_sha256": "4132b1aa86c233921b24e0af1d81d1c197c813bd00deea853e482ddb4c7e9a05"
+    },
+    "previews/bright/zed_left.webp": {
+      "sha256": "f1a1786ecc0999d32873f8c90fd5e0374f1b65e24d81b3bc5268423f54e2c226",
+      "bytes": 20624,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/bright/zed_left.jpg",
+      "source_sha256": "68d292aacb3b4f73afc4d6006e0704329c04fae4e8e863787b380ea366da7c5a"
+    },
+    "previews/bright/zed_right.webp": {
+      "sha256": "d7330c40b57e07f57cd18b5fc5272356356b7274ebbc0f2e3fe31e7fc3faf116",
+      "bytes": 15286,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/bright/zed_right.jpg",
+      "source_sha256": "a38e14b3e6fe4888f9d20b9c36454b8d6c6127badc182fce097c21eb154ff0b5"
+    },
+    "previews/key_left/zed_left.webp": {
+      "sha256": "f69f5b387e33bf1978eeb25f998332e5a9749a7fab5e66b9c467ed920e7c2b6b",
+      "bytes": 18398,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/key_left/zed_left.jpg",
+      "source_sha256": "b4040337880012bb7d37255b119e86fd062c96c88f5ff6576f1c094a29de3e4b"
+    },
+    "previews/key_left/zed_right.webp": {
+      "sha256": "5d9b11bfa2a65c01ac030003f81a35b9cb66fbc09d90ef9c78b914c166c19a23",
+      "bytes": 18516,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/key_left/zed_right.jpg",
+      "source_sha256": "9d8f1605393e833c7c81cf7fcdf8c1d59c87553b213d9f99bb73710fc192c56c"
+    },
+    "previews/key_right/zed_left.webp": {
+      "sha256": "e0c7ffe98e43bb20aee983d367283bd51697ca873fb27a97dc3a9ff4272c6f1b",
+      "bytes": 21426,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/key_right/zed_left.jpg",
+      "source_sha256": "57f1aeced94bf53b7c076ea394e1a5fc1c73154d8ceb2c19c30e9479759672b2"
+    },
+    "previews/key_right/zed_right.webp": {
+      "sha256": "873222f14256dd26806a9c4ed1e441044a38b290b9443cf7bef2340a3af16d3b",
       "bytes": 17468,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/cool/external_left.jpg",
-      "source_sha256": "8805ce99a7076a55cf11c5137391fadad47f10949c44e597c3572ff8a8754528"
+      "camera": "zed_right",
+      "source": "previews/key_right/zed_right.jpg",
+      "source_sha256": "bc4dd999ae471eabef5e9ca32ecec968366891d090b4348694039143a3614f9c"
     },
-    "previews/dim/external_left.webp": {
-      "sha256": "dc7dd73934d18e23b59319fe075b9b1ae63847235506987b3c2af0affc495b44",
-      "bytes": 10080,
+    "previews/backlit/zed_left.webp": {
+      "sha256": "3d1b4505c65224519721b0c676ccec1457c09ce4199d68ab0d53631de30dfa8e",
+      "bytes": 17852,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/dim/external_left.jpg",
-      "source_sha256": "6341d707ad0f20826e2749b4c1a57a17fa066e0f293b7438a5462ddd635e37d8"
+      "camera": "zed_left",
+      "source": "previews/backlit/zed_left.jpg",
+      "source_sha256": "290fdf950d27dbc0899b23ca52d816f482242444e004cd31721b57653aab1b00"
     },
-    "previews/bright/external_left.webp": {
-      "sha256": "12555b1a3d5ad9da37afc1f98bb1bc37d4b4d747be3bb7468f7c94501f17369f",
-      "bytes": 16596,
+    "previews/backlit/zed_right.webp": {
+      "sha256": "fb58755923346445bc27b572d7793095132c547a12c70583585c93a4da022b3b",
+      "bytes": 16786,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/bright/external_left.jpg",
-      "source_sha256": "8a3c3b83bafa89fcc52f1e9a320a1055dd25a56832d9fb4ff3511656cc2ebaa7"
+      "camera": "zed_right",
+      "source": "previews/backlit/zed_right.jpg",
+      "source_sha256": "66a148dbd5e5ef08b2aa23e27d14eb9fb3bc4ce38f2ae6eb6fc45c6846d40622"
     },
-    "previews/key_left/external_left.webp": {
-      "sha256": "f96ba8ca164616177e23b1c4f16705e2abd6b34961a48b38823bb00785386963",
-      "bytes": 14004,
+    "previews/spotlight/zed_left.webp": {
+      "sha256": "2fde6ceb6c10a213b2ede40283ec969658dc3c9dbb2743d9aa7d1c6cb0ff24d9",
+      "bytes": 13474,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/key_left/external_left.jpg",
-      "source_sha256": "08372ff01df099f9d301ce8d5ce86fc976a5c34599e57ed407196b4fd7660e3d"
+      "camera": "zed_left",
+      "source": "previews/spotlight/zed_left.jpg",
+      "source_sha256": "cd1c00a184336c5d541892f491179657dab94ae7b01c1e5efc83a324924679e3"
     },
-    "previews/key_right/external_left.webp": {
-      "sha256": "fadeefcf93985959716dd672f18db7fcbd0e97a768280f5a7f0f45823226c595",
-      "bytes": 14296,
+    "previews/spotlight/zed_right.webp": {
+      "sha256": "8e86731d585fbae189449079abafd8a8b755998c62e5a4dd59f96744f77e46f7",
+      "bytes": 11994,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/key_right/external_left.jpg",
-      "source_sha256": "7fb535e9e5a230e1c09b227a010963b0586b1e194c67c75c9a1cc803344741f1"
+      "camera": "zed_right",
+      "source": "previews/spotlight/zed_right.jpg",
+      "source_sha256": "8e48a07d4d767032fd22d21896a5aaa70e683c805ed1fa8e70b143cb9a56d12d"
     },
-    "previews/backlit/external_left.webp": {
-      "sha256": "c21c61ffa2a3f76c83da6b25d1332c27e0ba190850b86822e08feb529523b403",
-      "bytes": 17438,
+    "previews/box_length_-5pct/zed_left.webp": {
+      "sha256": "7d8d964bfa4f7e69a17ad6c287b8653298957815ec680214ccd97bdc6d8558f7",
+      "bytes": 24902,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/backlit/external_left.jpg",
-      "source_sha256": "c64cf793083ee6d61cba83549acca01909c9cc284a61c61400f7af33abdc7860"
+      "camera": "zed_left",
+      "source": "previews/box_length_-5pct/zed_left.jpg",
+      "source_sha256": "99359aab041ae43fafb0cfe62aae5254a1d07686ff9857ea52da28a47204ea76"
     },
-    "previews/spotlight/external_left.webp": {
-      "sha256": "6d7e5d4b6c308869d157f138d4aab51c552fa7b06e219691d4d063b2d3c88433",
-      "bytes": 13282,
+    "previews/box_length_-5pct/zed_right.webp": {
+      "sha256": "a8760a8aadefcafa2b8a1fd097243ed90ce7f24353da3f4885fb002c01f8831d",
+      "bytes": 18526,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/spotlight/external_left.jpg",
-      "source_sha256": "788ff2367aa9547d63abbe8b7d71f07658b046308bb6d2daf13cf99832ada766"
+      "camera": "zed_right",
+      "source": "previews/box_length_-5pct/zed_right.jpg",
+      "source_sha256": "4fda00673019bd25164e31998077598858180358509c2757142a50cce6f27889"
     },
-    "previews/box_length_-5pct/external_left.webp": {
-      "sha256": "cbc9da8a7e2d37a2f20e26b92a341bcfc8997f7fa0c41edfa2ac5f808a0553f3",
-      "bytes": 17068,
+    "previews/box_length_-5pct__warm/zed_left.webp": {
+      "sha256": "de50f4ccf3b2ac031cb3184d0532ba9c3b254a7bea79a8f710c93c5f794cd06d",
+      "bytes": 29086,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_-5pct/external_left.jpg",
-      "source_sha256": "0ecba4eafdb6942059ed986bed98ae0b97ec56da838ec514b233017d57802b30"
+      "camera": "zed_left",
+      "source": "previews/box_length_-5pct__warm/zed_left.jpg",
+      "source_sha256": "198c066bc0cc62cc7ec4de5d83c599b754e23444391772afdf20071af2ff9cd3"
     },
-    "previews/box_length_-5pct__warm/external_left.webp": {
-      "sha256": "64f919724e9968590f94494dedb87da6ed1166a67c74af20dfad5b4a21c17de4",
-      "bytes": 19038,
+    "previews/box_length_-5pct__warm/zed_right.webp": {
+      "sha256": "b7d0d43f36cfb4d368bf975d540a626d023ed9d22409bbbeba690379ddb5e60c",
+      "bytes": 22902,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_-5pct__warm/external_left.jpg",
-      "source_sha256": "09c0f31b074d27683ab9e53ab3c57fd4628f422ee0c06e936f3e4a5d8b5beb60"
+      "camera": "zed_right",
+      "source": "previews/box_length_-5pct__warm/zed_right.jpg",
+      "source_sha256": "f42189950bc206aa54c4c9ccf3d10c5886a0947a54272e85f845ade35e0aa7eb"
     },
-    "previews/box_length_-5pct__cool/external_left.webp": {
-      "sha256": "5132bad619b9ad812ba01f6d7547ae8b29dfb23d7ab43a5a80643146a831b002",
-      "bytes": 17394,
+    "previews/box_length_-5pct__cool/zed_left.webp": {
+      "sha256": "1cca54d2ee8e4d4605c7fa01d29f596aa9a269c5e1d496755eb39ec1bfa04cb9",
+      "bytes": 25194,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_-5pct__cool/external_left.jpg",
-      "source_sha256": "94520f25d7fe2f34c8a7519fb37a27d3e43b814c42ce051edff20a149255d0c9"
+      "camera": "zed_left",
+      "source": "previews/box_length_-5pct__cool/zed_left.jpg",
+      "source_sha256": "7d0125480cc96864783bed30634079d79b6a4ce868c2ae7d32af535d69aca45d"
     },
-    "previews/box_length_-5pct__dim/external_left.webp": {
-      "sha256": "a45c7a6ad1e1b88c6e0bbdc753268fb8a57e9eb3b0c352e74be72f45e2eaa3f8",
-      "bytes": 10074,
+    "previews/box_length_-5pct__cool/zed_right.webp": {
+      "sha256": "125580b8ab2a53117208f3ba17fadbf6f3e0781ca0309a1a3baff0766bfdf833",
+      "bytes": 20174,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_-5pct__dim/external_left.jpg",
-      "source_sha256": "33da2e7b894efe78f12d2fb3b51c40e763b09b5b5426d6ffa67e373d1344c282"
+      "camera": "zed_right",
+      "source": "previews/box_length_-5pct__cool/zed_right.jpg",
+      "source_sha256": "9c8875fd227b68b94e88272c4615ae94839610aecdfb71d9a7a1eeb61ac5c060"
     },
-    "previews/box_length_-5pct__bright/external_left.webp": {
-      "sha256": "f18e5f5c60bd227dd6b2c6da314a8f7588927818565b2b1fb58c174f2da88e3a",
-      "bytes": 16612,
+    "previews/box_length_-5pct__dim/zed_left.webp": {
+      "sha256": "a3561ebd0aa95cb752b9b34879b38df57c3d01be00636e8dea7c75647d5a9743",
+      "bytes": 13754,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_-5pct__bright/external_left.jpg",
-      "source_sha256": "abf3fa7efe9aace0f63ed2eb2cfc5e95ffacd2d97f74efe36621f08f3ed06ba1"
+      "camera": "zed_left",
+      "source": "previews/box_length_-5pct__dim/zed_left.jpg",
+      "source_sha256": "1ecaa8645a6f103fc57eeb1587da93d92c84ee9c4b41f477b413ca33ddd9073b"
     },
-    "previews/box_length_-5pct__key_left/external_left.webp": {
-      "sha256": "085a8376ac204719385092f5d182a321dd8e80a9902a4d1cec0868462f92d764",
-      "bytes": 13990,
+    "previews/box_length_-5pct__dim/zed_right.webp": {
+      "sha256": "4787c2bb75d9cd103e1434a80b93d1ba87eb84e2aaf7673b6524bba587ccc156",
+      "bytes": 11490,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_-5pct__key_left/external_left.jpg",
-      "source_sha256": "ba9d35c5d8a84496ec71318a58ad36c9ff0fae081a60a56957686c6fbda27d90"
+      "camera": "zed_right",
+      "source": "previews/box_length_-5pct__dim/zed_right.jpg",
+      "source_sha256": "a97cdf88b909dfc0bf4d1c972fae2d1b1ebfdfca8a6da3e9dfb52d72f87ad24a"
     },
-    "previews/box_length_-5pct__key_right/external_left.webp": {
-      "sha256": "dafc01a4de12725e5d766e31601dfaa94e0aa5471c9bd664e452333fffbf18fc",
-      "bytes": 14340,
+    "previews/box_length_-5pct__bright/zed_left.webp": {
+      "sha256": "91eb178c807329f598351d708e27c570fcfebd3b288477664508780223b38291",
+      "bytes": 20582,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_-5pct__key_right/external_left.jpg",
-      "source_sha256": "e01f38fc8d834293ddd20cac5f3b59b0eeaa023b403479c2aa8185d415687955"
+      "camera": "zed_left",
+      "source": "previews/box_length_-5pct__bright/zed_left.jpg",
+      "source_sha256": "0f71110a5834393d877f5e82ec974ad642c27d4fab897ea59fa985dee8504823"
     },
-    "previews/box_length_-5pct__backlit/external_left.webp": {
-      "sha256": "2c71f55ea2b73562480f4ef9a165ec1a7d3b163b6de058474bc2c7059ad0dc43",
-      "bytes": 17268,
+    "previews/box_length_-5pct__bright/zed_right.webp": {
+      "sha256": "79b0cdcde8e91a12079c7e0c54d57f85b3a35deb44197bc0ed4bc8a0799c3f87",
+      "bytes": 15166,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_-5pct__backlit/external_left.jpg",
-      "source_sha256": "e776309ba3c005be5a94bc8dbf8389183e5354d3591da1f180d7288175f4cd41"
+      "camera": "zed_right",
+      "source": "previews/box_length_-5pct__bright/zed_right.jpg",
+      "source_sha256": "33da5bb7657347848291e6b14e592a48becb621909ed45a0bcef2106d5855ae0"
     },
-    "previews/box_length_-5pct__spotlight/external_left.webp": {
-      "sha256": "7b117387cadd29fa6be3934c63e566c2a349ccbb4669c5498def3a4bae23a9b1",
-      "bytes": 13242,
+    "previews/box_length_-5pct__key_left/zed_left.webp": {
+      "sha256": "26da2db62113e7a2404a01e9d8d539cefb7e11d83631deda0d276665c1219119",
+      "bytes": 18458,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_-5pct__spotlight/external_left.jpg",
-      "source_sha256": "32668095fbed5024c77113efc03a42c6e841c32ca9831ea72d3a96ba49125019"
+      "camera": "zed_left",
+      "source": "previews/box_length_-5pct__key_left/zed_left.jpg",
+      "source_sha256": "c97a0d1c641802aba8caf692fbefca1d63cd1ac0c7de10f443cf47790887eb49"
     },
-    "previews/box_length_+5pct/external_left.webp": {
-      "sha256": "e3f4724b042839c7c9e69bb131cf0e78c66359848ba5fd4e946f36754d8e6921",
-      "bytes": 16886,
+    "previews/box_length_-5pct__key_left/zed_right.webp": {
+      "sha256": "34aa5a124823daa50f9cb1400c74c07d5d42af6c2a8dc7ea62ef941534c99a19",
+      "bytes": 18352,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_+5pct/external_left.jpg",
-      "source_sha256": "d708a1f07fcb6deb418710d4b6b767e78817fc1b4a2f57f0e36fa2a599a38659"
+      "camera": "zed_right",
+      "source": "previews/box_length_-5pct__key_left/zed_right.jpg",
+      "source_sha256": "4083908c33c756bbcbda795a8a1b7afef9eaf5fc3e5efbc881574041cd142da3"
     },
-    "previews/box_length_+5pct__warm/external_left.webp": {
-      "sha256": "4ced2c47eb61fc0bf3d7d4f262b7144131568114f12f9cce4b554b60a6284332",
-      "bytes": 19106,
+    "previews/box_length_-5pct__key_right/zed_left.webp": {
+      "sha256": "98c339c3bfc3a0d860403ea223b5f4a0ecd309fba6341fe678682f08b327b014",
+      "bytes": 21726,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_+5pct__warm/external_left.jpg",
-      "source_sha256": "77dc0a127886af1ebc6a0d8e0cf2b5826880672aa6502618b1f31745e9dda606"
+      "camera": "zed_left",
+      "source": "previews/box_length_-5pct__key_right/zed_left.jpg",
+      "source_sha256": "a7b7b2058b7ee18e7a8e8ab557999fab7a3eb87b36e1073bab24f82ad1b6fa38"
     },
-    "previews/box_length_+5pct__cool/external_left.webp": {
-      "sha256": "60ae41369fe6fb3de9d283749ef1d57c3f605a518d24ee44236c235572bbd49f",
-      "bytes": 17698,
+    "previews/box_length_-5pct__key_right/zed_right.webp": {
+      "sha256": "081215a9b0714c401fa8f7b3e713c9e0697cde33d93fdc6004945c892c7e0926",
+      "bytes": 17430,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_+5pct__cool/external_left.jpg",
-      "source_sha256": "530ff4b83bcff39b22ca3b31d63d77a459a96ab83fb12c0dac860362a50299e7"
+      "camera": "zed_right",
+      "source": "previews/box_length_-5pct__key_right/zed_right.jpg",
+      "source_sha256": "dec343e3e4a8cce456de05e1eb3366abe3332214d193cabba2ad1b4178c28cde"
     },
-    "previews/box_length_+5pct__dim/external_left.webp": {
-      "sha256": "8d591658575d16673f9af01bf1d02e06593b9b9ececa288bcd9191667a324e19",
-      "bytes": 10148,
+    "previews/box_length_-5pct__backlit/zed_left.webp": {
+      "sha256": "74bdd0fd49eb1f3ea375e97f8c962a4fa3302a5467f4729066c335d81213d172",
+      "bytes": 18062,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_+5pct__dim/external_left.jpg",
-      "source_sha256": "55bd96f70b617d03972e9f2ab90eb3d56b180bee3eb97bf9e13c18e775318bf6"
+      "camera": "zed_left",
+      "source": "previews/box_length_-5pct__backlit/zed_left.jpg",
+      "source_sha256": "bc6b306ceea2b2ba517fdc03de22aaec75195d7a378b06e7c49fff77e0454313"
     },
-    "previews/box_length_+5pct__bright/external_left.webp": {
-      "sha256": "6d32a46383c64de84e3d47432c372ad8e0f9abdb4b7d7c82d7cd02ae04113f5d",
-      "bytes": 16476,
+    "previews/box_length_-5pct__backlit/zed_right.webp": {
+      "sha256": "5a344ea866581d09521fc81da2a965bd76937a8ce55abd26405647d22af09331",
+      "bytes": 16628,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_+5pct__bright/external_left.jpg",
-      "source_sha256": "6f9e18178e7d29d1cb93c02c0107f0eeb0249dfa52dadd3cbb727ff852da40dc"
+      "camera": "zed_right",
+      "source": "previews/box_length_-5pct__backlit/zed_right.jpg",
+      "source_sha256": "61a87509db981c4e80ad021fae407f70948967d6a6c2fffaab3e64a8a6214ab5"
     },
-    "previews/box_length_+5pct__key_left/external_left.webp": {
-      "sha256": "6147a7f8b4c805e71224e553ef938f0414dec477f82c0bac543a32016dcd605e",
-      "bytes": 14144,
+    "previews/box_length_-5pct__spotlight/zed_left.webp": {
+      "sha256": "ba8b199dd0dca0597407e8758c1b9ff7fc00be240e600aaf80d975c7d953ebbd",
+      "bytes": 13286,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_+5pct__key_left/external_left.jpg",
-      "source_sha256": "578a9cb6a4f9b9d2e10ae8ebdee8bb1ed196446f53a818344fbb34568c9daf2b"
+      "camera": "zed_left",
+      "source": "previews/box_length_-5pct__spotlight/zed_left.jpg",
+      "source_sha256": "e8da2fe1af1e592329f67b5522696aba60a8eacf7ed0a5d3b5b29590aa21eb1b"
     },
-    "previews/box_length_+5pct__key_right/external_left.webp": {
-      "sha256": "47141776dae102c4466f30a23b2b89f74c160a9d2278d7c1daa5a7f8fbbac400",
-      "bytes": 14310,
+    "previews/box_length_-5pct__spotlight/zed_right.webp": {
+      "sha256": "76610fc1a9fddb9a547c565d891889dafd5df9b9db499f0b28a6e12e3277f72c",
+      "bytes": 11888,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_+5pct__key_right/external_left.jpg",
-      "source_sha256": "10d3c2990d4d0fcfdde08e4b774130bcec69fec0c184a68ef2e31735f615747c"
+      "camera": "zed_right",
+      "source": "previews/box_length_-5pct__spotlight/zed_right.jpg",
+      "source_sha256": "80e1de6a1b3171890408805eab7a74123a4182494af48f60ea298a22cffe128d"
     },
-    "previews/box_length_+5pct__backlit/external_left.webp": {
-      "sha256": "6a65b80ec5985ed39c8b6c6721e94c72567bea45540a70d2bfc3f87ad4448d1c",
-      "bytes": 17212,
+    "previews/box_length_+5pct/zed_left.webp": {
+      "sha256": "ac45b9bcaa39d79e0a85e2be54dbbbd825b77b174997b1d19f66927164288ab3",
+      "bytes": 24810,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_+5pct__backlit/external_left.jpg",
-      "source_sha256": "b47e9c41b68154d35ae54b1e02c9df295540b8dbbe20bc23140903a39ca6762c"
+      "camera": "zed_left",
+      "source": "previews/box_length_+5pct/zed_left.jpg",
+      "source_sha256": "608ca8cc9d9f03effc20c59dcd0d727caececb029362d7e0226d6d411fcc1d1c"
     },
-    "previews/box_length_+5pct__spotlight/external_left.webp": {
-      "sha256": "a49f414dc8747b3dbc78bfa225df11dfc2bb3515a2c9285175894c927d775066",
-      "bytes": 13158,
+    "previews/box_length_+5pct/zed_right.webp": {
+      "sha256": "f3a02e60ba308a3d29d5cd492758020449702e6d30a12c46f725dc9c67cb4f3c",
+      "bytes": 18646,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_length_+5pct__spotlight/external_left.jpg",
-      "source_sha256": "ecbf49d01b970b769c755c221ae4ea6632b8ffe2b1aa0760ab0ebd34274f4f3e"
+      "camera": "zed_right",
+      "source": "previews/box_length_+5pct/zed_right.jpg",
+      "source_sha256": "1579d729c9880628ebe1912932c0fe430535750b134fa7ff5c256d5602a7a8f4"
     },
-    "previews/box_cool/external_left.webp": {
-      "sha256": "088e3dcd342862f800243189a781516f7380c1a1b1ded2578f539c1847357d16",
-      "bytes": 16850,
+    "previews/box_length_+5pct__warm/zed_left.webp": {
+      "sha256": "1c5e07080b7dcf031a23993444e57a6835bb217c43e5cbf8d3cd6ac7d8e21df6",
+      "bytes": 29186,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_cool/external_left.jpg",
-      "source_sha256": "a0f6092383875bf84c8aa02b8962ecb9985e6fe0280863c24125cb2820ee2d7c"
+      "camera": "zed_left",
+      "source": "previews/box_length_+5pct__warm/zed_left.jpg",
+      "source_sha256": "b1ea2617d47f1523f103ccdab6aceba86bb1f94eca0f186db0fafadd517e9f94"
     },
-    "previews/box_cool__warm/external_left.webp": {
-      "sha256": "3748aad307d33975e956c1bedd591ec33cda92a66324f91f0345e81e5f724da2",
-      "bytes": 19138,
+    "previews/box_length_+5pct__warm/zed_right.webp": {
+      "sha256": "d608bc7d4af669b54e399913c6303520664c32093f792ea4e8d2b9e0bc4b16a0",
+      "bytes": 22876,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_cool__warm/external_left.jpg",
-      "source_sha256": "6f7c62f2118523cda588ecb02870c480ebf5b041afc0769a0aa8b76a371de57e"
+      "camera": "zed_right",
+      "source": "previews/box_length_+5pct__warm/zed_right.jpg",
+      "source_sha256": "b78d6766e52491a37a03085da38153f679e5e233bfa01c85e37428d480ab5f12"
     },
-    "previews/box_cool__cool/external_left.webp": {
-      "sha256": "aac6f482e870b34bff5a2eaf4ad9b133961c03f22d4707b6cd73facbce7ce93e",
-      "bytes": 17622,
+    "previews/box_length_+5pct__cool/zed_left.webp": {
+      "sha256": "96946968746d7a01d905d504ae659d9d56b27c1d7f77282df56a91f6c68dcac2",
+      "bytes": 25312,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_cool__cool/external_left.jpg",
-      "source_sha256": "0e0fec3f30d8372872fd8623287e48299dc6563596c654244237edff61f63c18"
+      "camera": "zed_left",
+      "source": "previews/box_length_+5pct__cool/zed_left.jpg",
+      "source_sha256": "28d3581828cd01405faeb46a315c8146845547aa27e1383e28afe04987ed401b"
     },
-    "previews/box_cool__dim/external_left.webp": {
-      "sha256": "c30f0f640dd51af45e4a3bd6389498f2d3a73945ee2fc4c1a85ee26cf7759094",
-      "bytes": 10202,
+    "previews/box_length_+5pct__cool/zed_right.webp": {
+      "sha256": "cddb68cd246351ac90fdf035b496daaa41fc7f766e55580c5e6c665740a3d05c",
+      "bytes": 20202,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_cool__dim/external_left.jpg",
-      "source_sha256": "abf9163c4288264b00ec58726f38c91582160b925c1b83830d5a86c41b4a4204"
+      "camera": "zed_right",
+      "source": "previews/box_length_+5pct__cool/zed_right.jpg",
+      "source_sha256": "c695e56e0128d7b8e7f0b3ceb901a1e8bab26fb6bd994e659eb3ff92124f7cc9"
     },
-    "previews/box_cool__bright/external_left.webp": {
-      "sha256": "7d28543add813ab4a2635b65ab90c264f0a469803b7f851ab7152351ca83b6aa",
-      "bytes": 16470,
+    "previews/box_length_+5pct__dim/zed_left.webp": {
+      "sha256": "1c30a1f3144200eb3a0f8bda18f2a3d8df3420860a8cc5e85d44f68026b51622",
+      "bytes": 13702,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_cool__bright/external_left.jpg",
-      "source_sha256": "4da0bb9721478e10670366ed1d72826d89a0684306066abd47961c02ea1fef50"
+      "camera": "zed_left",
+      "source": "previews/box_length_+5pct__dim/zed_left.jpg",
+      "source_sha256": "49ac3d083c5870e61f25d3867789c453c2aa83137757ba3e784be88f98c1a80e"
     },
-    "previews/box_cool__key_left/external_left.webp": {
-      "sha256": "903b0d69b3ddaba6fd3c3e508ada8718adfa0b55b220c1ee720a5e9ac4f691ec",
-      "bytes": 14054,
+    "previews/box_length_+5pct__dim/zed_right.webp": {
+      "sha256": "6dc937d90d5890edae455005b739ee9208dba4200243c14213c91dad2af0c23c",
+      "bytes": 11486,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_cool__key_left/external_left.jpg",
-      "source_sha256": "868fefbcde637a86b5756ab8dc1b88dc6732b0b45baeff248398c8fb535ce803"
+      "camera": "zed_right",
+      "source": "previews/box_length_+5pct__dim/zed_right.jpg",
+      "source_sha256": "77d1ac6e3502169486cd7d17c4d7fa173dbf61f61dda067010178a84dc530c34"
     },
-    "previews/box_cool__key_right/external_left.webp": {
-      "sha256": "b3c0693674b9cd8f162527fa5def8a156878f75d76a917eaf64d638a88543528",
-      "bytes": 14372,
+    "previews/box_length_+5pct__bright/zed_left.webp": {
+      "sha256": "c2de626a36a669ad12313947351136f6f859b3b05b42a0669b0a648931edd4bb",
+      "bytes": 20668,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_cool__key_right/external_left.jpg",
-      "source_sha256": "ad0c5660750c514f1cd2454019169bf30976aa91adc40712b18e169c9943ce7c"
+      "camera": "zed_left",
+      "source": "previews/box_length_+5pct__bright/zed_left.jpg",
+      "source_sha256": "8cff5720585212cb3c4cc0900c8997bc9e42157b18e226cedd4653b518c330a1"
     },
-    "previews/box_cool__backlit/external_left.webp": {
-      "sha256": "b8f8be8481463e3a139e4f1603db8d64c8d479f79ba93a6fb9eed33807bcc7b7",
-      "bytes": 17392,
+    "previews/box_length_+5pct__bright/zed_right.webp": {
+      "sha256": "449e687b6766454d9e88f895eeb1eab21e8dceb2c4fac61b465b6584367a88e5",
+      "bytes": 15184,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_cool__backlit/external_left.jpg",
-      "source_sha256": "6fe6d6530eb114b116e583015ddfa8b7bd1cd03e6088e3d6c61602e9c73b4254"
+      "camera": "zed_right",
+      "source": "previews/box_length_+5pct__bright/zed_right.jpg",
+      "source_sha256": "e81e3f9a737c927a5a8038a778416ae0e0130987fa017c334a8ed0ac78cd4749"
     },
-    "previews/box_cool__spotlight/external_left.webp": {
-      "sha256": "2e818d5322e18c42a158f186b486e839297dd22299d5ddbdda930a69ee1cd969",
-      "bytes": 13290,
+    "previews/box_length_+5pct__key_left/zed_left.webp": {
+      "sha256": "1ae7e1758d33b433c0f91c2d41188eefb7612bbe328788edb0652400766be18b",
+      "bytes": 18318,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_cool__spotlight/external_left.jpg",
-      "source_sha256": "9695a3e42e2b76ed1647f5032d6af04a929aaadcc5a7ccc5c643238245c6b2d2"
+      "camera": "zed_left",
+      "source": "previews/box_length_+5pct__key_left/zed_left.jpg",
+      "source_sha256": "b97f8ccf02db5bbf2338797a9994ca5c93941da882dd0df9c6219dc069f32d82"
     },
-    "previews/box_fiber/external_left.webp": {
-      "sha256": "183d648f85111a703fc09599aa71df9487f4f0ad8faad194342f9acfa0ff2e71",
-      "bytes": 16958,
+    "previews/box_length_+5pct__key_left/zed_right.webp": {
+      "sha256": "c983de7499f4a7eb2d09ea751e1e02325203081e3cea1d8c9abd5b31e9483cae",
+      "bytes": 18274,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_fiber/external_left.jpg",
-      "source_sha256": "05a2b55658d6a9a783e5a590f3d55971ef4ee1b2efc2e44eb4543f9630a35a00"
+      "camera": "zed_right",
+      "source": "previews/box_length_+5pct__key_left/zed_right.jpg",
+      "source_sha256": "cc3337f712de24a6f939f86f0689a6c3787c3fdb530287fd69585b99ccd594ec"
     },
-    "previews/box_fiber__warm/external_left.webp": {
-      "sha256": "32967cf4780677d8f27c2b920462ea4db04d49c19859c2137ea18fb45beeb5ef",
-      "bytes": 18966,
+    "previews/box_length_+5pct__key_right/zed_left.webp": {
+      "sha256": "d2e87c38bc17b93e24f00365cbd6dec0c5bb7749422d43e042886501408bf2b8",
+      "bytes": 21174,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_fiber__warm/external_left.jpg",
-      "source_sha256": "772335ff835592469661228241f8e398d15ed20117a757f451626f119d342a47"
+      "camera": "zed_left",
+      "source": "previews/box_length_+5pct__key_right/zed_left.jpg",
+      "source_sha256": "be44c5dc8a7eb48ebe28bf4ee76e1b7e589bbfd2bade6464f1c86e78766fda5d"
     },
-    "previews/box_fiber__cool/external_left.webp": {
-      "sha256": "4dd735535018ce69ff62b52886882fe3a660ba48ae81ffa6ef3eb6bc6876f889",
-      "bytes": 17592,
+    "previews/box_length_+5pct__key_right/zed_right.webp": {
+      "sha256": "f11c5096aeaf5b644eaa40dfda14e2b328d707a9bde714ef02a800827f9d21f0",
+      "bytes": 17406,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_fiber__cool/external_left.jpg",
-      "source_sha256": "0588ead5b384b6db669f0e490a1ae5bbcc63dad05bc2a8794923dc4be609528f"
+      "camera": "zed_right",
+      "source": "previews/box_length_+5pct__key_right/zed_right.jpg",
+      "source_sha256": "42e93c4da52ed7ffe8af012559efc31b73fb5195b43354832d8df3552e29e91e"
     },
-    "previews/box_fiber__dim/external_left.webp": {
-      "sha256": "f8a31f727df7550b48a582c806e1f25b0b05172b6d80ae73be54931b4b286321",
-      "bytes": 10084,
+    "previews/box_length_+5pct__backlit/zed_left.webp": {
+      "sha256": "87dbd3854143398f5c220c9c517dc6665659019957247254d6f2b1132d8257be",
+      "bytes": 17922,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_fiber__dim/external_left.jpg",
-      "source_sha256": "df0d91aac98be9ee607b1230bce81e2714663e3a42ffac2ec2bf0302c649029f"
+      "camera": "zed_left",
+      "source": "previews/box_length_+5pct__backlit/zed_left.jpg",
+      "source_sha256": "136edba0bd96b9227f6ae5606279f02edd2b16175c9dfe440c92617403996d7b"
     },
-    "previews/box_fiber__bright/external_left.webp": {
-      "sha256": "e028d1721ade4d44ff795d8d80028f0ca18992a3103a01f187a2d144ae18c4a1",
-      "bytes": 16304,
+    "previews/box_length_+5pct__backlit/zed_right.webp": {
+      "sha256": "570b23f00394549b96ae45b5b0fa921386c44f8b89d32359899c325eb4d6df21",
+      "bytes": 16692,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_fiber__bright/external_left.jpg",
-      "source_sha256": "3f469875b535529c4259116be319261af8e2fa58ee6653c8a7060ecc5304695d"
+      "camera": "zed_right",
+      "source": "previews/box_length_+5pct__backlit/zed_right.jpg",
+      "source_sha256": "60cb115eee9c6fbf6a532c8d6c843dfd12e475f28ea305430053ae509a7d8fb5"
     },
-    "previews/box_fiber__key_left/external_left.webp": {
-      "sha256": "3b360181d2da3ed47369a00d27536c41fd64e3b84a3f258dfc0b2e2d2befc917",
-      "bytes": 13868,
+    "previews/box_length_+5pct__spotlight/zed_left.webp": {
+      "sha256": "20a66b6682d7acce67fc6906f7e0e0e5cead06f8d42da18ee97d718cf27d6516",
+      "bytes": 13170,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_fiber__key_left/external_left.jpg",
-      "source_sha256": "8f7425e800e24e5f1c9243dd43bf03cd45a8cb386a9e3da69a7873064d1aeb7e"
+      "camera": "zed_left",
+      "source": "previews/box_length_+5pct__spotlight/zed_left.jpg",
+      "source_sha256": "8015a07555aeb9f93bf4dea7869b8bb75b763002f6a3a84396b453aecca7b868"
     },
-    "previews/box_fiber__key_right/external_left.webp": {
-      "sha256": "ad92f57de22b5f29b98ffe06ac22c2c4643b815f8131180b0c1626e6e8185d17",
-      "bytes": 14338,
+    "previews/box_length_+5pct__spotlight/zed_right.webp": {
+      "sha256": "7872da4eb2815305beab728e447fba15c8e067e7adca049f4ccb628bfdb7bafc",
+      "bytes": 11956,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_fiber__key_right/external_left.jpg",
-      "source_sha256": "73711682c0f11ae1a5ca5165aa82ccfe0772e474b40ed57d43d84fb8d7de975b"
+      "camera": "zed_right",
+      "source": "previews/box_length_+5pct__spotlight/zed_right.jpg",
+      "source_sha256": "b63562946916ad497d86e7cbaa40647ab610f21f433bda149262e0ae298a8ec4"
     },
-    "previews/box_fiber__backlit/external_left.webp": {
-      "sha256": "ea32c7e62db2fa5a3cbfbba858665fbc9f38d7c74cb2163df942eba5af7fe061",
-      "bytes": 17258,
+    "previews/box_cool/zed_left.webp": {
+      "sha256": "332415ad9f6a07477a5d18c4fb2bf1dfad10dcaaa726a5f432f678f969b8262f",
+      "bytes": 24908,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_fiber__backlit/external_left.jpg",
-      "source_sha256": "1802beb2d257ae9365aff0bd04cb6df351d2ba842aba1aee574d9e3d0b2926cc"
+      "camera": "zed_left",
+      "source": "previews/box_cool/zed_left.jpg",
+      "source_sha256": "aa75ee3adfa42d43b6ffa1ebe02c88a3b5bfb6a8212748122b2a2fa129c08b59"
     },
-    "previews/box_fiber__spotlight/external_left.webp": {
-      "sha256": "4988cfe2ecfbe7cfe484bbda7b4bc02a51de14ff69df7bb346703d7dcd381284",
-      "bytes": 13114,
+    "previews/box_cool/zed_right.webp": {
+      "sha256": "5580918074cef7ae3e1e8ead133a4b124c897b3019e0e7b0512bae659317905c",
+      "bytes": 18560,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_fiber__spotlight/external_left.jpg",
-      "source_sha256": "85a7e901fb834721b4cddd4eb9aa6864926aa1b977274ae6eac34b6e6151410a"
+      "camera": "zed_right",
+      "source": "previews/box_cool/zed_right.jpg",
+      "source_sha256": "4f72bb537b3c7a96fc7e8795c9f20fab7053f8eff1e2327077c1ce32d0c56d01"
     },
-    "previews/box_print/external_left.webp": {
-      "sha256": "50ed2d28fbf7d5f788dfa4196bc1e46257081f818495dc3664840cb8f385a8e3",
-      "bytes": 16998,
+    "previews/box_cool__warm/zed_left.webp": {
+      "sha256": "df6c6d1b9b97982b186f2f6c15081b2010b0cf7cc7570ef4cc12e2f4a30bb354",
+      "bytes": 29124,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_print/external_left.jpg",
-      "source_sha256": "138146702df1180434f8026e84ad27bb0e915bee23cb9f76b5d40dc4051f1004"
+      "camera": "zed_left",
+      "source": "previews/box_cool__warm/zed_left.jpg",
+      "source_sha256": "76ddb9f3d1a85e9fcb6098c0cdfa41676a342f3f998204edea0f784cc9175f19"
     },
-    "previews/box_print__warm/external_left.webp": {
-      "sha256": "c3ae0531152e515aa29282d57b19e8c507356ddacc5db17716088ad6c5b5d458",
-      "bytes": 19046,
+    "previews/box_cool__warm/zed_right.webp": {
+      "sha256": "d6abfd6bcdca31d2794fdf9f47ef12d15da9edd25316b974824a9d99d39c757a",
+      "bytes": 22932,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_print__warm/external_left.jpg",
-      "source_sha256": "c5795a924e32db4546893b766ab81326bdc708ce3342a28b072f6f81c697a11d"
+      "camera": "zed_right",
+      "source": "previews/box_cool__warm/zed_right.jpg",
+      "source_sha256": "33b5299e4f6e2bf3dbce1fde9ecb5c872e366229ac7200fb562c530e26c65675"
     },
-    "previews/box_print__cool/external_left.webp": {
-      "sha256": "3b257d7978a22d6ce512795816bf899752158c05d61a8519af7cb406643c65e6",
-      "bytes": 17542,
+    "previews/box_cool__cool/zed_left.webp": {
+      "sha256": "398537c4f3cea2f0637dc61d065683e44e42d3d3358f3ac114959ef41f55a792",
+      "bytes": 25530,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_print__cool/external_left.jpg",
-      "source_sha256": "4c65d93b6ec27299854975ca3324c6e8e724476feb3c79ba87f98c93242c8e61"
+      "camera": "zed_left",
+      "source": "previews/box_cool__cool/zed_left.jpg",
+      "source_sha256": "feee77caf1b9d97a85f44930f0c0234cd4a1d30aa72673455a129514b7a76807"
     },
-    "previews/box_print__dim/external_left.webp": {
-      "sha256": "ddc8a384c4c201134b84abc5b1607ba021b38fb31cabe16ee497dd4fcfc7d6a4",
-      "bytes": 10004,
+    "previews/box_cool__cool/zed_right.webp": {
+      "sha256": "758a46b0472a848f82452e2114c1149807ad8239bceaef27752e57c9efcee313",
+      "bytes": 20208,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_print__dim/external_left.jpg",
-      "source_sha256": "144c053f37736601fb66d9d3bb4de1fb91c917da5b208f317fbe9592ab97a889"
+      "camera": "zed_right",
+      "source": "previews/box_cool__cool/zed_right.jpg",
+      "source_sha256": "7bb43a1652e3ec013d50d6b765b57a9d2cd8fdc26833f47b4313b02cbcdf688f"
     },
-    "previews/box_print__bright/external_left.webp": {
-      "sha256": "7db356f3e945d517938aabb899e78c2bc13d6dd97b84d074d697cbef024dae51",
-      "bytes": 16414,
+    "previews/box_cool__dim/zed_left.webp": {
+      "sha256": "48e5c99ad86d1ae0fadcfff6d38b1148d41393a095753a778718d9b78924071e",
+      "bytes": 13674,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_print__bright/external_left.jpg",
-      "source_sha256": "fe284d3e2d52fed2735786dd6ef41dab0117320c229709675ea1ddcbf991a8ef"
+      "camera": "zed_left",
+      "source": "previews/box_cool__dim/zed_left.jpg",
+      "source_sha256": "5c31ab8ae9a2a5c3ca576d49231477f3979b78c24c1d2749d7bb842ce3e8926e"
     },
-    "previews/box_print__key_left/external_left.webp": {
-      "sha256": "dc642cc69b0017fb938c554e17908e260ada03ea00c3476da3ff64b893e862ab",
-      "bytes": 14020,
+    "previews/box_cool__dim/zed_right.webp": {
+      "sha256": "b50231a8c87f1897fa356746233a7097f30cdfce289cad44aa6717c04c87735f",
+      "bytes": 11450,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_print__key_left/external_left.jpg",
-      "source_sha256": "22c25769d0dcb71d6111e36aa80aa436a2d6f32d76f819d8df70d32197c5d8fa"
+      "camera": "zed_right",
+      "source": "previews/box_cool__dim/zed_right.jpg",
+      "source_sha256": "4094231397ff22f7c2a59057e83a21b7be51c9234ece54634be1139712198c29"
     },
-    "previews/box_print__key_right/external_left.webp": {
-      "sha256": "2de980d09d7ece5ef2ef7730acb93e70dd3c856e943f6f21661d426cda880ab8",
-      "bytes": 14190,
+    "previews/box_cool__bright/zed_left.webp": {
+      "sha256": "b4e21d64d019dddcadd23ab4ccaccbfcb5566b471b1db6fbcb68df6f0a1f4591",
+      "bytes": 20624,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_print__key_right/external_left.jpg",
-      "source_sha256": "f6e9d9fcbe3656cf29ba037de02c14d29c19da539467b4c3ba0a1ec9d00cf6c9"
+      "camera": "zed_left",
+      "source": "previews/box_cool__bright/zed_left.jpg",
+      "source_sha256": "3a84d6c28bf7276bc45a01173249180ffc113ed9a2c607d0bbbb67acd189000d"
     },
-    "previews/box_print__backlit/external_left.webp": {
-      "sha256": "9aea40cb15d145b5a929a41ae59f478771a57236d7cbf6cee997ecc63916a029",
-      "bytes": 17244,
+    "previews/box_cool__bright/zed_right.webp": {
+      "sha256": "0eb160d12a7322b085d9d0eaf6a4b425e7f216425dcbb37af26712bb78cf5a4b",
+      "bytes": 15202,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_print__backlit/external_left.jpg",
-      "source_sha256": "e071fcd59dedd976703541576e66af198b3a008748d903d4355a12e03de4ba1e"
+      "camera": "zed_right",
+      "source": "previews/box_cool__bright/zed_right.jpg",
+      "source_sha256": "324189929b12fca18b2e301f6295e5800204da04113149c1bf7585c0f2dd8e74"
     },
-    "previews/box_print__spotlight/external_left.webp": {
-      "sha256": "aa15a87448e93160e0adf1764b0d1700214029b840dff140e439d1afac6e87fb",
-      "bytes": 13088,
+    "previews/box_cool__key_left/zed_left.webp": {
+      "sha256": "881f2959c0113dec8eb2fbc91ff5ebb002667c0dcc8680ea2d1ce41f3578db34",
+      "bytes": 18438,
       "dimensions": [
         640,
         480
       ],
-      "camera": "external_left",
-      "source": "previews/box_print__spotlight/external_left.jpg",
-      "source_sha256": "104c5b5b100f2666573a2ef96df5b55dc242bfd89f712806864decefe53faf1d"
+      "camera": "zed_left",
+      "source": "previews/box_cool__key_left/zed_left.jpg",
+      "source_sha256": "3c18e7efbe0614e22b16e9e1ea6d4f2a0c74f1d861e8c4c8e766c4ef836e6b8a"
+    },
+    "previews/box_cool__key_left/zed_right.webp": {
+      "sha256": "eecb21991aa17b5b69f170b2f8bf02e5f73ae5aff8ec5004619c2a6cdce17807",
+      "bytes": 18494,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_cool__key_left/zed_right.jpg",
+      "source_sha256": "4a61a4764ded09de584d3a14797df71ac8bb9b171b2da834c262575a7b2854b2"
+    },
+    "previews/box_cool__key_right/zed_left.webp": {
+      "sha256": "52896b56b78822487466b31c71b435c3f9b8006dc5355827b46fe72cb64b93c7",
+      "bytes": 21254,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_cool__key_right/zed_left.jpg",
+      "source_sha256": "e1f40803d96a7ad00db4a17a1b8b967355e73eeb0488be36afa7f41f202d7ee2"
+    },
+    "previews/box_cool__key_right/zed_right.webp": {
+      "sha256": "ca2db1fec07f50d0a17c9871a81160db33d72a6047697fa68a0550bc49f4d42f",
+      "bytes": 17364,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_cool__key_right/zed_right.jpg",
+      "source_sha256": "4cbf4e584514dc6e484ce0a122e3a5c09845ec5b7b64ce17f409bd4256cc7a9b"
+    },
+    "previews/box_cool__backlit/zed_left.webp": {
+      "sha256": "9a8bff52d22acb850662187fb4fd6798b1154ff94d2c4cc63d097df62a514f97",
+      "bytes": 17798,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_cool__backlit/zed_left.jpg",
+      "source_sha256": "5038632196807ff9f6f5bfca3698c58a11dcd720fb0f5dc1737832c7e0deda36"
+    },
+    "previews/box_cool__backlit/zed_right.webp": {
+      "sha256": "d3b5f1a7362e49dfc08719f336084b17c0fd1ed36fae03377929e1c39a9e5fd3",
+      "bytes": 16566,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_cool__backlit/zed_right.jpg",
+      "source_sha256": "6fbea7cc9ae8cfa32f5d9c2edc13280d857df40e500d38dcd89cfb8c85678543"
+    },
+    "previews/box_cool__spotlight/zed_left.webp": {
+      "sha256": "3517d7f1fb52674da5ee34dddee1dcaa391ac6d53769070654d4416a8add05e7",
+      "bytes": 13316,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_cool__spotlight/zed_left.jpg",
+      "source_sha256": "db443b015fe413911d2679a5545cb86e0aade986cbf63b3837018abb830e7456"
+    },
+    "previews/box_cool__spotlight/zed_right.webp": {
+      "sha256": "adb3e2eaae6fb08c29bf5de9033a2d216bf651188e78f6150a44993e99f179a6",
+      "bytes": 12052,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_cool__spotlight/zed_right.jpg",
+      "source_sha256": "486e92985c81973b2e2f03e9e72fcda1f178ed2d069dd34f4dd4e4d05179dde4"
+    },
+    "previews/box_fiber/zed_left.webp": {
+      "sha256": "3b03eb60c5c4ae092db84460dfbbd95df8da855ff7d25ea36f2fdaebe315913e",
+      "bytes": 24956,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_fiber/zed_left.jpg",
+      "source_sha256": "bd42b8b3cb4f75eed2360dbd37117c1e66cf28bc9e9895fd2ae5089fc9d748fc"
+    },
+    "previews/box_fiber/zed_right.webp": {
+      "sha256": "2dbca7292d1953be498d72126302b28c20f1e62bdcb639514253805361f71cdf",
+      "bytes": 18596,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_fiber/zed_right.jpg",
+      "source_sha256": "90370547072dc8fad480e37a1a0aeb6924c69c91ed54a14e8a842ca9280ed544"
+    },
+    "previews/box_fiber__warm/zed_left.webp": {
+      "sha256": "5d826fe6cdb935947f2fb6092c60edbd847e41d2ba164b2bf39d383aa6db87b0",
+      "bytes": 29098,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_fiber__warm/zed_left.jpg",
+      "source_sha256": "c16de6f9b2215aac4a39754981949a2547cd643e0c45524a1a71eaf9ff4d9ef2"
+    },
+    "previews/box_fiber__warm/zed_right.webp": {
+      "sha256": "67bf5c067716b5e09af9ca5ac92149a3f90f24bc73a3c57768ac0ce772240db9",
+      "bytes": 22968,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_fiber__warm/zed_right.jpg",
+      "source_sha256": "edfabfc46e3e0b95cbb5508eb2fbbfb0d3916d9f51d10ad313917f492d8cd6db"
+    },
+    "previews/box_fiber__cool/zed_left.webp": {
+      "sha256": "14ffd38472fab8f584d55c7790acdc7af71cafa2f88dff37fee934de66d8af4f",
+      "bytes": 25346,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_fiber__cool/zed_left.jpg",
+      "source_sha256": "556e3f8b015439f6542b87077cc9608d183f4d9322c7aeea04f285b55c375281"
+    },
+    "previews/box_fiber__cool/zed_right.webp": {
+      "sha256": "84ac692423752dbd40693e27724437016ffb4318eaea10218de3a77e225d6624",
+      "bytes": 20276,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_fiber__cool/zed_right.jpg",
+      "source_sha256": "768105d1d632dc3e6a2a063140b6839a62862118c8622ac6b120eeedbd94c254"
+    },
+    "previews/box_fiber__dim/zed_left.webp": {
+      "sha256": "ee129ce33ccfd38498d24c74e1f3b22948f5246d4ed7a8d8562d4af5f5cde4a6",
+      "bytes": 13930,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_fiber__dim/zed_left.jpg",
+      "source_sha256": "78ebac80984798e86ef4d46b7928c60fe70bd58b11b63935d12b6b9aaafeac90"
+    },
+    "previews/box_fiber__dim/zed_right.webp": {
+      "sha256": "340b4ee60c0dbf8390919dafed155940f3bee8928770a024132f49cb9cdc2694",
+      "bytes": 11306,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_fiber__dim/zed_right.jpg",
+      "source_sha256": "e99f40054e17c2f01a01b36ccde3d6357d7523f8fa5eb5e59bf641e70cb682e2"
+    },
+    "previews/box_fiber__bright/zed_left.webp": {
+      "sha256": "a108370a408ad571f85daef7b8e93606a46270ca2eb28bcb1dbe6ccdd352b295",
+      "bytes": 20560,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_fiber__bright/zed_left.jpg",
+      "source_sha256": "d9d94398fd20c4568bdd463072e7891241eddb395e7d77476afac4b1e1847215"
+    },
+    "previews/box_fiber__bright/zed_right.webp": {
+      "sha256": "e8a6c4c1d59f5a11961b56bd7a73c34c46c49cd39764af79ab36b6932e75ddc2",
+      "bytes": 15100,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_fiber__bright/zed_right.jpg",
+      "source_sha256": "0b8dce9a918888b9895861773c7e0ece200acec9b8af12bdd8734a5b05f83cfc"
+    },
+    "previews/box_fiber__key_left/zed_left.webp": {
+      "sha256": "735ec0ddefcb50c5c4cf968a376dfdaadc243058ba08acc42f7d64e726e3d2f3",
+      "bytes": 18250,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_fiber__key_left/zed_left.jpg",
+      "source_sha256": "3e2bfef45712e433d2b2f8346eb98587b4bead4e72a8429e0e3390244c9ffb09"
+    },
+    "previews/box_fiber__key_left/zed_right.webp": {
+      "sha256": "0b0f540683e3afa037263e3e4e0fb342a596a6f3b71eb26e600a82cde61e8ce7",
+      "bytes": 18182,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_fiber__key_left/zed_right.jpg",
+      "source_sha256": "ca14c23b2e4c763ef571d51ccc5530670b256233873c0908e666d95921ed6357"
+    },
+    "previews/box_fiber__key_right/zed_left.webp": {
+      "sha256": "86443af639908dc4c34ad0f2154774876d1d510103e43881a0c08eaef1622af2",
+      "bytes": 21608,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_fiber__key_right/zed_left.jpg",
+      "source_sha256": "be19f3832fb15ec5eb13c011eb0f566bf8c7214dbbb35f12e81a8198b3bdc631"
+    },
+    "previews/box_fiber__key_right/zed_right.webp": {
+      "sha256": "d3d6ecb9155f5d66bf2d4dcf52ebb7f45ca4caab1b94f2f9aeeaf318249a0eb6",
+      "bytes": 17370,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_fiber__key_right/zed_right.jpg",
+      "source_sha256": "275138886c115aa69badcf91bccf796a90a5250dffd47711452f95b8e1426684"
+    },
+    "previews/box_fiber__backlit/zed_left.webp": {
+      "sha256": "e433e40634769ccb16ff7ba5a2ac817180b8d0d95efff2ef6ec19ae8f62f17b8",
+      "bytes": 17898,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_fiber__backlit/zed_left.jpg",
+      "source_sha256": "8d6c5a4a1b93f7db9c093cb1dfefa3bcca075a638eb5d34ba30bc8416c2a7ab2"
+    },
+    "previews/box_fiber__backlit/zed_right.webp": {
+      "sha256": "f893fca1ef4d2649c42e2430d17b7ab6de78c590d8e0b6aa781375f6cf4fde01",
+      "bytes": 16702,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_fiber__backlit/zed_right.jpg",
+      "source_sha256": "c29434132b8a3f362e31c1fb18b08d9a611a7444e18d37355c96a0e7bb08237e"
+    },
+    "previews/box_fiber__spotlight/zed_left.webp": {
+      "sha256": "d81581cee1ec9b7887586ec198ab6af5f336a6d9efb962af212ee6ebdaa68f52",
+      "bytes": 13228,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_fiber__spotlight/zed_left.jpg",
+      "source_sha256": "161f92895f38187062bc5052bf5909edc3472a5518a072f44591d519004a7c15"
+    },
+    "previews/box_fiber__spotlight/zed_right.webp": {
+      "sha256": "c0d2bab74ca0270435986a78ed604e65c0f47c9dc0698e3324d10d835876ac10",
+      "bytes": 11874,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_fiber__spotlight/zed_right.jpg",
+      "source_sha256": "1b0bcecb7b8011ab0e7353709091773f395bdaba32ac5026c72a3e7fbd6ec73d"
+    },
+    "previews/box_print/zed_left.webp": {
+      "sha256": "bb17c9a08eb9af52e13d70ef88a1a24351ffacdd3dde097f47a1205e5c4c4d9c",
+      "bytes": 24868,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_print/zed_left.jpg",
+      "source_sha256": "d6080ae6e8e353142740507e339f1e23c5a140c7bc48f377fb0abe9f9db62ce1"
+    },
+    "previews/box_print/zed_right.webp": {
+      "sha256": "78faf5413e840954348806cf90fbb5684a907a37457ef73a4a74149a3fd2f47c",
+      "bytes": 18552,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_print/zed_right.jpg",
+      "source_sha256": "80a39951dc90268addedc8d681c8a34fd0ac751810e74752bd66f42fadcda4a0"
+    },
+    "previews/box_print__warm/zed_left.webp": {
+      "sha256": "76d85337503b65da5dce09571bd864883d3affda6d3a9f4b75410d69239ef844",
+      "bytes": 29106,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_print__warm/zed_left.jpg",
+      "source_sha256": "93daaaba50026607098b728b3d9498537934110a118e3b4cd039af50e031d8d4"
+    },
+    "previews/box_print__warm/zed_right.webp": {
+      "sha256": "c832e4701ea33801f0f12d176ce79439a29c7e76d0c683e7da2c0dc9fd962bb0",
+      "bytes": 22906,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_print__warm/zed_right.jpg",
+      "source_sha256": "60f247a2981fed8b1be364a7214298d3c426face7da14af8eb1e8b1a18d825ba"
+    },
+    "previews/box_print__cool/zed_left.webp": {
+      "sha256": "378ab1c3b46c8671395587918e544f8d09c04d96433d4eb3ac84dd69761a2e9f",
+      "bytes": 25382,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_print__cool/zed_left.jpg",
+      "source_sha256": "10d952b5cc37b5d8c48d1586f2907dad245edc13e231a0ec512eebc54cb4f07a"
+    },
+    "previews/box_print__cool/zed_right.webp": {
+      "sha256": "0a1e2f0f37e93b0b6c0ae39ac25f818f705443c4ae11fdb141ce21f017a6f13e",
+      "bytes": 20242,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_print__cool/zed_right.jpg",
+      "source_sha256": "7cff274e5e451519f9e6a15bb8faf757256ea45f05091a12d0c2af2ed383ac52"
+    },
+    "previews/box_print__dim/zed_left.webp": {
+      "sha256": "0f76fbfd120043c644a33da766d3894515a02d53bb47124330730ee46269cb9c",
+      "bytes": 13954,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_print__dim/zed_left.jpg",
+      "source_sha256": "909226936b4144604b35cfa362d4a94d806aa0bd786da7d2986800a71c8dfefc"
+    },
+    "previews/box_print__dim/zed_right.webp": {
+      "sha256": "3273fec393e9888e220c483c3dc4e77513660611c97d791838476d382dfef9a9",
+      "bytes": 11492,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_print__dim/zed_right.jpg",
+      "source_sha256": "804fa8a4a88115e57a3789c5480c0a14b3b8693a9c59c4954980bf2f7769553f"
+    },
+    "previews/box_print__bright/zed_left.webp": {
+      "sha256": "3c815ccd38d9196a7befd788ad027562c7dc314c61697232b2a7e10b47af02d5",
+      "bytes": 20622,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_print__bright/zed_left.jpg",
+      "source_sha256": "c06e943ee851b36bed6c75016e4062041db066b635907f68fc8b627c5d8acffd"
+    },
+    "previews/box_print__bright/zed_right.webp": {
+      "sha256": "a63c7741937d7ba18d059c20a5405e2a37ed63fb5f22ed5b4bcec9eeb871f464",
+      "bytes": 15138,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_print__bright/zed_right.jpg",
+      "source_sha256": "cd50878e53d7bcc9c27d7a4156ffaa7292deb7aece652b3082fe03b360b6edd3"
+    },
+    "previews/box_print__key_left/zed_left.webp": {
+      "sha256": "5caee06124f328955cb7abbc3354e4fd47b985cb92262dd6ee3ba44beb404d81",
+      "bytes": 18286,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_print__key_left/zed_left.jpg",
+      "source_sha256": "f3339e5fec137998febb99493b8506acc64675413369b22c2aa6267256b8aec7"
+    },
+    "previews/box_print__key_left/zed_right.webp": {
+      "sha256": "02fd8f7c488b364cc68fe3dc124d33f64e8ba2a54bb8d70b355e221b82a99a93",
+      "bytes": 18428,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_print__key_left/zed_right.jpg",
+      "source_sha256": "7740ee5eac0fc8ceaba654a5db12bf0d151679d88d8e2e158f5256600fc7b8ec"
+    },
+    "previews/box_print__key_right/zed_left.webp": {
+      "sha256": "5b9741e3e9b9ff3ef223fe3d2e91f310f7b9239a8984b67ae3f3cd6888c2b2f7",
+      "bytes": 21900,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_print__key_right/zed_left.jpg",
+      "source_sha256": "77303ad5d736dc174e0c28adcb820a0b63b0c46e85b69be5364af685cc3d1add"
+    },
+    "previews/box_print__key_right/zed_right.webp": {
+      "sha256": "a4f624ee665fa0a6c67712ed7d880fc6d0ebf47d8113d77629762b22852f7480",
+      "bytes": 17388,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_print__key_right/zed_right.jpg",
+      "source_sha256": "cc07e3aad1f0b00ae1919247eb7ce42868314cbbc108577c375c8c040cfd44c8"
+    },
+    "previews/box_print__backlit/zed_left.webp": {
+      "sha256": "639ef29708140295681043c9919345099e55c17cc20e358f8556dce1cd42461e",
+      "bytes": 17914,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_print__backlit/zed_left.jpg",
+      "source_sha256": "fc64e8a4be7f17241e7dbe74cf109854d3a1c210509fffe43d6de67dd145e8cb"
+    },
+    "previews/box_print__backlit/zed_right.webp": {
+      "sha256": "1e64094bd277e5b7806d714f66918875e86332ae28767cd1dc624fe28cec5f04",
+      "bytes": 16940,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_print__backlit/zed_right.jpg",
+      "source_sha256": "009137391370933f036358a2a9d6f055cca8f6ee68e3f2339d3a73dbcb214f64"
+    },
+    "previews/box_print__spotlight/zed_left.webp": {
+      "sha256": "09c241807846d3456f992367842b91d21f784a715ef3bf10b4c87c9ed1135d71",
+      "bytes": 13438,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_left",
+      "source": "previews/box_print__spotlight/zed_left.jpg",
+      "source_sha256": "1eba9e470a4c771f9294d053876b3680033c98f89e47458f5d4a96a637ddb9b4"
+    },
+    "previews/box_print__spotlight/zed_right.webp": {
+      "sha256": "194da4bda2a33ac66871930aed874e21be4b4e3b84134e94649cf1eb180b6ce4",
+      "bytes": 11952,
+      "dimensions": [
+        640,
+        480
+      ],
+      "camera": "zed_right",
+      "source": "previews/box_print__spotlight/zed_right.jpg",
+      "source_sha256": "dfbbbda8e23cd664da9c726ff98adc437e1a61fbfd28e623a31cd57b9a93ddd1"
     }
   },
   "derived_tables": {
     "scene_successes.csv": {
-      "sha256": "96c42263fce5d03295674e95d548545ffde28d6000af235cd8ecbafb91701fc3",
-      "note": "Lossless reformatting of the native Scope snapshot; paired_outcomes.csv is derived from its source seed-aligned binary vectors, not the unavailable original episode CSV."
+      "sha256": "02a80e7daa725f94a4404f5ab10dbc8910f08e403401533ff2e94f426d22b7f4",
+      "note": "Derived directly from ur5e_sisters_snapshot.json seed-aligned binary vectors."
     },
     "paired_outcomes.csv": {
-      "sha256": "b9d79287ef62b7c6733b397a593b6d0d039e645383b00e96074436e87c3ad67c",
-      "note": "Lossless reformatting of the native Scope snapshot; paired_outcomes.csv is derived from its source seed-aligned binary vectors, not the unavailable original episode CSV."
+      "sha256": "3a31258391958c058372f3ffa64fdd5a30dbb6f638080d55c751dd2eb2c1ebda",
+      "note": "Derived directly from ur5e_sisters_snapshot.json seed-aligned binary vectors."
     }
   },
   "limitations": [
-    "The locally preserved camera JPEGs are external_left. Other camera images are unavailable in this snapshot. Baseline native config recovered byte-identically from a later frozen source workspace; other per-scene configs remain represented by their native SHA, layout and lighting.",
-    "The full native API snapshot preserves exact source config SHA256 values, layouts and lighting. The interactive scene has separate source provenance.",
-    "Automatic completion and verification are distinct from whole-video human review."
+    "Closed-loop PhysX + 3DGS simulation evaluation of pi05_task1_box_bowl_3dgs (step 2,000) across 6 object sisters \u00d7 9 lighting treatments (54 cells, 540 paired trials).",
+    "Both calibrated ZED 2i stereo views (zed_left 31425209, zed_right 33576102) are preserved at 640\u00d7480 for every cell; closed-loop policy observations run at 320\u00d7240 across zed_right, zed_left, and wrist.",
+    "Browser 3D lighting approximates Isaac RTX + 3DGS relighting; interactive viewing never alters recorded evaluation scores."
   ],
   "validation": {
-    "native_snapshot_matches_preexisting_slide_manifest": true,
-    "all_2100_paired_outcomes_match_210_cell_counts": true,
-    "all_210_native_verified_complete_flags_preserved": true,
-    "pick_successes": 669,
-    "place_successes": 437,
+    "all_540_paired_outcomes_match_54_cell_counts": true,
+    "all_54_verified_complete_flags_preserved": true,
+    "pick_successes": 308,
+    "place_successes": 275,
     "displayed_cells": 54,
-    "exported_camera_previews": 54,
-    "preview_camera_identity_from_original_exporter": "external_left",
-    "all_saved_camera_images_decode": true,
-    "automatic_scores_are_not_human_visual_reviews": true,
-    "screenshot_reference_cells_match": true
+    "exported_camera_previews": 108,
+    "preview_camera_default": "zed_left",
+    "all_saved_camera_images_decode": true
   }
 }

@@ -1,0 +1,276 @@
+<?xml version="1.0"?>
+<robot name="ur5e_umi">
+  <material name="urblue"><color rgba="0.3600 0.6200 0.7800 1.0000"/></material>
+  <material name="linkgray"><color rgba="0.8200 0.8300 0.8500 1.0000"/></material>
+  <material name="jointgray"><color rgba="0.2600 0.2700 0.2900 1.0000"/></material>
+  <material name="black"><color rgba="0.0400 0.0400 0.0450 1.0000"/></material>
+  <material name="umi_anodized"><color rgba="0.1400 0.1500 0.1700 1.0000"/></material>
+  <material name="umi_tpu_finger"><color rgba="0.9200 0.4200 0.1200 1.0000"/></material>
+  <material name="gopro_body"><color rgba="0.1000 0.1100 0.1200 1.0000"/></material>
+  <material name="gopro_lens"><color rgba="0.0600 0.1400 0.2400 1.0000"/></material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.50"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="base_link_base_fixed_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="base"/>
+    <origin xyz="0 0 0" rpy="0 0 3.1415926536"/>
+  </joint>
+
+  <link name="base">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="4.0"/>
+      <inertia ixx="0.00443333" ixy="0" ixz="0" iyy="0.00443333" iyz="0" izz="0.0072"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/ur5e/base_0.obj"/></geometry><material name="black"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/base_1.obj"/></geometry><material name="jointgray"/></visual>
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.075" length="0.10"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="shoulder_pan_joint" type="revolute">
+    <parent link="base"/>
+    <child link="shoulder_link"/>
+    <origin xyz="0 0 0.163" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-6.28318531" upper="6.28318531" effort="150.0" velocity="3.14159265"/>
+    <dynamics damping="0.5" friction="0.0"/>
+  </joint>
+
+  <link name="shoulder_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="3.7"/>
+      <inertia ixx="0.0102675" ixy="0" ixz="0" iyy="0.0102675" iyz="0" izz="0.00666"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/ur5e/shoulder_0.obj"/></geometry><material name="urblue"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/shoulder_1.obj"/></geometry><material name="black"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/shoulder_2.obj"/></geometry><material name="jointgray"/></visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.060" length="0.14"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="shoulder_lift_joint" type="revolute">
+    <parent link="shoulder_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="0 0.138 0" rpy="0 1.5707963268 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-6.28318531" upper="6.28318531" effort="150.0" velocity="3.14159265"/>
+    <dynamics damping="0.5" friction="0.0"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <inertial>
+      <origin xyz="0 0 0.2125" rpy="0 0 0"/>
+      <mass value="8.393"/>
+      <inertia ixx="0.133886" ixy="0" ixz="0" iyy="0.133886" iyz="0" izz="0.0151074"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/ur5e/upperarm_0.obj"/></geometry><material name="linkgray"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/upperarm_1.obj"/></geometry><material name="black"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/upperarm_2.obj"/></geometry><material name="jointgray"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/upperarm_3.obj"/></geometry><material name="urblue"/></visual>
+    <collision>
+      <origin xyz="0 0 0.2125" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.052" length="0.425"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0 -0.131 0.425" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14159265" upper="3.14159265" effort="150.0" velocity="3.14159265"/>
+    <dynamics damping="0.5" friction="0.0"/>
+  </joint>
+
+  <link name="forearm_link">
+    <inertial>
+      <origin xyz="0 0 0.196" rpy="0 0 0"/>
+      <mass value="2.275"/>
+      <inertia ixx="0.0311796" ixy="0" ixz="0" iyy="0.0311796" iyz="0" izz="0.004095"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/ur5e/forearm_0.obj"/></geometry><material name="urblue"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/forearm_1.obj"/></geometry><material name="linkgray"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/forearm_2.obj"/></geometry><material name="black"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/forearm_3.obj"/></geometry><material name="jointgray"/></visual>
+    <collision>
+      <origin xyz="0 0 0.196" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.392"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="wrist_1_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_1_link"/>
+    <origin xyz="0 0 0.392" rpy="0 1.5707963268 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-6.28318531" upper="6.28318531" effort="28.0" velocity="3.14159265"/>
+    <dynamics damping="0.2" friction="0.0"/>
+  </joint>
+
+  <link name="wrist_1_link">
+    <inertial>
+      <origin xyz="0 0.127 0" rpy="0 0 0"/>
+      <mass value="1.219"/>
+      <inertia ixx="0.0025599" ixy="0" ixz="0" iyy="0.0025599" iyz="0" izz="0.0021942"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/ur5e/wrist1_0.obj"/></geometry><material name="black"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/wrist1_1.obj"/></geometry><material name="urblue"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/wrist1_2.obj"/></geometry><material name="jointgray"/></visual>
+    <collision>
+      <origin xyz="0 0.05 0" rpy="1.5707963268 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.11"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="wrist_2_joint" type="revolute">
+    <parent link="wrist_1_link"/>
+    <child link="wrist_2_link"/>
+    <origin xyz="0 0.127 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-6.28318531" upper="6.28318531" effort="28.0" velocity="3.14159265"/>
+    <dynamics damping="0.2" friction="0.0"/>
+  </joint>
+
+  <link name="wrist_2_link">
+    <inertial>
+      <origin xyz="0 0 0.100" rpy="0 0 0"/>
+      <mass value="1.219"/>
+      <inertia ixx="0.0025599" ixy="0" ixz="0" iyy="0.0025599" iyz="0" izz="0.0021942"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/ur5e/wrist2_0.obj"/></geometry><material name="black"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/wrist2_1.obj"/></geometry><material name="urblue"/></visual>
+    <visual><geometry><mesh filename="meshes/ur5e/wrist2_2.obj"/></geometry><material name="jointgray"/></visual>
+    <collision>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.10"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="wrist_3_joint" type="revolute">
+    <parent link="wrist_2_link"/>
+    <child link="wrist_3_link"/>
+    <origin xyz="0 0 0.100" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-6.28318531" upper="6.28318531" effort="28.0" velocity="3.14159265"/>
+    <dynamics damping="0.2" friction="0.0"/>
+  </joint>
+
+  <link name="wrist_3_link">
+    <inertial>
+      <origin xyz="0 0.0771683 0" rpy="0 0 0"/>
+      <mass value="0.1889"/>
+      <inertia ixx="0.000132134" ixy="0" ixz="0" iyy="9.90863e-5" iyz="0" izz="9.90863e-5"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/ur5e/wrist3.obj"/></geometry><material name="linkgray"/></visual>
+    <collision>
+      <origin xyz="0 0.08 0" rpy="1.5707963268 0 0"/>
+      <geometry><cylinder radius="0.038" length="0.04"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="umi_flange_joint" type="fixed">
+    <parent link="wrist_3_link"/>
+    <child link="umi_base_link"/>
+    <origin xyz="0 0.100 0" rpy="-1.5707963268 0 0"/>
+  </joint>
+
+  <link name="umi_base_link">
+    <inertial>
+      <origin xyz="-0.005 0 0.038" rpy="0 0 0"/>
+      <mass value="0.62"/>
+      <inertia ixx="0.00085" ixy="0" ixz="0" iyy="0.00048" iyz="0" izz="0.00072"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/umi/umi_flange_adapter.obj"/></geometry><material name="umi_anodized"/></visual>
+    <visual><geometry><mesh filename="meshes/umi/umi_rail_body.obj"/></geometry><material name="umi_anodized"/></visual>
+    <visual><geometry><mesh filename="meshes/umi/umi_camera_stalk.obj"/></geometry><material name="umi_anodized"/></visual>
+    <collision>
+      <origin xyz="0 0 0.036" rpy="0 0 0"/>
+      <geometry><box size="0.052 0.124 0.064"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="umi_camera_joint" type="fixed">
+    <parent link="umi_base_link"/>
+    <child link="umi_camera_link"/>
+    <origin xyz="-0.082 0 0.042" rpy="0 0.56482675 0"/>
+  </joint>
+
+  <link name="umi_camera_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.12"/>
+      <inertia ixx="5e-5" ixy="0" ixz="0" iyy="5e-5" iyz="0" izz="5e-5"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/umi/umi_gopro_body.obj"/></geometry><material name="gopro_body"/></visual>
+    <visual><geometry><mesh filename="meshes/umi/umi_gopro_lens.obj"/></geometry><material name="gopro_lens"/></visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.050 0.070 0.034"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="umi_left_finger_joint" type="prismatic">
+    <parent link="umi_base_link"/>
+    <child link="umi_left_finger_link"/>
+    <origin xyz="0 0 0.068" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.0425" effort="80.0" velocity="0.25"/>
+    <dynamics damping="2.0" friction="0.05"/>
+  </joint>
+
+  <link name="umi_left_finger_link">
+    <inertial>
+      <origin xyz="0 0.012 0.050" rpy="0 0 0"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.00025" ixy="0" ixz="0" iyy="0.00025" iyz="0" izz="0.00010"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/umi/umi_left_finger.obj"/></geometry><material name="umi_tpu_finger"/></visual>
+    <!-- Thin contact pad on y = 0..0.005 m facing jaw center + outboard fin-ray rib envelope -->
+    <collision>
+      <origin xyz="0 0.0025 0.0630" rpy="0 0 0"/>
+      <geometry><box size="0.0258 0.0050 0.1208"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.018 0.0365" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.026 0.065"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="umi_right_finger_joint" type="prismatic">
+    <parent link="umi_base_link"/>
+    <child link="umi_right_finger_link"/>
+    <origin xyz="0 0 0.068" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="0.0425" effort="80.0" velocity="0.25"/>
+    <dynamics damping="2.0" friction="0.05"/>
+  </joint>
+
+  <link name="umi_right_finger_link">
+    <inertial>
+      <origin xyz="0 -0.012 0.050" rpy="0 0 0"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.00025" ixy="0" ixz="0" iyy="0.00025" iyz="0" izz="0.00010"/>
+    </inertial>
+    <visual><geometry><mesh filename="meshes/umi/umi_right_finger.obj"/></geometry><material name="umi_tpu_finger"/></visual>
+    <collision>
+      <origin xyz="0 -0.0025 0.0630" rpy="0 0 0"/>
+      <geometry><box size="0.0258 0.0050 0.1208"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.018 0.0365" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.026 0.065"/></geometry>
+    </collision>
+  </link>
+</robot>

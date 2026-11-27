@@ -1,0 +1,552 @@
+{
+  "schema": "computational_robotics.robot_asset.v1",
+  "asset_id": "ur5e_umi",
+  "name": "Universal Robots UR5e \u00b7 UMI Gripper",
+  "model": "Universal Robots UR5e 6-DoF arm with simulated UMI soft fin-ray parallel-jaw gripper and wrist camera",
+  "category": "Single-arm tabletop manipulator",
+  "kinematics": "urdf_tree",
+  "root_link": "base_link",
+  "urdf": "native/ur5e_umi.urdf",
+  "native_assembly": "native/assembly.json",
+  "joints": [
+    {
+      "name": "base_link_base_fixed_joint",
+      "type": "fixed",
+      "parent": "base_link",
+      "child": "base",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        3.1415926536
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shoulder_pan_joint",
+      "type": "revolute",
+      "parent": "base",
+      "child": "shoulder_link",
+      "xyz": [
+        0.0,
+        0.0,
+        0.163
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lower": -6.28318531,
+      "upper": 6.28318531
+    },
+    {
+      "name": "shoulder_lift_joint",
+      "type": "revolute",
+      "parent": "shoulder_link",
+      "child": "upper_arm_link",
+      "xyz": [
+        0.0,
+        0.138,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        1.5707963268,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -6.28318531,
+      "upper": 6.28318531
+    },
+    {
+      "name": "elbow_joint",
+      "type": "revolute",
+      "parent": "upper_arm_link",
+      "child": "forearm_link",
+      "xyz": [
+        0.0,
+        -0.131,
+        0.425
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -3.14159265,
+      "upper": 3.14159265
+    },
+    {
+      "name": "wrist_1_joint",
+      "type": "revolute",
+      "parent": "forearm_link",
+      "child": "wrist_1_link",
+      "xyz": [
+        0.0,
+        0.0,
+        0.392
+      ],
+      "rpy": [
+        0.0,
+        1.5707963268,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -6.28318531,
+      "upper": 6.28318531
+    },
+    {
+      "name": "wrist_2_joint",
+      "type": "revolute",
+      "parent": "wrist_1_link",
+      "child": "wrist_2_link",
+      "xyz": [
+        0.0,
+        0.127,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lower": -6.28318531,
+      "upper": 6.28318531
+    },
+    {
+      "name": "wrist_3_joint",
+      "type": "revolute",
+      "parent": "wrist_2_link",
+      "child": "wrist_3_link",
+      "xyz": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -6.28318531,
+      "upper": 6.28318531
+    },
+    {
+      "name": "umi_flange_joint",
+      "type": "fixed",
+      "parent": "wrist_3_link",
+      "child": "umi_base_link",
+      "xyz": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "rpy": [
+        -1.5707963268,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "umi_camera_joint",
+      "type": "fixed",
+      "parent": "umi_base_link",
+      "child": "umi_camera_link",
+      "xyz": [
+        -0.082,
+        0.0,
+        0.042
+      ],
+      "rpy": [
+        0.0,
+        0.56482675,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "umi_left_finger_joint",
+      "type": "prismatic",
+      "parent": "umi_base_link",
+      "child": "umi_left_finger_link",
+      "xyz": [
+        0.0,
+        0.0,
+        0.068
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": 0.0,
+      "upper": 0.0425
+    },
+    {
+      "name": "umi_right_finger_joint",
+      "type": "prismatic",
+      "parent": "umi_base_link",
+      "child": "umi_right_finger_link",
+      "xyz": [
+        0.0,
+        0.0,
+        0.068
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "lower": 0.0,
+      "upper": 0.0425
+    }
+  ],
+  "actuated": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint",
+    "umi_left_finger_joint",
+    "umi_right_finger_joint"
+  ],
+  "passive_joints": [],
+  "rest_joints": [
+    2.846,
+    -1.68453,
+    1.82235,
+    -1.70862,
+    -1.5708,
+    -1.86639,
+    0.0425,
+    0.0425
+  ],
+  "default_gripper_width": 0.085,
+  "default_transform": {
+    "position_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "uniform_scale": 1.0,
+    "visible": true
+  },
+  "visuals": [
+    {
+      "link_name": "base",
+      "frame": "base",
+      "mesh": "meshes/base.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "forearm_link",
+      "frame": "forearm_link",
+      "mesh": "meshes/forearm_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "shoulder_link",
+      "frame": "shoulder_link",
+      "mesh": "meshes/shoulder_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "umi_base_link",
+      "frame": "umi_base_link",
+      "mesh": "meshes/umi_base_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "umi_camera_link",
+      "frame": "umi_camera_link",
+      "mesh": "meshes/umi_camera_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "umi_left_finger_link",
+      "frame": "umi_left_finger_link",
+      "mesh": "meshes/umi_left_finger_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "umi_right_finger_link",
+      "frame": "umi_right_finger_link",
+      "mesh": "meshes/umi_right_finger_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "upper_arm_link",
+      "frame": "upper_arm_link",
+      "mesh": "meshes/upper_arm_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "wrist_1_link",
+      "frame": "wrist_1_link",
+      "mesh": "meshes/wrist_1_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "wrist_2_link",
+      "frame": "wrist_2_link",
+      "mesh": "meshes/wrist_2_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "link_name": "wrist_3_link",
+      "frame": "wrist_3_link",
+      "mesh": "meshes/wrist_3_link.glb",
+      "visual_transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

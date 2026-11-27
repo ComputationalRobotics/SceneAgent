@@ -47,20 +47,18 @@ corrected front/rear operating ropes, and exterior star sky. Its animation is
 losslessly compressed. GitHub Pages sites are limited to 1 GB, so keep the
 repository to this folder only; the source build rejects oversized exports.
 
-Current source revision: `lukehollis/real2sim2real-website@4bfab19`.
+Current source revision: `lukehollis/real2sim2real-website@c5f20a0`.
 
 Videos and poster frames use the clean originals without the burned-in lab
 watermark. The October 19 media refresh preserves all current cuts, player
 URLs and the cover’s authored titles.
 
-The policy workflow and 54-condition sister exhibit include the captured SO101
-workspace, both external camera mounts, and recorded geometry/appearance/lighting
-variations. The 3D viewer defers loading on mobile until **Start viewer** and
-lets wheel scrolling pass through to the page.
+The policy workflow and 54-condition sister exhibit include the captured
+MassRobotics UR5e + UMI workcell (`mr_ur5e_workcell`), 10 segmented tabletop
+context objects, both calibrated Stereolabs ZED 2i stereo bar mounts, and
+recorded geometry/appearance/lighting variations. The 3D viewer defers loading
+on mobile until **Start viewer** and lets wheel scrolling pass through to the
+page.
 
-Captured splats are depth-tested against the opaque rig, so the desk correctly
-occludes camera-clamp geometry behind its surface.
-
-The upper external camera is shifted 80 mm into the room with its support
-re-articulated and clamp fixed. All 385,885 original background Gaussians remain;
-no part of the wall is cropped.
+Captured splats are depth-tested against the opaque rig, and all 541,571
+original SH3 background Gaussians remain in `mr-ur5e-workcell.spz`.
