@@ -50,6 +50,10 @@
   "hierarchy": "parts.glb nodes nest by part parent; each part node sits on its joint origin with identity rotation; the mesh hangs on <id>__geom",
   "joint_frame": "joint origin and axis are in the object root frame at rest, which equals the part node's local frame"
  },
+ "view": {
+   "azimuth_deg": 180,
+   "elevation_deg": 10
+ },
  "parts": [
   {
    "id": "cockpit_shell",
