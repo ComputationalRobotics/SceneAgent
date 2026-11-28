@@ -47,7 +47,7 @@ corrected front/rear operating ropes, and exterior star sky. Its animation is
 losslessly compressed. GitHub Pages sites are limited to 1 GB, so keep the
 repository to this folder only; the source build rejects oversized exports.
 
-Current source revision: `lukehollis/real2sim2real-website@c5f20a0`.
+Current source revision: `lukehollis/real2sim2real-website@e33ab0f`.
 
 Videos and poster frames use the clean originals without the burned-in lab
 watermark. The October 19 media refresh preserves all current cuts, player
