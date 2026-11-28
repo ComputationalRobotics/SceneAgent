@@ -1,0 +1,5313 @@
+{
+  "schema": "sceneagent.website_policy_sister_scene.v2",
+  "coordinateFrame": "metric_world_z_up",
+  "robotAsset": {
+    "root_link": "panda_link0",
+    "actuated": [
+      "panda_joint1",
+      "panda_joint2",
+      "panda_joint3",
+      "panda_joint4",
+      "panda_joint5",
+      "panda_joint6",
+      "panda_joint7",
+      "panda_finger_joint1",
+      "panda_finger_joint2"
+    ],
+    "joints": [
+      {
+        "name": "panda_joint1",
+        "type": "revolute",
+        "parent": "panda_link0",
+        "child": "panda_link1",
+        "xyz": [
+          0.0,
+          0.0,
+          0.333
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -2.8973,
+        "upper": 2.8973
+      },
+      {
+        "name": "panda_joint2",
+        "type": "revolute",
+        "parent": "panda_link1",
+        "child": "panda_link2",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -1.7628,
+        "upper": 1.7628
+      },
+      {
+        "name": "panda_joint3",
+        "type": "revolute",
+        "parent": "panda_link2",
+        "child": "panda_link3",
+        "xyz": [
+          0.0,
+          -0.316,
+          0.0
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -2.8973,
+        "upper": 2.8973
+      },
+      {
+        "name": "panda_joint4",
+        "type": "revolute",
+        "parent": "panda_link3",
+        "child": "panda_link4",
+        "xyz": [
+          0.0825,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -3.0718,
+        "upper": -0.0698
+      },
+      {
+        "name": "panda_joint5",
+        "type": "revolute",
+        "parent": "panda_link4",
+        "child": "panda_link5",
+        "xyz": [
+          -0.0825,
+          0.384,
+          0.0
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -2.8973,
+        "upper": 2.8973
+      },
+      {
+        "name": "panda_joint6",
+        "type": "revolute",
+        "parent": "panda_link5",
+        "child": "panda_link6",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -0.0175,
+        "upper": 3.7525
+      },
+      {
+        "name": "panda_joint7",
+        "type": "revolute",
+        "parent": "panda_link6",
+        "child": "panda_link7",
+        "xyz": [
+          0.088,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -2.8973,
+        "upper": 2.8973
+      },
+      {
+        "name": "panda_joint8",
+        "type": "fixed",
+        "parent": "panda_link7",
+        "child": "panda_link8",
+        "xyz": [
+          0.0,
+          0.0,
+          0.107
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "panda_hand_joint",
+        "type": "fixed",
+        "parent": "panda_link8",
+        "child": "panda_hand",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          -0.7853981633974483
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "panda_hand_tcp_joint",
+        "type": "fixed",
+        "parent": "panda_hand",
+        "child": "panda_hand_tcp",
+        "xyz": [
+          0.0,
+          0.0,
+          0.1808
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "panda_leftfinger_pad_joint",
+        "type": "fixed",
+        "parent": "panda_leftfinger",
+        "child": "panda_leftfinger_pad",
+        "xyz": [
+          0.0,
+          0.0,
+          0.1224
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "panda_rightfinger_pad_joint",
+        "type": "fixed",
+        "parent": "panda_rightfinger",
+        "child": "panda_rightfinger_pad",
+        "xyz": [
+          0.0,
+          0.0,
+          0.1224
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "panda_finger_joint1",
+        "type": "prismatic",
+        "parent": "panda_hand",
+        "child": "panda_leftfinger",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0584
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lower": 0.0,
+        "upper": 0.04
+      },
+      {
+        "name": "panda_finger_joint2",
+        "type": "prismatic",
+        "parent": "panda_hand",
+        "child": "panda_rightfinger",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0584
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "lower": 0.0,
+        "upper": 0.04,
+        "mimic": {
+          "joint": "panda_finger_joint1",
+          "multiplier": 1.0,
+          "offset": 0.0
+        }
+      }
+    ],
+    "visuals": [
+      {
+        "link_name": "panda_link0",
+        "mesh": "robot_franka/link0.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link1",
+        "mesh": "robot_franka/link1.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link2",
+        "mesh": "robot_franka/link2.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link3",
+        "mesh": "robot_franka/link3.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link4",
+        "mesh": "robot_franka/link4.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link5",
+        "mesh": "robot_franka/link5.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link6",
+        "mesh": "robot_franka/link6.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link7",
+        "mesh": "robot_franka/link7.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_hand",
+        "mesh": "robot_franka/hand.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_leftfinger",
+        "mesh": "robot_franka/umi_left_finger.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_rightfinger",
+        "mesh": "robot_franka/umi_right_finger.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    ]
+  },
+  "background": {
+    "file": "background/hcrg-black-table.spz",
+    "gaussianCount": 440000,
+    "transform": {
+      "position_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "uniform_scale": 6.360569763987192
+    }
+  },
+  "displayAlignment": {
+    "transform": {
+      "position_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "uniform_scale": 1.0
+    },
+    "robotBaseYawOffsetDeg": 0.0
+  },
+  "robots": [
+    {
+      "id": "franka_panda_0",
+      "name": "Franka Emika Panda \u00b7 UMI Gripper",
+      "joints": [
+        0.09017809,
+        -0.98242035,
+        0.03050972,
+        -2.69422963,
+        0.02563318,
+        1.71197843,
+        0.87137595,
+        0.04,
+        0.04
+      ],
+      "transform": {
+        "position_xyz": [
+          1.438118401537552,
+          1.1287297086707446,
+          0.845
+        ],
+        "rotation_wxyz": [
+          0.5570205743376967,
+          0.0,
+          0.0,
+          0.8304986934152891
+        ],
+        "uniform_scale": 1.0
+      }
+    }
+  ],
+  "contextObjects": [
+    {
+      "id": "robot_pedestal",
+      "name": "Steel Robot Pedestal",
+      "mesh": "context_franka/single_robot_pedestal.glb",
+      "transform": {
+        "position_xyz": [
+          1.460886,
+          1.073217,
+          0.4215
+        ],
+        "rotation_wxyz": [
+          0.5570205743376967,
+          0.0,
+          0.0,
+          0.8304986934152891
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "cameraProps": [
+    {
+      "id": "d415_front",
+      "mesh": "cameras/d415-front-mount.glb",
+      "transform": {
+        "position_xyz": [
+          0.859649,
+          2.644598,
+          1.385
+        ],
+        "rotation_wxyz": [
+          0.1109172,
+          -0.15840617,
+          0.80368996,
+          -0.56274977
+        ],
+        "uniform_scale": 1.0
+      }
+    }
+  ],
+  "camera": {
+    "position": [
+      0.68,
+      2.78,
+      1.56
+    ],
+    "target": [
+      1.29,
+      1.44,
+      1.02
+    ],
+    "fov": 44,
+    "autoFit": false
+  },
+  "title": "Franka Emika Panda \u00b7 Fold rag",
+  "embodiment": "franka",
+  "task": "fold_rag",
+  "scenes": {
+    "baseline": {
+      "id": "baseline",
+      "label": "Original \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "baseline"
+      }
+    },
+    "warm": {
+      "id": "warm",
+      "label": "Original rag \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "warm"
+      }
+    },
+    "cool": {
+      "id": "cool",
+      "label": "Original rag \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "cool"
+      }
+    },
+    "dim": {
+      "id": "dim",
+      "label": "Original rag \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "dim"
+      }
+    },
+    "bright": {
+      "id": "bright",
+      "label": "Original rag \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "bright"
+      }
+    },
+    "key_left": {
+      "id": "key_left",
+      "label": "Original rag \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_left"
+      }
+    },
+    "key_right": {
+      "id": "key_right",
+      "label": "Original rag \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_right"
+      }
+    },
+    "backlit": {
+      "id": "backlit",
+      "label": "Original rag \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "backlit"
+      }
+    },
+    "spotlight": {
+      "id": "spotlight",
+      "label": "Original rag \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "spotlight"
+      }
+    },
+    "rag_size_-7pct": {
+      "id": "rag_size_-7pct",
+      "label": "Rag size -7% \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2046,
+            0.2046,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              0.93,
+              0.93,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "baseline"
+      }
+    },
+    "rag_size_-7pct__warm": {
+      "id": "rag_size_-7pct__warm",
+      "label": "Rag size -7% \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2046,
+            0.2046,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              0.93,
+              0.93,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "warm"
+      }
+    },
+    "rag_size_-7pct__cool": {
+      "id": "rag_size_-7pct__cool",
+      "label": "Rag size -7% \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2046,
+            0.2046,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              0.93,
+              0.93,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "cool"
+      }
+    },
+    "rag_size_-7pct__dim": {
+      "id": "rag_size_-7pct__dim",
+      "label": "Rag size -7% \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2046,
+            0.2046,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              0.93,
+              0.93,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "dim"
+      }
+    },
+    "rag_size_-7pct__bright": {
+      "id": "rag_size_-7pct__bright",
+      "label": "Rag size -7% \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2046,
+            0.2046,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              0.93,
+              0.93,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "bright"
+      }
+    },
+    "rag_size_-7pct__key_left": {
+      "id": "rag_size_-7pct__key_left",
+      "label": "Rag size -7% \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2046,
+            0.2046,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              0.93,
+              0.93,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "key_left"
+      }
+    },
+    "rag_size_-7pct__key_right": {
+      "id": "rag_size_-7pct__key_right",
+      "label": "Rag size -7% \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2046,
+            0.2046,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              0.93,
+              0.93,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "key_right"
+      }
+    },
+    "rag_size_-7pct__backlit": {
+      "id": "rag_size_-7pct__backlit",
+      "label": "Rag size -7% \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2046,
+            0.2046,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              0.93,
+              0.93,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "backlit"
+      }
+    },
+    "rag_size_-7pct__spotlight": {
+      "id": "rag_size_-7pct__spotlight",
+      "label": "Rag size -7% \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2046,
+            0.2046,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              0.93,
+              0.93,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "spotlight"
+      }
+    },
+    "rag_size_+7pct": {
+      "id": "rag_size_+7pct",
+      "label": "Rag size +7% \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2354,
+            0.2354,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.07,
+              1.07,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "baseline"
+      }
+    },
+    "rag_size_+7pct__warm": {
+      "id": "rag_size_+7pct__warm",
+      "label": "Rag size +7% \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2354,
+            0.2354,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.07,
+              1.07,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "warm"
+      }
+    },
+    "rag_size_+7pct__cool": {
+      "id": "rag_size_+7pct__cool",
+      "label": "Rag size +7% \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2354,
+            0.2354,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.07,
+              1.07,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "cool"
+      }
+    },
+    "rag_size_+7pct__dim": {
+      "id": "rag_size_+7pct__dim",
+      "label": "Rag size +7% \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2354,
+            0.2354,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.07,
+              1.07,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "dim"
+      }
+    },
+    "rag_size_+7pct__bright": {
+      "id": "rag_size_+7pct__bright",
+      "label": "Rag size +7% \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2354,
+            0.2354,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.07,
+              1.07,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "bright"
+      }
+    },
+    "rag_size_+7pct__key_left": {
+      "id": "rag_size_+7pct__key_left",
+      "label": "Rag size +7% \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2354,
+            0.2354,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.07,
+              1.07,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "key_left"
+      }
+    },
+    "rag_size_+7pct__key_right": {
+      "id": "rag_size_+7pct__key_right",
+      "label": "Rag size +7% \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2354,
+            0.2354,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.07,
+              1.07,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "key_right"
+      }
+    },
+    "rag_size_+7pct__backlit": {
+      "id": "rag_size_+7pct__backlit",
+      "label": "Rag size +7% \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2354,
+            0.2354,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.07,
+              1.07,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "backlit"
+      }
+    },
+    "rag_size_+7pct__spotlight": {
+      "id": "rag_size_+7pct__spotlight",
+      "label": "Rag size +7% \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_franka_baseline.glb",
+          "dimensions": [
+            0.2354,
+            0.2354,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.07,
+              1.07,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "spotlight"
+      }
+    },
+    "rag_cool": {
+      "id": "rag_cool",
+      "label": "Rag cool slate \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_cool.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "baseline"
+      }
+    },
+    "rag_cool__warm": {
+      "id": "rag_cool__warm",
+      "label": "Rag cool slate \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_cool.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "warm"
+      }
+    },
+    "rag_cool__cool": {
+      "id": "rag_cool__cool",
+      "label": "Rag cool slate \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_cool.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "cool"
+      }
+    },
+    "rag_cool__dim": {
+      "id": "rag_cool__dim",
+      "label": "Rag cool slate \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_cool.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "dim"
+      }
+    },
+    "rag_cool__bright": {
+      "id": "rag_cool__bright",
+      "label": "Rag cool slate \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_cool.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "bright"
+      }
+    },
+    "rag_cool__key_left": {
+      "id": "rag_cool__key_left",
+      "label": "Rag cool slate \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_cool.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "key_left"
+      }
+    },
+    "rag_cool__key_right": {
+      "id": "rag_cool__key_right",
+      "label": "Rag cool slate \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_cool.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "key_right"
+      }
+    },
+    "rag_cool__backlit": {
+      "id": "rag_cool__backlit",
+      "label": "Rag cool slate \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_cool.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "backlit"
+      }
+    },
+    "rag_cool__spotlight": {
+      "id": "rag_cool__spotlight",
+      "label": "Rag cool slate \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_cool.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "spotlight"
+      }
+    },
+    "rag_lavender": {
+      "id": "rag_lavender",
+      "label": "Rag lavender \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_lavender.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "baseline"
+      }
+    },
+    "rag_lavender__warm": {
+      "id": "rag_lavender__warm",
+      "label": "Rag lavender \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_lavender.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "warm"
+      }
+    },
+    "rag_lavender__cool": {
+      "id": "rag_lavender__cool",
+      "label": "Rag lavender \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_lavender.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "cool"
+      }
+    },
+    "rag_lavender__dim": {
+      "id": "rag_lavender__dim",
+      "label": "Rag lavender \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_lavender.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "dim"
+      }
+    },
+    "rag_lavender__bright": {
+      "id": "rag_lavender__bright",
+      "label": "Rag lavender \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_lavender.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "bright"
+      }
+    },
+    "rag_lavender__key_left": {
+      "id": "rag_lavender__key_left",
+      "label": "Rag lavender \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_lavender.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "key_left"
+      }
+    },
+    "rag_lavender__key_right": {
+      "id": "rag_lavender__key_right",
+      "label": "Rag lavender \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_lavender.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "key_right"
+      }
+    },
+    "rag_lavender__backlit": {
+      "id": "rag_lavender__backlit",
+      "label": "Rag lavender \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_lavender.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "backlit"
+      }
+    },
+    "rag_lavender__spotlight": {
+      "id": "rag_lavender__spotlight",
+      "label": "Rag lavender \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_lavender.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "spotlight"
+      }
+    },
+    "rag_weave": {
+      "id": "rag_weave",
+      "label": "Rag charcoal weave \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_weave.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "baseline"
+      }
+    },
+    "rag_weave__warm": {
+      "id": "rag_weave__warm",
+      "label": "Rag charcoal weave \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_weave.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "warm"
+      }
+    },
+    "rag_weave__cool": {
+      "id": "rag_weave__cool",
+      "label": "Rag charcoal weave \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_weave.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "cool"
+      }
+    },
+    "rag_weave__dim": {
+      "id": "rag_weave__dim",
+      "label": "Rag charcoal weave \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_weave.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "dim"
+      }
+    },
+    "rag_weave__bright": {
+      "id": "rag_weave__bright",
+      "label": "Rag charcoal weave \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_weave.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "bright"
+      }
+    },
+    "rag_weave__key_left": {
+      "id": "rag_weave__key_left",
+      "label": "Rag charcoal weave \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_weave.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "key_left"
+      }
+    },
+    "rag_weave__key_right": {
+      "id": "rag_weave__key_right",
+      "label": "Rag charcoal weave \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_weave.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "key_right"
+      }
+    },
+    "rag_weave__backlit": {
+      "id": "rag_weave__backlit",
+      "label": "Rag charcoal weave \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_weave.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "backlit"
+      }
+    },
+    "rag_weave__spotlight": {
+      "id": "rag_weave__spotlight",
+      "label": "Rag charcoal weave \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "rag",
+          "name": "Microfiber Rag",
+          "mesh": "objects/rag_weave.glb",
+          "dimensions": [
+            0.22,
+            0.22,
+            0.003
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.254082,
+              1.577456,
+              0.846
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "spotlight"
+      }
+    }
+  }
+}

@@ -1,9 +1,5 @@
 {
   "schema": "sceneagent.website_policy_sister_scene.v2",
-  "title": "UR5e digital sister editor",
-  "experiment": "ur5e_pi05_box_bowl_sisters_20261126",
-  "apiSnapshotSha256": "f1b175a1e02ca47d72eb122c78f7a5558891c1a11aa3bdaf9ffc46bb42b9ab3b",
-  "baselineConfigSha256": "44bab2d76e3a292311ff200e6556edce30c55cfd15aaadfeaac6e108503e6cc5",
   "coordinateFrame": "mr_ur5e_workcell metric world, meters, Z up",
   "robotAsset": {
     "schema": "computational_robotics.robot_asset.v1",
@@ -600,7 +596,6 @@
       }
     }
   ],
-  "robotPoseSource": "Exact READY_Q home arm and open UMI gripper configuration from closed-loop simulation evaluation.",
   "contextObjects": [
     {
       "id": "context_0",
@@ -833,68 +828,6 @@
       }
     }
   ],
-  "camera": {
-    "position": [
-      -0.68,
-      0.88,
-      1.62
-    ],
-    "target": [
-      -0.18,
-      0.12,
-      1.12
-    ],
-    "fov": 43,
-    "purpose": "Free presentation view from the captured ZED 2i stereo camera side of the MassRobotics UR5e workcell."
-  },
-  "policyCameras": {
-    "zed_right": {
-      "serial_number": "33576102",
-      "eye": [
-        0.0741535653354305,
-        0.7559688211325958,
-        1.5180626061930802
-      ],
-      "rotation_wxyz": [
-        0.1409900604628922,
-        -0.18498756481803716,
-        -0.7827828121813405,
-        0.5771936180059813
-      ],
-      "rotation_wxyz_opengl": [
-        0.18498756481803716,
-        0.1409900604628922,
-        0.5771936180059813,
-        0.7827828121813405
-      ],
-      "convention": "ros"
-    },
-    "zed_left": {
-      "serial_number": "31425209",
-      "eye": [
-        -0.8427703540903135,
-        0.2797533669913094,
-        1.5738830550517067
-      ],
-      "rotation_wxyz": [
-        0.3445581331160361,
-        -0.48134146661002447,
-        0.6346054654426357,
-        -0.4968561045772089
-      ],
-      "rotation_wxyz_opengl": [
-        0.48134146661002447,
-        0.3445581331160361,
-        -0.4968561045772089,
-        -0.6346054654426357
-      ],
-      "convention": "ros"
-    }
-  },
-  "policyCameraImageSize": [
-    640,
-    480
-  ],
   "cameraProps": [
     {
       "id": "zed_right",
@@ -1087,13 +1020,23 @@
       ]
     }
   ],
-  "cameraPropSource": {
-    "metadata": "cameras/manifest.json",
-    "metadataSha256": "46018aa593d545f95989592a2d30fd89761a3243a8b8cafe390c9600e851273b",
-    "sourceCalibrationSha256": "8baddeafb09934039c84b13c533ceee05d71f1c36654d7e433bce8dc59497648",
-    "visualApproximation": "Stereolabs ZED 2i 120 mm baseline anodized stereo bar enclosure, dual optical lenses, cooling fins, tripod saddle, articulated mast, rail clamp, and USB-C cable.",
-    "coordinateFrame": "Exact metric_world_z_up poses with identity displayAlignment."
+  "camera": {
+    "position": [
+      -0.68,
+      0.88,
+      1.62
+    ],
+    "target": [
+      -0.18,
+      0.12,
+      1.12
+    ],
+    "fov": 43,
+    "purpose": "Free presentation view from the captured ZED 2i stereo camera side of the MassRobotics UR5e workcell."
   },
+  "title": "UR5e \u00b7 Pick white box into bowl",
+  "embodiment": "ur5e",
+  "task": "box_bowl",
   "scenes": {
     "baseline": {
       "id": "baseline",
@@ -7316,200 +7259,6 @@
         "object": "box_print",
         "lighting": "spotlight"
       }
-    }
-  },
-  "limitations": [
-    "Interactive 3D scene uses the exact mr_ur5e_workcell metric registration, UR5e + UMI CAD, 10 segmented tabletop objects, and 541,571-Gaussian SH3 SPZ v3 background.",
-    "All 54 object transforms/dimensions and lighting rigs match the closed-loop Isaac Lab 2.3.2 evaluation configs byte-for-byte.",
-    "Browser lighting and Gaussian relighting approximate Isaac RTX + gsplat hybrid compositing; interactive viewing does not change recorded evaluation scores."
-  ],
-  "sourceFiles": {
-    "source/mr_ur5e_workcell_scene.json": {
-      "source": "data_processed/mr_ur5e_workcell/scene.json",
-      "sha256": "fda9dd6f2f0e80252ec104e4673502ed304c6840e42a693b0a9d5ea99bbc6085",
-      "bytes": 89443
-    },
-    "source/ur5e_umi_robot.json": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/robot.json",
-      "sha256": "c7e47ee69882fba85b0b6a841e46259c80000bd9409c5df426bb4572ad66f676",
-      "bytes": 9692
-    },
-    "source/ur5e_umi.urdf": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/native/ur5e_umi.urdf",
-      "sha256": "3e1aca1e41ebbe67a4d0802a1234bd8944d212c6b753ba42ea5e0922b29b3625",
-      "bytes": 11740
-    },
-    "source/zed2i_calibrated_poses.json": {
-      "source": "data_processed/mr_ur5e_workcell/assets/cameras/zed2i/zed2i_calibrated_poses.json",
-      "sha256": "8baddeafb09934039c84b13c533ceee05d71f1c36654d7e433bce8dc59497648",
-      "bytes": 104713
-    },
-    "source/d3a0bdbcd72e1bf4-blackbody.json": {
-      "source": "scope/.scope-data/experiment-assets/blackbody.json",
-      "sha256": "d3a0bdbcd72e1bf40081db533f9db4caaf66153f0348afd7e6f3d75ebdbaf5ac",
-      "bytes": 211
-    },
-    "background/mr-ur5e-workcell.spz": {
-      "source": "data_processed/mr_ur5e_workcell/3dgs/mr_ur5e_workcell_background_only.ply",
-      "sourceSha256": "a7cd343e1ce169f4e27630c08671dbccbca6d0b96b6c83529b3f9265e0562015",
-      "role": "Complete 541,571-Gaussian SH3 background capture encoded as SPZ v3 for browser delivery.",
-      "sha256": "e3ee9bbb9295ff31484e28e950c1d5372f3cc1be69d10f9666cd3491945d443e",
-      "bytes": 19594493
-    },
-    "background/mr-ur5e-workcell.diagnostics.json": {
-      "source": "scripts/export_policy_sister_scene_spz.py",
-      "sha256": "ee0754c49a2c87d31b468cb65a2ce801f2037e71d5afa0f987c0be4e5e1d0b92",
-      "bytes": 2853
-    },
-    "robot/base.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/base.glb",
-      "sha256": "6a38572f4e3fc0280cedf48c7c92b4d7bc065f51dd4b5c12a129b5db71a92585",
-      "bytes": 370884
-    },
-    "robot/forearm_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/forearm_link.glb",
-      "sha256": "873f63d5629be54382ae36027a9f34d3f1f8e264fbd80b9d33ed3db7d5ea7810",
-      "bytes": 1156024
-    },
-    "robot/shoulder_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/shoulder_link.glb",
-      "sha256": "638391d25cc1ee1a9be3baacd349e89592150cb24c601343b3fbf5501473eb37",
-      "bytes": 1811212
-    },
-    "robot/umi_base_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/umi_base_link.glb",
-      "sha256": "f559ae0aab720fda1ec724168111114a76a4ec34f17a9ccb9903d7c452994563",
-      "bytes": 11664
-    },
-    "robot/umi_camera_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/umi_camera_link.glb",
-      "sha256": "a9b8a77795f863168ec8a6a0d3fb37e0e8b9f04e67ba1a44194c0be798445f08",
-      "bytes": 8768
-    },
-    "robot/umi_left_finger_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/umi_left_finger_link.glb",
-      "sha256": "bd09a62cd6c7aa034e41566cf95abdfa3df9dfca2dd603ecb0126a3d36d0b2f5",
-      "bytes": 54372
-    },
-    "robot/umi_right_finger_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/umi_right_finger_link.glb",
-      "sha256": "fd81d4381fc8f0bb4252a30f909e34b609de9d04332015ceac9ec15b8831aa5c",
-      "bytes": 54372
-    },
-    "robot/upper_arm_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/upper_arm_link.glb",
-      "sha256": "fb9ce71783d956d2ef92d59909010f5515501552d9f62a251527c74d8e5ca678",
-      "bytes": 3115100
-    },
-    "robot/wrist_1_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/wrist_1_link.glb",
-      "sha256": "c6f14ed51f27a3ab079d0adaf96abccfe27ec47013393cc70c7e408052e3af3e",
-      "bytes": 1329384
-    },
-    "robot/wrist_2_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/wrist_2_link.glb",
-      "sha256": "4ae101fb0caf3ccedbe14debe0628d6485fb3e3e46d562d6db5623ca245bec9d",
-      "bytes": 1553576
-    },
-    "robot/wrist_3_link.glb": {
-      "source": "data_processed/mr_ur5e_workcell/assets/robots/ur5e_umi/meshes/wrist_3_link.glb",
-      "sha256": "6f7e185de49e95aa7458653712a63651a92f5db410384163c1b4b0cd4ed712af",
-      "bytes": 66804
-    },
-    "context/0.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/0.glb",
-      "sha256": "cde6ebe45f3327da2e5db75530f69c5f038332b0298ff84f3423990efdf3a5a7",
-      "bytes": 1822496
-    },
-    "context/1.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/1.glb",
-      "sha256": "0b4d5779a4eae5242321fc49789aca9b5d74a7bd49aa8735dbad227817d8c64d",
-      "bytes": 1824764
-    },
-    "context/2.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/2.glb",
-      "sha256": "b44723feb8b9d639899b2c35fb8e9ba760975ff9df4d28867f1c59b8ec9db69f",
-      "bytes": 1823540
-    },
-    "context/3.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/3.glb",
-      "sha256": "677829e751635e5439f6426e5c50f568f1fc30943da2d8ad85dd81717bdc89fc",
-      "bytes": 1824408
-    },
-    "context/4.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/4.glb",
-      "sha256": "445eda5fdd28e2efe2ac7c5f8b9b51ddb4e06b481f431cf9024eda3ffa17e3ba",
-      "bytes": 1823864
-    },
-    "context/6.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/6.glb",
-      "sha256": "ac1361d6a7e430f098bbad6067a27b19e26522db419eebf6942ece14895ec342",
-      "bytes": 1824464
-    },
-    "context/7.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/7.glb",
-      "sha256": "f9302d63dd3a4726b6ded9ae5cc6a35313b89965479c4e78c9c19ab983775ec7",
-      "bytes": 1823756
-    },
-    "context/8.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/8.glb",
-      "sha256": "a7de3dc1db3253e121e3248caae08e0825c4f61d37df5570ce52eab4f5c915ed",
-      "bytes": 1824044
-    },
-    "context/9.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/9.glb",
-      "sha256": "44218622991ba5e668483149e029078c5a118ae7b962719c0e1712e7b5f11d92",
-      "bytes": 1823308
-    },
-    "context/14.glb": {
-      "source": "data_processed/mr_ur5e_workcell/objects/14.glb",
-      "sha256": "2d9b0b31c9f010392864882988e526a8e3f6f6e06c30501070bff03d958ef4d4",
-      "bytes": 1824116
-    },
-    "cameras/zed_right-camera-mount.glb": {
-      "source": "scripts/build_policy_camera_mounts.py",
-      "sha256": "62a29dfae5efaed0e592f7d54a542ef1eaf7a958f676546ec2508cda066bffbc",
-      "bytes": 123548
-    },
-    "cameras/zed_left-camera-mount.glb": {
-      "source": "scripts/build_policy_camera_mounts.py",
-      "sha256": "46e6206e52d4a696eb84f12b335754d7b1971f8799ca705fa8aba182cf0cc3b8",
-      "bytes": 121908
-    },
-    "cameras/manifest.json": {
-      "source": "scripts/build_policy_camera_mounts.py",
-      "sha256": "46018aa593d545f95989592a2d30fd89761a3243a8b8cafe390c9600e851273b",
-      "bytes": 5657
-    },
-    "cameras/photo-alignment.json": {
-      "source": "scripts/build_policy_camera_mounts.py",
-      "sha256": "c01472ce885f4db10ad5639370cd86f8cdfc498f3becad8bbb7366ef9605275e",
-      "bytes": 444
-    },
-    "objects/a2c92203d150c122-mesh.glb": {
-      "source": "ur5e_pi05_tasks/assets/box_length_+5pct",
-      "sha256": "a2c92203d150c12236d03407989a17ea066ea645056734e14c8a8ab6c5a0c8eb",
-      "bytes": 4073712
-    },
-    "objects/box_cool.glb": {
-      "source": "ur5e_pi05_tasks/assets/box_cool",
-      "sha256": "e38147b56b32f7259ee44612f6b49814b914ac66798b54104939141ed4bf20b5",
-      "bytes": 4056224
-    },
-    "objects/box_fiber.glb": {
-      "source": "ur5e_pi05_tasks/assets/box_fiber",
-      "sha256": "ac9f501de1d92b2eac46e09209839c35cecd05bf56c546bfde3942c16a8b893b",
-      "bytes": 6456432
-    },
-    "objects/box_print.glb": {
-      "source": "ur5e_pi05_tasks/assets/box_print",
-      "sha256": "2da2b15cf04509748a7b07fd229e94c249d80b0ce1c3eeccd0d2fa4245ff8a90",
-      "bytes": 6121452
-    },
-    "objects/50b3e8db9cb6bba5-mesh.glb": {
-      "source": "ur5e_pi05_tasks/assets/bowl",
-      "sha256": "50b3e8db9cb6bba522bab4a0c502341d9a8aee981e15c7d52092039c269dc22f",
-      "bytes": 1955624
     }
   }
 }

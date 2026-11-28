@@ -1,0 +1,5681 @@
+{
+  "schema": "sceneagent.policy_sisters_static.v1",
+  "id": "ur5e_pi05_kettle_kcup_sisters_20261127",
+  "embodiment": "ur5e",
+  "task": "kettle_kcup",
+  "title": "MassRobotics UR5e + UMI \u00b7 K-Cup in kettle",
+  "description": "Closed-loop simulation evaluation of pi05_task3_kettle_3dgs (step 2,500) across 6 object sisters \u00d7 9 lighting setups (540 paired trials).",
+  "phase": "complete",
+  "updatedAt": "2026-11-28T01:34:23Z",
+  "checkpointLabel": "pi05_task3_kettle_3dgs (step 2,500)",
+  "sceneCount": 54,
+  "verifiedScenes": 54,
+  "episodesPerScene": 10,
+  "completedEpisodes": 540,
+  "expectedEpisodes": 540,
+  "seeds": [
+    9001,
+    10010,
+    11019,
+    12028,
+    13037,
+    14046,
+    15055,
+    16064,
+    17073,
+    18082
+  ],
+  "experiment": {
+    "id": "ur5e_pi05_kettle_kcup_sisters_20261127",
+    "title": "MassRobotics UR5e + UMI \u00b7 K-Cup in kettle",
+    "phase": "complete",
+    "completedEpisodes": 540,
+    "expectedEpisodes": 540,
+    "episodesPerScene": 10,
+    "sceneCount": 54,
+    "verifiedScenes": 54,
+    "updatedAt": "2026-11-28T01:34:23Z",
+    "scoreStatus": "complete",
+    "pickSuccesses": 121,
+    "placeSuccesses": 32
+  },
+  "defaultCamera": "zed_left",
+  "cameras": [
+    {
+      "id": "zed_left",
+      "label": "ZED 2i left (31425209)"
+    },
+    {
+      "id": "zed_right",
+      "label": "ZED 2i right (33576102)"
+    }
+  ],
+  "availablePreviewCameras": [
+    "zed_left"
+  ],
+  "scoreStatus": "complete",
+  "objects": [
+    {
+      "id": "baseline",
+      "label": "Original kettle & pod",
+      "axis": "baseline"
+    },
+    {
+      "id": "kcup_size_-5pct",
+      "label": "Pod diameter -5%",
+      "axis": "geometry"
+    },
+    {
+      "id": "kcup_size_+5pct",
+      "label": "Pod diameter +5%",
+      "axis": "geometry"
+    },
+    {
+      "id": "kettle_matte_black",
+      "label": "Matte black & mint",
+      "axis": "color"
+    },
+    {
+      "id": "kettle_white_enamel",
+      "label": "White enamel & berry",
+      "axis": "color"
+    },
+    {
+      "id": "kettle_brushed_steel",
+      "label": "Brushed steel & grey",
+      "axis": "texture"
+    }
+  ],
+  "lighting": [
+    {
+      "id": "baseline",
+      "label": "Neutral",
+      "description": "6500 K \u00b7 centered soft area light",
+      "intensity": 900.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v1",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            -0.308939,
+            0.478358,
+            1.5634
+          ],
+          "target_m": [
+            -0.175,
+            0.155,
+            0.9884
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 2400.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "warm",
+      "label": "Strong warm",
+      "description": "2700 K tungsten cast",
+      "intensity": 900.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            -0.308939,
+            0.478358,
+            1.5634
+          ],
+          "target_m": [
+            -0.175,
+            0.155,
+            0.9884
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 2400.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "cool",
+      "label": "Strong cool",
+      "description": "12000 K + blue gel",
+      "intensity": 900.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            -0.308939,
+            0.478358,
+            1.5634
+          ],
+          "target_m": [
+            -0.175,
+            0.155,
+            0.9884
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 2400.0,
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "dim",
+      "label": "Very dim",
+      "description": "8% of neutral light power",
+      "intensity": 72.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            -0.308939,
+            0.478358,
+            1.5634
+          ],
+          "target_m": [
+            -0.175,
+            0.155,
+            0.9884
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 192.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "bright",
+      "label": "Very bright",
+      "description": "4\u00d7 neutral light power",
+      "intensity": 3600.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            -0.308939,
+            0.478358,
+            1.5634
+          ],
+          "target_m": [
+            -0.175,
+            0.155,
+            0.9884
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 9600.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "key_left",
+      "label": "Hard left",
+      "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+      "intensity": 198.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.305417,
+            0.353995,
+            1.1834
+          ],
+          "target_m": [
+            -0.175,
+            0.155,
+            0.9884
+          ],
+          "width_m": 0.06,
+          "height_m": 0.06,
+          "intensity": 217777.7778,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "key_right",
+      "label": "Hard right",
+      "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+      "intensity": 198.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            -0.655417,
+            -0.043995,
+            1.1834
+          ],
+          "target_m": [
+            -0.175,
+            0.155,
+            0.9884
+          ],
+          "width_m": 0.06,
+          "height_m": 0.06,
+          "intensity": 217777.7778,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "backlit",
+      "label": "Backlit",
+      "description": "Rear key source \u00b7 3% ambient fill",
+      "intensity": 162.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.023995,
+            -0.325417,
+            1.2634
+          ],
+          "target_m": [
+            -0.175,
+            0.155,
+            0.9884
+          ],
+          "width_m": 0.16,
+          "height_m": 0.16,
+          "intensity": 66992.1875,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "spotlight",
+      "label": "Overhead spot",
+      "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+      "intensity": 126.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            -0.175,
+            0.155,
+            1.6234
+          ],
+          "target_m": [
+            -0.175,
+            0.155,
+            0.9884
+          ],
+          "width_m": 0.08,
+          "height_m": 0.08,
+          "intensity": 420000.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "cone_angle_deg": 22.0,
+          "cone_softness": 0.18
+        }
+      }
+    }
+  ],
+  "displayedRowIds": [
+    "baseline",
+    "kcup_size_-5pct",
+    "kcup_size_+5pct",
+    "kettle_matte_black",
+    "kettle_white_enamel",
+    "kettle_brushed_steel"
+  ],
+  "displayedLightingIds": [
+    "baseline",
+    "warm",
+    "cool",
+    "dim",
+    "bright",
+    "key_left",
+    "key_right",
+    "backlit",
+    "spotlight"
+  ],
+  "displayedCellIds": [
+    "baseline",
+    "warm",
+    "cool",
+    "dim",
+    "bright",
+    "key_left",
+    "key_right",
+    "backlit",
+    "spotlight",
+    "kcup_size_-5pct",
+    "kcup_size_-5pct__warm",
+    "kcup_size_-5pct__cool",
+    "kcup_size_-5pct__dim",
+    "kcup_size_-5pct__bright",
+    "kcup_size_-5pct__key_left",
+    "kcup_size_-5pct__key_right",
+    "kcup_size_-5pct__backlit",
+    "kcup_size_-5pct__spotlight",
+    "kcup_size_+5pct",
+    "kcup_size_+5pct__warm",
+    "kcup_size_+5pct__cool",
+    "kcup_size_+5pct__dim",
+    "kcup_size_+5pct__bright",
+    "kcup_size_+5pct__key_left",
+    "kcup_size_+5pct__key_right",
+    "kcup_size_+5pct__backlit",
+    "kcup_size_+5pct__spotlight",
+    "kettle_matte_black",
+    "kettle_matte_black__warm",
+    "kettle_matte_black__cool",
+    "kettle_matte_black__dim",
+    "kettle_matte_black__bright",
+    "kettle_matte_black__key_left",
+    "kettle_matte_black__key_right",
+    "kettle_matte_black__backlit",
+    "kettle_matte_black__spotlight",
+    "kettle_white_enamel",
+    "kettle_white_enamel__warm",
+    "kettle_white_enamel__cool",
+    "kettle_white_enamel__dim",
+    "kettle_white_enamel__bright",
+    "kettle_white_enamel__key_left",
+    "kettle_white_enamel__key_right",
+    "kettle_white_enamel__backlit",
+    "kettle_white_enamel__spotlight",
+    "kettle_brushed_steel",
+    "kettle_brushed_steel__warm",
+    "kettle_brushed_steel__cool",
+    "kettle_brushed_steel__dim",
+    "kettle_brushed_steel__bright",
+    "kettle_brushed_steel__key_left",
+    "kettle_brushed_steel__key_right",
+    "kettle_brushed_steel__backlit",
+    "kettle_brushed_steel__spotlight"
+  ],
+  "palette": {
+    "name": "ENDESGA 32",
+    "author": "ENDESGA",
+    "url": "https://lospec.com/palette-list/endesga-32",
+    "low": "#f77622",
+    "middle": "#ead4aa",
+    "high": "#2ce8f5",
+    "ink": "#181425"
+  },
+  "cells": [
+    {
+      "id": "baseline",
+      "label": "Original \u00b7 Neutral",
+      "factors": {
+        "object": "baseline",
+        "lighting": "baseline"
+      },
+      "trials": 10,
+      "pick_successes": 5,
+      "place_successes": 1,
+      "pick_rate": 0.5,
+      "place_rate": 0.1,
+      "pick_wilson95": [
+        0.236593,
+        0.763407
+      ],
+      "place_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "pick_vector": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/baseline/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "b9e515e81cd178b3def127f59d174dd9bd3625e5edd211b752af14b4b9773263"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "warm",
+      "label": "Original kettle & pod \u00b7 Strong warm",
+      "factors": {
+        "object": "baseline",
+        "lighting": "warm"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/warm/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "0798dbfcca48829c018014382d817e9953ce991bbb99841c4ccc8cbdfb9b92c3"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "cool",
+      "label": "Original kettle & pod \u00b7 Strong cool",
+      "factors": {
+        "object": "baseline",
+        "lighting": "cool"
+      },
+      "trials": 10,
+      "pick_successes": 5,
+      "place_successes": 1,
+      "pick_rate": 0.5,
+      "place_rate": 0.1,
+      "pick_wilson95": [
+        0.236593,
+        0.763407
+      ],
+      "place_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/cool/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "fbec9d0871381cc1f95b001fc475bfc2cef233f3d3c55c4bce4b0ff729d2e25e"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "dim",
+      "label": "Original kettle & pod \u00b7 Very dim",
+      "factors": {
+        "object": "baseline",
+        "lighting": "dim"
+      },
+      "trials": 10,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.1,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/dim/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "a73ed74afd0e2642c419b17062093ff05502850656c962d9194f25b3cf7cf518"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 72.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "bright",
+      "label": "Original kettle & pod \u00b7 Very bright",
+      "factors": {
+        "object": "baseline",
+        "lighting": "bright"
+      },
+      "trials": 10,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.1,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/bright/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "99d21a17ab99a0ca3ad8ff9608cb02956a59000d8d2a769a29dca233e41f0d59"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 3600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "key_left",
+      "label": "Original kettle & pod \u00b7 Hard left",
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_left"
+      },
+      "trials": 10,
+      "pick_successes": 3,
+      "place_successes": 0,
+      "pick_rate": 0.3,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/key_left/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "7d4f495d86a05f31b414c90c5c75a8807b3c34b0f55f6977c2b4f04ddad406e7"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "key_right",
+      "label": "Original kettle & pod \u00b7 Hard right",
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_right"
+      },
+      "trials": 10,
+      "pick_successes": 4,
+      "place_successes": 0,
+      "pick_rate": 0.4,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.16818,
+        0.687326
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/key_right/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "1236a7344fc9d6e7f7b53b264ec918c2215308bfcf4da07a29f6669b1c29cefa"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "backlit",
+      "label": "Original kettle & pod \u00b7 Backlit",
+      "factors": {
+        "object": "baseline",
+        "lighting": "backlit"
+      },
+      "trials": 10,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 0.3,
+      "place_rate": 0.3,
+      "pick_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "place_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/backlit/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "2713c933dc9890063fa733111ff2115cc4f11b3038cff54a894d96b874755c23"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 162.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.2634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "spotlight",
+      "label": "Original kettle & pod \u00b7 Overhead spot",
+      "factors": {
+        "object": "baseline",
+        "lighting": "spotlight"
+      },
+      "trials": 10,
+      "pick_successes": 3,
+      "place_successes": 0,
+      "pick_rate": 0.3,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/spotlight/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "f86d93e701554ecd0073836cc3b356138cbca143f67df200afd7c6120ad46858"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 126.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.6234
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_-5pct",
+      "label": "Pod diameter -5% \u00b7 Neutral",
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "baseline"
+      },
+      "trials": 10,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 0.3,
+      "place_rate": 0.3,
+      "pick_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "place_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "pick_vector": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_-5pct/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "8111b8aaca7408919d2b4ba14b98c5e21ae683d101e490e729eee7cba75e0f40"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_-5pct__warm",
+      "label": "Pod diameter -5% \u00b7 Strong warm",
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "warm"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_-5pct__warm/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "4f161ddb807da25605c7c6054914bbebb0b9954d5412d8a9e44a7efa5b7440f6"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_-5pct__cool",
+      "label": "Pod diameter -5% \u00b7 Strong cool",
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "cool"
+      },
+      "trials": 10,
+      "pick_successes": 4,
+      "place_successes": 1,
+      "pick_rate": 0.4,
+      "place_rate": 0.1,
+      "pick_wilson95": [
+        0.16818,
+        0.687326
+      ],
+      "place_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "pick_vector": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_-5pct__cool/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "bb13d01d83c115cd69e11b7183f525f138799e3ad77fa58d6bedae4be30a27f9"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_-5pct__dim",
+      "label": "Pod diameter -5% \u00b7 Very dim",
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "dim"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_-5pct__dim/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "41c630a787bc83d3f417e235d0a2352814b8413faacb562d5028274149d45229"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 72.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_-5pct__bright",
+      "label": "Pod diameter -5% \u00b7 Very bright",
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "bright"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 0,
+      "pick_rate": 0.2,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_-5pct__bright/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "bb36233140cef893e78bdad3e839038329e0ce2cc34cad00816b0a90813aa2b4"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 3600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_-5pct__key_left",
+      "label": "Pod diameter -5% \u00b7 Hard left",
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "key_left"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 0,
+      "pick_rate": 0.2,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_-5pct__key_left/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "bbfda99f896f8ffdb0788a902cb0d4a6d438b313e1a8b4b8e74d8e154d082e1d"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_-5pct__key_right",
+      "label": "Pod diameter -5% \u00b7 Hard right",
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "key_right"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_-5pct__key_right/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "f53897bb124786dd45a428e4cee04a32571d4da8b8dff161103c291460bbc93d"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_-5pct__backlit",
+      "label": "Pod diameter -5% \u00b7 Backlit",
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "backlit"
+      },
+      "trials": 10,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.1,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_-5pct__backlit/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "85c14be2d881c529bb8dfd4378e0d9d7871905911711ed84144799d57719e7a8"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 162.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.2634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_-5pct__spotlight",
+      "label": "Pod diameter -5% \u00b7 Overhead spot",
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "spotlight"
+      },
+      "trials": 10,
+      "pick_successes": 4,
+      "place_successes": 0,
+      "pick_rate": 0.4,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.16818,
+        0.687326
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_-5pct__spotlight/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "01f939a36e8103a8dd6cbb731defc177eeee0581e244db7c4f8d6dc68477b11b"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 126.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.6234
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_+5pct",
+      "label": "Pod diameter +5% \u00b7 Neutral",
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "baseline"
+      },
+      "trials": 10,
+      "pick_successes": 6,
+      "place_successes": 2,
+      "pick_rate": 0.6,
+      "place_rate": 0.2,
+      "pick_wilson95": [
+        0.312674,
+        0.83182
+      ],
+      "place_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "place_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_%2B5pct/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "eac23ab20796d2008f342ccca3a33ca9894d0c0211cc35dcd54f9828232dadfd"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_+5pct__warm",
+      "label": "Pod diameter +5% \u00b7 Strong warm",
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "warm"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_%2B5pct__warm/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "d254e42d2f9d6949b0de1f8da7d56156c2bdeccdc6ff8b06b5fd3f300a0eff07"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_+5pct__cool",
+      "label": "Pod diameter +5% \u00b7 Strong cool",
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "cool"
+      },
+      "trials": 10,
+      "pick_successes": 3,
+      "place_successes": 0,
+      "pick_rate": 0.3,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_%2B5pct__cool/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "5213670384e96202dec8a59450be1647eeb2d1c75257e0bd0447a91274501bff"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_+5pct__dim",
+      "label": "Pod diameter +5% \u00b7 Very dim",
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "dim"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_%2B5pct__dim/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "676839b36a1347b72b0f111ed62519be5bd8155246680f3d4b278d2ec352bee9"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 72.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_+5pct__bright",
+      "label": "Pod diameter +5% \u00b7 Very bright",
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "bright"
+      },
+      "trials": 10,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.1,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_%2B5pct__bright/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "82adf2836ec984734987cfa24457aba2c5cddb668a871f1418a4f295bf5bd4ca"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 3600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_+5pct__key_left",
+      "label": "Pod diameter +5% \u00b7 Hard left",
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "key_left"
+      },
+      "trials": 10,
+      "pick_successes": 4,
+      "place_successes": 1,
+      "pick_rate": 0.4,
+      "place_rate": 0.1,
+      "pick_wilson95": [
+        0.16818,
+        0.687326
+      ],
+      "place_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_%2B5pct__key_left/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "7b3f7ea0ccbd82f542a3562700da3b4a078cc4438f269b437202a9d2bef2ba5c"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_+5pct__key_right",
+      "label": "Pod diameter +5% \u00b7 Hard right",
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "key_right"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 0,
+      "pick_rate": 0.2,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_%2B5pct__key_right/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "496b799a85ff14e14c81ec5e1f93f77e42031c72b65a7a22e1a0f157d64a5797"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_+5pct__backlit",
+      "label": "Pod diameter +5% \u00b7 Backlit",
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "backlit"
+      },
+      "trials": 10,
+      "pick_successes": 4,
+      "place_successes": 2,
+      "pick_rate": 0.4,
+      "place_rate": 0.2,
+      "pick_wilson95": [
+        0.16818,
+        0.687326
+      ],
+      "place_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_%2B5pct__backlit/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "bea68f3258322579e56ef0b31ba3e7819d1f68352e407c810801bfe1698326e0"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 162.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.2634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kcup_size_+5pct__spotlight",
+      "label": "Pod diameter +5% \u00b7 Overhead spot",
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "spotlight"
+      },
+      "trials": 10,
+      "pick_successes": 4,
+      "place_successes": 0,
+      "pick_rate": 0.4,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.16818,
+        0.687326
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kcup_size_%2B5pct__spotlight/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "ce5ae1a23e2d5147b70f038edadb282004f590c63a4704166f3e19145c472be5"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 126.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.6234
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_matte_black",
+      "label": "Matte black & mint \u00b7 Neutral",
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "baseline"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_matte_black/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "707ecd5fccdedca290e10329244725e59a663e030eff1aa108e686332b1b8b96"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_matte_black__warm",
+      "label": "Matte black & mint \u00b7 Strong warm",
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "warm"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_matte_black__warm/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "c4072c86d7b401b2e42c99df9f382091b6c0a98196e0368ac7dcce27bfc3bc97"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_matte_black__cool",
+      "label": "Matte black & mint \u00b7 Strong cool",
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "cool"
+      },
+      "trials": 10,
+      "pick_successes": 4,
+      "place_successes": 2,
+      "pick_rate": 0.4,
+      "place_rate": 0.2,
+      "pick_wilson95": [
+        0.16818,
+        0.687326
+      ],
+      "place_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_matte_black__cool/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "8d6e1261f0f034c43753d16aa2d0385dc71b7917fd5b97e264969aca9c26a991"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_matte_black__dim",
+      "label": "Matte black & mint \u00b7 Very dim",
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "dim"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_matte_black__dim/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "ef07ad4312f4007354a0b79e46fc81554ac37c0d55c9fcda1c310fc8af22c11f"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 72.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_matte_black__bright",
+      "label": "Matte black & mint \u00b7 Very bright",
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "bright"
+      },
+      "trials": 10,
+      "pick_successes": 3,
+      "place_successes": 0,
+      "pick_rate": 0.3,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_matte_black__bright/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "5e0042037a84544647afdb065987f07477558df12e4e28b81882e934055c53d1"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 3600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_matte_black__key_left",
+      "label": "Matte black & mint \u00b7 Hard left",
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "key_left"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 0,
+      "pick_rate": 0.2,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_matte_black__key_left/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "48a2a1edf79e084782eacb8f5b4d9d627a84131c3324f97104b98f55cbbeafa9"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_matte_black__key_right",
+      "label": "Matte black & mint \u00b7 Hard right",
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "key_right"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 1,
+      "pick_rate": 0.2,
+      "place_rate": 0.1,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_matte_black__key_right/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "0da009a0b71599a8efc1fde1087350ecc6b2f016c3b18010b95ef52df9be44fb"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_matte_black__backlit",
+      "label": "Matte black & mint \u00b7 Backlit",
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "backlit"
+      },
+      "trials": 10,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.1,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_matte_black__backlit/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "e123795df05b99adc3bf5f8426f931190aef25f884c5e6ff7db90a86ea9d0544"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 162.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.2634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_matte_black__spotlight",
+      "label": "Matte black & mint \u00b7 Overhead spot",
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "spotlight"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 0,
+      "pick_rate": 0.2,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_matte_black__spotlight/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "46a6061d1501473c6083af4213b22a2e5b059f6aa3178520fc0afa42c3d523ed"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 126.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.6234
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_white_enamel",
+      "label": "White enamel & berry \u00b7 Neutral",
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "baseline"
+      },
+      "trials": 10,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 0.3,
+      "place_rate": 0.2,
+      "pick_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "place_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_white_enamel/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "1073da09b66547357d64660f0b352e294b5ce7372f9c4e7f74f07b500538e3d8"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_white_enamel__warm",
+      "label": "White enamel & berry \u00b7 Strong warm",
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "warm"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_white_enamel__warm/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "113b6ad51ad3eb4bbeb0b88b126bd2822e2f6665dee1c87a481a25d3a0d8caa8"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_white_enamel__cool",
+      "label": "White enamel & berry \u00b7 Strong cool",
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "cool"
+      },
+      "trials": 10,
+      "pick_successes": 4,
+      "place_successes": 0,
+      "pick_rate": 0.4,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.16818,
+        0.687326
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_white_enamel__cool/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "cc3b7fc27d6e30107bdea961ed1bb517ecdbf5b72ed68b62c6f0f433a9f73208"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_white_enamel__dim",
+      "label": "White enamel & berry \u00b7 Very dim",
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "dim"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_white_enamel__dim/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "64145e37270f814c701d287b13a2aa82d182afd49559e163bbca65dceebf97eb"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 72.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_white_enamel__bright",
+      "label": "White enamel & berry \u00b7 Very bright",
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "bright"
+      },
+      "trials": 10,
+      "pick_successes": 7,
+      "place_successes": 1,
+      "pick_rate": 0.7,
+      "place_rate": 0.1,
+      "pick_wilson95": [
+        0.396778,
+        0.892209
+      ],
+      "place_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "pick_vector": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_white_enamel__bright/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "888566c9aa65b2691247ad5390bd95583adcedd4c7d58d7e4d7cb81b283d4d43"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 3600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_white_enamel__key_left",
+      "label": "White enamel & berry \u00b7 Hard left",
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "key_left"
+      },
+      "trials": 10,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.1,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_white_enamel__key_left/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "e1d80060d9a2e9aebf4abd7f086a070b655b27076de6a47e88fc5d20978718da"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_white_enamel__key_right",
+      "label": "White enamel & berry \u00b7 Hard right",
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "key_right"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.2,
+      "place_rate": 0.2,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_white_enamel__key_right/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "0d51152d039b4224f736d0f204e11ca544e96020e145b1dab42c11d8e29d4515"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_white_enamel__backlit",
+      "label": "White enamel & berry \u00b7 Backlit",
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "backlit"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_white_enamel__backlit/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "7c309792d73303bd8d699ecd2ddd2d445af9d3d5106f6c978f070c5e4c3ee3a2"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 162.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.2634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_white_enamel__spotlight",
+      "label": "White enamel & berry \u00b7 Overhead spot",
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "spotlight"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 0,
+      "pick_rate": 0.2,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_white_enamel__spotlight/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "c74b421bc5cbff8b9447e0583ef38e4200896e5098151232fd41d4541a7198f6"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 126.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.6234
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_brushed_steel",
+      "label": "Brushed steel & grey \u00b7 Neutral",
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "baseline"
+      },
+      "trials": 10,
+      "pick_successes": 3,
+      "place_successes": 1,
+      "pick_rate": 0.3,
+      "place_rate": 0.1,
+      "pick_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "place_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_brushed_steel/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "e9796fd86aa6f8db93caa94fc5f73532c1cfc87bf5f27edf73e27a1c9afe8bc7"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_brushed_steel__warm",
+      "label": "Brushed steel & grey \u00b7 Strong warm",
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "warm"
+      },
+      "trials": 10,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_brushed_steel__warm/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "0134ce2589cdfba3a8a9031ece84dea5110320e9359204b7baee9a0cf88ea98c"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_brushed_steel__cool",
+      "label": "Brushed steel & grey \u00b7 Strong cool",
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "cool"
+      },
+      "trials": 10,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 0.3,
+      "place_rate": 0.2,
+      "pick_wilson95": [
+        0.107791,
+        0.603222
+      ],
+      "place_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "pick_vector": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_brushed_steel__cool/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "8e1b62171c97d4200005fff466db2f7eb2b648af89c7a6ef8f6378f8f8832d67"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 900.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_brushed_steel__dim",
+      "label": "Brushed steel & grey \u00b7 Very dim",
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "dim"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.2,
+      "place_rate": 0.2,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_brushed_steel__dim/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "b53966f5b014902747f276f27a76c0237e132292f9764798c7c8805af4871ab6"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 72.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_brushed_steel__bright",
+      "label": "Brushed steel & grey \u00b7 Very bright",
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "bright"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 0,
+      "pick_rate": 0.2,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_brushed_steel__bright/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "b5dc6afc378a39e57a2ba2504f27d4fbb4ac33c716480b926d433deee0db8075"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 3600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.5634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_brushed_steel__key_left",
+      "label": "Brushed steel & grey \u00b7 Hard left",
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "key_left"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 0,
+      "pick_rate": 0.2,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.0,
+        0.277533
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_brushed_steel__key_left/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "75aa8da01f35266e15e67a8bba111edb4592f13cc3eae6e033cd730fd1ace094"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_brushed_steel__key_right",
+      "label": "Brushed steel & grey \u00b7 Hard right",
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "key_right"
+      },
+      "trials": 10,
+      "pick_successes": 4,
+      "place_successes": 1,
+      "pick_rate": 0.4,
+      "place_rate": 0.1,
+      "pick_wilson95": [
+        0.16818,
+        0.687326
+      ],
+      "place_wilson95": [
+        0.017876,
+        0.40415
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_brushed_steel__key_right/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "f75c6847b7f312b6db717474c85b2c70fc97d07c2fcbe8a0876daeb4b8dcd162"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 198.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.1834
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_brushed_steel__backlit",
+      "label": "Brushed steel & grey \u00b7 Backlit",
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "backlit"
+      },
+      "trials": 10,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.2,
+      "place_rate": 0.2,
+      "pick_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "place_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_brushed_steel__backlit/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "3df22a7d97d6c3b0a494cf019bc43cbff63c01549b828c68bd7d765b435ac9eb"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 162.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.2634
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "kettle_brushed_steel__spotlight",
+      "label": "Brushed steel & grey \u00b7 Overhead spot",
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "spotlight"
+      },
+      "trials": 10,
+      "pick_successes": 5,
+      "place_successes": 2,
+      "pick_rate": 0.5,
+      "place_rate": 0.2,
+      "pick_wilson95": [
+        0.236593,
+        0.763407
+      ],
+      "place_wilson95": [
+        0.056682,
+        0.509838
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "zed_left": "/policy-sisters/previews_4x3/ur5e_kettle_kcup/kettle_brushed_steel__spotlight/zed_left.webp",
+        "zed_right": null
+      },
+      "previewSha256": {
+        "zed_left": "5b56ea91ce59d52fb4b497baab00c5b922a797987aee9964f4612e80e17d01a0"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 126.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.6234
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              0.9884
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    }
+  ]
+}

@@ -1,0 +1,4918 @@
+{
+  "schema": "sceneagent.policy_sisters_static.v1",
+  "id": "so101_pi05_fold_rag_sisters_20261127",
+  "embodiment": "so101",
+  "task": "fold_rag",
+  "title": "Dual SO-101 Pegboard Workcell \u00b7 Fold rag",
+  "description": "Closed-loop simulation evaluation of pi05_three_tasks_lora_003 (step 3,500) across 6 object sisters \u00d7 9 lighting setups (162 paired trials).",
+  "phase": "complete",
+  "updatedAt": "2026-11-27T23:22:13Z",
+  "checkpointLabel": "pi05_three_tasks_lora_003 (step 3,500)",
+  "sceneCount": 54,
+  "verifiedScenes": 54,
+  "episodesPerScene": 3,
+  "completedEpisodes": 162,
+  "expectedEpisodes": 162,
+  "seeds": [
+    310100,
+    310101,
+    310102
+  ],
+  "experiment": {
+    "id": "so101_pi05_fold_rag_sisters_20261127",
+    "title": "Dual SO-101 Pegboard Workcell \u00b7 Fold rag",
+    "phase": "complete",
+    "completedEpisodes": 162,
+    "expectedEpisodes": 162,
+    "episodesPerScene": 3,
+    "sceneCount": 54,
+    "verifiedScenes": 54,
+    "updatedAt": "2026-11-27T23:22:13Z",
+    "scoreStatus": "complete",
+    "pickSuccesses": 162,
+    "placeSuccesses": 152
+  },
+  "defaultCamera": "external_left",
+  "cameras": [
+    {
+      "id": "external_left",
+      "label": "External left"
+    },
+    {
+      "id": "external_right",
+      "label": "External right"
+    }
+  ],
+  "availablePreviewCameras": [
+    "external_left"
+  ],
+  "scoreStatus": "complete",
+  "objects": [
+    {
+      "id": "baseline",
+      "label": "Original rag",
+      "axis": "baseline"
+    },
+    {
+      "id": "rag_size_-7pct",
+      "label": "Rag size -7%",
+      "axis": "geometry"
+    },
+    {
+      "id": "rag_size_+7pct",
+      "label": "Rag size +7%",
+      "axis": "geometry"
+    },
+    {
+      "id": "rag_cool",
+      "label": "Rag cool slate",
+      "axis": "color"
+    },
+    {
+      "id": "rag_lavender",
+      "label": "Rag lavender",
+      "axis": "color"
+    },
+    {
+      "id": "rag_weave",
+      "label": "Rag charcoal weave",
+      "axis": "texture"
+    }
+  ],
+  "lighting": [
+    {
+      "id": "baseline",
+      "label": "Neutral",
+      "description": "6500 K \u00b7 centered soft area light",
+      "intensity": 1050.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v1",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.685942,
+            0.25411,
+            0.58
+          ],
+          "target_m": [
+            0.345,
+            0.175,
+            0.005
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 1800.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "warm",
+      "label": "Strong warm",
+      "description": "2700 K tungsten cast",
+      "intensity": 1050.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.685942,
+            0.25411,
+            0.58
+          ],
+          "target_m": [
+            0.345,
+            0.175,
+            0.005
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 1800.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "cool",
+      "label": "Strong cool",
+      "description": "12000 K + blue gel",
+      "intensity": 1050.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.685942,
+            0.25411,
+            0.58
+          ],
+          "target_m": [
+            0.345,
+            0.175,
+            0.005
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 1800.0,
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "dim",
+      "label": "Very dim",
+      "description": "8% of neutral light power",
+      "intensity": 84.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.685942,
+            0.25411,
+            0.58
+          ],
+          "target_m": [
+            0.345,
+            0.175,
+            0.005
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 144.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "bright",
+      "label": "Very bright",
+      "description": "4\u00d7 neutral light power",
+      "intensity": 4200.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.685942,
+            0.25411,
+            0.58
+          ],
+          "target_m": [
+            0.345,
+            0.175,
+            0.005
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 7200.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "key_left",
+      "label": "Hard left",
+      "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+      "intensity": 231.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.227465,
+            0.681543,
+            0.235
+          ],
+          "target_m": [
+            0.345,
+            0.175,
+            0.005
+          ],
+          "width_m": 0.06,
+          "height_m": 0.06,
+          "intensity": 217777.7778,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "key_right",
+      "label": "Hard right",
+      "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+      "intensity": 231.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.462535,
+            -0.331543,
+            0.235
+          ],
+          "target_m": [
+            0.345,
+            0.175,
+            0.005
+          ],
+          "width_m": 0.06,
+          "height_m": 0.06,
+          "intensity": 217777.7778,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "backlit",
+      "label": "Backlit",
+      "description": "Rear key source \u00b7 3% ambient fill",
+      "intensity": 189.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            -0.161543,
+            0.057465,
+            0.315
+          ],
+          "target_m": [
+            0.345,
+            0.175,
+            0.005
+          ],
+          "width_m": 0.16,
+          "height_m": 0.16,
+          "intensity": 66992.1875,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "spotlight",
+      "label": "Overhead spot",
+      "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+      "intensity": 147.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.345,
+            0.175,
+            0.675
+          ],
+          "target_m": [
+            0.345,
+            0.175,
+            0.005
+          ],
+          "width_m": 0.08,
+          "height_m": 0.08,
+          "intensity": 420000.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "cone_angle_deg": 22.0,
+          "cone_softness": 0.18
+        }
+      }
+    }
+  ],
+  "displayedRowIds": [
+    "baseline",
+    "rag_size_-7pct",
+    "rag_size_+7pct",
+    "rag_cool",
+    "rag_lavender",
+    "rag_weave"
+  ],
+  "displayedLightingIds": [
+    "baseline",
+    "warm",
+    "cool",
+    "dim",
+    "bright",
+    "key_left",
+    "key_right",
+    "backlit",
+    "spotlight"
+  ],
+  "displayedCellIds": [
+    "baseline",
+    "warm",
+    "cool",
+    "dim",
+    "bright",
+    "key_left",
+    "key_right",
+    "backlit",
+    "spotlight",
+    "rag_size_-7pct",
+    "rag_size_-7pct__warm",
+    "rag_size_-7pct__cool",
+    "rag_size_-7pct__dim",
+    "rag_size_-7pct__bright",
+    "rag_size_-7pct__key_left",
+    "rag_size_-7pct__key_right",
+    "rag_size_-7pct__backlit",
+    "rag_size_-7pct__spotlight",
+    "rag_size_+7pct",
+    "rag_size_+7pct__warm",
+    "rag_size_+7pct__cool",
+    "rag_size_+7pct__dim",
+    "rag_size_+7pct__bright",
+    "rag_size_+7pct__key_left",
+    "rag_size_+7pct__key_right",
+    "rag_size_+7pct__backlit",
+    "rag_size_+7pct__spotlight",
+    "rag_cool",
+    "rag_cool__warm",
+    "rag_cool__cool",
+    "rag_cool__dim",
+    "rag_cool__bright",
+    "rag_cool__key_left",
+    "rag_cool__key_right",
+    "rag_cool__backlit",
+    "rag_cool__spotlight",
+    "rag_lavender",
+    "rag_lavender__warm",
+    "rag_lavender__cool",
+    "rag_lavender__dim",
+    "rag_lavender__bright",
+    "rag_lavender__key_left",
+    "rag_lavender__key_right",
+    "rag_lavender__backlit",
+    "rag_lavender__spotlight",
+    "rag_weave",
+    "rag_weave__warm",
+    "rag_weave__cool",
+    "rag_weave__dim",
+    "rag_weave__bright",
+    "rag_weave__key_left",
+    "rag_weave__key_right",
+    "rag_weave__backlit",
+    "rag_weave__spotlight"
+  ],
+  "palette": {
+    "name": "ENDESGA 32",
+    "author": "ENDESGA",
+    "url": "https://lospec.com/palette-list/endesga-32",
+    "low": "#f77622",
+    "middle": "#ead4aa",
+    "high": "#2ce8f5",
+    "ink": "#181425"
+  },
+  "cells": [
+    {
+      "id": "baseline",
+      "label": "Original \u00b7 Neutral",
+      "factors": {
+        "object": "baseline",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/baseline/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "9b4e2f58291e1bd38871c6a86b7f679ae45122693b0e78e121c067bf48df708f"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "warm",
+      "label": "Original rag \u00b7 Strong warm",
+      "factors": {
+        "object": "baseline",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/warm/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "7b868ef32b4e95b00904c3345226834fd6794b04d54af54593de3979bcd29b26"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "cool",
+      "label": "Original rag \u00b7 Strong cool",
+      "factors": {
+        "object": "baseline",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/cool/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "168fd3b83522e2ea402d12a391a8678f7f1428179b31377385165d5a7148b342"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "dim",
+      "label": "Original rag \u00b7 Very dim",
+      "factors": {
+        "object": "baseline",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/dim/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "6b4a3265bbd9863b8a9e74a116f6286c292126f24837bedfec71410f1b724ed7"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 84.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 144.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "bright",
+      "label": "Original rag \u00b7 Very bright",
+      "factors": {
+        "object": "baseline",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/bright/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "7f54161441c1c9d16fbe1e274e0e3476de0c5f387b8e2da8608651cb20a0ec43"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 4200.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 7200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "key_left",
+      "label": "Original rag \u00b7 Hard left",
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/key_left/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "9e41ec8ab1c47e4567a8c3b1087ee8067d05c985eb8c1fe5f01061d08bc2b8be"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.227465,
+              0.681543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "key_right",
+      "label": "Original rag \u00b7 Hard right",
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/key_right/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "65593fa29817af2926112896b9e75a12955065d55998729669d6e4df09dd75fb"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.462535,
+              -0.331543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "backlit",
+      "label": "Original rag \u00b7 Backlit",
+      "factors": {
+        "object": "baseline",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/backlit/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "a847b9b94578d531ac422fab2bf3f466880ef1412cc3104bedec1c4ccb0a9866"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 189.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.161543,
+              0.057465,
+              0.315
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "spotlight",
+      "label": "Original rag \u00b7 Overhead spot",
+      "factors": {
+        "object": "baseline",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/spotlight/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "4a5dbd60865ca56a87871557586b8e4897bdbb1d1a062acbe18ba5107e77ccef"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 147.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.345,
+              0.175,
+              0.675
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_-7pct",
+      "label": "Rag size -7% \u00b7 Neutral",
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_-7pct/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "2befdd3d7fb5c9dd62f955a3008de4d0ea3e2d0ba6771c1e9be5c15f2cdc9b08"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_-7pct__warm",
+      "label": "Rag size -7% \u00b7 Strong warm",
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        0,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_-7pct__warm/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "d976b4a39e817a2950d94093ac6b8c42a94a31270ff5e7fd62a2ef78185c37b8"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_-7pct__cool",
+      "label": "Rag size -7% \u00b7 Strong cool",
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_-7pct__cool/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "e6b7651ba133f40f017988a96190aa26c3480f60617b4ff6b91f46f32815c9db"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_-7pct__dim",
+      "label": "Rag size -7% \u00b7 Very dim",
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_-7pct__dim/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "b7fcbbc0d13813d2e49722659df0e49cc1365ec7ff2d7d9815cea626ae52b5a0"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 84.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 144.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_-7pct__bright",
+      "label": "Rag size -7% \u00b7 Very bright",
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_-7pct__bright/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "c8668380d84707fe626309f71e743f269b8eb91ec7cf7ada33e2d28721aab231"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 4200.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 7200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_-7pct__key_left",
+      "label": "Rag size -7% \u00b7 Hard left",
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_-7pct__key_left/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "81410f526c7aacc23f6e446ef87eaafe7e95667e3c4e6a14da6229f3ebebc287"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.227465,
+              0.681543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_-7pct__key_right",
+      "label": "Rag size -7% \u00b7 Hard right",
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_-7pct__key_right/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "0fc505c4da20d37a7bb5ab69dacd03612e251ddf55a6462ee44cd4e4ad121451"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.462535,
+              -0.331543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_-7pct__backlit",
+      "label": "Rag size -7% \u00b7 Backlit",
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_-7pct__backlit/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "18cd16b66fd4c1417d34f0e4e0245ffec3b8530ab713c6fed1a85472bd8398b9"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 189.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.161543,
+              0.057465,
+              0.315
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_-7pct__spotlight",
+      "label": "Rag size -7% \u00b7 Overhead spot",
+      "factors": {
+        "object": "rag_size_-7pct",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_-7pct__spotlight/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "31c149c7a79c3c82a25b1bb4f98198b811f579620b44b92b22573fbd8b8cf129"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 147.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.345,
+              0.175,
+              0.675
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_+7pct",
+      "label": "Rag size +7% \u00b7 Neutral",
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_%2B7pct/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "24709721cddb2758a773255c49eadf0dd4e5d6eff3e7a0d44fb201fe884fda07"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_+7pct__warm",
+      "label": "Rag size +7% \u00b7 Strong warm",
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_%2B7pct__warm/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "bc6216c441ff2199083c723aab90467521d5f463225a80d6e9d532da864d99d2"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_+7pct__cool",
+      "label": "Rag size +7% \u00b7 Strong cool",
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_%2B7pct__cool/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "6527e3e5f2cc23c6829816071d9d5231fbd3fac9b8dec60d191a3ae503a72edb"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_+7pct__dim",
+      "label": "Rag size +7% \u00b7 Very dim",
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_%2B7pct__dim/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "526f62080cb1938f01d50917e367f76d0815a44335a8a300d3dd80b359be1fad"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 84.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 144.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_+7pct__bright",
+      "label": "Rag size +7% \u00b7 Very bright",
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_%2B7pct__bright/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "54d4e2f9b61b47700c66879674f3c87eb3860696d7e4c5bda5b6f321cb127d06"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 4200.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 7200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_+7pct__key_left",
+      "label": "Rag size +7% \u00b7 Hard left",
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_%2B7pct__key_left/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "87a2b225e60c6a1192c660c6272a11d5b3cc55c143e2e6e2099db3cf9ba6ed16"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.227465,
+              0.681543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_+7pct__key_right",
+      "label": "Rag size +7% \u00b7 Hard right",
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_%2B7pct__key_right/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "d9f56745af34934d7d50f46339e7bc82dca34aeacedb5c9661076e9d83db4478"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.462535,
+              -0.331543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_+7pct__backlit",
+      "label": "Rag size +7% \u00b7 Backlit",
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_%2B7pct__backlit/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "a59f72b5199414024ce5f16b5aa96e9b9a157731979819385b5b6927b97ddb7a"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 189.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.161543,
+              0.057465,
+              0.315
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_size_+7pct__spotlight",
+      "label": "Rag size +7% \u00b7 Overhead spot",
+      "factors": {
+        "object": "rag_size_+7pct",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_size_%2B7pct__spotlight/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "55d82d94bd0cf5fd3dc5525c9b6258fcaa0342ab13f94c2b7987a9bf95baf163"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 147.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.345,
+              0.175,
+              0.675
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_cool",
+      "label": "Rag cool slate \u00b7 Neutral",
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_cool/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "0fda4f2270d17632336d114a4dcfc83ca7fb8e41dc3b67edf2a99dffc8809ac9"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_cool__warm",
+      "label": "Rag cool slate \u00b7 Strong warm",
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_cool__warm/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "fce32c120122abfa90d39e4aa44019445c50d0650da47418317d6dfa8df781d3"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_cool__cool",
+      "label": "Rag cool slate \u00b7 Strong cool",
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_cool__cool/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "07ef4370d6e1db1c2e5646760229e90ed45ccf623d79412ca6c65e943c00d9e6"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_cool__dim",
+      "label": "Rag cool slate \u00b7 Very dim",
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_cool__dim/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "d9f66dde0c83aca285537fb830c68baac97a35eb78aa872b25ea69c83f074f40"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 84.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 144.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_cool__bright",
+      "label": "Rag cool slate \u00b7 Very bright",
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_cool__bright/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "1a7307d3973e4a3ce895085e688cd3f149ab6b7a586010bddc1df8acf67af177"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 4200.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 7200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_cool__key_left",
+      "label": "Rag cool slate \u00b7 Hard left",
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_cool__key_left/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "8d916052a74c33147246c166accf043dee8c78d1780044c24bc7681de9086bbe"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.227465,
+              0.681543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_cool__key_right",
+      "label": "Rag cool slate \u00b7 Hard right",
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_cool__key_right/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "673562df686abe89e8fa06675c45f58bd23bf47c83289c6c471713db5d60a014"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.462535,
+              -0.331543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_cool__backlit",
+      "label": "Rag cool slate \u00b7 Backlit",
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_cool__backlit/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "6ecaf08943597b0791f854f6eb540919e7262413ec81ce2116bb8610f9a403eb"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 189.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.161543,
+              0.057465,
+              0.315
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_cool__spotlight",
+      "label": "Rag cool slate \u00b7 Overhead spot",
+      "factors": {
+        "object": "rag_cool",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_cool__spotlight/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "a61b385c8d0667b24f67b6026b6360a5d3b83aaa91cae89b495ccf9ebf5dc0b7"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 147.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.345,
+              0.175,
+              0.675
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_lavender",
+      "label": "Rag lavender \u00b7 Neutral",
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_lavender/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "4d3293c11f7b1a58ad95a6d7517da9d092f96b34d4ba578c0a3a36ba9a76f516"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_lavender__warm",
+      "label": "Rag lavender \u00b7 Strong warm",
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_lavender__warm/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "256d49045b3cb240a2076e255d426fc518baa1a942d445909f71d95d83d683da"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_lavender__cool",
+      "label": "Rag lavender \u00b7 Strong cool",
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_lavender__cool/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "649b399d9802632d3358b8dfe0fd1b24fdb8a3f429e51141bf4a07e07c96707f"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_lavender__dim",
+      "label": "Rag lavender \u00b7 Very dim",
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        0,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_lavender__dim/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "6428d3ebe8ec1db11d864da0c6e7ea9c11dc7e2352ded1a1f62c7791bed3daa6"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 84.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 144.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_lavender__bright",
+      "label": "Rag lavender \u00b7 Very bright",
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_lavender__bright/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "91970407114dd27e1fcdc0c42f41f03861fd907f9633b3b6731f4e095a614e2d"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 4200.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 7200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_lavender__key_left",
+      "label": "Rag lavender \u00b7 Hard left",
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_lavender__key_left/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "87d9eba6e8263e2577865be6ae710736d769e6aba10292502b7c6a70eefa2b39"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.227465,
+              0.681543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_lavender__key_right",
+      "label": "Rag lavender \u00b7 Hard right",
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_lavender__key_right/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "354f95a1057aee00fc7a4a83971cfb688b5699ce03042bcd55d5f57647f48e17"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.462535,
+              -0.331543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_lavender__backlit",
+      "label": "Rag lavender \u00b7 Backlit",
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_lavender__backlit/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "d257e6a0710f5372f9f65a9fc7c50fe83b19386b83a0a39a6dab19e0eaefaf50"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 189.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.161543,
+              0.057465,
+              0.315
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_lavender__spotlight",
+      "label": "Rag lavender \u00b7 Overhead spot",
+      "factors": {
+        "object": "rag_lavender",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_lavender__spotlight/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "7475768df8b9fc7e5697364ffc24475948e7a2694c1f1a39c69668ed53179995"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 147.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.345,
+              0.175,
+              0.675
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_weave",
+      "label": "Rag charcoal weave \u00b7 Neutral",
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_weave/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "2d237d6102e0d74b08c9e47f0c98a3160dfb2bf61e484894b8903e7c778bbe15"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_weave__warm",
+      "label": "Rag charcoal weave \u00b7 Strong warm",
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_weave__warm/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "f8de73ba5388afdb7dae4cfb2062e05af5937743e740e73762201d4f44a87264"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_weave__cool",
+      "label": "Rag charcoal weave \u00b7 Strong cool",
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_weave__cool/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "7b705ef365a0591d8acd3bb4d3bacee1281d44988ca60614c3626572beaceff3"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1050.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 1800.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_weave__dim",
+      "label": "Rag charcoal weave \u00b7 Very dim",
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_weave__dim/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "73a65a15dcb7f0fcadf50c75ce42024f00581978e4140b417855fc8c6bc76e57"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 84.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 144.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_weave__bright",
+      "label": "Rag charcoal weave \u00b7 Very bright",
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_weave__bright/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "01b232eb527b1fd2793d05831a1e7bd399df9b5dfe405823fa3471168c453ca1"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 4200.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.685942,
+              0.25411,
+              0.58
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 7200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_weave__key_left",
+      "label": "Rag charcoal weave \u00b7 Hard left",
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_weave__key_left/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "3c43c406b55b743443d5260cfda7553a15fc101d5b93c4bfa1fd8b0e759f8a82"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.227465,
+              0.681543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_weave__key_right",
+      "label": "Rag charcoal weave \u00b7 Hard right",
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_weave__key_right/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "434523987caab7bdf6ae4dc393b55a1440eb5c314717e430f065945543d348b1"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.462535,
+              -0.331543,
+              0.235
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_weave__backlit",
+      "label": "Rag charcoal weave \u00b7 Backlit",
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_weave__backlit/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "95a478cc5331459ffc718af2c824948777a82e659ba544cc65805930561cd39f"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 189.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              -0.161543,
+              0.057465,
+              0.315
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "rag_weave__spotlight",
+      "label": "Rag charcoal weave \u00b7 Overhead spot",
+      "factors": {
+        "object": "rag_weave",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "external_left": "/policy-sisters/previews_4x3/so101_fold_rag/rag_weave__spotlight/external_left.webp",
+        "external_right": null
+      },
+      "previewSha256": {
+        "external_left": "d0bc93c9bcdd9f16030aa78ea8b22c88b99d4d9184ec212aa29d6e088064eaad"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 147.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.345,
+              0.175,
+              0.675
+            ],
+            "target_m": [
+              0.345,
+              0.175,
+              0.005
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    }
+  ]
+}

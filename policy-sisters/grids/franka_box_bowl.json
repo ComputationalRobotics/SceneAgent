@@ -1,0 +1,4918 @@
+{
+  "schema": "sceneagent.policy_sisters_static.v1",
+  "id": "franka_pi05_box_bowl_sisters_20261127",
+  "embodiment": "franka",
+  "task": "box_bowl",
+  "title": "HCRG Lab Franka Emika Panda + UMI \u00b7 Pick white box into bowl",
+  "description": "Closed-loop simulation evaluation of pi05_panda_three_tasks_lora_002 (step 1,400) across 6 object sisters \u00d7 9 lighting setups (162 paired trials).",
+  "phase": "complete",
+  "updatedAt": "2026-11-27T15:05:26Z",
+  "checkpointLabel": "pi05_panda_three_tasks_lora_002 (step 1,400)",
+  "sceneCount": 54,
+  "verifiedScenes": 54,
+  "episodesPerScene": 3,
+  "completedEpisodes": 162,
+  "expectedEpisodes": 162,
+  "seeds": [
+    310100,
+    310101,
+    310102
+  ],
+  "experiment": {
+    "id": "franka_pi05_box_bowl_sisters_20261127",
+    "title": "HCRG Lab Franka Emika Panda + UMI \u00b7 Pick white box into bowl",
+    "phase": "complete",
+    "completedEpisodes": 162,
+    "expectedEpisodes": 162,
+    "episodesPerScene": 3,
+    "sceneCount": 54,
+    "verifiedScenes": 54,
+    "updatedAt": "2026-11-27T15:05:26Z",
+    "scoreStatus": "complete",
+    "pickSuccesses": 81,
+    "placeSuccesses": 66
+  },
+  "defaultCamera": "front",
+  "cameras": [
+    {
+      "id": "front",
+      "label": "RealSense D415 front"
+    },
+    {
+      "id": "wrist",
+      "label": "RealSense D415 wrist"
+    }
+  ],
+  "availablePreviewCameras": [
+    "front"
+  ],
+  "scoreStatus": "complete",
+  "objects": [
+    {
+      "id": "baseline",
+      "label": "Original objects",
+      "axis": "baseline"
+    },
+    {
+      "id": "box_length_-5pct",
+      "label": "Box length -5%",
+      "axis": "geometry"
+    },
+    {
+      "id": "box_length_+5pct",
+      "label": "Box length +5%",
+      "axis": "geometry"
+    },
+    {
+      "id": "box_cool",
+      "label": "Box cool",
+      "axis": "color"
+    },
+    {
+      "id": "box_fiber",
+      "label": "Box fiber",
+      "axis": "texture"
+    },
+    {
+      "id": "box_print",
+      "label": "Box print",
+      "axis": "texture"
+    }
+  ],
+  "lighting": [
+    {
+      "id": "baseline",
+      "label": "Neutral",
+      "description": "6500 K \u00b7 centered soft area light",
+      "intensity": 1650.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v1",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            1.133238,
+            1.895088,
+            1.445
+          ],
+          "target_m": [
+            1.253251,
+            1.566307,
+            0.87
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 2200.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "warm",
+      "label": "Strong warm",
+      "description": "2700 K tungsten cast",
+      "intensity": 1650.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            1.133238,
+            1.895088,
+            1.445
+          ],
+          "target_m": [
+            1.253251,
+            1.566307,
+            0.87
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 2200.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "cool",
+      "label": "Strong cool",
+      "description": "12000 K + blue gel",
+      "intensity": 1650.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            1.133238,
+            1.895088,
+            1.445
+          ],
+          "target_m": [
+            1.253251,
+            1.566307,
+            0.87
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 2200.0,
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "dim",
+      "label": "Very dim",
+      "description": "8% of neutral light power",
+      "intensity": 132.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            1.133238,
+            1.895088,
+            1.445
+          ],
+          "target_m": [
+            1.253251,
+            1.566307,
+            0.87
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 176.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "bright",
+      "label": "Very bright",
+      "description": "4\u00d7 neutral light power",
+      "intensity": 6600.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            1.133238,
+            1.895088,
+            1.445
+          ],
+          "target_m": [
+            1.253251,
+            1.566307,
+            0.87
+          ],
+          "width_m": 0.35,
+          "height_m": 0.35,
+          "intensity": 8800.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "key_left",
+      "label": "Hard left",
+      "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+      "intensity": 363.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            1.73436,
+            1.763624,
+            1.105
+          ],
+          "target_m": [
+            1.253251,
+            1.566307,
+            0.87
+          ],
+          "width_m": 0.06,
+          "height_m": 0.06,
+          "intensity": 217777.7778,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "key_right",
+      "label": "Hard right",
+      "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+      "intensity": 363.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            0.772142,
+            1.36899,
+            1.105
+          ],
+          "target_m": [
+            1.253251,
+            1.566307,
+            0.87
+          ],
+          "width_m": 0.06,
+          "height_m": 0.06,
+          "intensity": 217777.7778,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "backlit",
+      "label": "Backlit",
+      "description": "Rear key source \u00b7 3% ambient fill",
+      "intensity": 297.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            1.431555,
+            1.077832,
+            1.185
+          ],
+          "target_m": [
+            1.253251,
+            1.566307,
+            0.87
+          ],
+          "width_m": 0.16,
+          "height_m": 0.16,
+          "intensity": 66992.1875,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        }
+      }
+    },
+    {
+      "id": "spotlight",
+      "label": "Overhead spot",
+      "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+      "intensity": 231.0,
+      "rig": {
+        "schema": "sceneagent.lighting.v2",
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true
+        },
+        "key": {
+          "position_m": [
+            1.253251,
+            1.566307,
+            1.545
+          ],
+          "target_m": [
+            1.253251,
+            1.566307,
+            0.87
+          ],
+          "width_m": 0.08,
+          "height_m": 0.08,
+          "intensity": 420000.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "cone_angle_deg": 22.0,
+          "cone_softness": 0.18
+        }
+      }
+    }
+  ],
+  "displayedRowIds": [
+    "baseline",
+    "box_length_-5pct",
+    "box_length_+5pct",
+    "box_cool",
+    "box_fiber",
+    "box_print"
+  ],
+  "displayedLightingIds": [
+    "baseline",
+    "warm",
+    "cool",
+    "dim",
+    "bright",
+    "key_left",
+    "key_right",
+    "backlit",
+    "spotlight"
+  ],
+  "displayedCellIds": [
+    "baseline",
+    "warm",
+    "cool",
+    "dim",
+    "bright",
+    "key_left",
+    "key_right",
+    "backlit",
+    "spotlight",
+    "box_length_-5pct",
+    "box_length_-5pct__warm",
+    "box_length_-5pct__cool",
+    "box_length_-5pct__dim",
+    "box_length_-5pct__bright",
+    "box_length_-5pct__key_left",
+    "box_length_-5pct__key_right",
+    "box_length_-5pct__backlit",
+    "box_length_-5pct__spotlight",
+    "box_length_+5pct",
+    "box_length_+5pct__warm",
+    "box_length_+5pct__cool",
+    "box_length_+5pct__dim",
+    "box_length_+5pct__bright",
+    "box_length_+5pct__key_left",
+    "box_length_+5pct__key_right",
+    "box_length_+5pct__backlit",
+    "box_length_+5pct__spotlight",
+    "box_cool",
+    "box_cool__warm",
+    "box_cool__cool",
+    "box_cool__dim",
+    "box_cool__bright",
+    "box_cool__key_left",
+    "box_cool__key_right",
+    "box_cool__backlit",
+    "box_cool__spotlight",
+    "box_fiber",
+    "box_fiber__warm",
+    "box_fiber__cool",
+    "box_fiber__dim",
+    "box_fiber__bright",
+    "box_fiber__key_left",
+    "box_fiber__key_right",
+    "box_fiber__backlit",
+    "box_fiber__spotlight",
+    "box_print",
+    "box_print__warm",
+    "box_print__cool",
+    "box_print__dim",
+    "box_print__bright",
+    "box_print__key_left",
+    "box_print__key_right",
+    "box_print__backlit",
+    "box_print__spotlight"
+  ],
+  "palette": {
+    "name": "ENDESGA 32",
+    "author": "ENDESGA",
+    "url": "https://lospec.com/palette-list/endesga-32",
+    "low": "#f77622",
+    "middle": "#ead4aa",
+    "high": "#2ce8f5",
+    "ink": "#181425"
+  },
+  "cells": [
+    {
+      "id": "baseline",
+      "label": "Original \u00b7 Neutral",
+      "factors": {
+        "object": "baseline",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/baseline/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "5168fe3f475e3fbccd6f575d48ed3c250e287ec7087ff38f2011cca3813179f7"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "warm",
+      "label": "Original objects \u00b7 Strong warm",
+      "factors": {
+        "object": "baseline",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 1,
+      "pick_rate": 0.666667,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        1,
+        0,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/warm/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "4f7520b4550f254f54e66ad32080d25efed1ce371bddf5cecef9057169646972"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "cool",
+      "label": "Original objects \u00b7 Strong cool",
+      "factors": {
+        "object": "baseline",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        0,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/cool/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "e4f33366a49ec0edff0a947cd164f7ea73dfc490c4eeec5557d1ebc58a838ae4"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "dim",
+      "label": "Original objects \u00b7 Very dim",
+      "factors": {
+        "object": "baseline",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 1,
+      "pick_rate": 0.333333,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        1,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/dim/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "e43c001b25c0cf98a51fc9a93b5946d22dbdbab98739ffa7894e47f126dfe512"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 132.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "bright",
+      "label": "Original objects \u00b7 Very bright",
+      "factors": {
+        "object": "baseline",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 1,
+      "pick_rate": 0.333333,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/bright/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "d2750e9ea2682afb513ef1861dfc5ba2cbacdfc1c1c51d0c849cdddffb42eaba"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 6600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "key_left",
+      "label": "Original objects \u00b7 Hard left",
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.333333,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/key_left/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "5852d69419de4a65568c7807c971cdc9398fd7b0e288c147fb10cb6d9278d036"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "key_right",
+      "label": "Original objects \u00b7 Hard right",
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 1,
+      "pick_rate": 0.666667,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        1,
+        1,
+        0
+      ],
+      "place_vector": [
+        1,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/key_right/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "8cbd262d0dfeca9e19987d91da4c580e297199b6ffd18f175a73bf09f72e9310"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "backlit",
+      "label": "Original objects \u00b7 Backlit",
+      "factors": {
+        "object": "baseline",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.333333,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/backlit/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "9945e0bbe7e2636b40bd6739f28a6b37f040a21c214cd831d1838d8cacd5f7fa"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 297.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "spotlight",
+      "label": "Original objects \u00b7 Overhead spot",
+      "factors": {
+        "object": "baseline",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/spotlight/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "71641b2a9baaaa88e67da55021fa6fda5ed757b1b56d2d55ac04674de9cc0d05"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_-5pct",
+      "label": "Box length -5% \u00b7 Neutral",
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_-5pct/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "ffece548123ba750b552471aecd780eac4af088e9054d973058bf33773601fdb"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_-5pct__warm",
+      "label": "Box length -5% \u00b7 Strong warm",
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        0,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_-5pct__warm/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "839f79d3e462e8919362586dbba3998d232a4241a7421ab8e8ca24c32f881141"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_-5pct__cool",
+      "label": "Box length -5% \u00b7 Strong cool",
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        0
+      ],
+      "place_vector": [
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_-5pct__cool/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "15b49168e8cab8aa6c4fc9691b2b2590ec11a42a254bf4d94dc4b76d3f1167de"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_-5pct__dim",
+      "label": "Box length -5% \u00b7 Very dim",
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 1,
+      "pick_rate": 1.0,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        0,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_-5pct__dim/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "438ea24abcecce272d5a41c337cb79f6a53ccb87f09ac3f2c15bf230bf64b89f"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 132.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_-5pct__bright",
+      "label": "Box length -5% \u00b7 Very bright",
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_-5pct__bright/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "c32cf05e841bcac54b6d0fee865c45a35ae8316fe66a0ff0f803e9baa4465991"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 6600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_-5pct__key_left",
+      "label": "Box length -5% \u00b7 Hard left",
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        0,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_-5pct__key_left/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "50523ba998edecd2e638c0221f606330ed72fed7777841bcad0b5892c56acd96"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_-5pct__key_right",
+      "label": "Box length -5% \u00b7 Hard right",
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 1,
+      "pick_rate": 0.333333,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        1,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_-5pct__key_right/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "0f6fac47dbee3c04a65709270cb3699abf9854b3f91eef777b0e11ea21ee2b2a"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_-5pct__backlit",
+      "label": "Box length -5% \u00b7 Backlit",
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 1,
+      "pick_rate": 0.333333,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        1,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_-5pct__backlit/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "a935718f2338c2074442aeab4c9ef710e81fb7cc6c9733d359be152658492db9"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 297.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_-5pct__spotlight",
+      "label": "Box length -5% \u00b7 Overhead spot",
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        0
+      ],
+      "place_vector": [
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_-5pct__spotlight/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "e79131fdc71e0a548a645aa536993d0f17bb24847f106be2b81d176eb5dfb64c"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_+5pct",
+      "label": "Box length +5% \u00b7 Neutral",
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.333333,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_%2B5pct/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "37044b60ac88ee98704b62b5bccd7225f0b54ced934ba36e432622278280e703"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_+5pct__warm",
+      "label": "Box length +5% \u00b7 Strong warm",
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.333333,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_%2B5pct__warm/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "2ba0838ee3e10457573299ded572062db573fa4df4b0862919025c0f43bad190"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_+5pct__cool",
+      "label": "Box length +5% \u00b7 Strong cool",
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_%2B5pct__cool/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "4e3f263f70255a00d914cfa658ea231b75fdc37431b64ced1ba6130afbd0d748"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_+5pct__dim",
+      "label": "Box length +5% \u00b7 Very dim",
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_%2B5pct__dim/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "e25f8bfdbadc1575601190208ed25303d846f0e1d8ab8fac0780ff296ba37496"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 132.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_+5pct__bright",
+      "label": "Box length +5% \u00b7 Very bright",
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_%2B5pct__bright/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "4f02507fd400ee9a3efdff339e1ba13f13a2e616b8f6ffe78359cbaea09d23e8"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 6600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_+5pct__key_left",
+      "label": "Box length +5% \u00b7 Hard left",
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.333333,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        1,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_%2B5pct__key_left/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "a73190e14998615bcbb60782a727d0c7c62dcb55e2dff4913d3e8a7319d63de6"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_+5pct__key_right",
+      "label": "Box length +5% \u00b7 Hard right",
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 1,
+      "pick_rate": 0.333333,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_%2B5pct__key_right/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "c09e011385a8f2674aca0cd052ac9119988997219fc13b5379320b1283045639"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_+5pct__backlit",
+      "label": "Box length +5% \u00b7 Backlit",
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 1,
+      "pick_rate": 0.333333,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        1,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_%2B5pct__backlit/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "5349806cc2111180c4326e94101dd6061a220b22d0742c0a2e8ff754bb0249fd"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 297.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_length_+5pct__spotlight",
+      "label": "Box length +5% \u00b7 Overhead spot",
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_length_%2B5pct__spotlight/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "9ed715e0533f121565abc969d0d92a52d8aeab0513031343c990921fd6c1b4ee"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_cool",
+      "label": "Box cool \u00b7 Neutral",
+      "factors": {
+        "object": "box_cool",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_cool/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "7456193e6aadc6da174b01d9e6ab85e0ebc22506df9eced1b48318a6dd88e0ef"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_cool__warm",
+      "label": "Box cool \u00b7 Strong warm",
+      "factors": {
+        "object": "box_cool",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.333333,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_cool__warm/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "8cc80edb9e2d3806c89b69f547f3bded48e870066ce5acd9dfc17d368643e6ba"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_cool__cool",
+      "label": "Box cool \u00b7 Strong cool",
+      "factors": {
+        "object": "box_cool",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        0
+      ],
+      "place_vector": [
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_cool__cool/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "7628b54a84be3d311a65fe0762fb5f08f42cd903490213e787233f016f47d624"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_cool__dim",
+      "label": "Box cool \u00b7 Very dim",
+      "factors": {
+        "object": "box_cool",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_cool__dim/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "83e9db54b49e66c969d0d2416234179f23fc4ec1de8cf402b738e366eb659517"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 132.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_cool__bright",
+      "label": "Box cool \u00b7 Very bright",
+      "factors": {
+        "object": "box_cool",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_cool__bright/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "3116ab6d29ad9fecd5820b20fb1c2743ec4db9b716861010d3200ad2f96f0af5"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 6600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_cool__key_left",
+      "label": "Box cool \u00b7 Hard left",
+      "factors": {
+        "object": "box_cool",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        0,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_cool__key_left/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "43546d834755823a8886406eb748e97eb24cb93efc927900ac3058f50d59843c"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_cool__key_right",
+      "label": "Box cool \u00b7 Hard right",
+      "factors": {
+        "object": "box_cool",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_cool__key_right/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "4704ac9baac366666f4c76597c4652c096345b3cd63267aee6122e51410f1259"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_cool__backlit",
+      "label": "Box cool \u00b7 Backlit",
+      "factors": {
+        "object": "box_cool",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_cool__backlit/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "077492332fecab9f39a4dbee29c72569f78132174d5ae468317e15058115cfae"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 297.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_cool__spotlight",
+      "label": "Box cool \u00b7 Overhead spot",
+      "factors": {
+        "object": "box_cool",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_cool__spotlight/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "1c23bd09b10ce97529f8d910b858555e747b7142927b9ca98497aac46dbb3606"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_fiber",
+      "label": "Box fiber \u00b7 Neutral",
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        0,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_fiber/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "786d0a30accc3e7f3ab43ba6b6fd30ee20db290ea8552eaf11af7baaa8d105f7"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_fiber__warm",
+      "label": "Box fiber \u00b7 Strong warm",
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_fiber__warm/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "dab29bf12b5e3ed1c73c69736d3962e65f7592231b9720845d867bd4dd8ab831"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_fiber__cool",
+      "label": "Box fiber \u00b7 Strong cool",
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_fiber__cool/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "b9c3ff14d8823dfc40f08de11659ba76842936aa6beea11af485d1dca624a1b5"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_fiber__dim",
+      "label": "Box fiber \u00b7 Very dim",
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 1,
+      "pick_rate": 0.333333,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        1,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_fiber__dim/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "af782405d6ae70120c7be7ea8a3e85f98961acb8957d482531674e14039df8b9"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 132.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_fiber__bright",
+      "label": "Box fiber \u00b7 Very bright",
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 1,
+      "pick_rate": 0.333333,
+      "place_rate": 0.333333,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        1,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_fiber__bright/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "93a2ba4f06c7c51d2c82ccc4f325bb75ee16bf4ffa28bfdd1f265109b8730399"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 6600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_fiber__key_left",
+      "label": "Box fiber \u00b7 Hard left",
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        0,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_fiber__key_left/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "1d5d188c75899559ee59f57673c164628a51c8e65d4c42efc2da559a08a80e23"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_fiber__key_right",
+      "label": "Box fiber \u00b7 Hard right",
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        0
+      ],
+      "place_vector": [
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_fiber__key_right/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "ebabbf1678a8a6318f37b4d79b1d5cdcfee96cd6791484fd508b0c4f6881dc00"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_fiber__backlit",
+      "label": "Box fiber \u00b7 Backlit",
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        0,
+        1
+      ],
+      "place_vector": [
+        1,
+        0,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_fiber__backlit/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "91fae0b1e8321e10c2413d75174aef6c39f7d9bd475db083f934aef1c9f8781f"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 297.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_fiber__spotlight",
+      "label": "Box fiber \u00b7 Overhead spot",
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_fiber__spotlight/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "fe75eb2ede387e3b7bca1aa9048e949be9cf1cef29af7f07f19b60bf9d5d3da8"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_print",
+      "label": "Box print \u00b7 Neutral",
+      "factors": {
+        "object": "box_print",
+        "lighting": "baseline"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_print/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "1e2805e6198d6004b89a514380440b8a073680739c6e87caa0e01307bb27af1f"
+      },
+      "lighting": {
+        "id": "baseline",
+        "label": "Neutral",
+        "description": "6500 K \u00b7 centered soft area light",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v1",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_print__warm",
+      "label": "Box print \u00b7 Strong warm",
+      "factors": {
+        "object": "box_print",
+        "lighting": "warm"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.333333,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        1
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_print__warm/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "6786022015a59e1ac6d94fe91834327b941097084d17c173c0253d8827030e5a"
+      },
+      "lighting": {
+        "id": "warm",
+        "label": "Strong warm",
+        "description": "2700 K tungsten cast",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_print__cool",
+      "label": "Box print \u00b7 Strong cool",
+      "factors": {
+        "object": "box_print",
+        "lighting": "cool"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_print__cool/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "f47c8e042f74293719c7dfbf0c4ccd87cd0cc4b53dcb2030a97d93629ff28867"
+      },
+      "lighting": {
+        "id": "cool",
+        "label": "Strong cool",
+        "description": "12000 K + blue gel",
+        "intensity": 1650.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_print__dim",
+      "label": "Box print \u00b7 Very dim",
+      "factors": {
+        "object": "box_print",
+        "lighting": "dim"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 2,
+      "pick_rate": 1.0,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        0,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_print__dim/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "04ba31d70279241daf5120ada4bb0edc2e941f73a0dad24af63e9bb881a54b93"
+      },
+      "lighting": {
+        "id": "dim",
+        "label": "Very dim",
+        "description": "8% of neutral light power",
+        "intensity": 132.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_print__bright",
+      "label": "Box print \u00b7 Very bright",
+      "factors": {
+        "object": "box_print",
+        "lighting": "bright"
+      },
+      "trials": 3,
+      "pick_successes": 1,
+      "place_successes": 0,
+      "pick_rate": 0.333333,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.061492,
+        0.79234
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        1,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_print__bright/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "6c42a08a8ca1d4b8a5d555d2c72443e4619b46e8999286dbd00e594075acd663"
+      },
+      "lighting": {
+        "id": "bright",
+        "label": "Very bright",
+        "description": "4\u00d7 neutral light power",
+        "intensity": 6600.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_print__key_left",
+      "label": "Box print \u00b7 Hard left",
+      "factors": {
+        "object": "box_print",
+        "lighting": "key_left"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_print__key_left/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "59b6745d020717bb44e0784c6aceb90918f61eb53f516c7928c127358291d585"
+      },
+      "lighting": {
+        "id": "key_left",
+        "label": "Hard left",
+        "description": "Low left source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_print__key_right",
+      "label": "Box print \u00b7 Hard right",
+      "factors": {
+        "object": "box_print",
+        "lighting": "key_right"
+      },
+      "trials": 3,
+      "pick_successes": 3,
+      "place_successes": 3,
+      "pick_rate": 1.0,
+      "place_rate": 1.0,
+      "pick_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "place_wilson95": [
+        0.438503,
+        1.0
+      ],
+      "pick_vector": [
+        1,
+        1,
+        1
+      ],
+      "place_vector": [
+        1,
+        1,
+        1
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_print__key_right/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "abb0833b8e3f7afa6d93f698591fbd3ab3f6126391687a65634370184db86157"
+      },
+      "lighting": {
+        "id": "key_right",
+        "label": "Hard right",
+        "description": "Low right source \u00b7 6 cm emitter \u00b7 deep shadows",
+        "intensity": 363.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_print__backlit",
+      "label": "Box print \u00b7 Backlit",
+      "factors": {
+        "object": "box_print",
+        "lighting": "backlit"
+      },
+      "trials": 3,
+      "pick_successes": 2,
+      "place_successes": 2,
+      "pick_rate": 0.666667,
+      "place_rate": 0.666667,
+      "pick_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "place_wilson95": [
+        0.20766,
+        0.938508
+      ],
+      "pick_vector": [
+        1,
+        1,
+        0
+      ],
+      "place_vector": [
+        1,
+        1,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_print__backlit/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "7e03159d2679db15acae4d23826959ddfb4e21644f7f1fd2442262d765aef36e"
+      },
+      "lighting": {
+        "id": "backlit",
+        "label": "Backlit",
+        "description": "Rear key source \u00b7 3% ambient fill",
+        "intensity": 297.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    },
+    {
+      "id": "box_print__spotlight",
+      "label": "Box print \u00b7 Overhead spot",
+      "factors": {
+        "object": "box_print",
+        "lighting": "spotlight"
+      },
+      "trials": 3,
+      "pick_successes": 0,
+      "place_successes": 0,
+      "pick_rate": 0.0,
+      "place_rate": 0.0,
+      "pick_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "place_wilson95": [
+        0.0,
+        0.561497
+      ],
+      "pick_vector": [
+        0,
+        0,
+        0
+      ],
+      "place_vector": [
+        0,
+        0,
+        0
+      ],
+      "verified_complete": true,
+      "displayed": true,
+      "previews": {
+        "front": "/policy-sisters/previews_4x3/franka_box_bowl/box_print__spotlight/front.webp",
+        "wrist": null
+      },
+      "previewSha256": {
+        "front": "5637b3e74eafa159e923d345c13c0a8b0bbddc6c718e1b87099992fb6bf64308"
+      },
+      "lighting": {
+        "id": "spotlight",
+        "label": "Overhead spot",
+        "description": "22\u00b0 cone \u00b7 8 cm source \u00b7 dark surroundings",
+        "intensity": 231.0,
+        "rig": {
+          "schema": "sceneagent.lighting.v2",
+          "dome": {
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true
+          },
+          "key": {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18
+          }
+        }
+      },
+      "scoreStatus": "complete"
+    }
+  ]
+}

@@ -1,0 +1,7966 @@
+{
+  "schema": "sceneagent.website_policy_sister_scene.v2",
+  "coordinateFrame": "mr_ur5e_workcell metric world, meters, Z up",
+  "robotAsset": {
+    "schema": "computational_robotics.robot_asset.v1",
+    "asset_id": "ur5e_umi",
+    "name": "Universal Robots UR5e \u00b7 UMI Gripper",
+    "model": "Universal Robots UR5e 6-DoF arm with simulated UMI soft fin-ray parallel-jaw gripper and wrist camera",
+    "kinematics": "urdf_tree",
+    "root_link": "base_link",
+    "actuated": [
+      "shoulder_pan_joint",
+      "shoulder_lift_joint",
+      "elbow_joint",
+      "wrist_1_joint",
+      "wrist_2_joint",
+      "wrist_3_joint",
+      "umi_left_finger_joint",
+      "umi_right_finger_joint"
+    ],
+    "joints": [
+      {
+        "name": "base_link_base_fixed_joint",
+        "type": "fixed",
+        "parent": "base_link",
+        "child": "base",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          3.1415926536
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "shoulder_pan_joint",
+        "type": "revolute",
+        "parent": "base",
+        "child": "shoulder_link",
+        "xyz": [
+          0.0,
+          0.0,
+          0.163
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -6.28318531,
+        "upper": 6.28318531
+      },
+      {
+        "name": "shoulder_lift_joint",
+        "type": "revolute",
+        "parent": "shoulder_link",
+        "child": "upper_arm_link",
+        "xyz": [
+          0.0,
+          0.138,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          1.5707963268,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lower": -6.28318531,
+        "upper": 6.28318531
+      },
+      {
+        "name": "elbow_joint",
+        "type": "revolute",
+        "parent": "upper_arm_link",
+        "child": "forearm_link",
+        "xyz": [
+          0.0,
+          -0.131,
+          0.425
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lower": -3.14159265,
+        "upper": 3.14159265
+      },
+      {
+        "name": "wrist_1_joint",
+        "type": "revolute",
+        "parent": "forearm_link",
+        "child": "wrist_1_link",
+        "xyz": [
+          0.0,
+          0.0,
+          0.392
+        ],
+        "rpy": [
+          0.0,
+          1.5707963268,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lower": -6.28318531,
+        "upper": 6.28318531
+      },
+      {
+        "name": "wrist_2_joint",
+        "type": "revolute",
+        "parent": "wrist_1_link",
+        "child": "wrist_2_link",
+        "xyz": [
+          0.0,
+          0.127,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -6.28318531,
+        "upper": 6.28318531
+      },
+      {
+        "name": "wrist_3_joint",
+        "type": "revolute",
+        "parent": "wrist_2_link",
+        "child": "wrist_3_link",
+        "xyz": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lower": -6.28318531,
+        "upper": 6.28318531
+      },
+      {
+        "name": "umi_flange_joint",
+        "type": "fixed",
+        "parent": "wrist_3_link",
+        "child": "umi_base_link",
+        "xyz": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "rpy": [
+          -1.5707963268,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "umi_camera_joint",
+        "type": "fixed",
+        "parent": "umi_base_link",
+        "child": "umi_camera_link",
+        "xyz": [
+          -0.082,
+          0.0,
+          0.042
+        ],
+        "rpy": [
+          0.0,
+          0.56482675,
+          0.0
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "umi_left_finger_joint",
+        "type": "prismatic",
+        "parent": "umi_base_link",
+        "child": "umi_left_finger_link",
+        "xyz": [
+          0.0,
+          0.0,
+          0.068
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lower": 0.0,
+        "upper": 0.0425
+      },
+      {
+        "name": "umi_right_finger_joint",
+        "type": "prismatic",
+        "parent": "umi_base_link",
+        "child": "umi_right_finger_link",
+        "xyz": [
+          0.0,
+          0.0,
+          0.068
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "lower": 0.0,
+        "upper": 0.0425
+      }
+    ],
+    "visuals": [
+      {
+        "link_name": "base",
+        "mesh": "robot/base.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "forearm_link",
+        "mesh": "robot/forearm_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "shoulder_link",
+        "mesh": "robot/shoulder_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "umi_base_link",
+        "mesh": "robot/umi_base_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "umi_camera_link",
+        "mesh": "robot/umi_camera_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "umi_left_finger_link",
+        "mesh": "robot/umi_left_finger_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "umi_right_finger_link",
+        "mesh": "robot/umi_right_finger_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "upper_arm_link",
+        "mesh": "robot/upper_arm_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "wrist_1_link",
+        "mesh": "robot/wrist_1_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "wrist_2_link",
+        "mesh": "robot/wrist_2_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "wrist_3_link",
+        "mesh": "robot/wrist_3_link.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    ]
+  },
+  "background": {
+    "file": "background/mr-ur5e-workcell.spz",
+    "format": "spz",
+    "sha256": "e3ee9bbb9295ff31484e28e950c1d5372f3cc1be69d10f9666cd3491945d443e",
+    "bytes": 19594493,
+    "gaussianCount": 541571,
+    "shDegree": 3,
+    "source": {
+      "path": "data_processed/mr_ur5e_workcell/3dgs/mr_ur5e_workcell_background_only.ply",
+      "sha256": "a7cd343e1ce169f4e27630c08671dbccbca6d0b96b6c83529b3f9265e0562015",
+      "bytes": 134311337
+    },
+    "transform": {
+      "position_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "uniform_scale": 3.799536631762485
+    },
+    "encoding": "SPZ v3; full SH3 with no optional 5/4-bit SH reduction; 16 fractional position bits. Numerical quantization is explicit; the original PLY is unchanged.",
+    "quantizationDiagnostics": "background/mr-ur5e-workcell.diagnostics.json",
+    "registration": "Exact metric_world_z_up registration from mr_ur5e_workcell/scene.json applied once."
+  },
+  "displayAlignment": {
+    "schema": "sceneagent.workcell_rig_alignment.v1",
+    "transform": {
+      "position_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "uniform_scale": 1.0
+    },
+    "robotBaseYawOffsetDeg": 0.0,
+    "robotBaseOffsetXYZ": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "status": "Exact metric_world_z_up registration from mr_ur5e_workcell/scene.json; no ad-hoc display offset needed."
+  },
+  "robots": [
+    {
+      "id": "ur5e_umi_0",
+      "name": "Universal Robots UR5e \u00b7 UMI Gripper",
+      "joints": [
+        -2.53886,
+        -2.14695,
+        2.19797,
+        -1.62181,
+        -1.5708,
+        -2.10252,
+        0.041,
+        0.041
+      ],
+      "transform": {
+        "position_xyz": [
+          -0.2063,
+          -0.152,
+          0.9354
+        ],
+        "rotation_wxyz": [
+          0.9762960071199334,
+          0.0,
+          0.0,
+          0.21643961393810288
+        ],
+        "uniform_scale": 1
+      }
+    }
+  ],
+  "contextObjects": [
+    {
+      "id": "context_0",
+      "name": "black block with yellow dome",
+      "mesh": "context/0.glb",
+      "transform": {
+        "position_xyz": [
+          0.4318570011470413,
+          0.14592704731574233,
+          0.9391577486879652
+        ],
+        "rotation_wxyz": [
+          0.6750068863246861,
+          0.7079933924237067,
+          0.16935450295267201,
+          0.12012540126166887
+        ],
+        "scale_xyz": [
+          0.11260430432078264,
+          0.11260430432078264,
+          0.11260430432078264
+        ]
+      }
+    },
+    {
+      "id": "context_1",
+      "name": "black gridded parts tray",
+      "mesh": "context/1.glb",
+      "transform": {
+        "position_xyz": [
+          0.2723320800366821,
+          0.3246086234420387,
+          0.9455413921764273
+        ],
+        "rotation_wxyz": [
+          0.685440658492724,
+          -0.6855969084743443,
+          -0.1736592605265278,
+          0.17311973893482643
+        ],
+        "scale_xyz": [
+          0.3746543749051561,
+          0.3746543749051561,
+          0.3746543749051561
+        ]
+      }
+    },
+    {
+      "id": "context_2",
+      "name": "pneumatic gripper fixture plate",
+      "mesh": "context/2.glb",
+      "transform": {
+        "position_xyz": [
+          0.33555378313339485,
+          -0.06477928111740697,
+          0.9223593171926227
+        ],
+        "rotation_wxyz": [
+          0.6015925012252098,
+          0.621818407509447,
+          -0.3619728072015251,
+          -0.34699282038488805
+        ],
+        "scale_xyz": [
+          0.1581730948033072,
+          0.1581730948033072,
+          0.1581730948033072
+        ]
+      }
+    },
+    {
+      "id": "context_3",
+      "name": "yellow emergency stop button box",
+      "mesh": "context/3.glb",
+      "transform": {
+        "position_xyz": [
+          0.7989453902671139,
+          0.5354735847057518,
+          0.9350809359480511
+        ],
+        "rotation_wxyz": [
+          0.4296960056170682,
+          0.4296587419163875,
+          0.5617233315511051,
+          0.5614459965505953
+        ],
+        "scale_xyz": [
+          0.2221987267649434,
+          0.2221987267649434,
+          0.2221987267649434
+        ]
+      }
+    },
+    {
+      "id": "context_4",
+      "name": "drilled square metal plate",
+      "mesh": "context/4.glb",
+      "transform": {
+        "position_xyz": [
+          0.6233321665997242,
+          0.16670761979151053,
+          0.9043908572024525
+        ],
+        "rotation_wxyz": [
+          0.5260400806367136,
+          0.6418579041628747,
+          -0.35245717129454124,
+          -0.4325207588433328
+        ],
+        "scale_xyz": [
+          0.11407559543707008,
+          0.11407559543707008,
+          0.11407559543707008
+        ]
+      }
+    },
+    {
+      "id": "context_6",
+      "name": "white manual arbor press",
+      "mesh": "context/6.glb",
+      "transform": {
+        "position_xyz": [
+          -0.48296621609308926,
+          0.526560419930911,
+          1.211772961713438
+        ],
+        "rotation_wxyz": [
+          0.21652892427552634,
+          0.21801702124168357,
+          -0.6733026904813048,
+          -0.6724933385481399
+        ],
+        "scale_xyz": [
+          0.6145392513889351,
+          0.6145392513889351,
+          0.6145392513889351
+        ]
+      }
+    },
+    {
+      "id": "context_7",
+      "name": "robot teach pendant tablet",
+      "mesh": "context/7.glb",
+      "transform": {
+        "position_xyz": [
+          -0.8098954509692324,
+          0.5498186151895423,
+          0.9498623224632997
+        ],
+        "rotation_wxyz": [
+          0.39369452014237033,
+          0.39521997353282246,
+          0.5882217730949338,
+          0.5854920520277249
+        ],
+        "scale_xyz": [
+          0.3113222786324513,
+          0.3113222786324513,
+          0.3113222786324513
+        ]
+      }
+    },
+    {
+      "id": "context_8",
+      "name": "white green pushbutton control box",
+      "mesh": "context/8.glb",
+      "transform": {
+        "position_xyz": [
+          -0.5809246129078888,
+          -0.25953529831728156,
+          0.9726788877751325
+        ],
+        "rotation_wxyz": [
+          0.34694725227158646,
+          0.3465570911542082,
+          0.6161258199694165,
+          0.6163722582003056
+        ],
+        "scale_xyz": [
+          0.09662976741187021,
+          0.09662976741187021,
+          0.09662976741187021
+        ]
+      }
+    },
+    {
+      "id": "context_9",
+      "name": "yellow emergency stop button box",
+      "mesh": "context/9.glb",
+      "transform": {
+        "position_xyz": [
+          -0.6167680037020261,
+          -0.18356956118740406,
+          0.9943238263612963
+        ],
+        "rotation_wxyz": [
+          0.39812194701605286,
+          0.39666437848902586,
+          0.5839740438753187,
+          0.5857735076136249
+        ],
+        "scale_xyz": [
+          0.1540120509880346,
+          0.1540120509880346,
+          0.1540120509880346
+        ]
+      }
+    },
+    {
+      "id": "context_14",
+      "name": "white sensor terminal block",
+      "mesh": "context/14.glb",
+      "transform": {
+        "position_xyz": [
+          0.7758161833213488,
+          0.30054503563080015,
+          0.9206831307583353
+        ],
+        "rotation_wxyz": [
+          0.6160382650681062,
+          0.6159333260312546,
+          -0.3468889048922999,
+          -0.34755011367941574
+        ],
+        "scale_xyz": [
+          0.28452309349096444,
+          0.28452309349096444,
+          0.28452309349096444
+        ]
+      }
+    }
+  ],
+  "cameraProps": [
+    {
+      "id": "zed_right",
+      "label": "Stereolabs ZED 2i (33576102) stereo bar and workcell mount",
+      "mesh": "cameras/zed_right-camera-mount.glb",
+      "sha256": "62a29dfae5efaed0e592f7d54a542ef1eaf7a958f676546ec2508cda066bffbc",
+      "bytes": 123548,
+      "meshParts": 98,
+      "triangles": 6526,
+      "transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uniform_scale": 1.0
+      },
+      "coordinateFrame": "mr_ur5e_workcell metric world metres (Z up); identity displayAlignment.",
+      "sourceEyeM": [
+        0.0741535653354305,
+        0.7559688211325958,
+        1.5180626061930802
+      ],
+      "sourceQuaternionWxyz": [
+        0.1409900604628922,
+        -0.18498756481803716,
+        -0.7827828121813405,
+        0.5771936180059813
+      ],
+      "sourceQuaternionOpenGLWxyz": [
+        0.18498756481803716,
+        0.1409900604628922,
+        0.5771936180059813,
+        0.7827828121813405
+      ],
+      "sourceCameraConvention": "ros",
+      "estimatedMount": {
+        "serialNumber": "33576102",
+        "anchorWorldM": [
+          0.08,
+          0.86,
+          0.9234
+        ],
+        "leftOpticalCenterWorldM": [
+          0.0741535653354305,
+          0.7559688211325958,
+          1.5180626061930802
+        ],
+        "rightOpticalCenterWorldM": [
+          -0.026524908239120445,
+          0.8070761165582601,
+          1.5191324637656702
+        ],
+        "stereoBaselineSceneM": 0.11291260019259722,
+        "cameraFrameQuaternionOpenGLWxyz": [
+          0.18498756481803716,
+          0.1409900604628922,
+          0.5771936180059813,
+          0.7827828121813405
+        ],
+        "cameraFrameQuaternionRosWxyz": [
+          0.1409900604628922,
+          -0.18498756481803716,
+          -0.7827828121813405,
+          0.5771936180059813
+        ],
+        "presentationOffsetWorldM": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nominalHousingSizeM": [
+          0.1689,
+          0.0302,
+          0.041
+        ]
+      },
+      "boundsRigLocalM": [
+        [
+          -0.055668893909059686,
+          0.739561309955266,
+          0.7633326545110072
+        ],
+        [
+          0.12282269214010899,
+          0.9019975725633013,
+          1.5465676829433432
+        ]
+      ]
+    },
+    {
+      "id": "zed_left",
+      "label": "Stereolabs ZED 2i (31425209) stereo bar and workcell mount",
+      "mesh": "cameras/zed_left-camera-mount.glb",
+      "sha256": "46e6206e52d4a696eb84f12b335754d7b1971f8799ca705fa8aba182cf0cc3b8",
+      "bytes": 121908,
+      "meshParts": 98,
+      "triangles": 6526,
+      "transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uniform_scale": 1.0
+      },
+      "coordinateFrame": "mr_ur5e_workcell metric world metres (Z up); identity displayAlignment.",
+      "sourceEyeM": [
+        -0.8427703540903135,
+        0.2797533669913094,
+        1.5738830550517067
+      ],
+      "sourceQuaternionWxyz": [
+        0.3445581331160361,
+        -0.48134146661002447,
+        0.6346054654426357,
+        -0.4968561045772089
+      ],
+      "sourceQuaternionOpenGLWxyz": [
+        0.48134146661002447,
+        0.3445581331160361,
+        -0.4968561045772089,
+        -0.6346054654426357
+      ],
+      "sourceCameraConvention": "ros",
+      "estimatedMount": {
+        "serialNumber": "31425209",
+        "anchorWorldM": [
+          -0.92,
+          0.25,
+          0.9234
+        ],
+        "leftOpticalCenterWorldM": [
+          -0.8427703540903135,
+          0.2797533669913094,
+          1.5738830550517067
+        ],
+        "rightOpticalCenterWorldM": [
+          -0.8765028905487723,
+          0.1720995564761253,
+          1.5785491165431322
+        ],
+        "stereoBaselineSceneM": 0.11291146560116108,
+        "cameraFrameQuaternionOpenGLWxyz": [
+          0.48134146661002447,
+          0.3445581331160361,
+          -0.4968561045772089,
+          -0.6346054654426357
+        ],
+        "cameraFrameQuaternionRosWxyz": [
+          0.3445581331160361,
+          -0.48134146661002447,
+          0.6346054654426357,
+          -0.4968561045772089
+        ],
+        "presentationOffsetWorldM": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nominalHousingSizeM": [
+          0.1689,
+          0.0302,
+          0.041
+        ]
+      },
+      "boundsRigLocalM": [
+        [
+          -0.9627652723229709,
+          0.14184133343215224,
+          0.7633302679326289
+        ],
+        [
+          -0.8311070658709327,
+          0.32347632655259395,
+          1.6062563232482996
+        ]
+      ]
+    }
+  ],
+  "camera": {
+    "position": [
+      -0.68,
+      0.88,
+      1.62
+    ],
+    "target": [
+      -0.18,
+      0.12,
+      1.12
+    ],
+    "fov": 43,
+    "purpose": "Free presentation view from the captured ZED 2i stereo camera side of the MassRobotics UR5e workcell."
+  },
+  "title": "UR5e \u00b7 K-Cup in kettle",
+  "embodiment": "ur5e",
+  "task": "kettle_kcup",
+  "scenes": {
+    "baseline": {
+      "id": "baseline",
+      "label": "Original \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "baseline"
+      }
+    },
+    "warm": {
+      "id": "warm",
+      "label": "Original kettle & pod \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "warm"
+      }
+    },
+    "cool": {
+      "id": "cool",
+      "label": "Original kettle & pod \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "cool"
+      }
+    },
+    "dim": {
+      "id": "dim",
+      "label": "Original kettle & pod \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 72.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "dim"
+      }
+    },
+    "bright": {
+      "id": "bright",
+      "label": "Original kettle & pod \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 3600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "bright"
+      }
+    },
+    "key_left": {
+      "id": "key_left",
+      "label": "Original kettle & pod \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_left"
+      }
+    },
+    "key_right": {
+      "id": "key_right",
+      "label": "Original kettle & pod \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_right"
+      }
+    },
+    "backlit": {
+      "id": "backlit",
+      "label": "Original kettle & pod \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 162.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.41855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "backlit"
+      }
+    },
+    "spotlight": {
+      "id": "spotlight",
+      "label": "Original kettle & pod \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 126.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.77855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "spotlight"
+      }
+    },
+    "kcup_size_-5pct": {
+      "id": "kcup_size_-5pct",
+      "label": "Pod diameter -5% \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              0.95,
+              0.95,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "baseline"
+      }
+    },
+    "kcup_size_-5pct__warm": {
+      "id": "kcup_size_-5pct__warm",
+      "label": "Pod diameter -5% \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              0.95,
+              0.95,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "warm"
+      }
+    },
+    "kcup_size_-5pct__cool": {
+      "id": "kcup_size_-5pct__cool",
+      "label": "Pod diameter -5% \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              0.95,
+              0.95,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "cool"
+      }
+    },
+    "kcup_size_-5pct__dim": {
+      "id": "kcup_size_-5pct__dim",
+      "label": "Pod diameter -5% \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              0.95,
+              0.95,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 72.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "dim"
+      }
+    },
+    "kcup_size_-5pct__bright": {
+      "id": "kcup_size_-5pct__bright",
+      "label": "Pod diameter -5% \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              0.95,
+              0.95,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 3600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "bright"
+      }
+    },
+    "kcup_size_-5pct__key_left": {
+      "id": "kcup_size_-5pct__key_left",
+      "label": "Pod diameter -5% \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              0.95,
+              0.95,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "key_left"
+      }
+    },
+    "kcup_size_-5pct__key_right": {
+      "id": "kcup_size_-5pct__key_right",
+      "label": "Pod diameter -5% \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              0.95,
+              0.95,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "key_right"
+      }
+    },
+    "kcup_size_-5pct__backlit": {
+      "id": "kcup_size_-5pct__backlit",
+      "label": "Pod diameter -5% \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              0.95,
+              0.95,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 162.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.41855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "backlit"
+      }
+    },
+    "kcup_size_-5pct__spotlight": {
+      "id": "kcup_size_-5pct__spotlight",
+      "label": "Pod diameter -5% \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              0.95,
+              0.95,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 126.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.77855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_-5pct",
+        "lighting": "spotlight"
+      }
+    },
+    "kcup_size_+5pct": {
+      "id": "kcup_size_+5pct",
+      "label": "Pod diameter +5% \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.05,
+              1.05,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "baseline"
+      }
+    },
+    "kcup_size_+5pct__warm": {
+      "id": "kcup_size_+5pct__warm",
+      "label": "Pod diameter +5% \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.05,
+              1.05,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "warm"
+      }
+    },
+    "kcup_size_+5pct__cool": {
+      "id": "kcup_size_+5pct__cool",
+      "label": "Pod diameter +5% \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.05,
+              1.05,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "cool"
+      }
+    },
+    "kcup_size_+5pct__dim": {
+      "id": "kcup_size_+5pct__dim",
+      "label": "Pod diameter +5% \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.05,
+              1.05,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 72.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "dim"
+      }
+    },
+    "kcup_size_+5pct__bright": {
+      "id": "kcup_size_+5pct__bright",
+      "label": "Pod diameter +5% \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.05,
+              1.05,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 3600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "bright"
+      }
+    },
+    "kcup_size_+5pct__key_left": {
+      "id": "kcup_size_+5pct__key_left",
+      "label": "Pod diameter +5% \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.05,
+              1.05,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "key_left"
+      }
+    },
+    "kcup_size_+5pct__key_right": {
+      "id": "kcup_size_+5pct__key_right",
+      "label": "Pod diameter +5% \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.05,
+              1.05,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "key_right"
+      }
+    },
+    "kcup_size_+5pct__backlit": {
+      "id": "kcup_size_+5pct__backlit",
+      "label": "Pod diameter +5% \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.05,
+              1.05,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 162.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.41855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "backlit"
+      }
+    },
+    "kcup_size_+5pct__spotlight": {
+      "id": "kcup_size_+5pct__spotlight",
+      "label": "Pod diameter +5% \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_chamomile.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.05,
+              1.05,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 126.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.77855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kcup_size_+5pct",
+        "lighting": "spotlight"
+      }
+    },
+    "kettle_matte_black": {
+      "id": "kettle_matte_black",
+      "label": "Matte black & mint \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_matte_black.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_peppermint.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "baseline"
+      }
+    },
+    "kettle_matte_black__warm": {
+      "id": "kettle_matte_black__warm",
+      "label": "Matte black & mint \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_matte_black.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_peppermint.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "warm"
+      }
+    },
+    "kettle_matte_black__cool": {
+      "id": "kettle_matte_black__cool",
+      "label": "Matte black & mint \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_matte_black.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_peppermint.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "cool"
+      }
+    },
+    "kettle_matte_black__dim": {
+      "id": "kettle_matte_black__dim",
+      "label": "Matte black & mint \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_matte_black.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_peppermint.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 72.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "dim"
+      }
+    },
+    "kettle_matte_black__bright": {
+      "id": "kettle_matte_black__bright",
+      "label": "Matte black & mint \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_matte_black.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_peppermint.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 3600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "bright"
+      }
+    },
+    "kettle_matte_black__key_left": {
+      "id": "kettle_matte_black__key_left",
+      "label": "Matte black & mint \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_matte_black.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_peppermint.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "key_left"
+      }
+    },
+    "kettle_matte_black__key_right": {
+      "id": "kettle_matte_black__key_right",
+      "label": "Matte black & mint \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_matte_black.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_peppermint.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "key_right"
+      }
+    },
+    "kettle_matte_black__backlit": {
+      "id": "kettle_matte_black__backlit",
+      "label": "Matte black & mint \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_matte_black.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_peppermint.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 162.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.41855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "backlit"
+      }
+    },
+    "kettle_matte_black__spotlight": {
+      "id": "kettle_matte_black__spotlight",
+      "label": "Matte black & mint \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_matte_black.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_peppermint.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 126.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.77855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_matte_black",
+        "lighting": "spotlight"
+      }
+    },
+    "kettle_white_enamel": {
+      "id": "kettle_white_enamel",
+      "label": "White enamel & berry \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_white_enamel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_berry_hibiscus.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "baseline"
+      }
+    },
+    "kettle_white_enamel__warm": {
+      "id": "kettle_white_enamel__warm",
+      "label": "White enamel & berry \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_white_enamel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_berry_hibiscus.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "warm"
+      }
+    },
+    "kettle_white_enamel__cool": {
+      "id": "kettle_white_enamel__cool",
+      "label": "White enamel & berry \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_white_enamel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_berry_hibiscus.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "cool"
+      }
+    },
+    "kettle_white_enamel__dim": {
+      "id": "kettle_white_enamel__dim",
+      "label": "White enamel & berry \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_white_enamel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_berry_hibiscus.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 72.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "dim"
+      }
+    },
+    "kettle_white_enamel__bright": {
+      "id": "kettle_white_enamel__bright",
+      "label": "White enamel & berry \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_white_enamel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_berry_hibiscus.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 3600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "bright"
+      }
+    },
+    "kettle_white_enamel__key_left": {
+      "id": "kettle_white_enamel__key_left",
+      "label": "White enamel & berry \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_white_enamel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_berry_hibiscus.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "key_left"
+      }
+    },
+    "kettle_white_enamel__key_right": {
+      "id": "kettle_white_enamel__key_right",
+      "label": "White enamel & berry \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_white_enamel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_berry_hibiscus.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "key_right"
+      }
+    },
+    "kettle_white_enamel__backlit": {
+      "id": "kettle_white_enamel__backlit",
+      "label": "White enamel & berry \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_white_enamel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_berry_hibiscus.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 162.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.41855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "backlit"
+      }
+    },
+    "kettle_white_enamel__spotlight": {
+      "id": "kettle_white_enamel__spotlight",
+      "label": "White enamel & berry \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_white_enamel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_berry_hibiscus.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 126.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.77855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_white_enamel",
+        "lighting": "spotlight"
+      }
+    },
+    "kettle_brushed_steel": {
+      "id": "kettle_brushed_steel",
+      "label": "Brushed steel & grey \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_brushed_steel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_earl_grey.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "baseline"
+      }
+    },
+    "kettle_brushed_steel__warm": {
+      "id": "kettle_brushed_steel__warm",
+      "label": "Brushed steel & grey \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_brushed_steel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_earl_grey.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "warm"
+      }
+    },
+    "kettle_brushed_steel__cool": {
+      "id": "kettle_brushed_steel__cool",
+      "label": "Brushed steel & grey \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_brushed_steel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_earl_grey.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 900.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2400.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "cool"
+      }
+    },
+    "kettle_brushed_steel__dim": {
+      "id": "kettle_brushed_steel__dim",
+      "label": "Brushed steel & grey \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_brushed_steel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_earl_grey.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 72.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 192.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "dim"
+      }
+    },
+    "kettle_brushed_steel__bright": {
+      "id": "kettle_brushed_steel__bright",
+      "label": "Brushed steel & grey \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_brushed_steel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_earl_grey.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 3600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.308939,
+              0.478358,
+              1.71855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 9600.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "bright"
+      }
+    },
+    "kettle_brushed_steel__key_left": {
+      "id": "kettle_brushed_steel__key_left",
+      "label": "Brushed steel & grey \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_brushed_steel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_earl_grey.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.305417,
+              0.353995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "key_left"
+      }
+    },
+    "kettle_brushed_steel__key_right": {
+      "id": "kettle_brushed_steel__key_right",
+      "label": "Brushed steel & grey \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_brushed_steel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_earl_grey.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 198.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.655417,
+              -0.043995,
+              1.33855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "key_right"
+      }
+    },
+    "kettle_brushed_steel__backlit": {
+      "id": "kettle_brushed_steel__backlit",
+      "label": "Brushed steel & grey \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_brushed_steel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_earl_grey.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 162.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.023995,
+              -0.325417,
+              1.41855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "backlit"
+      }
+    },
+    "kettle_brushed_steel__spotlight": {
+      "id": "kettle_brushed_steel__spotlight",
+      "label": "Brushed steel & grey \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "power_base",
+          "name": "Kettle Power Base",
+          "mesh": "objects/power_base_twin.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.07855
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kettle",
+          "name": "Electric Kettle",
+          "mesh": "objects/kettle_brushed_steel.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.285,
+              0.185,
+              1.09985
+            ],
+            "rotation_wxyz": [
+              0.98480775,
+              0.0,
+              0.0,
+              0.17364818
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "kcup",
+          "name": "K-Cup Pod",
+          "mesh": "objects/kcup_earl_grey.glb",
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              -0.345,
+              0.055,
+              1.07935
+            ],
+            "rotation_wxyz": [
+              0.99718882,
+              0.0,
+              0.0,
+              0.07492971
+            ],
+            "scale_xyz": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 126.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              -0.175,
+              0.155,
+              1.77855
+            ],
+            "target_m": [
+              -0.175,
+              0.155,
+              1.14355
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "kettle_brushed_steel",
+        "lighting": "spotlight"
+      }
+    }
+  }
+}

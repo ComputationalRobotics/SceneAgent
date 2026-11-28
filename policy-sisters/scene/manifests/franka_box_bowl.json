@@ -1,0 +1,6879 @@
+{
+  "schema": "sceneagent.website_policy_sister_scene.v2",
+  "coordinateFrame": "metric_world_z_up",
+  "robotAsset": {
+    "root_link": "panda_link0",
+    "actuated": [
+      "panda_joint1",
+      "panda_joint2",
+      "panda_joint3",
+      "panda_joint4",
+      "panda_joint5",
+      "panda_joint6",
+      "panda_joint7",
+      "panda_finger_joint1",
+      "panda_finger_joint2"
+    ],
+    "joints": [
+      {
+        "name": "panda_joint1",
+        "type": "revolute",
+        "parent": "panda_link0",
+        "child": "panda_link1",
+        "xyz": [
+          0.0,
+          0.0,
+          0.333
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -2.8973,
+        "upper": 2.8973
+      },
+      {
+        "name": "panda_joint2",
+        "type": "revolute",
+        "parent": "panda_link1",
+        "child": "panda_link2",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -1.7628,
+        "upper": 1.7628
+      },
+      {
+        "name": "panda_joint3",
+        "type": "revolute",
+        "parent": "panda_link2",
+        "child": "panda_link3",
+        "xyz": [
+          0.0,
+          -0.316,
+          0.0
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -2.8973,
+        "upper": 2.8973
+      },
+      {
+        "name": "panda_joint4",
+        "type": "revolute",
+        "parent": "panda_link3",
+        "child": "panda_link4",
+        "xyz": [
+          0.0825,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -3.0718,
+        "upper": -0.0698
+      },
+      {
+        "name": "panda_joint5",
+        "type": "revolute",
+        "parent": "panda_link4",
+        "child": "panda_link5",
+        "xyz": [
+          -0.0825,
+          0.384,
+          0.0
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -2.8973,
+        "upper": 2.8973
+      },
+      {
+        "name": "panda_joint6",
+        "type": "revolute",
+        "parent": "panda_link5",
+        "child": "panda_link6",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -0.0175,
+        "upper": 3.7525
+      },
+      {
+        "name": "panda_joint7",
+        "type": "revolute",
+        "parent": "panda_link6",
+        "child": "panda_link7",
+        "xyz": [
+          0.088,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -2.8973,
+        "upper": 2.8973
+      },
+      {
+        "name": "panda_joint8",
+        "type": "fixed",
+        "parent": "panda_link7",
+        "child": "panda_link8",
+        "xyz": [
+          0.0,
+          0.0,
+          0.107
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "panda_hand_joint",
+        "type": "fixed",
+        "parent": "panda_link8",
+        "child": "panda_hand",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          -0.7853981633974483
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "panda_hand_tcp_joint",
+        "type": "fixed",
+        "parent": "panda_hand",
+        "child": "panda_hand_tcp",
+        "xyz": [
+          0.0,
+          0.0,
+          0.1808
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "panda_leftfinger_pad_joint",
+        "type": "fixed",
+        "parent": "panda_leftfinger",
+        "child": "panda_leftfinger_pad",
+        "xyz": [
+          0.0,
+          0.0,
+          0.1224
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "panda_rightfinger_pad_joint",
+        "type": "fixed",
+        "parent": "panda_rightfinger",
+        "child": "panda_rightfinger_pad",
+        "xyz": [
+          0.0,
+          0.0,
+          0.1224
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "panda_finger_joint1",
+        "type": "prismatic",
+        "parent": "panda_hand",
+        "child": "panda_leftfinger",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0584
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lower": 0.0,
+        "upper": 0.04
+      },
+      {
+        "name": "panda_finger_joint2",
+        "type": "prismatic",
+        "parent": "panda_hand",
+        "child": "panda_rightfinger",
+        "xyz": [
+          0.0,
+          0.0,
+          0.0584
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "lower": 0.0,
+        "upper": 0.04,
+        "mimic": {
+          "joint": "panda_finger_joint1",
+          "multiplier": 1.0,
+          "offset": 0.0
+        }
+      }
+    ],
+    "visuals": [
+      {
+        "link_name": "panda_link0",
+        "mesh": "robot_franka/link0.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link1",
+        "mesh": "robot_franka/link1.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link2",
+        "mesh": "robot_franka/link2.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link3",
+        "mesh": "robot_franka/link3.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link4",
+        "mesh": "robot_franka/link4.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link5",
+        "mesh": "robot_franka/link5.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link6",
+        "mesh": "robot_franka/link6.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_link7",
+        "mesh": "robot_franka/link7.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_hand",
+        "mesh": "robot_franka/hand.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_leftfinger",
+        "mesh": "robot_franka/umi_left_finger.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "link_name": "panda_rightfinger",
+        "mesh": "robot_franka/umi_right_finger.glb",
+        "visual_transform": {
+          "position_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale_xyz": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    ]
+  },
+  "background": {
+    "file": "background/hcrg-black-table.spz",
+    "gaussianCount": 440000,
+    "transform": {
+      "position_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "uniform_scale": 6.360569763987192
+    }
+  },
+  "displayAlignment": {
+    "transform": {
+      "position_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "uniform_scale": 1.0
+    },
+    "robotBaseYawOffsetDeg": 0.0
+  },
+  "robots": [
+    {
+      "id": "franka_panda_0",
+      "name": "Franka Emika Panda \u00b7 UMI Gripper",
+      "joints": [
+        0.09017809,
+        -0.98242035,
+        0.03050972,
+        -2.69422963,
+        0.02563318,
+        1.71197843,
+        0.87137595,
+        0.04,
+        0.04
+      ],
+      "transform": {
+        "position_xyz": [
+          1.438118401537552,
+          1.1287297086707446,
+          0.845
+        ],
+        "rotation_wxyz": [
+          0.5570205743376967,
+          0.0,
+          0.0,
+          0.8304986934152891
+        ],
+        "uniform_scale": 1.0
+      }
+    }
+  ],
+  "contextObjects": [
+    {
+      "id": "robot_pedestal",
+      "name": "Steel Robot Pedestal",
+      "mesh": "context_franka/single_robot_pedestal.glb",
+      "transform": {
+        "position_xyz": [
+          1.460886,
+          1.073217,
+          0.4215
+        ],
+        "rotation_wxyz": [
+          0.5570205743376967,
+          0.0,
+          0.0,
+          0.8304986934152891
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "cameraProps": [
+    {
+      "id": "d415_front",
+      "mesh": "cameras/d415-front-mount.glb",
+      "transform": {
+        "position_xyz": [
+          0.859649,
+          2.644598,
+          1.385
+        ],
+        "rotation_wxyz": [
+          0.1109172,
+          -0.15840617,
+          0.80368996,
+          -0.56274977
+        ],
+        "uniform_scale": 1.0
+      }
+    }
+  ],
+  "camera": {
+    "position": [
+      0.68,
+      2.78,
+      1.56
+    ],
+    "target": [
+      1.29,
+      1.44,
+      1.02
+    ],
+    "fov": 44,
+    "autoFit": false
+  },
+  "title": "Franka Emika Panda \u00b7 Pick white box into bowl",
+  "embodiment": "franka",
+  "task": "box_bowl",
+  "scenes": {
+    "baseline": {
+      "id": "baseline",
+      "label": "Original \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "baseline"
+      }
+    },
+    "warm": {
+      "id": "warm",
+      "label": "Original objects \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "warm"
+      }
+    },
+    "cool": {
+      "id": "cool",
+      "label": "Original objects \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "cool"
+      }
+    },
+    "dim": {
+      "id": "dim",
+      "label": "Original objects \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "dim"
+      }
+    },
+    "bright": {
+      "id": "bright",
+      "label": "Original objects \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "bright"
+      }
+    },
+    "key_left": {
+      "id": "key_left",
+      "label": "Original objects \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_left"
+      }
+    },
+    "key_right": {
+      "id": "key_right",
+      "label": "Original objects \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "key_right"
+      }
+    },
+    "backlit": {
+      "id": "backlit",
+      "label": "Original objects \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "backlit"
+      }
+    },
+    "spotlight": {
+      "id": "spotlight",
+      "label": "Original objects \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "baseline",
+        "lighting": "spotlight"
+      }
+    },
+    "box_length_-5pct": {
+      "id": "box_length_-5pct",
+      "label": "Box length -5% \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.07239,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              0.95,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "baseline"
+      }
+    },
+    "box_length_-5pct__warm": {
+      "id": "box_length_-5pct__warm",
+      "label": "Box length -5% \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.07239,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              0.95,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "warm"
+      }
+    },
+    "box_length_-5pct__cool": {
+      "id": "box_length_-5pct__cool",
+      "label": "Box length -5% \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.07239,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              0.95,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "cool"
+      }
+    },
+    "box_length_-5pct__dim": {
+      "id": "box_length_-5pct__dim",
+      "label": "Box length -5% \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.07239,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              0.95,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "dim"
+      }
+    },
+    "box_length_-5pct__bright": {
+      "id": "box_length_-5pct__bright",
+      "label": "Box length -5% \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.07239,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              0.95,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "bright"
+      }
+    },
+    "box_length_-5pct__key_left": {
+      "id": "box_length_-5pct__key_left",
+      "label": "Box length -5% \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.07239,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              0.95,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "key_left"
+      }
+    },
+    "box_length_-5pct__key_right": {
+      "id": "box_length_-5pct__key_right",
+      "label": "Box length -5% \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.07239,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              0.95,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "key_right"
+      }
+    },
+    "box_length_-5pct__backlit": {
+      "id": "box_length_-5pct__backlit",
+      "label": "Box length -5% \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.07239,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              0.95,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "backlit"
+      }
+    },
+    "box_length_-5pct__spotlight": {
+      "id": "box_length_-5pct__spotlight",
+      "label": "Box length -5% \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.07239,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              0.95,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_-5pct",
+        "lighting": "spotlight"
+      }
+    },
+    "box_length_+5pct": {
+      "id": "box_length_+5pct",
+      "label": "Box length +5% \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.08001,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.05,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "baseline"
+      }
+    },
+    "box_length_+5pct__warm": {
+      "id": "box_length_+5pct__warm",
+      "label": "Box length +5% \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.08001,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.05,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "warm"
+      }
+    },
+    "box_length_+5pct__cool": {
+      "id": "box_length_+5pct__cool",
+      "label": "Box length +5% \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.08001,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.05,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "cool"
+      }
+    },
+    "box_length_+5pct__dim": {
+      "id": "box_length_+5pct__dim",
+      "label": "Box length +5% \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.08001,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.05,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "dim"
+      }
+    },
+    "box_length_+5pct__bright": {
+      "id": "box_length_+5pct__bright",
+      "label": "Box length +5% \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.08001,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.05,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "bright"
+      }
+    },
+    "box_length_+5pct__key_left": {
+      "id": "box_length_+5pct__key_left",
+      "label": "Box length +5% \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.08001,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.05,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "key_left"
+      }
+    },
+    "box_length_+5pct__key_right": {
+      "id": "box_length_+5pct__key_right",
+      "label": "Box length +5% \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.08001,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.05,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "key_right"
+      }
+    },
+    "box_length_+5pct__backlit": {
+      "id": "box_length_+5pct__backlit",
+      "label": "Box length +5% \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.08001,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.05,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "backlit"
+      }
+    },
+    "box_length_+5pct__spotlight": {
+      "id": "box_length_+5pct__spotlight",
+      "label": "Box length +5% \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/a2c92203d150c122-mesh.glb",
+          "dimensions": [
+            0.08001,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.05,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_length_+5pct",
+        "lighting": "spotlight"
+      }
+    },
+    "box_cool": {
+      "id": "box_cool",
+      "label": "Box cool \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_cool.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_cool",
+        "lighting": "baseline"
+      }
+    },
+    "box_cool__warm": {
+      "id": "box_cool__warm",
+      "label": "Box cool \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_cool.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_cool",
+        "lighting": "warm"
+      }
+    },
+    "box_cool__cool": {
+      "id": "box_cool__cool",
+      "label": "Box cool \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_cool.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_cool",
+        "lighting": "cool"
+      }
+    },
+    "box_cool__dim": {
+      "id": "box_cool__dim",
+      "label": "Box cool \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_cool.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_cool",
+        "lighting": "dim"
+      }
+    },
+    "box_cool__bright": {
+      "id": "box_cool__bright",
+      "label": "Box cool \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_cool.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_cool",
+        "lighting": "bright"
+      }
+    },
+    "box_cool__key_left": {
+      "id": "box_cool__key_left",
+      "label": "Box cool \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_cool.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_cool",
+        "lighting": "key_left"
+      }
+    },
+    "box_cool__key_right": {
+      "id": "box_cool__key_right",
+      "label": "Box cool \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_cool.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_cool",
+        "lighting": "key_right"
+      }
+    },
+    "box_cool__backlit": {
+      "id": "box_cool__backlit",
+      "label": "Box cool \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_cool.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_cool",
+        "lighting": "backlit"
+      }
+    },
+    "box_cool__spotlight": {
+      "id": "box_cool__spotlight",
+      "label": "Box cool \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_cool.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_cool",
+        "lighting": "spotlight"
+      }
+    },
+    "box_fiber": {
+      "id": "box_fiber",
+      "label": "Box fiber \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_fiber.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "baseline"
+      }
+    },
+    "box_fiber__warm": {
+      "id": "box_fiber__warm",
+      "label": "Box fiber \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_fiber.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "warm"
+      }
+    },
+    "box_fiber__cool": {
+      "id": "box_fiber__cool",
+      "label": "Box fiber \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_fiber.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "cool"
+      }
+    },
+    "box_fiber__dim": {
+      "id": "box_fiber__dim",
+      "label": "Box fiber \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_fiber.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "dim"
+      }
+    },
+    "box_fiber__bright": {
+      "id": "box_fiber__bright",
+      "label": "Box fiber \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_fiber.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "bright"
+      }
+    },
+    "box_fiber__key_left": {
+      "id": "box_fiber__key_left",
+      "label": "Box fiber \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_fiber.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "key_left"
+      }
+    },
+    "box_fiber__key_right": {
+      "id": "box_fiber__key_right",
+      "label": "Box fiber \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_fiber.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "key_right"
+      }
+    },
+    "box_fiber__backlit": {
+      "id": "box_fiber__backlit",
+      "label": "Box fiber \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_fiber.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "backlit"
+      }
+    },
+    "box_fiber__spotlight": {
+      "id": "box_fiber__spotlight",
+      "label": "Box fiber \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_fiber.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_fiber",
+        "lighting": "spotlight"
+      }
+    },
+    "box_print": {
+      "id": "box_print",
+      "label": "Box print \u00b7 Neutral",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_print.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_print",
+        "lighting": "baseline"
+      }
+    },
+    "box_print__warm": {
+      "id": "box_print__warm",
+      "label": "Box print \u00b7 Strong warm",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_print.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 2700,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            1.0,
+            0.67889011,
+            0.35963315
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 2700,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.67889011,
+              0.35963315
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_print",
+        "lighting": "warm"
+      }
+    },
+    "box_print__cool": {
+      "id": "box_print__cool",
+      "label": "Box print \u00b7 Strong cool",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_print.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            0.45,
+            0.65,
+            1.0
+          ],
+          "temperature_kelvin": 12000,
+          "temperature_enabled": true,
+          "intensity": 1650.0,
+          "effective_color": [
+            0.35117647,
+            0.55823529,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 2200.0,
+            "color": [
+              0.45,
+              0.65,
+              1.0
+            ],
+            "temperature_kelvin": 12000,
+            "temperature_enabled": true,
+            "effective_color": [
+              0.35117647,
+              0.55823529,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_print",
+        "lighting": "cool"
+      }
+    },
+    "box_print__dim": {
+      "id": "box_print__dim",
+      "label": "Box print \u00b7 Very dim",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_print.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 132.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 176.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_print",
+        "lighting": "dim"
+      }
+    },
+    "box_print__bright": {
+      "id": "box_print__bright",
+      "label": "Box print \u00b7 Very bright",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_print.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 6600.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.133238,
+              1.895088,
+              1.445
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.35,
+            "height_m": 0.35,
+            "intensity": 8800.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_print",
+        "lighting": "bright"
+      }
+    },
+    "box_print__key_left": {
+      "id": "box_print__key_left",
+      "label": "Box print \u00b7 Hard left",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_print.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.73436,
+              1.763624,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_print",
+        "lighting": "key_left"
+      }
+    },
+    "box_print__key_right": {
+      "id": "box_print__key_right",
+      "label": "Box print \u00b7 Hard right",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_print.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 363.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              0.772142,
+              1.36899,
+              1.105
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.06,
+            "height_m": 0.06,
+            "intensity": 217777.7778,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_print",
+        "lighting": "key_right"
+      }
+    },
+    "box_print__backlit": {
+      "id": "box_print__backlit",
+      "label": "Box print \u00b7 Backlit",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_print.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 297.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.431555,
+              1.077832,
+              1.185
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.16,
+            "height_m": 0.16,
+            "intensity": 66992.1875,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_print",
+        "lighting": "backlit"
+      }
+    },
+    "box_print__spotlight": {
+      "id": "box_print__spotlight",
+      "label": "Box print \u00b7 Overhead spot",
+      "objects": [
+        {
+          "id": "box",
+          "name": "Box",
+          "mesh": "objects/box_print.glb",
+          "dimensions": [
+            0.0762,
+            0.040008,
+            0.038176
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.144357,
+              1.489221,
+              0.8646
+            ],
+            "rotation_wxyz": [
+              0.51481681,
+              0.0,
+              0.0,
+              0.85730021
+            ],
+            "scale_xyz": [
+              1.0,
+              0.787559,
+              0.751496
+            ]
+          }
+        },
+        {
+          "id": "bowl",
+          "name": "Bowl",
+          "mesh": "objects/50b3e8db9cb6bba5-mesh.glb",
+          "dimensions": [
+            0.129752,
+            0.129752,
+            0.042746
+          ],
+          "visualYawDeg": 0.0,
+          "transform": {
+            "position_xyz": [
+              1.352892,
+              1.639598,
+              0.8666
+            ],
+            "rotation_wxyz": [
+              0.55702057,
+              0.0,
+              0.0,
+              0.83049869
+            ],
+            "scale_xyz": [
+              1.021669,
+              1.021669,
+              0.841457
+            ]
+          }
+        }
+      ],
+      "lighting": {
+        "dome": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature_kelvin": 6500,
+          "temperature_enabled": true,
+          "intensity": 231.0,
+          "effective_color": [
+            1.0,
+            0.99607843,
+            1.0
+          ]
+        },
+        "sources": [
+          {
+            "position_m": [
+              1.253251,
+              1.566307,
+              1.545
+            ],
+            "target_m": [
+              1.253251,
+              1.566307,
+              0.87
+            ],
+            "width_m": 0.08,
+            "height_m": 0.08,
+            "intensity": 420000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "temperature_kelvin": 6500,
+            "temperature_enabled": true,
+            "cone_angle_deg": 22.0,
+            "cone_softness": 0.18,
+            "effective_color": [
+              1.0,
+              0.99607843,
+              1.0
+            ]
+          }
+        ]
+      },
+      "factors": {
+        "object": "box_print",
+        "lighting": "spotlight"
+      }
+    }
+  }
+}

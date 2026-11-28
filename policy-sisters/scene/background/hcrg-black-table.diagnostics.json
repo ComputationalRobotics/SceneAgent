@@ -1,0 +1,21 @@
+{
+  "schema": "sceneagent.policy_sister_spz_export.v1",
+  "label": "hcrg_black_table",
+  "source": {
+    "path": "/home/prime/Research/computational_robotics/data_processed/kettle_hcrg_black_table_single/assets/splat/black_table_room.ply",
+    "sha256": "73cfa24941ad0f93acdfcdac1db35e65bec725d525637137bffd4c4eaa75259d",
+    "bytes": 530161052,
+    "totalGaussians": 2137740
+  },
+  "output": {
+    "file": "hcrg-black-table.spz",
+    "sha256": "47f30bd7fe215b96f975281b1641c70eabf60428f7ca09d3803eec3703b92495",
+    "bytes": 9447799,
+    "gaussianCount": 440000
+  },
+  "nearWorkcellGaussiansRetained100Pct": 247590,
+  "seatedTabletopGaussians": 13548,
+  "uniformScale": 6.360569763987192,
+  "shDegree": 1,
+  "fractionalBits": 15
+}
