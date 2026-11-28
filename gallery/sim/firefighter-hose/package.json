@@ -1,0 +1,1271 @@
+{
+ "slug": "firefighter-hose",
+ "name": "Firefighter hose",
+ "source": {
+  "machine": "trantor (GB10), container gsim-cloth-hose-donut4 (run) / gsim-cloth-hose-film (render), image gsim-cloth-isaac-lab-newton:a4b93d6 (Isaac Lab 3.0 a4b93d6, Newton 1.5.1, Warp 1.16.0)",
+  "run": "gallery-sim/cloth re-simulation of the deformables_2 firefighter hose as a donut roll with both couplings (2026-11-26)",
+  "paths": [
+   "trantor:~/scratch/gallery_sim/cloth/ils_head/isaac_lab_scenes/out/gsim_hose_donut4",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/isaac_lab/trantor_out/deformables_unwind/flexible_assets_isaac_lab.zip (flexible.py: HOSE spec; flexible_physics.py)",
+   "/volume1/homes/seldon/archives/computational_robotics/deformable_meshes/deformables_2_scenes_pgx/firefighter_hose/real2sim"
+  ],
+  "code": {
+   "isaac_lab_scenes": "computational_robotics commit 9e775b8 (git archive), plus evidence/run/flexible_donut.py and evidence/run/run_flexible_donut.py",
+   "geometry_sha256": "885a9e9b8b7b1a8eb624d5c08e427ef2ac4a9162939ba6f353cf5bc81c4a8113"
+  },
+  "pipeline_commit": "unrecorded (real2sim, September 2026; the capture's segmentation and physics records)",
+  "replaces": "the film run's single-coupling spiral (out/deformables_unwind/firefighter_hose); the gallery film (public/gallery/hose.mp4) shows that earlier run"
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "origin": "the run's world frame; floor at z = 0; the roll is centred near the origin and the tucked coupling is pulled toward +x"
+ },
+ "view": {
+  "azimuth_deg": -48,
+  "elevation_deg": 38
+ },
+ "parts": [
+  {
+   "id": "outer_hose_jacket",
+   "name": "Outer strand hose jacket",
+   "parent": null,
+   "kind": "flexible",
+   "role": "body",
+   "origin": "authored_from_capture",
+   "note": "935 jointed segments (15.38 m): outer strand of the doubled donut roll, from the outer coupling tail inward to the core wrap.",
+   "model": "935 rigid ribbon segments (130 x 6 mm) of the 1904-segment Newton cable chain (29.99 m total)",
+   "segmentation": {
+    "source": "real2sim grounded segmentation, deformables_2 firefighter_hose run, partitioned into outer strand, core fold bight, and inner strand",
+    "run_object_id": "0",
+    "run_label": "coiled fire hose"
+   },
+   "geometry": {
+    "length_m": 15.3767,
+    "width_m": 0.13,
+    "thickness_m": 0.006,
+    "segments": 935,
+    "station_range": [
+     0,
+     935
+    ],
+    "render": "box cross-section of the run's colliders, 4 corners per station; texture is the scan-atlas patch",
+    "roll": {
+     "layout": "donut roll: folded at the middle and wound double from the fold, both couplings outside",
+     "core": "yin-yang S fold of radius 0.020 m",
+     "outer_radius_m": 0.356,
+     "coupling_separation_deg": 115.0
+    }
+   },
+   "physics": {
+    "material": "fabric (woven jacket, lay-flat hose)",
+    "stiffness": "flexible",
+    "linear_density_kg_m": 0.38,
+    "mass_kg": 17.72,
+    "density_kg_m3": null,
+    "bend_rigidity_n_m2": 0.0008,
+    "lateral_rigidity_n_m2": 0.02,
+    "twist_rigidity_n_m2": 0.0015,
+    "axial_rigidity_n": 10000.0,
+    "friction": 0.45,
+    "restitution": 0.125,
+    "source": "predicted",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "1.1 kg/m (lay flat fire hose 3in) over 16.1 m of hose; flat width 130 mm measured from the mesh.",
+    "reconciliation": {
+     "model": "linear",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (woven jacket, lay-flat hose)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "cited mass per metre (lay flat fire hose 3in; its 89 mm bowl is nearest the jacket's measured 83 mm) x 16.1 m of hose",
+     "linear_density_kg_m": {
+      "min": 1.1012,
+      "nominal": 1.1012,
+      "max": 1.1012
+     },
+     "linear_ref": "lay_flat_fire_hose_3in",
+     "length_m": 16.088507740295736,
+     "flat_width_m": 0.1299999972106889,
+     "mass_range_kg": [
+      17.716664723613665,
+      17.716664723613665
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "keyhose_big10",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (woven jacket, lay-flat hose)",
+      "mass_kg": 5.843,
+      "density_kg_m3": 487.2,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "core_fold_jacket",
+   "name": "Core fold hose jacket",
+   "parent": "outer_hose_jacket",
+   "kind": "flexible",
+   "role": "body",
+   "origin": "authored_from_capture",
+   "note": "114 jointed segments (0.96 m): central yin-yang U-fold bight (radius 20 mm) and innermost wrap where the 30 m hose is folded double.",
+   "model": "114 rigid ribbon segments (130 x 6 mm) of the 1904-segment Newton cable chain (29.99 m total)",
+   "segmentation": {
+    "source": "real2sim grounded segmentation, deformables_2 firefighter_hose run, partitioned into outer strand, core fold bight, and inner strand",
+    "run_object_id": "0",
+    "run_label": "coiled fire hose"
+   },
+   "geometry": {
+    "length_m": 0.9557,
+    "width_m": 0.13,
+    "thickness_m": 0.006,
+    "segments": 114,
+    "station_range": [
+     935,
+     1049
+    ],
+    "render": "box cross-section of the run's colliders, 4 corners per station; texture is the scan-atlas patch"
+   },
+   "physics": {
+    "material": "fabric (woven jacket, lay-flat hose)",
+    "stiffness": "flexible",
+    "linear_density_kg_m": 0.38,
+    "mass_kg": 0.8345,
+    "density_kg_m3": null,
+    "bend_rigidity_n_m2": 0.0008,
+    "lateral_rigidity_n_m2": 0.02,
+    "twist_rigidity_n_m2": 0.0015,
+    "axial_rigidity_n": 10000.0,
+    "friction": 0.45,
+    "restitution": 0.125,
+    "source": "predicted",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "0.714 kg/m (lay flat fire hose 2 5in) over 1.2 m of hose; flat width 111 mm measured from the mesh.",
+    "reconciliation": {
+     "model": "linear",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (woven jacket, lay-flat hose)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "cited mass per metre (lay flat fire hose 2 5in; its 76 mm bowl is nearest the jacket's measured 71 mm) x 1.2 m of hose",
+     "linear_density_kg_m": {
+      "min": 0.625,
+      "nominal": 0.714,
+      "max": 0.804
+     },
+     "linear_ref": "lay_flat_fire_hose_2_5in",
+     "length_m": 1.1687717886605764,
+     "flat_width_m": 0.11117915897143586,
+     "mass_range_kg": [
+      0.7304823679128603,
+      0.9396925180831035
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "keyhose_big10",
+      "keyhose_eco10",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (woven jacket, lay-flat hose)",
+      "mass_kg": 0.363,
+      "density_kg_m3": 487.2,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "inner_hose_jacket",
+   "name": "Inner strand hose jacket",
+   "parent": "core_fold_jacket",
+   "kind": "flexible",
+   "role": "body",
+   "origin": "authored_from_capture",
+   "note": "855 jointed segments (13.65 m): inner strand of the doubled donut roll, spiraling outward from the core wrap to the tucked coupling.",
+   "model": "855 rigid ribbon segments (130 x 6 mm) of the 1904-segment Newton cable chain (29.99 m total)",
+   "segmentation": {
+    "source": "real2sim grounded segmentation, deformables_2 firefighter_hose run, partitioned into outer strand, core fold bight, and inner strand",
+    "run_object_id": "0",
+    "run_label": "coiled fire hose"
+   },
+   "geometry": {
+    "length_m": 13.6536,
+    "width_m": 0.13,
+    "thickness_m": 0.006,
+    "segments": 855,
+    "station_range": [
+     1049,
+     1904
+    ],
+    "render": "box cross-section of the run's colliders, 4 corners per station; texture is the scan-atlas patch"
+   },
+   "physics": {
+    "material": "fabric (woven jacket, lay-flat hose)",
+    "stiffness": "flexible",
+    "linear_density_kg_m": 0.38,
+    "mass_kg": 15.73,
+    "density_kg_m3": null,
+    "bend_rigidity_n_m2": 0.0008,
+    "lateral_rigidity_n_m2": 0.02,
+    "twist_rigidity_n_m2": 0.0015,
+    "axial_rigidity_n": 10000.0,
+    "friction": 0.45,
+    "restitution": 0.125,
+    "source": "predicted",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "1.1 kg/m (lay flat fire hose 3in) over 14.3 m of hose; flat width 130 mm measured from the mesh.",
+    "reconciliation": {
+     "model": "linear",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (woven jacket, lay-flat hose)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "cited mass per metre (lay flat fire hose 3in; its 89 mm bowl is nearest the jacket's measured 83 mm) x 14.3 m of hose",
+     "linear_density_kg_m": {
+      "min": 1.1012,
+      "nominal": 1.1012,
+      "max": 1.1012
+     },
+     "linear_ref": "lay_flat_fire_hose_3in",
+     "length_m": 14.285943893315041,
+     "flat_width_m": 0.1299999972106889,
+     "mass_range_kg": [
+      15.731681415318523,
+      15.731681415318523
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "keyhose_big10",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (woven jacket, lay-flat hose)",
+      "mass_kg": 5.188,
+      "density_kg_m3": 487.2,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "outer_coupling_tailpiece",
+   "name": "Outer coupling ferrule",
+   "parent": "outer_hose_jacket",
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "captured",
+   "note": "Expansion-ring ferrule sleeve crimped onto the woven hose end.",
+   "model": "sub-part of the rigid end coupling cut along axial profile transitions on the fitted cylinder axis",
+   "segmentation": {
+    "source": "capture mesh metal cut (source_mesh.glb) split into ferrule, coupling body, and rocker-lug swivel ring",
+    "run_object_id": null,
+    "run_label": null
+   },
+   "geometry": {
+    "fitted_cylinder_radius_m": 0.0433,
+    "vertices": 729,
+    "triangles": 379
+   },
+   "physics": {
+    "material": "aluminium alloy (metal)",
+    "stiffness": "rigid",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "friction": 0.45,
+    "restitution": 0.123,
+    "source": "predicted",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "Mass not resolved: no cited wall for a 86 mm tube. Fails the plausibility gate: no density or no reference range; no cited wall for a 86 mm tube.",
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (metal)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited wall for a 86 mm tube",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium alloy (metal)",
+      "mass_kg": 0.1,
+      "density_kg_m3": 2720.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "outer_coupling_body",
+   "name": "Outer coupling body",
+   "parent": "outer_coupling_tailpiece",
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "captured",
+   "note": "Threaded coupling bowl and waterway shank.",
+   "model": "sub-part of the rigid end coupling cut along axial profile transitions on the fitted cylinder axis",
+   "segmentation": {
+    "source": "capture mesh metal cut (source_mesh.glb) split into ferrule, coupling body, and rocker-lug swivel ring",
+    "run_object_id": null,
+    "run_label": null
+   },
+   "geometry": {
+    "fitted_cylinder_radius_m": 0.0433,
+    "vertices": 1227,
+    "triangles": 636
+   },
+   "physics": {
+    "material": "aluminium alloy (metal)",
+    "stiffness": "rigid",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "friction": 0.45,
+    "restitution": 0.123,
+    "source": "predicted",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "Mass not resolved: no cited model for a metal part named 'Outer coupling body' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Outer coupling body' (may be hollow).",
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (metal)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a metal part named 'Outer coupling body' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium alloy (metal)",
+      "mass_kg": 0.1,
+      "density_kg_m3": 2720.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "outer_coupling_swivel",
+   "name": "Outer coupling swivel ring",
+   "parent": "outer_coupling_body",
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "captured",
+   "note": "Rocker-lug swivel ring that turns freely about the coupling axis to mate threads without twisting the hose.",
+   "model": "sub-part of the rigid end coupling cut along axial profile transitions on the fitted cylinder axis",
+   "segmentation": {
+    "source": "capture mesh metal cut (source_mesh.glb) split into ferrule, coupling body, and rocker-lug swivel ring",
+    "run_object_id": null,
+    "run_label": null
+   },
+   "geometry": {
+    "fitted_cylinder_radius_m": 0.0433,
+    "vertices": 2345,
+    "triangles": 1097
+   },
+   "physics": {
+    "material": "aluminium alloy (metal)",
+    "stiffness": "rigid",
+    "mass_kg": 0.5585,
+    "density_kg_m3": 2720,
+    "friction": 0.45,
+    "restitution": 0.123,
+    "source": "predicted",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "Aluminium alloy at 2,720 kg/m\u00b3 over the mesh's closed volume of 205.3 cm\u00b3.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (metal)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "closed metric mesh volume (10 open cut loops capped)",
+     "material_volume_m3": 0.00020534827621530809,
+     "mass_range_kg": [
+      0.5421194492084134,
+      0.5811356216893219
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium alloy (metal)",
+      "mass_kg": 0.1,
+      "density_kg_m3": 2720.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "tucked_coupling_tailpiece",
+   "name": "Tucked coupling ferrule",
+   "parent": "inner_hose_jacket",
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "captured",
+   "note": "Expansion-ring ferrule sleeve crimped onto the woven hose end.",
+   "model": "sub-part of the rigid end coupling cut along axial profile transitions on the fitted cylinder axis",
+   "segmentation": {
+    "source": "capture mesh metal cut (source_mesh.glb) split into ferrule, coupling body, and rocker-lug swivel ring",
+    "run_object_id": "3",
+    "run_label": "metal coupling"
+   },
+   "geometry": {
+    "fitted_cylinder_radius_m": 0.0436,
+    "vertices": 425,
+    "triangles": 217
+   },
+   "physics": {
+    "material": "aluminium alloy (metal)",
+    "stiffness": "rigid",
+    "mass_kg": 0.02381,
+    "density_kg_m3": 2720,
+    "friction": 0.45,
+    "restitution": 0.123,
+    "source": "predicted",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "Aluminium alloy ring 17 mm across (measured), walls 0.5-3.5 mm (the EN 10305 sizes for that diameter) over 0.00875 m\u00b2 of ring surface.",
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (metal)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "tube surface (17 mm outside diameter measured as 4 x volume / area) x cited wall (steel tube 16mm)",
+     "material_volume_m3": 8.753391383994821e-06,
+     "area_m2": 0.008753391383994821,
+     "wall_thickness_m": {
+      "min": 0.0005,
+      "nominal": 0.001,
+      "max": 0.0035
+     },
+     "wall_ref": "steel_tube_16mm",
+     "tube_diameter_m": 0.01741787027874973,
+     "mass_range_kg": [
+      0.011554476626873166,
+      0.0867023416584687
+     ],
+     "flags": [
+      "tube_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "pipeflow_en10305_16"
+     ],
+     "previous": {
+      "material": "aluminium alloy (metal)",
+      "mass_kg": 0.1,
+      "density_kg_m3": 2720.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "tucked_coupling_body",
+   "name": "Tucked coupling body",
+   "parent": "tucked_coupling_tailpiece",
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "captured",
+   "note": "Threaded coupling bowl and waterway shank.",
+   "model": "sub-part of the rigid end coupling cut along axial profile transitions on the fitted cylinder axis",
+   "segmentation": {
+    "source": "capture mesh metal cut (source_mesh.glb) split into ferrule, coupling body, and rocker-lug swivel ring",
+    "run_object_id": "3",
+    "run_label": "metal coupling"
+   },
+   "geometry": {
+    "fitted_cylinder_radius_m": 0.0436,
+    "vertices": 1769,
+    "triangles": 837
+   },
+   "physics": {
+    "material": "aluminium alloy (metal)",
+    "stiffness": "rigid",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "friction": 0.45,
+    "restitution": 0.123,
+    "source": "predicted",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "Mass not resolved: no cited model for a metal part named 'Tucked coupling body' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Tucked coupling body' (may be hollow).",
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (metal)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a metal part named 'Tucked coupling body' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium alloy (metal)",
+      "mass_kg": 0.1,
+      "density_kg_m3": 2720.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "tucked_coupling_swivel",
+   "name": "Tucked coupling swivel ring",
+   "parent": "tucked_coupling_body",
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "captured",
+   "note": "Rocker-lug swivel ring that turns freely about the coupling axis to mate threads without twisting the hose.",
+   "model": "sub-part of the rigid end coupling cut along axial profile transitions on the fitted cylinder axis",
+   "segmentation": {
+    "source": "capture mesh metal cut (source_mesh.glb) split into ferrule, coupling body, and rocker-lug swivel ring",
+    "run_object_id": "3",
+    "run_label": "metal coupling"
+   },
+   "geometry": {
+    "fitted_cylinder_radius_m": 0.0436,
+    "vertices": 3307,
+    "triangles": 1449
+   },
+   "physics": {
+    "material": "aluminium alloy (metal)",
+    "stiffness": "rigid",
+    "mass_kg": 0.6262,
+    "density_kg_m3": 2720,
+    "friction": 0.45,
+    "restitution": 0.123,
+    "source": "predicted",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "Aluminium alloy at 2,720 kg/m\u00b3 over the mesh's closed volume of 230.2 cm\u00b3.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (metal)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "closed metric mesh volume (9 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 0.0002302144518986766,
+     "mass_range_kg": [
+      0.6077661530125062,
+      0.6515068988732547
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium alloy (metal)",
+      "mass_kg": 0.1,
+      "density_kg_m3": 2720.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "outer_cable_joints",
+   "type": "cable_chain",
+   "parent": "outer_hose_jacket",
+   "child": "outer_hose_jacket",
+   "count": 934,
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": {
+    "stretch_n_per_m": "axial_rigidity / segment_length",
+    "bend_n_m_per_rad": "bend_rigidity / segment_length",
+    "twist_n_m_per_rad": "twist_rigidity / segment_length",
+    "stretch_damping": 20.0,
+    "bend_damping": 0.003,
+    "twist_damping": 0.003,
+    "lateral": "extra ribbon torque (lateral_rigidity - bend_rigidity) about the across axis, damping 3e-4"
+   },
+   "note": "Newton cable joints along the outer hose strand"
+  },
+  {
+   "id": "outer_to_core_joint",
+   "type": "cable_chain",
+   "parent": "outer_hose_jacket",
+   "child": "core_fold_jacket",
+   "count": 1,
+   "axis": null,
+   "origin": [
+    0.02925,
+    0.05021,
+    0.066
+   ],
+   "limits": null,
+   "compliance": {
+    "stretch_n_per_m": "axial_rigidity / segment_length",
+    "bend_n_m_per_rad": "bend_rigidity / segment_length",
+    "twist_n_m_per_rad": "twist_rigidity / segment_length",
+    "stretch_damping": 20.0,
+    "bend_damping": 0.003,
+    "twist_damping": 0.003,
+    "lateral": "extra ribbon torque (lateral_rigidity - bend_rigidity) about the across axis, damping 3e-4"
+   },
+   "note": "Newton cable joint entering the central core fold"
+  },
+  {
+   "id": "core_cable_joints",
+   "type": "cable_chain",
+   "parent": "core_fold_jacket",
+   "child": "core_fold_jacket",
+   "count": 113,
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": {
+    "stretch_n_per_m": "axial_rigidity / segment_length",
+    "bend_n_m_per_rad": "bend_rigidity / segment_length",
+    "twist_n_m_per_rad": "twist_rigidity / segment_length",
+    "stretch_damping": 20.0,
+    "bend_damping": 0.003,
+    "twist_damping": 0.003,
+    "lateral": "extra ribbon torque (lateral_rigidity - bend_rigidity) about the across axis, damping 3e-4"
+   },
+   "note": "Newton cable joints around the yin-yang core U-fold"
+  },
+  {
+   "id": "core_to_inner_joint",
+   "type": "cable_chain",
+   "parent": "core_fold_jacket",
+   "child": "inner_hose_jacket",
+   "count": 1,
+   "axis": null,
+   "origin": [
+    -0.02007,
+    -0.05494,
+    0.066
+   ],
+   "limits": null,
+   "compliance": {
+    "stretch_n_per_m": "axial_rigidity / segment_length",
+    "bend_n_m_per_rad": "bend_rigidity / segment_length",
+    "twist_n_m_per_rad": "twist_rigidity / segment_length",
+    "stretch_damping": 20.0,
+    "bend_damping": 0.003,
+    "twist_damping": 0.003,
+    "lateral": "extra ribbon torque (lateral_rigidity - bend_rigidity) about the across axis, damping 3e-4"
+   },
+   "note": "Newton cable joint leaving the central core fold into the inner strand"
+  },
+  {
+   "id": "inner_cable_joints",
+   "type": "cable_chain",
+   "parent": "inner_hose_jacket",
+   "child": "inner_hose_jacket",
+   "count": 854,
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": {
+    "stretch_n_per_m": "axial_rigidity / segment_length",
+    "bend_n_m_per_rad": "bend_rigidity / segment_length",
+    "twist_n_m_per_rad": "twist_rigidity / segment_length",
+    "stretch_damping": 20.0,
+    "bend_damping": 0.003,
+    "twist_damping": 0.003,
+    "lateral": "extra ribbon torque (lateral_rigidity - bend_rigidity) about the across axis, damping 3e-4"
+   },
+   "note": "Newton cable joints along the inner hose strand"
+  },
+  {
+   "id": "outer_coupling_mount",
+   "type": "fixed",
+   "parent": "outer_hose_jacket",
+   "child": "outer_coupling_tailpiece",
+   "axis": null,
+   "origin": [
+    0.23648,
+    0.33401,
+    0.066
+   ],
+   "limits": null,
+   "note": "Newton add_joint_fixed from the outer coupling ferrule to segment 0's start"
+  },
+  {
+   "id": "outer_coupling_shank",
+   "type": "fixed",
+   "parent": "outer_coupling_tailpiece",
+   "child": "outer_coupling_body",
+   "axis": null,
+   "origin": [
+    0.21213,
+    0.38601,
+    0.066
+   ],
+   "limits": null
+  },
+  {
+   "id": "outer_coupling_swivel_joint",
+   "name": "Outer swivel ring",
+   "type": "continuous",
+   "parent": "outer_coupling_body",
+   "child": "outer_coupling_swivel",
+   "axis": [
+    -0.424057,
+    0.905635,
+    -0.0
+   ],
+   "origin": [
+    0.22203,
+    0.36487,
+    0.066
+   ],
+   "limits": null,
+   "note": "Free-turning rocker-lug swivel collar on the outer coupling cylinder axis"
+  },
+  {
+   "id": "tucked_coupling_mount",
+   "type": "fixed",
+   "parent": "inner_hose_jacket",
+   "child": "tucked_coupling_tailpiece",
+   "axis": null,
+   "origin": [
+    0.03226,
+    -0.28966,
+    0.066
+   ],
+   "limits": null,
+   "note": "Newton add_joint_fixed from the last segment's end to the tucked coupling ferrule"
+  },
+  {
+   "id": "tucked_coupling_shank",
+   "type": "fixed",
+   "parent": "tucked_coupling_tailpiece",
+   "child": "tucked_coupling_body",
+   "axis": null,
+   "origin": [
+    0.09389,
+    -0.28966,
+    0.066
+   ],
+   "limits": null
+  },
+  {
+   "id": "tucked_coupling_swivel_joint",
+   "name": "Tucked swivel ring",
+   "type": "continuous",
+   "parent": "tucked_coupling_body",
+   "child": "tucked_coupling_swivel",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.07105,
+    -0.28966,
+    0.066
+   ],
+   "limits": null,
+   "note": "Free-turning rocker-lug swivel collar on the tucked coupling cylinder axis"
+  }
+ ],
+ "attachments": [
+  {
+   "id": "outer_coupling_fixture",
+   "kind": "bounded spring force on a body",
+   "part": "outer_coupling_tailpiece",
+   "force_limit_n": 70.0,
+   "spring_n_per_m": 1000.0,
+   "damping_n_s_per_m": 12.0,
+   "released_at_s": 11.0,
+   "note": "drags the outer coupling 4.0 m along +x with the tucked one (smoothstep, 1-11 s) with a 60 mm lift"
+  },
+  {
+   "id": "tucked_coupling_fixture",
+   "kind": "bounded spring force on a body",
+   "part": "tucked_coupling_tailpiece",
+   "force_limit_n": 70.0,
+   "spring_n_per_m": 1000.0,
+   "damping_n_s_per_m": 12.0,
+   "released_at_s": 11.0,
+   "note": "drags the tucked coupling 4.0 m along +x (smoothstep, 1-11 s) with a 60 mm lift"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "vertex_motion": [
+  {
+   "part": "outer_hose_jacket",
+   "file": "motion/hose_jacket.vtx.bin",
+   "model": "corners of stations 0..935 of the 1,905-station segment chain, from recorded segment poses",
+   "frames": 168,
+   "vertices": 7620,
+   "fps": 12.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 13.916666666666666,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.256021,
+    -0.523696,
+    6e-05
+   ],
+   "max": [
+    4.20661,
+    0.420441,
+    0.153307
+   ],
+   "max_quantization_error_m": 3.404769157100418e-05,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "core_fold_jacket",
+   "file": "motion/hose_jacket.vtx.bin",
+   "model": "corners of stations 935..1049 of the 1,905-station segment chain, from recorded segment poses",
+   "frames": 168,
+   "vertices": 7620,
+   "fps": 12.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 13.916666666666666,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.256021,
+    -0.523696,
+    6e-05
+   ],
+   "max": [
+    4.20661,
+    0.420441,
+    0.153307
+   ],
+   "max_quantization_error_m": 3.404769157100418e-05,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "inner_hose_jacket",
+   "file": "motion/hose_jacket.vtx.bin",
+   "model": "corners of stations 1049..1904 of the 1,905-station segment chain, from recorded segment poses",
+   "frames": 168,
+   "vertices": 7620,
+   "fps": 12.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 13.916666666666666,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.256021,
+    -0.523696,
+    6e-05
+   ],
+   "max": [
+    4.20661,
+    0.420441,
+    0.153307
+   ],
+   "max_quantization_error_m": 3.404769157100418e-05,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  }
+ ],
+ "ground": {
+  "note": "The run's floor is a static plane at z = 0 (the capture's declared synthetic support); not in parts.glb"
+ },
+ "run_validation": {
+  "all_states_finite": true,
+  "max_joint_gap_m": 7.258112047840765e-05,
+  "min_floor_m": 6.531783242814861e-05,
+  "max_speed_m_s": 1.1224300861358643,
+  "end_to_end_gain_m": 0.014965005821255706,
+  "relative_length_error_max": 0.0003275663627835268,
+  "pull_endpoint_travel_m": 3.976389507903478,
+  "held_coupling_drift_m": 0.012113851234926202,
+  "post_release_force_zero": true,
+  "sampled_centerline_overlap": [
+   {
+    "frame": 0,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 24,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 48,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 72,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 96,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 120,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 144,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 168,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 192,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 216,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 240,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 264,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 288,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 312,
+    "max_centerline_overlap_m": 0.0
+   },
+   {
+    "frame": 335,
+    "max_centerline_overlap_m": 0.0
+   }
+  ],
+  "max_centerline_overlap_m": 0.0,
+  "passed": true
+ },
+ "teardown": {
+  "worthy": true,
+  "subsystems": [
+   {
+    "id": "hose_roll",
+    "name": "Doubled hose roll",
+    "parts": [
+     "outer_hose_jacket",
+     "core_fold_jacket",
+     "inner_hose_jacket"
+    ]
+   },
+   {
+    "id": "outer_coupling",
+    "name": "Outer coupling",
+    "parts": [
+     "outer_coupling_tailpiece",
+     "outer_coupling_body",
+     "outer_coupling_swivel"
+    ]
+   },
+   {
+    "id": "tucked_coupling",
+    "name": "Tucked coupling",
+    "parts": [
+     "tucked_coupling_tailpiece",
+     "tucked_coupling_body",
+     "tucked_coupling_swivel"
+    ]
+   }
+  ]
+ },
+ "glb_report": {
+  "nodes": [
+   {
+    "name": "outer_hose_jacket_mesh",
+    "vertices": 7488,
+    "triangles": 7482
+   },
+   {
+    "name": "core_fold_jacket_mesh",
+    "vertices": 920,
+    "triangles": 912
+   },
+   {
+    "name": "inner_hose_jacket_mesh",
+    "vertices": 6848,
+    "triangles": 6842
+   },
+   {
+    "name": "outer_coupling_tailpiece_mesh",
+    "vertices": 729,
+    "triangles": 379
+   },
+   {
+    "name": "outer_coupling_body_mesh",
+    "vertices": 1227,
+    "triangles": 636
+   },
+   {
+    "name": "outer_coupling_swivel_mesh",
+    "vertices": 2345,
+    "triangles": 1097
+   },
+   {
+    "name": "tucked_coupling_tailpiece_mesh",
+    "vertices": 425,
+    "triangles": 217
+   },
+   {
+    "name": "tucked_coupling_body_mesh",
+    "vertices": 1769,
+    "triangles": 837
+   },
+   {
+    "name": "tucked_coupling_swivel_mesh",
+    "vertices": 3307,
+    "triangles": 1449
+   }
+  ],
+  "vid_roundtrip": {
+   "outer_hose_jacket": {
+    "vertices": 7488,
+    "max_rest_mismatch_m": 1.489268453003234e-08,
+    "vid_min": 0,
+    "vid_max": 3743,
+    "particles_covered": 3744
+   },
+   "core_fold_jacket": {
+    "vertices": 920,
+    "max_rest_mismatch_m": 2.7418136649970393e-09,
+    "vid_min": 3740,
+    "vid_max": 4199,
+    "particles_covered": 460
+   },
+   "inner_hose_jacket": {
+    "vertices": 6848,
+    "max_rest_mismatch_m": 1.465213933515841e-08,
+    "vid_min": 4196,
+    "vid_max": 7619,
+    "particles_covered": 3424
+   }
+  },
+  "bytes": 357756
+ },
+ "notes": {
+  "origin": "captured = geometry from the capture (scan surface or the run's reviewed segmentation of it); authored_from_capture = a simulation body the run authored to the capture's dimensions and appearance; authored = added by the run, not in the capture",
+  "node_layout": "parts.glb: each part is an empty identity node named by part id with one child node '<id>_mesh' holding its single primitive. Node transforms are identity; POSITION is float32 in the package frame (metres, Z up).",
+  "vertex_motion": {
+   "what": "Soft and flexible parts move by per-frame vertex positions, not by joints. Each entry of package.json vertex_motion names a part, a binary file and its decoding.",
+   "binary_layout": "file = little-endian uint16, frame-major: frames x vertices x 3 (x, y, z); value q decodes to min[axis] + q / 65535 * (max[axis] - min[axis]) using that entry's min and max; no header.",
+   "timing": "frame k is the state at t = t0_s + k / fps (seconds on the motion.json clock); between frames interpolate positions linearly; before t0_s hold frame 0, after the last frame hold the last frame. Rest geometry in parts.glb is the state before frame 0.",
+   "vertex_mapping": "the part's '<id>_mesh' primitive carries a float32 attribute _VID (integer-valued). For GLB vertex i, position[i] = frame[_VID[i]] (a row of the motion file). Several GLB vertices may share a row (face-varying UV seams split a particle) and several parts may share one file (regions of one simulated cloth): load each file once and index it per part.",
+   "apply": "write the decoded positions straight into the mesh's POSITION buffer (package frame; the node and its parent are identity), then recompute vertex normals from the triangles every frame (the stored NORMAL is the rest pose's, quantized). Keep material double-sided for cloth.",
+   "bounds": "update the bounding sphere/box per frame or disable frustum culling for these meshes; cloth can leave its rest bounds (it falls, swings, unrolls)."
+  },
+  "objects_keyframes": "motion.json objects[<part id>] keyframes are rigid transforms applied to that part's rest-pose geometry: T(t) * T(rest)^-1 (position_xyz, rotation_wxyz), set as the part node's local transform.",
+  "fixtures": "motion.json fixtures (when present) are the scripted force fixtures or kinematic patches that drove the cloth (target_xyz per keyframe, force_limit_n; 0 = released). They are not robots and need not be drawn; drawing a small dark block at target_xyz while force_limit_n > 0 matches the run's own film.",
+  "segment_chain": {
+   "what": "The jacket was simulated as 1,904 rigid ribbon segments in a Newton cable chain (joint segment_cable_joints). The viewer does not need the chain to draw it: the ribbon surface is already given as vertex_motion (motion/hose_jacket.vtx.bin, 12 fps).",
+   "skinning_used": "stations are the joints between consecutive segments plus the two ends (1,905). At each station: tangent = central difference of station points; across = the averaged body X axis of the two adjoining segments, re-orthogonalised to the tangent; normal = tangent x across. The four motion rows per station are the corners of the collider cross-section: station + across * (+-0.065 m) + normal * (+-0.003 m), in the order (+w,+t), (-w,+t), (-w,-t), (+w,-t). parts.glb hose_jacket_mesh uses 8 render vertices per station (each corner split between its two faces for crisp edges) plus end caps; their _VID point at those 4 rows.",
+   "collider_cross_section": "box 0.130 m (across) x 0.006 m (normal) per segment; segment lengths are motion/hose_segments.bin's lengths",
+   "segment_poses": "motion/hose_segments.bin: optional raw segment poses for a viewer that wants to draw the colliders or skin its own ribbon. Little-endian; header: uint32 frames, uint32 segments, float32 fps, float32 t0_s, float32 min[3], float32 max[3]; then float32 lengths[segments]; then per frame per segment: uint16 position q[3] (decode as vertex_motion with this header's min/max), int16 quaternion xyzw (value / 32767, renormalise). Segment local Z is along the hose, local X across it.",
+   "couplings": "two rigid couplings: coupling_outer (fixed to segment 0's start, joint coupling_outer_mount) and coupling_tucked (fixed to the last segment's end, joint coupling_tucked_mount). Each moves with its motion.json objects keyframes (24 fps, t = (k + 1) / 24). Their colliders are 40 mm x 70 mm cylinders on the hose axis; the visuals are the capture's metal (convex hull) and may overlap the ribbon's end by a few millimetres."
+  }
+ },
+ "gate": {
+  "status": "fail",
+  "reviewed_at": "2026-11-27T18:06:19+00:00",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pending",
+    "evidence": "evidence/pipeline-gates.json",
+    "reason": "Qwen 3.6 stages need the siracusa relay (paid OpenRouter); awaiting Luke's decision",
+    "detail": "Moved forward with current real2sim (branch gallery-sim/cloth 54a6378 on origin/main 5ff5c64), on pgx at the run's recorded paths, 2026-11-26: ground-surface mask review prepared and applied (67 of 67 masks accepted: each covers only the capture's support plane, with the object outside it), SplatGraph (11) rebuilt from the reviewed observations and OpenCLIP features lifted (12). 12 of 49 stages are now current (evidence/pipeline-status.json). Metric scale (stage 7) is already current, so no scale stage ran. Stages 13-18 need the GPU: queued on pgx (~/scratch/gallery_sim/cloth/gpu_stages.sh, log gpu_stages.log, 4 h deadline, starts only when no other process holds the GPU); at 17:58 the GPU was held by another user's pi05 policy server and trantor's by other agents' SAM3D jobs, so they had not run. Stage 19 (Refine object identities and materials with Qwen 3.6) and later Qwen stages run with --provider openrouter, which goes through the siracusa relay to paid OpenRouter, so the chain stops there until that is decided. Stages 19-49 are not run, including all four publication gates (link_drag_gate, background_remnant_gate, usd_contract_gate, post-alignment review). The September run stopped after its accepted-object material review (stage 25 of its 41-stage plan) and never reached publication. At 18:06 (2026-11-26) no lab GPU had room for stages 13-18: pgx held by another user's pi05 policy server (left untouched), trantor at 92 % GPU with 34 GB RAM available (under the 60 GB cap), prime at 96 % GPU with Blender renders. The single queue for them stays on pgx (gpu_stages.sh; starts only when no other process holds the GPU; 4 h deadline; then writes status_after_gpu_<scene>.json); no second queue was started."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "reason": "9 parts: the 29.99 m doubled donut-roll jacket partitioned into outer strand (935 segments), central yin-yang core fold (114 segments), and inner strand (855 segments), plus both captured metal end couplings each split along their fitted cylinder axes into ferrule, coupling body, and rocker-lug swivel ring."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/joint-sweep.webp",
+    "reason": "1,903 Newton cable joints unroll the 3-part doubled hose seamlessly as both couplings are drawn 4 m; fixed mounts keep both couplings closed (< 0.03 mm gap), and continuous swivel joints turn both rocker-lug swivel rings coaxially about their fitted coupling axes (evidence/fk-sweep.webp)."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare-1.webp",
+    "reason": "The 9-part package decoded from parts.glb + hose_jacket.vtx.bin + motion.json matches public/gallery/hose.mp4 at all 8 moments from 0.46 s to 13.88 s (film-compare.webp, film-compare-1.webp, film-compare-2.webp)."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-1440.webp",
+    "reason": "Live page /gallery/firefighter-hose at 1440 px and 390 px with view az=-48, el=38: clearly shows the alternating double-wound donut spiral, core fold, and both 3-part couplings; subsystem isolation and Take apart separate ferrule, body, and swivel ring cleanly inside the plate."
+   },
+   {
+    "name": "physics plausible",
+    "result": "fail",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "4 of 10 rows fail the physics plausibility checks. Reasons per row in the evidence file."
+   }
+  ]
+ }
+}

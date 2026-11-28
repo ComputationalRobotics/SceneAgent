@@ -1,0 +1,1006 @@
+{
+ "slug": "bar-clamp",
+ "name": "Lab bar clamp",
+ "source": {
+  "machine": "prime",
+  "run": "hcrg_sharpa_clamps_20261005 trial20",
+  "paths": [
+   "/home/prime/Research/computational_robotics/out/hcrg_sharpa_clamps_20261005/trial20/contact_scene.xml",
+   "/home/prime/Research/computational_robotics/out/hcrg_sharpa_clamps_20261005/trial20/trace.npz",
+   "/home/prime/Research/computational_robotics/out/hcrg_sharpa_clamps_20261005/trial20/scene_contract.json",
+   "/home/prime/Research/computational_robotics/out/hcrg_sharpa_clamps_20261005/source_clamps/1244_helical_611141600eb5/mobility.urdf",
+   "/home/prime/Research/computational_robotics/out/hcrg_sharpa_clamps_20261005/source_clamps/1244_physics01/candidate.json",
+   "/workspace/computational_robotics/out/hcrg_clamp_task_20261002/1244_partition02/partition/partition.json",
+   "/workspace/computational_robotics/out/hcrg_clamp_task_20261002/1244_articulation03/articulation.json"
+  ],
+  "archive": "/volume1/homes/seldon/archives/computational_robotics/out/hcrg_sharpa_clamps_20261005_prime",
+  "pipeline_commit": null,
+  "note": "Segmented from the lab capture by SAM3D, split into links by the native partition stage, articulated, given predicted physics, then completed with a helical screw for the MuJoCo take."
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "origin_in_run_world": [
+   -0.55,
+   -1.38,
+   1.0299999
+  ],
+  "note": "The run's world axes, origin at the clamp at the first recorded state."
+ },
+ "parts": [
+  {
+   "id": "bar",
+   "name": "Bar",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "steel rail",
+    "density_kg_m3": 7850,
+    "mass_kg": 0.1973,
+    "friction": 1.1,
+    "torsional_friction": 0.008,
+    "rolling_friction": 0.0002,
+    "restitution": 0.0,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted",
+     "friction": "assumed",
+     "restitution": "assumed",
+     "stiffness": "assumed"
+    },
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 25.14 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'steel rail'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (5 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 2.5136961735899955e-05,
+     "mass_range_kg": [
+      0.19657104077473764,
+      0.19732514962681463
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "steel rail",
+      "mass_kg": 0.42461,
+      "density_kg_m3": 7100,
+      "source": "predicted",
+      "note": "Mass from the pipeline's surface integral with a predicted shell thickness and density. Friction is the run's MuJoCo default contact (sliding 1.1). Contacts are inelastic. Includes an unobserved rail core added inside the bar for collision and mass."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "fixed_jaw",
+   "name": "Fixed jaw",
+   "parent": "bar",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "cast metal jaw",
+    "density_kg_m3": 7200,
+    "mass_kg": 0.3796,
+    "friction": 1.1,
+    "torsional_friction": 0.008,
+    "rolling_friction": 0.0002,
+    "restitution": 0.0,
+    "stiffness": "elastic, 250 kN/m spring with 60 N s/m damping along the bar",
+    "source": "predicted",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted",
+     "friction": "assumed",
+     "restitution": "assumed",
+     "stiffness": "assumed"
+    },
+    "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 52.73 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "cast_iron",
+     "material_basis": "'cast metal jaw'",
+     "density_reference_kg_m3": {
+      "min": 6800,
+      "nominal": 7200,
+      "max": 7800
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 5.272845246108316e-05,
+     "mass_range_kg": [
+      0.3585534767353655,
+      0.4112819291964487
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "cast metal jaw",
+      "mass_kg": 0.075,
+      "density_kg_m3": 7100,
+      "source": "predicted",
+      "note": "Mass from the pipeline's surface integral with a predicted shell thickness and density. Friction is the run's MuJoCo default contact (sliding 1.1). Contacts are inelastic."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "jaw_pad",
+   "name": "Jaw pad",
+   "parent": "fixed_jaw",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.01411,
+    "density_kg_m3": 960,
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 14.69 cm³. Material identified from the capture (the package stated none).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.4693162352176251e-05,
+     "mass_range_kg": [
+      0.013223846116958626,
+      0.020570427293046752
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "A red-orange moulded pad over the fixed jaw's face.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/bar-clamp/evidence/link-sheet.webp",
+       "dev viewer /gallery/bar-clamp?review, Scan colours, isolated subsystems (2026-11-26)"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, shown in the dev viewer with scan colours and the subsystem isolated (screw and handle; swivel pad; frame). Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bar-clamp.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "moulded plastic; polymer not identified"
+   }
+  },
+  {
+   "id": "sliding_jaw",
+   "name": "Sliding jaw",
+   "parent": "bar",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "cast metal jaw",
+    "density_kg_m3": 7200,
+    "mass_kg": 0.5749,
+    "friction": 1.1,
+    "torsional_friction": 0.008,
+    "rolling_friction": 0.0002,
+    "restitution": 0.0,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted",
+     "friction": "assumed",
+     "restitution": "assumed",
+     "stiffness": "assumed"
+    },
+    "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 79.85 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "cast_iron",
+     "material_basis": "'cast metal jaw'",
+     "density_reference_kg_m3": {
+      "min": 6800,
+      "nominal": 7200,
+      "max": 7800
+     },
+     "volume_basis": "closed metric mesh volume (7 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 7.985120891090026e-05,
+     "mass_range_kg": [
+      0.5429882205941218,
+      0.622839429505022
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "cast metal jaw",
+      "mass_kg": 0.26073,
+      "density_kg_m3": 7100,
+      "source": "predicted",
+      "note": "Mass from the pipeline's surface integral with a predicted shell thickness and density. Friction is the run's MuJoCo default contact (sliding 1.1). Contacts are inelastic."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "screw_handle",
+   "name": "Screw",
+   "parent": "sliding_jaw",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "polymer handle on a steel screw",
+    "density_kg_m3": 7850,
+    "mass_kg": 0.01767,
+    "friction": 1.1,
+    "torsional_friction": 0.008,
+    "rolling_friction": 0.0002,
+    "restitution": 0.0,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted",
+     "friction": "assumed",
+     "restitution": "assumed",
+     "stiffness": "assumed"
+    },
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 2.251 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'polymer handle on a steel screw': mixed carbon steel, hdpe; range spans them",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (11 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 2.250877574962721e-06,
+     "mass_range_kg": [
+      0.0020257898174664488,
+      0.017669388963457357
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "nyrstar_zamak",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "polymer handle on a steel screw",
+      "mass_kg": 0.06164,
+      "density_kg_m3": 1700,
+      "source": "predicted",
+      "note": "Mass from the pipeline's surface integral with a predicted shell thickness and density. Friction is the run's MuJoCo default contact (sliding 1.1). Contacts are inelastic. Includes an unobserved spindle core added inside the screw for collision and mass."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "handle_ferrule",
+   "name": "Handle ferrule",
+   "parent": "screw_handle",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.02209,
+    "density_kg_m3": 7850,
+    "source": "predicted",
+    "note": "Carbon steel ring 20 mm across (measured), walls 1-3 mm (the EN 10305 sizes for that diameter) over 0.00188 m² of ring surface. Material identified from the capture (the package stated none).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'plated steel'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "tube surface (20 mm outside diameter measured as box extents of a hollow capture) x cited wall (steel tube 20mm)",
+     "material_volume_m3": 2.814351108646255e-06,
+     "area_m2": 0.0018762340724308366,
+     "wall_thickness_m": {
+      "min": 0.001,
+      "nominal": 0.0015,
+      "max": 0.003
+     },
+     "wall_ref": "steel_tube_20mm",
+     "tube_diameter_m": 0.020419097110048544,
+     "mass_range_kg": [
+      0.014672150446409142,
+      0.044185312405746205
+     ],
+     "flags": [
+      "tube_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids",
+      "pipeflow_en10305_20"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "plated steel",
+      "observed": "A bright silver metal band at the foot of the handle.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/bar-clamp/evidence/link-sheet.webp",
+       "dev viewer /gallery/bar-clamp?review, Scan colours, isolated subsystems (2026-11-26)"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, shown in the dev viewer with scan colours and the subsystem isolated (screw and handle; swivel pad; frame). Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bar-clamp.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "plated steel"
+   }
+  },
+  {
+   "id": "handle_grip",
+   "name": "Handle grip",
+   "parent": "screw_handle",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.01125,
+    "density_kg_m3": 960,
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.00652 m² of shell. Material identified from the capture (the package stated none).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 1.1716188592735185e-05,
+     "area_m2": 0.006523490307759012,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.0037281747108842754,
+      0.04639506306878209
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "A glossy red moulded handle.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/bar-clamp/evidence/link-sheet.webp",
+       "dev viewer /gallery/bar-clamp?review, Scan colours, isolated subsystems (2026-11-26)"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, shown in the dev viewer with scan colours and the subsystem isolated (screw and handle; swivel pad; frame). Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bar-clamp.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "moulded plastic; polymer not identified"
+   }
+  },
+  {
+   "id": "swivel_pad",
+   "name": "Swivel pad",
+   "parent": "screw_handle",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "polymer pressure pad",
+    "density_kg_m3": 960,
+    "mass_kg": 0.009512,
+    "friction": 1.1,
+    "torsional_friction": 0.008,
+    "rolling_friction": 0.0002,
+    "restitution": 0.0,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted",
+     "friction": "assumed",
+     "restitution": "assumed",
+     "stiffness": "assumed"
+    },
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 9.908 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'polymer pressure pad': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 9.908376702850319e-06,
+     "mass_range_kg": [
+      0.008917539032565288,
+      0.013871727383990446
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "polymer pressure pad",
+      "mass_kg": 0.00912,
+      "density_kg_m3": 1200,
+      "source": "predicted",
+      "note": "Mass from the pipeline's surface integral with a predicted shell thickness and density. Friction is the run's MuJoCo default contact (sliding 1.1). Contacts are inelastic."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "swivel_cup",
+   "name": "Swivel cup",
+   "parent": "swivel_pad",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.0007995,
+    "density_kg_m3": 7850,
+    "source": "predicted",
+    "note": "Carbon steel ring 15 mm across (measured), walls 0.5-3.5 mm (the EN 10305 sizes for that diameter) over 0.000102 m² of ring surface. Material identified from the capture (the package stated none).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'steel'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "tube surface (15 mm outside diameter measured as box extents of a hollow capture) x cited wall (steel tube 16mm)",
+     "material_volume_m3": 1.0184205717562532e-07,
+     "area_m2": 0.00010184205717562532,
+     "wall_thickness_m": {
+      "min": 0.0005,
+      "nominal": 0.001,
+      "max": 0.0035
+     },
+     "wall_ref": "steel_tube_16mm",
+     "tube_diameter_m": 0.01505373206093796,
+     "mass_range_kg": [
+      0.000398202443556695,
+      0.002798110520900306
+     ],
+     "flags": [
+      "tube_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids",
+      "pipeflow_en10305_16"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "steel",
+      "observed": "A dark metal cup whose crimped teeth hold the red swivel pad on the screw's end.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/bar-clamp/evidence/link-sheet.webp",
+       "dev viewer /gallery/bar-clamp?review, Scan colours, isolated subsystems (2026-11-26)"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, shown in the dev viewer with scan colours and the subsystem isolated (screw and handle; swivel pad; frame). Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bar-clamp.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "steel"
+   }
+  },
+  {
+   "id": "ground",
+   "name": "Wood cradle",
+   "parent": null,
+   "kind": "support",
+   "role": "ground",
+   "physics": {
+    "material": "wood",
+    "friction": 0.7,
+    "restitution": 0.0,
+    "stiffness": "rigid",
+    "source": "assumed",
+    "note": "The run's fixed pedestal and cradle, authored task geometry."
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "wood_coupon_1",
+   "name": "Wood block 1",
+   "role": "prop",
+   "physics": {
+    "material": "hardwood",
+    "mass_kg": 0.022,
+    "friction": 0.62,
+    "restitution": 0.0,
+    "stiffness": "rigid",
+    "source": "assumed"
+   }
+  },
+  {
+   "id": "wood_coupon_2",
+   "name": "Wood block 2",
+   "role": "prop",
+   "physics": {
+    "material": "hardwood",
+    "mass_kg": 0.022,
+    "friction": 0.62,
+    "restitution": 0.0,
+    "stiffness": "rigid",
+    "source": "assumed"
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "jaw_slide",
+   "name": "Sliding jaw on the bar",
+   "type": "prismatic",
+   "parent": "bar",
+   "child": "sliding_jaw",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    -0.031771335,
+    0.0
+   ],
+   "limits": [
+    -0.0252153451866,
+    0.0756460355597
+   ],
+   "drive": "rail lock, a 250 N force-limited hold",
+   "sim_joint": "1244:fixed_frame_to_sliding_jaw"
+  },
+  {
+   "id": "thread_travel",
+   "name": "Thread travel",
+   "type": "prismatic",
+   "parent": "sliding_jaw",
+   "child": "screw_handle",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.04967423,
+    0.0
+   ],
+   "limits": [
+    -0.024,
+    0.0
+   ],
+   "mimic": {
+    "joint": "screw_turn",
+    "multiplier": -0.000238732414638
+   },
+   "pitch_m_per_rev": 0.0015,
+   "sim_joint": "1244:thread_axial_travel"
+  },
+  {
+   "id": "screw_turn",
+   "name": "Screw turn",
+   "type": "revolute",
+   "parent": "sliding_jaw",
+   "child": "screw_handle",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.04967423,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    100.530964915
+   ],
+   "damping": 8e-05,
+   "frictionloss": 0.02,
+   "sim_joint": "1244:sliding_jaw_to_screw_handle"
+  },
+  {
+   "id": "pad_tilt_y",
+   "name": "Pad tilt",
+   "type": "revolute",
+   "parent": "screw_handle",
+   "child": "swivel_pad",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.04967423,
+    -0.029754107
+   ],
+   "limits": [
+    -0.14,
+    0.14
+   ],
+   "damping": 3e-05,
+   "sim_joint": "1244:pad_tilt_y"
+  },
+  {
+   "id": "pad_tilt_z",
+   "name": "Pad tilt, second axis",
+   "type": "revolute",
+   "parent": "screw_handle",
+   "child": "swivel_pad",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.04967423,
+    -0.029754107
+   ],
+   "limits": [
+    -0.14,
+    0.14
+   ],
+   "damping": 3e-05,
+   "sim_joint": "1244:pad_tilt_z"
+  },
+  {
+   "id": "pad_swivel",
+   "name": "Pad swivel",
+   "type": "revolute",
+   "parent": "screw_handle",
+   "child": "swivel_pad",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.04967423,
+    -0.029754107
+   ],
+   "limits": [
+    -100.530964915,
+    100.530964915
+   ],
+   "damping": 2e-05,
+   "frictionloss": 2e-05,
+   "sim_joint": "1244:screw_handle_to_swivel_pad"
+  },
+  {
+   "id": "jaw_spring",
+   "name": "Fixed jaw spring",
+   "type": "prismatic",
+   "parent": "bar",
+   "child": "fixed_jaw",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    -0.002,
+    0.002
+   ],
+   "stiffness": 250000.0,
+   "damping": 60.0,
+   "sim_joint": "1244:frame_elastic_extension"
+  },
+  {
+   "id": "jaw_pad_fixed",
+   "name": "Jaw pad on the fixed jaw",
+   "type": "fixed",
+   "parent": "fixed_jaw",
+   "child": "jaw_pad",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "sim_joint": null
+  },
+  {
+   "id": "handle_ferrule_fixed",
+   "name": "Handle ferrule on the screw",
+   "type": "fixed",
+   "parent": "screw_handle",
+   "child": "handle_ferrule",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "sim_joint": null
+  },
+  {
+   "id": "handle_grip_fixed",
+   "name": "Handle grip on the screw",
+   "type": "fixed",
+   "parent": "screw_handle",
+   "child": "handle_grip",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "sim_joint": null
+  },
+  {
+   "id": "swivel_cup_fixed",
+   "name": "Swivel cup on the swivel pad",
+   "type": "fixed",
+   "parent": "swivel_pad",
+   "child": "swivel_cup",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "sim_joint": null
+  }
+ ],
+ "motion": "motion.json",
+ "view": {
+  "azimuth_deg": 160,
+  "elevation_deg": 18
+ },
+ "readouts": [
+  "signal:pad_force_N",
+  "joint:screw_turn",
+  "joint:thread_travel",
+  "signal:jaw_spring_energy_mJ"
+ ],
+ "robots": [
+  {
+   "id": "hands",
+   "name": "Two Sharpa Wave hands",
+   "mesh": "robots/hands.glb",
+   "motion": "node_poses.hands",
+   "note": "The forearm ends, flanges and hands of the HCRG robot, posed by the run's recorded body states."
+  }
+ ],
+ "teardown": {
+  "worthy": true,
+  "subsystems": [
+   {
+    "id": "frame",
+    "name": "Frame",
+    "parts": [
+     "bar",
+     "fixed_jaw",
+     "jaw_pad"
+    ]
+   },
+   {
+    "id": "jaw",
+    "name": "Sliding jaw",
+    "parts": [
+     "sliding_jaw"
+    ]
+   },
+   {
+    "id": "screw",
+    "name": "Screw and handle",
+    "parts": [
+     "screw_handle",
+     "handle_ferrule",
+     "handle_grip"
+    ]
+   },
+   {
+    "id": "pad",
+    "name": "Swivel pad",
+    "parts": [
+     "swivel_pad",
+     "swivel_cup"
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "status": "pass",
+  "reviewed_at": "2026-11-26T22:12:30Z",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pass",
+    "evidence": "evidence/pipeline-gates.json",
+    "note": "Partition by real2sim.native_face_partition (main) into 9 links from the run's own clamp. usd_contract_gate (main) passes. link_drag_gate passes from real2sim commit e0b6ff8 (branch gates/link-drag-compound-frames-20261126, not yet merged). That commit passes the three geometry-less frames of compound joints, the screw's thread frame and the ball socket's two tilt frames, because the links below them own the faces they move. origin/main still fails them (link_drag_gate.main.json). The background remnant gate and the post-alignment review do not apply: the package has no scene background, and hcrg_full never ran object alignment (its package is blocked)."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "note": "Nine parts, split from the run's mesh by the pipeline's face partition: bar, fixed jaw, red jaw pad, sliding jaw, screw, handle ferrule, handle grip, swivel pad and swivel cup. The grip is its own part, separate from the screw, and the red pad is separate from the fixed jaw. Every face has one owner."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "note": "Seven moving joints from the run's MJCF and four fixed joints that hold the split parts (pad on the fixed jaw; ferrule and grip on the screw; cup on the swivel pad). Each moving joint carries its own parts across its limits. Posing the parts from the 726 recorded joint states reproduces the run's five recorded bodies within 2.3e-11 m and 5e-16 rad (motion.json solver.fk_residual_max_m)."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "note": "The replay plays the 726 recorded states the film was rendered from (trace indices in motion.json), on the film's own clock. At 1, 4.6, 12.9, 21 and 29 s the hands and clamp are in the same places as in the film. The film's camera differs."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "note": "Viewer c7b5c46 at 1440 and 390 px. States: the guided tour; the home view at 1, 4.6, 12.9 and 29 s; Jaw pad, Handle grip, Sliding jaw and Swivel pad selected at 1440 px; Handle grip and Jaw pad selected at 390 px. In every home view all 9 parts stay on the plate, with the hands that work the clamp. A selected part keeps its name tag, and its card never covers it: at 1440 px the card sits on the far side of the plate, at 390 px below the plate. Each of the 4 subsystems, isolated and taken apart, stays on the plate, centred, filling at least 75 % of the short side.",
+    "reviewed_at": "2026-11-27T00:21:34Z"
+   },
+   {
+    "name": "physics plausible",
+    "result": "pass",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "All 10 rows pass: material, density, volume basis, published mass range, part sum and size."
+   }
+  ]
+ }
+}

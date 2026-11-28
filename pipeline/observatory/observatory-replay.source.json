@@ -11,12 +11,12 @@
     "sha256": "7b24a37e7ecc36e3e34ed3e40e412d79cb06d07920a89d74e96882417f67fa8c"
   },
   "motion": {
-    "bytes": 33473061,
-    "sha256": "d11576bbb672da18fbbbb1cf79e9ae2c98849371c2f67214ae153467f9ce0a72"
+    "bytes": 25907201,
+    "sha256": "3d99f798d2d701d47687a8275246b9a4284d6d8d3be9b884b02f9099493f0c61"
   },
   "published_motion": {
-    "bytes": 7274719,
-    "sha256": "4135a70a42e07757ff4c1c444937674a1107ae2ad9a48d87f1955fa89ea160ca"
+    "bytes": 2880040,
+    "sha256": "09556035677cc4d84822cd0f2047d156999a1e85c26920e96d6823d3b2356cdb"
   },
   "published_motion_encoding": "gzip of exact authoring motion.json bytes; mtime=0",
   "rope_attachment_correction": {

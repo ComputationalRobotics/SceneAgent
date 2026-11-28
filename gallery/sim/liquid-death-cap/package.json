@@ -1,0 +1,2437 @@
+{
+ "slug": "liquid-death-cap",
+ "name": "Liquid Death cap",
+ "source": {
+  "machine": "trantor (partition, package build and motion skinning, containers gsim-liquid-death-cap-*); the run itself: deformables_2 on pgx (Newton VBD)",
+  "run": "liquid_death_hat cap_comprehensive_v3: Newton VBD membrane/bending shell, 1,293 particles, 56 s recorded at 24 fps (recording/trajectory.npz)",
+  "paths": [
+   "data/deformables_2_assets/liquid_death_hat_asset/assets/captured_shells/liquid_death_hat/geometry.npz (sha256 fc1f5cd41ff4c504f46b724ef4ee3ca9a26b42b2ee808958311aabf7ed74aa15)",
+   "liquid_death_hat_asset/recording/trajectory.npz (sha256 b7a4d67a53fd3feb6d8606182267f8036a10f3f4e09402463ff50f2fb46f686b), metrics.json, verification.json",
+   "liquid_death_hat_asset/semantic_regions.npz (the run's brim and button regions)",
+   "liquid_death_hat_asset/textures/deformables_2_liquid_death_hat_color.jpg",
+   "trantor:/home/trantor/gallery_sim_work/liquid-death-cap/scratch/part_v6 (labels.npy, partition_report.json, seeds: scratch/seeds_v6.json)"
+  ],
+  "pipeline_commit": "deformables_2 run binds its physics and program sources by sha256 (physics_source 93a25094..., program e98f306b... / 8b3f39ba...); partition tools: gallery_sim_work/liquid-death-cap/tools",
+  "capture": "Polycam photogrammetry 'Liquid Death hat' by stevieburd (75,675 visual triangles, 4K colour texture)",
+  "route": "real2sim photogrammetry ingest -> captured shell asset (deformables_2) -> Newton VBD shell run -> source-face partition of the run's visual surface into the cap's sewn parts (tools/cap_partition.py: corduroy rib direction from the texture for the six crown panels, reviewed picks for eyelets, label and strap, thread colour for the embroidery)",
+  "excluded_capture_faces": {
+   "interior_support": {
+    "faces": 5770,
+    "reason": "the scanned object the cap sat on, inside the crown (not part of the cap; the run's shell carried it inside its visual surface)"
+   }
+  }
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "hierarchy": "parts.glb nodes nest by part parent; each part node sits on its joint origin with identity rotation; the mesh hangs on <id>__geom",
+  "joint_frame": "joint origin and axis are in the object root frame at rest, which equals the part node's local frame",
+  "package_from_run_world": "p_pkg = (p_world - offset) @ R with R, offset in vertex_motion_pca.json's build (run_frame in build_stats.json)"
+ },
+ "view": {
+  "azimuth_deg": -60,
+  "elevation_deg": 18
+ },
+ "parts": [
+  {
+   "id": "brim",
+   "name": "Brim",
+   "parent": "front_left_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 8836,
+   "physics": {
+    "mass_kg": 0.03083,
+    "density_kg_m3": null,
+    "material": "cotton corduroy",
+    "source": "predicted",
+    "note": "Cotton corduroy on both faces of 0.0297 m² of captured brim, around a polyethylene or polyester insert 1.1-2.8 mm thick over one face (the insert is not observed). Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'cotton corduroy' with a hdpe or pet polyester insert (not observed); range spans them",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "captured brim surface (both faces) x cited cotton corduroy, plus an insert sheet 1.1-2.8 mm thick over one face",
+     "area_m2": 0.029712587723843366,
+     "areal_density_kg_m2": {
+      "min": 0.696925,
+      "nominal": 1.03752,
+      "max": 2.2087
+     },
+     "areal_ref": "cotton_corduroy (two plies)+cap_brim_insert",
+     "insert": {
+      "wall": "cap_brim_insert",
+      "materials": [
+       "hdpe",
+       "pet_polyester"
+      ],
+      "thickness_m": {
+       "min": 0.001143,
+       "nominal": 0.001524,
+       "max": 0.0028
+      },
+      "density_kg_m3": {
+       "min": 950.0,
+       "nominal": 960.0,
+       "max": 1350.0
+      }
+     },
+     "mass_range_kg": [
+      0.02070744519943954,
+      0.06562619250565284
+     ],
+     "flags": [
+      "brim_insert_material_not_observed"
+     ],
+     "material_mixed": true,
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "bollman_us6138279",
+      "etb_polymers",
+      "etb_solids",
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "mh_pe_cap_brim",
+      "patagonia_corduroy_cap",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "cotton corduroy",
+      "observed": "Corduroy ribs run across the brim's top face. The under face is in shadow in the capture and is counted as the same cloth.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "top_button",
+   "name": "Top button",
+   "parent": "front_left_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 181,
+   "physics": {
+    "mass_kg": 8.292e-05,
+    "density_kg_m3": 1550,
+    "material": "cotton corduroy (covers the button)",
+    "source": "predicted",
+    "note": "154-319 g/m² (cotton corduroy) over 0.000271 m². The button's core under the fabric is not observed and not counted. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'cotton corduroy (covers the button)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x cited areal density (cotton corduroy)",
+     "material_volume_m3": 5.3499721443164915e-08,
+     "area_m2": 0.00027099532103563926,
+     "areal_density_kg_m2": {
+      "min": 0.154,
+      "nominal": 0.306,
+      "max": 0.3187
+     },
+     "areal_ref": "cotton_corduroy",
+     "mass_range_kg": [
+      4.1733279439488444e-05,
+      8.636620881405823e-05
+     ],
+     "flags": [
+      "button_core_not_observed"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "patagonia_corduroy_cap",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "cotton corduroy (covers the button)",
+      "observed": "A covered button at the apex in the panels' corduroy. Its core is not visible.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "front_left_panel",
+   "name": "Front left panel",
+   "parent": null,
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 10160,
+   "physics": {
+    "mass_kg": 0.004018,
+    "density_kg_m3": 1550,
+    "material": "cotton corduroy",
+    "source": "predicted",
+    "note": "154-319 g/m² (cotton corduroy) over 0.0131 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'cotton corduroy'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x cited areal density (cotton corduroy)",
+     "material_volume_m3": 2.5922985363187905e-06,
+     "area_m2": 0.013130923958477533,
+     "areal_density_kg_m2": {
+      "min": 0.154,
+      "nominal": 0.306,
+      "max": 0.3187
+     },
+     "areal_ref": "cotton_corduroy",
+     "mass_range_kg": [
+      0.00202216228960554,
+      0.00418482546556679
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "patagonia_corduroy_cap",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "cotton corduroy",
+      "observed": "Corduroy ribs over the whole panel; the package's partition found the seams from the rib direction.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "front_right_panel",
+   "name": "Front right panel",
+   "parent": "front_left_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 8790,
+   "physics": {
+    "mass_kg": 0.004311,
+    "density_kg_m3": 1550,
+    "material": "cotton corduroy",
+    "source": "predicted",
+    "note": "154-319 g/m² (cotton corduroy) over 0.0141 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'cotton corduroy'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area, the 4% seen from both sides counted once x cited areal density (cotton corduroy)",
+     "material_volume_m3": 2.781609117607234e-06,
+     "area_m2": 0.014089850105526838,
+     "areal_density_kg_m2": {
+      "min": 0.154,
+      "nominal": 0.306,
+      "max": 0.3187
+     },
+     "areal_ref": "cotton_corduroy",
+     "mass_range_kg": [
+      0.002169836916251133,
+      0.004490435228631403
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "patagonia_corduroy_cap",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "cotton corduroy",
+      "observed": "Corduroy ribs over the whole panel.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "left_side_panel",
+   "name": "Left side panel",
+   "parent": "front_left_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 10972,
+   "physics": {
+    "mass_kg": 0.00349,
+    "density_kg_m3": 1550,
+    "material": "cotton corduroy",
+    "source": "predicted",
+    "note": "154-319 g/m² (cotton corduroy) over 0.0114 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'cotton corduroy'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area, the 52% seen from both sides counted once x cited areal density (cotton corduroy)",
+     "material_volume_m3": 2.2514064134392667e-06,
+     "area_m2": 0.011404182813172755,
+     "areal_density_kg_m2": {
+      "min": 0.154,
+      "nominal": 0.306,
+      "max": 0.3187
+     },
+     "areal_ref": "cotton_corduroy",
+     "mass_range_kg": [
+      0.0017562441532286044,
+      0.003634513062558157
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "patagonia_corduroy_cap",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "cotton corduroy",
+      "observed": "Corduroy ribs over the whole panel.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "right_side_panel",
+   "name": "Right side panel",
+   "parent": "front_right_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 9722,
+   "physics": {
+    "mass_kg": 0.004066,
+    "density_kg_m3": 1550,
+    "material": "cotton corduroy",
+    "source": "predicted",
+    "note": "154-319 g/m² (cotton corduroy) over 0.0133 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'cotton corduroy'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area, the 35% seen from both sides counted once x cited areal density (cotton corduroy)",
+     "material_volume_m3": 2.623280302663742e-06,
+     "area_m2": 0.013287857742250981,
+     "areal_density_kg_m2": {
+      "min": 0.154,
+      "nominal": 0.306,
+      "max": 0.3187
+     },
+     "areal_ref": "cotton_corduroy",
+     "mass_range_kg": [
+      0.002046330092306651,
+      0.004234840262455387
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "patagonia_corduroy_cap",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "cotton corduroy",
+      "observed": "Corduroy ribs over the whole panel.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "rear_left_panel",
+   "name": "Rear left panel",
+   "parent": "left_side_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 10087,
+   "physics": {
+    "mass_kg": 0.004731,
+    "density_kg_m3": 1550,
+    "material": "cotton corduroy",
+    "source": "predicted",
+    "note": "154-319 g/m² (cotton corduroy) over 0.0155 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'cotton corduroy'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area, the 49% seen from both sides counted once x cited areal density (cotton corduroy)",
+     "material_volume_m3": 3.0522190914201157e-06,
+     "area_m2": 0.015460586900984247,
+     "areal_density_kg_m2": {
+      "min": 0.154,
+      "nominal": 0.306,
+      "max": 0.3187
+     },
+     "areal_ref": "cotton_corduroy",
+     "mass_range_kg": [
+      0.002380930382751574,
+      0.004927289045343679
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "patagonia_corduroy_cap",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "cotton corduroy",
+      "observed": "Corduroy ribs over the whole panel.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "rear_right_panel",
+   "name": "Rear right panel",
+   "parent": "right_side_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 8730,
+   "physics": {
+    "mass_kg": 0.004024,
+    "density_kg_m3": 1550,
+    "material": "cotton corduroy",
+    "source": "predicted",
+    "note": "154-319 g/m² (cotton corduroy) over 0.0132 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'cotton corduroy'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area, the 49% seen from both sides counted once x cited areal density (cotton corduroy)",
+     "material_volume_m3": 2.596383594858733e-06,
+     "area_m2": 0.013151616248467439,
+     "areal_density_kg_m2": {
+      "min": 0.154,
+      "nominal": 0.306,
+      "max": 0.3187
+     },
+     "areal_ref": "cotton_corduroy",
+     "mass_range_kg": [
+      0.0020253489022639855,
+      0.004191420098386573
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "patagonia_corduroy_cap",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "cotton corduroy",
+      "observed": "Corduroy ribs over the whole panel.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "sweatband",
+   "name": "Sweatband",
+   "parent": "front_left_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 559,
+   "physics": {
+    "mass_kg": 0.0008641,
+    "density_kg_m3": 1350,
+    "material": "woven fabric tape (cotton or polyester; fibre not identified)",
+    "source": "predicted",
+    "note": "150-350 g/m² (woven fabric medium) over 0.00346 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "pet_polyester",
+     "material_basis": "'woven fabric tape (cotton or polyester; fibre not identified)': mixed pet polyester, cotton fibre; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1350,
+      "nominal": 1350,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x cited areal density (woven fabric medium)",
+     "material_volume_m3": 6.400736080623976e-07,
+     "area_m2": 0.003456397483536947,
+     "areal_density_kg_m2": {
+      "min": 0.15,
+      "nominal": 0.25,
+      "max": 0.35
+     },
+     "areal_ref": "woven_fabric_medium",
+     "mass_range_kg": [
+      0.0005184596225305421,
+      0.0012097391192379314
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "qlp_fabric_weight",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "woven fabric tape (cotton or polyester; fibre not identified)",
+      "observed": "A dark band inside the crown's rim, seen only from below. Its fibre cannot be read from the capture.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "front_embroidery",
+   "name": "Front embroidered logo",
+   "parent": "front_left_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 1057,
+   "physics": {
+    "mass_kg": 0.001257,
+    "density_kg_m3": null,
+    "material": "polyester embroidery thread on cotton corduroy",
+    "source": "predicted",
+    "note": "656-1,013 g/m² (cotton corduroy + embroidery fill thread) over 0.00139 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "pet_polyester",
+     "material_basis": "'polyester embroidery thread on cotton corduroy': mixed pet polyester, cotton fibre; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1350,
+      "nominal": 1350,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x (cited cotton corduroy + embroidery fill thread) areal density",
+     "area_m2": 0.0013892853504782463,
+     "areal_density_kg_m2": {
+      "min": 0.6562,
+      "nominal": 0.9045000000000001,
+      "max": 1.0133999999999999
+     },
+     "areal_ref": "cotton_corduroy+embroidery_fill_thread",
+     "mass_range_kg": [
+      0.0009116490469838253,
+      0.0014079017741746545
+     ],
+     "material_mixed": true,
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "blankstyle_stitch_estimator",
+      "coats_embroidery_thread_use",
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "madeira_polyneon40",
+      "patagonia_corduroy_cap",
+      "perspex_rigid_pvc",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "polyester embroidery thread on cotton corduroy",
+      "observed": "Raised thread lettering and a ring of thread marks on the front panels. The thread's fibre cannot be read from the capture; machine embroidery thread is usually polyester.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "rear_embroidery",
+   "name": "Rear embroidered lettering",
+   "parent": "rear_left_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 12,
+   "physics": {
+    "mass_kg": 9.99e-05,
+    "density_kg_m3": null,
+    "material": "polyester embroidery thread on cotton corduroy",
+    "source": "predicted",
+    "note": "656-1,013 g/m² (cotton corduroy + embroidery fill thread) over 0.00011 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "pet_polyester",
+     "material_basis": "'polyester embroidery thread on cotton corduroy': mixed pet polyester, cotton fibre; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1350,
+      "nominal": 1350,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x (cited cotton corduroy + embroidery fill thread) areal density",
+     "area_m2": 0.0001104512147241961,
+     "areal_density_kg_m2": {
+      "min": 0.6562,
+      "nominal": 0.9045000000000001,
+      "max": 1.0133999999999999
+     },
+     "areal_ref": "cotton_corduroy+embroidery_fill_thread",
+     "mass_range_kg": [
+      7.247808710201747e-05,
+      0.0001119312610015003
+     ],
+     "material_mixed": true,
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "blankstyle_stitch_estimator",
+      "coats_embroidery_thread_use",
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "madeira_polyneon40",
+      "patagonia_corduroy_cap",
+      "perspex_rigid_pvc",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "polyester embroidery thread on cotton corduroy",
+      "observed": "Raised thread letters across the rear panels above the opening, each letter its own thread patch on the corduroy.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "woven_label",
+   "name": "Woven label",
+   "parent": "rear_left_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 91,
+   "physics": {
+    "mass_kg": 7.386e-05,
+    "density_kg_m3": 1350,
+    "material": "woven label (polyester or cotton; fibre not identified)",
+    "source": "predicted",
+    "note": "150-350 g/m² (woven fabric medium) over 0.000295 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "pet_polyester",
+     "material_basis": "'woven label (polyester or cotton; fibre not identified)': mixed pet polyester, cotton fibre; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1350,
+      "nominal": 1350,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x cited areal density (woven fabric medium)",
+     "material_volume_m3": 5.4709674799624996e-08,
+     "area_m2": 0.000295432243917975,
+     "areal_density_kg_m2": {
+      "min": 0.15,
+      "nominal": 0.25,
+      "max": 0.35
+     },
+     "areal_ref": "woven_fabric_medium",
+     "mass_range_kg": [
+      4.431483658769625e-05,
+      0.00010340128537129125
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "qlp_fabric_weight",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "woven label (polyester or cotton; fibre not identified)",
+      "observed": "A small black woven label with lettering at the rear left seam.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "back_strap",
+   "name": "Back strap",
+   "parent": "rear_right_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 315,
+   "physics": {
+    "mass_kg": 0.0003571,
+    "density_kg_m3": 1350,
+    "material": "woven fabric strap (cotton or polyester; fibre not identified)",
+    "source": "predicted",
+    "note": "150-350 g/m² (woven fabric medium) over 0.00143 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "pet_polyester",
+     "material_basis": "'woven fabric strap (cotton or polyester; fibre not identified)': mixed pet polyester, cotton fibre; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1350,
+      "nominal": 1350,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x cited areal density (woven fabric medium)",
+     "material_volume_m3": 2.645553783999139e-07,
+     "area_m2": 0.001428599043359535,
+     "areal_density_kg_m2": {
+      "min": 0.15,
+      "nominal": 0.25,
+      "max": 0.35
+     },
+     "areal_ref": "woven_fabric_medium",
+     "mass_range_kg": [
+      0.00021428985650393025,
+      0.0005000096651758372
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "qlp_fabric_weight",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "woven fabric strap (cotton or polyester; fibre not identified)",
+      "observed": "A black cloth strap across the rear opening. No buckle is captured as a part.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "eyelet_rear_left_panel",
+   "name": "Eyelet, rear left panel",
+   "parent": "rear_left_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 32,
+   "physics": {
+    "mass_kg": 3.804e-05,
+    "density_kg_m3": null,
+    "material": "polyester embroidery thread on cotton corduroy",
+    "source": "predicted",
+    "note": "656-1,013 g/m² (cotton corduroy + embroidery fill thread) over 4.21e-05 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "pet_polyester",
+     "material_basis": "'polyester embroidery thread on cotton corduroy': mixed pet polyester, cotton fibre; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1350,
+      "nominal": 1350,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x (cited cotton corduroy + embroidery fill thread) areal density",
+     "area_m2": 4.2059477420895276e-05,
+     "areal_density_kg_m2": {
+      "min": 0.6562,
+      "nominal": 0.9045000000000001,
+      "max": 1.0133999999999999
+     },
+     "areal_ref": "cotton_corduroy+embroidery_fill_thread",
+     "mass_range_kg": [
+      2.759942908359148e-05,
+      4.2623074418335265e-05
+     ],
+     "material_mixed": true,
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "blankstyle_stitch_estimator",
+      "coats_embroidery_thread_use",
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "madeira_polyneon40",
+      "patagonia_corduroy_cap",
+      "perspex_rigid_pvc",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "polyester embroidery thread on cotton corduroy",
+      "observed": "A stitched eyelet ring in thread on the panel; no metal grommet is visible.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "eyelet_rear_right_panel",
+   "name": "Eyelet, rear right panel",
+   "parent": "rear_right_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 37,
+   "physics": {
+    "mass_kg": 3.579e-05,
+    "density_kg_m3": null,
+    "material": "polyester embroidery thread on cotton corduroy",
+    "source": "predicted",
+    "note": "656-1,013 g/m² (cotton corduroy + embroidery fill thread) over 3.96e-05 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "pet_polyester",
+     "material_basis": "'polyester embroidery thread on cotton corduroy': mixed pet polyester, cotton fibre; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1350,
+      "nominal": 1350,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x (cited cotton corduroy + embroidery fill thread) areal density",
+     "area_m2": 3.957310769070124e-05,
+     "areal_density_kg_m2": {
+      "min": 0.6562,
+      "nominal": 0.9045000000000001,
+      "max": 1.0133999999999999
+     },
+     "areal_ref": "cotton_corduroy+embroidery_fill_thread",
+     "mass_range_kg": [
+      2.5967873266638154e-05,
+      4.0103387333756633e-05
+     ],
+     "material_mixed": true,
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "blankstyle_stitch_estimator",
+      "coats_embroidery_thread_use",
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "madeira_polyneon40",
+      "patagonia_corduroy_cap",
+      "perspex_rigid_pvc",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "polyester embroidery thread on cotton corduroy",
+      "observed": "A stitched eyelet ring in thread on the panel; no metal grommet is visible.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "eyelet_right_side_panel",
+   "name": "Eyelet, right side panel",
+   "parent": "right_side_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 41,
+   "physics": {
+    "mass_kg": 3.571e-05,
+    "density_kg_m3": null,
+    "material": "polyester embroidery thread on cotton corduroy",
+    "source": "predicted",
+    "note": "656-1,013 g/m² (cotton corduroy + embroidery fill thread) over 3.95e-05 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "pet_polyester",
+     "material_basis": "'polyester embroidery thread on cotton corduroy': mixed pet polyester, cotton fibre; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1350,
+      "nominal": 1350,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x (cited cotton corduroy + embroidery fill thread) areal density",
+     "area_m2": 3.948478001036285e-05,
+     "areal_density_kg_m2": {
+      "min": 0.6562,
+      "nominal": 0.9045000000000001,
+      "max": 1.0133999999999999
+     },
+     "areal_ref": "cotton_corduroy+embroidery_fill_thread",
+     "mass_range_kg": [
+      2.59099126428001e-05,
+      4.001387606250171e-05
+     ],
+     "material_mixed": true,
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "blankstyle_stitch_estimator",
+      "coats_embroidery_thread_use",
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "madeira_polyneon40",
+      "patagonia_corduroy_cap",
+      "perspex_rigid_pvc",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "polyester embroidery thread on cotton corduroy",
+      "observed": "A stitched eyelet ring in thread on the panel; no metal grommet is visible.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "eyelet_left_side_panel",
+   "name": "Eyelet, left side panel",
+   "parent": "left_side_panel",
+   "kind": "deformable",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 51,
+   "physics": {
+    "mass_kg": 5.169e-05,
+    "density_kg_m3": null,
+    "material": "polyester embroidery thread on cotton corduroy",
+    "source": "predicted",
+    "note": "656-1,013 g/m² (cotton corduroy + embroidery fill thread) over 5.71e-05 m². Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "pet_polyester",
+     "material_basis": "'polyester embroidery thread on cotton corduroy': mixed pet polyester, cotton fibre; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1350,
+      "nominal": 1350,
+      "max": 1600
+     },
+     "volume_basis": "captured sheet area x (cited cotton corduroy + embroidery fill thread) areal density",
+     "area_m2": 5.71492828385843e-05,
+     "areal_density_kg_m2": {
+      "min": 0.6562,
+      "nominal": 0.9045000000000001,
+      "max": 1.0133999999999999
+     },
+     "areal_ref": "cotton_corduroy+embroidery_fill_thread",
+     "mass_range_kg": [
+      3.7501359398679016e-05,
+      5.791508322862132e-05
+     ],
+     "material_mixed": true,
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "blankstyle_stitch_estimator",
+      "coats_embroidery_thread_use",
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "lyrical_21w_corduroy",
+      "lyrical_8w_corduroy",
+      "madeira_polyneon40",
+      "patagonia_corduroy_cap",
+      "perspex_rigid_pvc",
+      "stonemountain_4p5w_corduroy",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "polyester embroidery thread on cotton corduroy",
+      "observed": "A stitched eyelet ring in thread on the panel; no metal grommet is visible.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/liquid-death-cap/evidence/link-sheet.webp",
+       "public/gallery/sim/liquid-death-cap/evidence/link-views.webp"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture, in the package's link sheet and ten-view sheet. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-liquid-death-cap.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "brim_seam",
+   "type": "fixed",
+   "parent": "front_left_panel",
+   "child": "brim",
+   "axis": null,
+   "origin": [
+    0.00539,
+    -0.09135,
+    0.01637
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "top_button_seam",
+   "type": "fixed",
+   "parent": "front_left_panel",
+   "child": "top_button",
+   "axis": null,
+   "origin": [
+    -0.00254,
+    0.0394,
+    0.12849
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "front_right_panel_seam",
+   "type": "fixed",
+   "parent": "front_left_panel",
+   "child": "front_right_panel",
+   "axis": null,
+   "origin": [
+    -0.04251,
+    -0.02746,
+    0.07321
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "left_side_panel_seam",
+   "type": "fixed",
+   "parent": "front_left_panel",
+   "child": "left_side_panel",
+   "axis": null,
+   "origin": [
+    0.07357,
+    0.02942,
+    0.07379
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "right_side_panel_seam",
+   "type": "fixed",
+   "parent": "front_right_panel",
+   "child": "right_side_panel",
+   "axis": null,
+   "origin": [
+    -0.07863,
+    0.03998,
+    0.06662
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "rear_left_panel_seam",
+   "type": "fixed",
+   "parent": "left_side_panel",
+   "child": "rear_left_panel",
+   "axis": null,
+   "origin": [
+    0.03945,
+    0.09977,
+    0.07525
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "rear_right_panel_seam",
+   "type": "fixed",
+   "parent": "right_side_panel",
+   "child": "rear_right_panel",
+   "axis": null,
+   "origin": [
+    -0.03761,
+    0.10556,
+    0.0711
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "sweatband_seam",
+   "type": "fixed",
+   "parent": "front_left_panel",
+   "child": "sweatband",
+   "axis": null,
+   "origin": [
+    0.01586,
+    0.065,
+    0.02178
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "front_embroidery_seam",
+   "type": "fixed",
+   "parent": "front_left_panel",
+   "child": "front_embroidery",
+   "axis": null,
+   "origin": [
+    -0.00527,
+    -0.05744,
+    0.06418
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "rear_embroidery_seam",
+   "type": "fixed",
+   "parent": "rear_left_panel",
+   "child": "rear_embroidery",
+   "axis": null,
+   "origin": [
+    0.00135,
+    0.12971,
+    0.07257
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "woven_label_seam",
+   "type": "fixed",
+   "parent": "rear_left_panel",
+   "child": "woven_label",
+   "axis": null,
+   "origin": [
+    0.0628,
+    0.10483,
+    0.01755
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "back_strap_seam",
+   "type": "fixed",
+   "parent": "rear_right_panel",
+   "child": "back_strap",
+   "axis": null,
+   "origin": [
+    -0.00408,
+    0.11613,
+    0.0166
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "eyelet_rear_left_panel_seam",
+   "type": "fixed",
+   "parent": "rear_left_panel",
+   "child": "eyelet_rear_left_panel",
+   "axis": null,
+   "origin": [
+    0.0358,
+    0.09281,
+    0.09469
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "eyelet_rear_right_panel_seam",
+   "type": "fixed",
+   "parent": "rear_right_panel",
+   "child": "eyelet_rear_right_panel",
+   "axis": null,
+   "origin": [
+    -0.03698,
+    0.09736,
+    0.09639
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "eyelet_right_side_panel_seam",
+   "type": "fixed",
+   "parent": "right_side_panel",
+   "child": "eyelet_right_side_panel",
+   "axis": null,
+   "origin": [
+    -0.0665,
+    0.03423,
+    0.09518
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  },
+  {
+   "id": "eyelet_left_side_panel_seam",
+   "type": "fixed",
+   "parent": "left_side_panel",
+   "child": "eyelet_left_side_panel",
+   "axis": null,
+   "origin": [
+    0.06397,
+    0.02486,
+    0.09684
+   ],
+   "limits": null,
+   "basis": "sewn to its parent; the run moves it with the whole shell (vertex_motion), not about a joint"
+  }
+ ],
+ "motion": "motion.json",
+ "vertex_motion": [
+  {
+   "part": "brim",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "top_button",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "front_left_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "front_right_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "left_side_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "right_side_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "rear_left_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "rear_right_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "sweatband",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "front_embroidery",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "rear_embroidery",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "woven_label",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "back_strap",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "eyelet_rear_left_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "eyelet_rear_right_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "eyelet_right_side_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  },
+  {
+   "part": "eyelet_left_side_panel",
+   "file": "motion/cap.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "frames": 1344,
+   "min": [
+    -0.11630362443006312,
+    -0.14678067188211763,
+    0.013292977725609053
+   ],
+   "max": [
+    16.267446375569936,
+    16.23696932811788,
+    16.397042977725608
+   ],
+   "particles": 1293,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 38135,
+    "influences": 9,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cap.skin.bin"
+   },
+   "particle_model": "the run's 1,293 shell particles at its full 24 fps (recording/trajectory.npz, package frame); each mesh row (_VID) is skinned from them: each row: up to 9 particles (its skin point's shell triangle, then its strongest shape-matching neighbours) with weights and an offset along the triangle's normal, fitted by least squares (sum of weights held at 1) to the run's own skinning over every 3rd recorded frame; lettering rows are fitted to their barycentric mixes the same way",
+   "decode_check": {
+    "frames": 1344,
+    "rows": 38135,
+    "particles": 1293,
+    "influences": 9,
+    "max_mm": 69.149,
+    "mean_mm": 0.5716,
+    "p99_worst_frame_mm": 9.797,
+    "worst_frame": 746,
+    "reference": "the run's own visual skinning of every recorded frame (CapturedShell.visual_points: 16-neighbour shape matching), package frame; extra rows are the lettering's barycentric mixes",
+    "fit_frames": "every 3rd of 1,344 recorded frames",
+    "check_frames": "all 1,344"
+   }
+  }
+ ],
+ "run_bodies": {
+  "note": "The run's shell body, copied verbatim from recording/metrics.json (not split per part, not edited).",
+  "bodies": [
+   {
+    "body": "shell",
+    "parts": [
+     "brim",
+     "top_button",
+     "front_left_panel",
+     "front_right_panel",
+     "left_side_panel",
+     "right_side_panel",
+     "rear_left_panel",
+     "rear_right_panel",
+     "sweatband",
+     "front_embroidery",
+     "rear_embroidery",
+     "woven_label",
+     "back_strap",
+     "eyelet_rear_left_panel",
+     "eyelet_rear_right_panel",
+     "eyelet_right_side_panel",
+     "eyelet_left_side_panel"
+    ],
+    "mass_kg": 0.10554343461990356,
+    "surface_density_kg_m2": 1.3,
+    "bend_stiffness": 0.12,
+    "panel_stiffness_n_m": {
+     "crown": 350.0,
+     "sweatband": 1600.0,
+     "brim_insert": 6000.0,
+     "front_buckram": 450.0,
+     "brim_attachment": 3500.0
+    },
+    "backend": "Newton VBD"
+   }
+  ]
+ },
+ "robots": null,
+ "teardown": {
+  "worthy": false,
+  "subsystems": [
+   {
+    "id": "crown",
+    "name": "Crown",
+    "parts": [
+     "front_left_panel",
+     "front_right_panel",
+     "left_side_panel",
+     "right_side_panel",
+     "rear_left_panel",
+     "rear_right_panel",
+     "top_button",
+     "eyelet_rear_left_panel",
+     "eyelet_rear_right_panel",
+     "eyelet_right_side_panel",
+     "eyelet_left_side_panel"
+    ]
+   },
+   {
+    "id": "brim",
+    "name": "Brim",
+    "parts": [
+     "brim"
+    ]
+   },
+   {
+    "id": "trim",
+    "name": "Embroidery and label",
+    "parts": [
+     "front_embroidery",
+     "rear_embroidery",
+     "woven_label"
+    ]
+   },
+   {
+    "id": "fit",
+    "name": "Sweatband and strap",
+    "parts": [
+     "sweatband",
+     "back_strap"
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "status": "pass",
+  "reviewed_at": "2026-11-27T01:00:00Z",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pass",
+    "evidence": "evidence/pipeline-gates.json",
+    "note": "Segmentation review accepted; shell physics and video verification passed (finite 56 s run, edge stretch p99 1.044, crown recovers 98.7 %). link_drag, usd_contract and background_remnant gates do not apply to a sewn deformable shell from an isolated mesh capture."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "note": "Six crown panels from the corduroy rib direction in the scan texture (seam fits within 1-3 deg), brim, top button, four eyelets, front embroidered logo, rear embroidered lettering owned letter by letter (232 triangles split 16 ways and owned by their thread texels), woven label, back strap and sweatband, each highlighted on the capture. The scanned object inside the crown and its remnants are excluded; the back opening shows none. Seams follow whole triangles (about 1.5 mm); the inside of the crown was only partly captured."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/deformation-sweep.webp",
+    "note": "No part turns on a hinge: the joints are sewn (fixed) seams and the run moves every part with the shell. Through brim pulls, crown presses and clamped brim bends the brim and crown deform where loaded and no seam opens (neighbouring parts share their motion rows)."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "note": "The 4 fps file the viewer plays, rendered with cap.mp4's own camera at twelve run times: lift, brim up and down, two crown presses, clamped brim bends and release match. The film's cube fixtures are the run's tools, not cap parts."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "note": "Viewer c7b5c46 at 1440 and 390 px: the 1,293 shell particles play at the run's 24 fps and skin all 38,135 rows in the browser (motion 2.5 MB, down from 51 MB); 17 parts coloured and named, the part card shows its physics, nothing clipped or floating. Decoded rows against the run's own skinning over all 1,344 frames: mean 0.5716 mm, max 69.149 mm in about 200 bottom-rim rows where the run's shape-matching rotation is degenerate (package.json vertex_motion decode_check)."
+   },
+   {
+    "name": "physics plausible",
+    "result": "pass",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "All 18 rows pass: material, density, volume basis, published mass range, part sum and size."
+   }
+  ]
+ }
+}

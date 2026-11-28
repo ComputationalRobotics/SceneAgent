@@ -1,0 +1,1068 @@
+{
+ "slug": "rtx-3090",
+ "name": "RTX 3090 graphics card",
+ "source": {
+  "machine": "prime",
+  "run": "mechanism_explorer_trials_20261127/trial_05_rtx3090_workstation",
+  "paths": [
+   "/home/prime/Research/computational_robotics/3dmodels/motherboards/gpu_rtx_3090.glb",
+   "/home/prime/Research/computational_robotics/3dmodels/motherboards/pcie_slot_1.glb",
+   "/home/prime/Research/computational_robotics/3dmodels/motherboards/pcie_clip_1.glb",
+   "/home/prime/Research/computational_robotics/runs/mechanism_explorer_trials_20261127/trial_05_rtx3090_workstation/interiors/interiors_manifest.json"
+  ],
+  "capture": "Sketchfab GPU & motherboard workcell assets (RTX 3090.obj + ROG Strix X370-F PCIe x16 slot & clip; listing IDs not recorded at ingest)",
+  "predictive_interiors": {
+   "part_groups": 4,
+   "subcomponents": 458,
+   "recipe_sha256": "dd6186b2e6117b7fcfee7c2873fc94578dbc7fbdbb7e0c0e35960cc383a48eb5",
+   "findings": "Source RTX 3090 asset provides die-cast shroud, dual counter-rotating axial fans, dual fin stacks, backplate, and PCIe gold edge. Internal M2 retention screws & 4-arm leaf spring, compact multilayer PG136 PCB with GA102-300-A1 silicon die + stainless stiffener + 24 perimeter MLCCs + 12x Micron GDDR6X BGA packages + 90 SMD passives + polymer caps, 20-phase VRM alloy chokes & DrMOS stages, and milled copper vapor-chamber coldplate with thermal pads & 6 sintered copper heatpipes are synthesized inside shroud bounds."
+  }
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "hierarchy": "parts.glb nodes nest by part parent; each part node sits on its joint origin with identity rotation; the mesh hangs on <id>__geom",
+  "joint_frame": "joint origin and axis are in the object root frame at rest, which equals the part node's local frame"
+ },
+ "parts": [
+  {
+   "id": "pcie_slot",
+   "name": "PCIe Gen4 x16 slot",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "pcie_latch",
+   "triangles": 3516,
+   "note": "Motherboard PCIe x16 edge connector housing receiving the RTX 3090 card.",
+   "physics": {
+    "material": "abs (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Abs walls 1.1-3.6 mm thick over 0.00216 m² of shell.",
+    "mass_kg": 0.004608,
+    "density_kg_m3": 1060,
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "abs",
+     "material_basis": "'abs (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1060,
+      "nominal": 1060,
+      "max": 1080
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded abs wall)",
+     "material_volume_m3": 4.346706657976622e-06,
+     "area_m2": 0.0021561044930439597,
+     "wall_thickness_m": {
+      "min": 0.001143,
+      "nominal": 0.002016,
+      "max": 0.003556
+     },
+     "wall_ref": "moulded_abs_wall",
+     "mass_range_kg": [
+      0.0026122930816822004,
+      0.008280476183445467
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "etb_thermoplastics",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "abs (predictive prior)",
+      "source": "predicted",
+      "note": "Motherboard PCIe x16 edge connector housing receiving the RTX 3090 card."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "pcie_clip",
+   "name": "PCIe retention cam latch",
+   "parent": "pcie_slot",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "pcie_latch",
+   "triangles": 1192,
+   "note": "Pivoting retention wing latch at the rear of the PCIe x16 slot (27.5-degree cam lock).",
+   "physics": {
+    "material": "abs (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Abs walls 1.1-3.6 mm thick over 0.000188 m² of shell.",
+    "mass_kg": 0.0004017,
+    "density_kg_m3": 1060,
+    "reconciliation": {
+     "model": "shell_flat",
+     "status": "resolved",
+     "material_key": "abs",
+     "material_basis": "'abs (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1060,
+      "nominal": 1060,
+      "max": 1080
+     },
+     "volume_basis": "one face of a flat part (half its hull area) x cited wall thickness (moulded abs wall)",
+     "material_volume_m3": 3.7893710013488406e-07,
+     "area_m2": 0.0001879648314161131,
+     "wall_thickness_m": {
+      "min": 0.001143,
+      "nominal": 0.002016,
+      "max": 0.003556
+     },
+     "wall_ref": "moulded_abs_wall",
+     "mass_range_kg": [
+      0.00022773443044713432,
+      0.0007218751757569541
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "etb_thermoplastics",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "abs (predictive prior)",
+      "source": "predicted",
+      "note": "Pivoting retention wing latch at the rear of the PCIe x16 slot (27.5-degree cam lock)."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "gpu_shroud",
+   "name": "Die-cast unibody cooler shroud",
+   "parent": "pcie_slot",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "shroud_fans",
+   "triangles": 139028,
+   "note": "Dual-slot Flow-Through die-cast shroud and I/O bracket frame.",
+   "physics": {
+    "material": "aluminium alloy (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Mass not resolved: no cited model for a metal part named 'Die-cast unibody cooler shroud' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Die-cast unibody cooler shroud' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a metal part named 'Die-cast unibody cooler shroud' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium alloy (predictive prior)",
+      "source": "predicted",
+      "note": "Dual-slot Flow-Through die-cast shroud and I/O bracket frame."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "gpu_backplate",
+   "name": "Anodised rear backplate",
+   "parent": "gpu_shroud",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "shroud_fans",
+   "triangles": 3836,
+   "note": "Full-length rear protective aluminium backplate.",
+   "physics": {
+    "material": "aluminium alloy (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Mass not resolved: no cited model for a metal part named 'Anodised rear backplate' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Anodised rear backplate' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a metal part named 'Anodised rear backplate' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium alloy (predictive prior)",
+      "source": "predicted",
+      "note": "Full-length rear protective aluminium backplate."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "gpu_pcie_fingers",
+   "name": "PCIe x16 edge connector tongue",
+   "parent": "gpu_shroud",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "silicon_pcb",
+   "triangles": 1008,
+   "note": "PCIe x16 card edge tongue and retention notch.",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate walls 1-3.8 mm thick over 0.00408 m² of shell.",
+    "mass_kg": 0.00964,
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded polycarbonate wall)",
+     "material_volume_m3": 8.033034986006868e-06,
+     "area_m2": 0.0040839018739231665,
+     "wall_thickness_m": {
+      "min": 0.001016,
+      "nominal": 0.001967,
+      "max": 0.00381
+     },
+     "wall_ref": "moulded_polycarbonate_wall",
+     "mass_range_kg": [
+      0.004979093164687125,
+      0.018671599367576716
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "source": "predicted",
+      "note": "PCIe x16 card edge tongue and retention notch."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "gpu_fin_stacks",
+   "name": "Dual axial aluminium fin stacks",
+   "parent": "gpu_shroud",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "vapor_thermal",
+   "triangles": 30528,
+   "note": "Exposed high-density aluminium fin arrays flanking the central cross-brace.",
+   "physics": {
+    "material": "aluminium alloy (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Mass not resolved: no cited model for a metal part named 'Dual axial aluminium fin stacks' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Dual axial aluminium fin stacks' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a metal part named 'Dual axial aluminium fin stacks' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium alloy (predictive prior)",
+      "source": "predicted",
+      "note": "Exposed high-density aluminium fin arrays flanking the central cross-brace."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "gpu_left_fan",
+   "name": "Intake axial fan rotor",
+   "parent": "gpu_shroud",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "shroud_fans",
+   "triangles": 40448,
+   "note": "bracket-side 9-blade axial intake fan rotor.",
+   "physics": {
+    "material": "abs (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Abs walls 1.1-3.6 mm thick over 0.0283 m² of shell.",
+    "mass_kg": 0.06047,
+    "density_kg_m3": 1060,
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "abs",
+     "material_basis": "'abs (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1060,
+      "nominal": 1060,
+      "max": 1080
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded abs wall)",
+     "material_volume_m3": 5.704519855403931e-05,
+     "area_m2": 0.028296229441487755,
+     "wall_thickness_m": {
+      "min": 0.001143,
+      "nominal": 0.002016,
+      "max": 0.003556
+     },
+     "wall_ref": "moulded_abs_wall",
+     "mass_range_kg": [
+      0.03428314566671773,
+      0.1086711032454449
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "etb_thermoplastics",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "abs (predictive prior)",
+      "source": "predicted",
+      "note": "bracket-side 9-blade axial intake fan rotor."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "gpu_right_fan",
+   "name": "Exhaust flow-through fan rotor",
+   "parent": "gpu_shroud",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "shroud_fans",
+   "triangles": 40448,
+   "note": "Counter-rotating pass-through axial fan rotor.",
+   "physics": {
+    "material": "abs (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Abs walls 1.1-3.6 mm thick over 0.0286 m² of shell.",
+    "mass_kg": 0.06109,
+    "density_kg_m3": 1060,
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "abs",
+     "material_basis": "'abs (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1060,
+      "nominal": 1060,
+      "max": 1080
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded abs wall)",
+     "material_volume_m3": 5.763638651649463e-05,
+     "area_m2": 0.028589477438737413,
+     "wall_thickness_m": {
+      "min": 0.001143,
+      "nominal": 0.002016,
+      "max": 0.003556
+     },
+     "wall_ref": "moulded_abs_wall",
+     "mass_range_kg": [
+      0.03463843907522547,
+      0.10979731631392227
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "etb_thermoplastics",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "abs (predictive prior)",
+      "source": "predicted",
+      "note": "Counter-rotating pass-through axial fan rotor."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "backplate_leaf_and_screws",
+   "name": "Die X-bracket spring and M2 screws",
+   "parent": "gpu_shroud",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "silicon_pcb",
+   "triangles": 4128,
+   "note": "Spring-steel X-bracket preloading GA102 coldplate and 12x backplate screws. (26 synthesized subcomponents: 4-arm leaf spring + 4 shoulder screws around GPU socket + 8 perimeter M2 screws.)",
+   "physics": {
+    "material": "stainless steel (predictive prior)",
+    "mass_kg": 0.006247,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Stainless steel at 7,740 kg/m³ over the mesh's closed volume of 0.8071 cm³.",
+    "density_kg_m3": 7740,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "stainless_steel",
+     "material_basis": "'stainless steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7480,
+      "nominal": 7740,
+      "max": 8000
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 8.070899909706304e-07,
+     "mass_range_kg": [
+      0.006037033132460315,
+      0.006456719927765043
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "stainless steel (predictive prior)",
+      "mass_kg": 0.032,
+      "source": "predicted",
+      "note": "Spring-steel X-bracket preloading GA102 coldplate and 12x backplate screws. (26 synthesized subcomponents: 4-arm leaf spring + 4 shoulder screws around GPU socket + 8 perimeter M2 screws.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "ga102_vram_pcb",
+   "name": "PG136 board, GA102 die and 12x GDDR6X",
+   "parent": "gpu_shroud",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "silicon_pcb",
+   "triangles": 12240,
+   "note": "12-layer high-density PG136 board carrying GA102 core and 384-bit GDDR6X ring. (367 synthesized subcomponents: 628 mm² GA102 BGA package with stiffener & 24 MLCCs, 12x GDDR6X ICs, and 90 SMD passives.)",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "mass_kg": 0.05819,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate at 1,200 kg/m³ over the mesh's closed volume of 48.49 cm³.",
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 4.849121407917934e-05,
+     "mass_range_kg": [
+      0.05818945689501521,
+      0.05818945689501521
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "mass_kg": 0.28,
+      "source": "predicted",
+      "note": "12-layer high-density PG136 board carrying GA102 core and 384-bit GDDR6X ring. (367 synthesized subcomponents: 628 mm² GA102 BGA package with stiffener & 24 MLCCs, 12x GDDR6X ICs, and 90 SMD passives.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "vrm_power_stages",
+   "name": "20-phase VRM chokes, DrMOS and capacitors",
+   "parent": "gpu_shroud",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "silicon_pcb",
+   "triangles": 864,
+   "note": "Dual 10-phase high-current VRM banks flanking the GPU core and memory ring. (54 synthesized subcomponents: 20x R22 alloy chokes, 20x DrMOS stages, and 20x conductive polymer tantalum capacitors.)",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "mass_kg": 0.0116,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate at 1,200 kg/m³ over the mesh's closed volume of 9.667 cm³.",
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 9.667470821200378e-06,
+     "mass_range_kg": [
+      0.011600964985440455,
+      0.011600964985440455
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "mass_kg": 0.12,
+      "source": "predicted",
+      "note": "Dual 10-phase high-current VRM banks flanking the GPU core and memory ring. (54 synthesized subcomponents: 20x R22 alloy chokes, 20x DrMOS stages, and 20x conductive polymer tantalum capacitors.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "copper_vapor_heatpipes",
+   "name": "Copper vapor chamber and six heatpipes",
+   "parent": "gpu_shroud",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "vapor_thermal",
+   "triangles": 752,
+   "note": "Milled copper vapor-chamber coldplate, blue GDDR6X thermal pads, and 6 sintered copper heatpipes. (11 synthesized subcomponents: 6x 5.6mm copper heatpipes bridging coldplate across left and right fin arrays.)",
+   "physics": {
+    "material": "copper (predictive prior)",
+    "mass_kg": 0.4675,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Copper at 8,940 kg/m³ over the mesh's closed volume of 52.29 cm³.",
+    "density_kg_m3": 8940,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "copper",
+     "material_basis": "'copper (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 8790,
+      "nominal": 8940,
+      "max": 8940
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 5.2294261005696397e-05,
+     "mass_range_kg": [
+      0.4596665542400713,
+      0.46751069339092577
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "copper (predictive prior)",
+      "mass_kg": 0.48,
+      "source": "predicted",
+      "note": "Milled copper vapor-chamber coldplate, blue GDDR6X thermal pads, and 6 sintered copper heatpipes. (11 synthesized subcomponents: 6x 5.6mm copper heatpipes bridging coldplate across left and right fin arrays.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "pcie_latch_open",
+   "name": "PCIe retention latch cam",
+   "type": "revolute",
+   "parent": "pcie_slot",
+   "child": "pcie_clip",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    0.048,
+    0.0,
+    -0.006
+   ],
+   "limits": [
+    0.0,
+    0.55
+   ],
+   "source": "mechanism_explorer_trials_20261127/trial_05_rtx3090_workstation"
+  },
+  {
+   "id": "gpu_card_lift",
+   "name": "PCIe x16 vertical seating travel",
+   "type": "prismatic",
+   "parent": "pcie_slot",
+   "child": "gpu_shroud",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -0.04,
+    0.016,
+    0.055
+   ],
+   "limits": [
+    0.0,
+    0.035
+   ],
+   "source": "mechanism_explorer_trials_20261127/trial_05_rtx3090_workstation"
+  },
+  {
+   "id": "gpu_backplate_mount",
+   "name": "Anodised rear backplate mount",
+   "type": "fixed",
+   "parent": "gpu_shroud",
+   "child": "gpu_backplate",
+   "axis": null,
+   "origin": [
+    0.031498,
+    -0.000701,
+    0.065788
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1"
+  },
+  {
+   "id": "gpu_pcie_fingers_mount",
+   "name": "PCIe x16 edge connector tongue mount",
+   "type": "fixed",
+   "parent": "gpu_shroud",
+   "child": "gpu_pcie_fingers",
+   "axis": null,
+   "origin": [
+    0.002418,
+    -0.0,
+    0.001158
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1"
+  },
+  {
+   "id": "gpu_fin_stacks_mount",
+   "name": "Dual axial aluminium fin stacks mount",
+   "type": "fixed",
+   "parent": "gpu_shroud",
+   "child": "gpu_fin_stacks",
+   "axis": null,
+   "origin": [
+    -0.044693,
+    0.014938,
+    0.065929
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1"
+  },
+  {
+   "id": "gpu_left_fan_spin",
+   "name": "Intake axial fan spin",
+   "type": "continuous",
+   "parent": "gpu_shroud",
+   "child": "gpu_left_fan",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    -0.131659,
+    0.013604,
+    0.065168
+   ],
+   "limits": null,
+   "source": "mechanism_explorer_trials_20261127/trial_05_rtx3090_workstation"
+  },
+  {
+   "id": "gpu_right_fan_spin",
+   "name": "Flow-through axial fan spin",
+   "type": "continuous",
+   "parent": "gpu_shroud",
+   "child": "gpu_right_fan",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "origin": [
+    0.038146,
+    0.015812,
+    0.064968
+   ],
+   "limits": null,
+   "source": "mechanism_explorer_trials_20261127/trial_05_rtx3090_workstation"
+  },
+  {
+   "id": "backplate_leaf_and_screws_mount",
+   "name": "Die X-bracket spring and M2 screws mount",
+   "type": "fixed",
+   "parent": "gpu_shroud",
+   "child": "backplate_leaf_and_screws",
+   "axis": null,
+   "origin": [
+    -0.005,
+    0.004125,
+    0.062
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1"
+  },
+  {
+   "id": "ga102_vram_pcb_mount",
+   "name": "PG136 board, GA102 die and 12x GDDR6X mount",
+   "type": "fixed",
+   "parent": "gpu_shroud",
+   "child": "ga102_vram_pcb",
+   "axis": null,
+   "origin": [
+    -0.005,
+    0.009975,
+    0.062
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1"
+  },
+  {
+   "id": "vrm_power_stages_mount",
+   "name": "20-phase VRM chokes, DrMOS and capacitors mount",
+   "type": "fixed",
+   "parent": "gpu_shroud",
+   "child": "vrm_power_stages",
+   "axis": null,
+   "origin": [
+    -0.005,
+    0.0099,
+    0.062
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1"
+  },
+  {
+   "id": "copper_vapor_heatpipes_mount",
+   "name": "Copper vapor chamber and six heatpipes mount",
+   "type": "fixed",
+   "parent": "gpu_shroud",
+   "child": "copper_vapor_heatpipes",
+   "axis": null,
+   "origin": [
+    -0.046959,
+    0.0157,
+    0.062
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "view": {
+  "azimuth_deg": 58,
+  "elevation_deg": 20
+ },
+ "readouts": [
+  "signal:seat_mm",
+  "signal:fan_rpm",
+  "joint:pcie_latch_open",
+  "joint:gpu_left_fan_spin"
+ ],
+ "teardown": {
+  "worthy": true,
+  "subsystems": [
+   {
+    "id": "shroud_fans",
+    "name": "Unibody shroud, backplate and fans",
+    "parts": [
+     "gpu_shroud",
+     "gpu_backplate",
+     "gpu_left_fan",
+     "gpu_right_fan"
+    ]
+   },
+   {
+    "id": "vapor_thermal",
+    "name": "Vapor chamber, heatpipes and fin stacks",
+    "parts": [
+     "gpu_fin_stacks",
+     "copper_vapor_heatpipes"
+    ]
+   },
+   {
+    "id": "silicon_pcb",
+    "name": "GA102 board, VRM and X-bracket",
+    "parts": [
+     "ga102_vram_pcb",
+     "vrm_power_stages",
+     "backplate_leaf_and_screws",
+     "gpu_pcie_fingers"
+    ]
+   },
+   {
+    "id": "pcie_latch",
+    "name": "PCIe x16 slot and retention latch",
+    "parts": [
+     "pcie_slot",
+     "pcie_clip"
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "status": "pass",
+  "reviewed_at": "2026-11-28T00:28:12Z",
+  "checks": [
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "note": "12 parts: 8 observed GPU and motherboard slot links (PCIe x16 slot, retention cam latch, die-cast shroud, anodised backplate, PCIe edge fingers, dual fin stacks, intake and exhaust axial fans covering all 23 source mesh nodes) plus 4 cavity-bounded interior assemblies (458 subcomponents: spring-steel X-bracket and 12x M2 screws, PG136 PCB with GA102-300 mirror silicon die, stainless stiffener, MLCCs and 12x GDDR6X BGA packages, 20-phase VRM alloy chokes and DrMOS stages, and milled copper vapor chamber with 6 sintered copper heatpipes)."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "note": "All 4 moving joints verified across limits: the GPU assembly seats 28 mm straight down into the PCIe x16 slot carrying its shroud, fans, fin stacks and internal PCB/vapor chamber together; the PCIe retention clip cams 27.5 degrees over the card's notch; and both 9-blade axial fans counter-rotate concentrically inside their shroud openings."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "note": "Motion tracks match the 20.0 s 60 fps film (public/gallery/rtx-3090.mp4): PCIe x16 vertical insertion and retention clip cam lock (0-4.4 s), counter-rotating dual axial fan spin-up under 350 W thermal load (4.4-16.4 s), and fan spin-down, clip release and card withdrawal (16.8-20.0 s)."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "note": "Verified live on /gallery/rtx-3090 at 1440x900 and 390x844 with zero console or page errors: home view, X-ray revealing the GA102 silicon die, 12x GDDR6X packages, 20-phase VRM and 6 copper heatpipes inside the translucent shroud, subsystem isolation and Take apart disassembly, and selected interior part physics inspection.",
+    "reviewed_at": "2026-11-28T00:28:12Z"
+   },
+   {
+    "name": "physics plausible",
+    "result": "fail",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "4 of 13 rows fail the physics plausibility checks (Anodised rear backplate, Die-cast unibody cooler shroud, Dual axial aluminium fin stacks, RTX 3090 graphics card). Reasons per row in the evidence file."
+   }
+  ]
+ }
+}

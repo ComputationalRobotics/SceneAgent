@@ -1,0 +1,1533 @@
+{
+ "slug": "electric-kettle",
+ "name": "Hamilton Beach 1.7 L kettle",
+ "source": {
+  "machine": "prime",
+  "run": "kettle_hcrg_black_table_single + mechanism_explorer_trials_20261127/trial_03_electric_kettle",
+  "paths": [
+   "/home/prime/Research/computational_robotics/data_processed/kettle_hcrg_black_table_single/assets/kettle_twin",
+   "/home/prime/Research/computational_robotics/data_processed/kettle_hcrg_black_table_single/assets/power_base_twin",
+   "/home/prime/Research/computational_robotics/runs/mechanism_explorer_trials_20261127/trial_03_electric_kettle/interiors/interiors_manifest.json"
+  ],
+  "capture": "HCRG lab capture (66 Polycam iPhone keyframes on black lab table, kettle_hcrg_lab / kettle_hcrg_black_table_single)",
+  "predictive_interiors": {
+   "part_groups": 8,
+   "subcomponents": 249,
+   "recipe_sha256": "b6a5a60d56b9bcc5cccbf99e0f51401408af406a09adf8717ad33f021c6acd58",
+   "findings": "Outer brushed-steel vessel, upward-opening hinged lid, handle, release button, power paddle, max-fill marker, and cordless Strix base are fitted from 66 Polycam keyframes. Internal spring-loaded lid latch hook & torsion hinge springs, fine-mesh spout scale filter, hollow-handle steam transfer conduit & bimetallic snap trip linkage, under-floor die-cast diffuser with brazed 1500W horseshoe tubular heating element + silicone O-ring + 6x M4 brass nuts + Strix dry-boil coupler, and cordless base spring leaf contacts + strain-relief wiring are synthesized inside cavity bounds."
+  }
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "hierarchy": "parts.glb nodes nest by part parent; each part node sits on its joint origin with identity rotation; the mesh hangs on <id>__geom",
+  "joint_frame": "joint origin and axis are in the object root frame at rest, which equals the part node's local frame"
+ },
+ "parts": [
+  {
+   "id": "power_base_body",
+   "name": "Cordless power base",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "heating_core",
+   "triangles": 1920,
+   "note": "360-degree cordless Strix dock shell captured on the lab black table.",
+   "physics": {
+    "material": "polypropylene (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polypropylene walls 0.64-3.8 mm thick over 0.0225 m² of shell.",
+    "mass_kg": 0.03156,
+    "density_kg_m3": 900,
+    "reconciliation": {
+     "model": "shell_flat",
+     "status": "resolved",
+     "material_key": "polypropylene",
+     "material_basis": "'polypropylene (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 900,
+      "max": 900
+     },
+     "volume_basis": "one face of a flat part (half its hull area) x cited wall thickness (moulded polypropylene wall)",
+     "material_volume_m3": 3.506132382420636e-05,
+     "area_m2": 0.02254747512810698,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001555,
+      "max": 0.00381
+     },
+     "wall_ref": "moulded_polypropylene_wall",
+     "mass_range_kg": [
+      0.01288588203571314,
+      0.07731529221427884
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "polypropylene (predictive prior)",
+      "source": "predicted",
+      "note": "360-degree cordless Strix dock shell captured on the lab black table."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "power_base_connector",
+   "name": "Coaxial base coupler tower",
+   "parent": "power_base_body",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "heating_core",
+   "triangles": 1536,
+   "note": "Central 360-degree Strix power coupler turret on the cordless dock.",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate walls 1-3.8 mm thick over 0.0043 m² of shell.",
+    "mass_kg": 0.01015,
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded polycarbonate wall)",
+     "material_volume_m3": 8.455629359654091e-06,
+     "area_m2": 0.004298743955085964,
+     "wall_thickness_m": {
+      "min": 0.001016,
+      "nominal": 0.001967,
+      "max": 0.00381
+     },
+     "wall_ref": "moulded_polycarbonate_wall",
+     "mass_range_kg": [
+      0.005241028630040808,
+      0.01965385736265303
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "source": "predicted",
+      "note": "Central 360-degree Strix power coupler turret on the cordless dock."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "power_base_cord",
+   "name": "Mains supply cord",
+   "parent": "power_base_body",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "heating_core",
+   "triangles": 2720,
+   "note": "Moulded strain-relieved AC supply lead exiting the cordless base.",
+   "physics": {
+    "material": "silicone rubber (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Silicone rubber at 1,200 kg/m³ over the mesh's closed volume of 7.605 cm³.",
+    "mass_kg": 0.009126,
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "silicone_rubber",
+     "material_basis": "'silicone rubber (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1320
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 7.605188784500729e-06,
+     "mass_range_kg": [
+      0.009126226541400875,
+      0.010038849195540963
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "dow_silastic_dy32856u",
+      "dow_silastic_se955u"
+     ],
+     "previous": {
+      "material": "silicone rubber (predictive prior)",
+      "source": "predicted",
+      "note": "Moulded strain-relieved AC supply lead exiting the cordless base."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "strix_ring_contacts",
+   "name": "Coaxial base contacts and sensor board",
+   "parent": "power_base_body",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "heating_core",
+   "triangles": 10116,
+   "note": "Live/neutral/earth coaxial brass rings, spring leaf contacts, and 3-core mains harness inside base. (218 synthesized subcomponents: Silver-tipped leaf springs, terminal block with 3 brass screws, and L/N/E insulated conductors.)",
+   "physics": {
+    "material": "brass (predictive prior)",
+    "mass_kg": 0.1296,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 15.3 cm³.",
+    "density_kg_m3": 8470,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "brass",
+     "material_basis": "'brass (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 8400,
+      "nominal": 8470,
+      "max": 8730
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.5299957824106454e-05,
+     "mass_range_kg": [
+      0.12851964572249422,
+      0.13356863180444933
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "brass (predictive prior)",
+      "mass_kg": 0.055,
+      "source": "predicted",
+      "note": "Live/neutral/earth coaxial brass rings, spring leaf contacts, and 3-core mains harness inside base. (218 synthesized subcomponents: Silver-tipped leaf springs, terminal block with 3 brass screws, and L/N/E insulated conductors.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "kettle_vessel",
+   "name": "Brushed stainless steel pitcher",
+   "parent": "power_base_body",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "boiling_chamber",
+   "triangles": 51572,
+   "note": "1.7 L brushed stainless steel body and pouring spout reconstructed from 66 HCRG lab keyframes.",
+   "physics": {
+    "material": "stainless steel (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Mass not resolved: no cited model for a metal part named 'Brushed stainless steel pitcher' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Brushed stainless steel pitcher' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "stainless_steel",
+     "material_basis": "'stainless steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7480,
+      "nominal": 7740,
+      "max": 8000
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a metal part named 'Brushed stainless steel pitcher' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "stainless steel (predictive prior)",
+      "source": "predicted",
+      "note": "1.7 L brushed stainless steel body and pouring spout reconstructed from 66 HCRG lab keyframes."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "water_max_fill_mark",
+   "name": "Max-fill level indicator",
+   "parent": "kettle_vessel",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "boiling_chamber",
+   "triangles": 480,
+   "note": "1.7 L maximum fill level window and scale.",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate walls 1-3.8 mm thick over 0.000199 m² of shell.",
+    "mass_kg": 0.0004689,
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded polycarbonate wall)",
+     "material_volume_m3": 3.9075813072521487e-07,
+     "area_m2": 0.00019865690428328157,
+     "wall_thickness_m": {
+      "min": 0.001016,
+      "nominal": 0.001967,
+      "max": 0.00381
+     },
+     "wall_ref": "moulded_polycarbonate_wall",
+     "mass_range_kg": [
+      0.0002422024977021769,
+      0.0009082593663831634
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "source": "predicted",
+      "note": "1.7 L maximum fill level window and scale."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "kettle_base_band",
+   "name": "Lower stainless trim band",
+   "parent": "kettle_vessel",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "heating_core",
+   "triangles": 9984,
+   "note": "Lower skirt housing the concealed heating element and Strix dry-boil control.",
+   "physics": {
+    "material": "stainless steel (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Mass not resolved: no cited model for a metal part named 'Lower stainless trim band' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Lower stainless trim band' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "stainless_steel",
+     "material_basis": "'stainless steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7480,
+      "nominal": 7740,
+      "max": 8000
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a metal part named 'Lower stainless trim band' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "stainless steel (predictive prior)",
+      "source": "predicted",
+      "note": "Lower skirt housing the concealed heating element and Strix dry-boil control."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "kettle_handle",
+   "name": "Curved C-handle",
+   "parent": "kettle_vessel",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "handle_switch",
+   "triangles": 9296,
+   "note": "Hollow moulded C-handle housing the lid release button and steam shutoff conduit.",
+   "physics": {
+    "material": "polypropylene (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polypropylene walls 0.64-3.8 mm thick over 0.0337 m² of shell.",
+    "mass_kg": 0.0471,
+    "density_kg_m3": 900,
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "polypropylene",
+     "material_basis": "'polypropylene (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 900,
+      "max": 900
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded polypropylene wall)",
+     "material_volume_m3": 5.233619708581901e-05,
+     "area_m2": 0.03365671838316335,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001555,
+      "max": 0.00381
+     },
+     "wall_ref": "moulded_polypropylene_wall",
+     "mass_range_kg": [
+      0.019234814555977853,
+      0.11540888733586713
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "polypropylene (predictive prior)",
+      "source": "predicted",
+      "note": "Hollow moulded C-handle housing the lid release button and steam shutoff conduit."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "kettle_lid",
+   "name": "Hinged kettle lid",
+   "parent": "kettle_vessel",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "lid_mechanism",
+   "triangles": 10904,
+   "note": "Upward-opening hinged lid (+68.0 degrees arc) released by the handle thumb button.",
+   "physics": {
+    "material": "polypropylene (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polypropylene walls 3.8-3.8 mm thick over 0.0267 m² of shell.",
+    "mass_kg": 0.09138,
+    "density_kg_m3": 900,
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "polypropylene",
+     "material_basis": "'polypropylene (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 900,
+      "max": 900
+     },
+     "volume_basis": "hull area x cited wall thickness (plastic wheelie bin wall)",
+     "material_volume_m3": 0.00010153607759977644,
+     "area_m2": 0.0267200204209938,
+     "wall_thickness_m": {
+      "min": 0.0038,
+      "nominal": 0.0038,
+      "max": 0.0038
+     },
+     "wall_ref": "plastic_wheelie_bin_wall",
+     "mass_range_kg": [
+      0.0913824698397988,
+      0.0913824698397988
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "acor_as4123_mgb",
+      "etb_polymers"
+     ],
+     "previous": {
+      "material": "polypropylene (predictive prior)",
+      "source": "predicted",
+      "note": "Upward-opening hinged lid (+68.0 degrees arc) released by the handle thumb button."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "lid_release_button",
+   "name": "Lid release thumb button",
+   "parent": "kettle_handle",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "lid_mechanism",
+   "triangles": 360,
+   "note": "Spring-loaded thumb button retracting the internal lid nose catch over a 4 mm stroke.",
+   "physics": {
+    "material": "abs (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Abs walls 1.1-3.6 mm thick over 0.00067 m² of shell.",
+    "mass_kg": 0.001432,
+    "density_kg_m3": 1060,
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "abs",
+     "material_basis": "'abs (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1060,
+      "nominal": 1060,
+      "max": 1080
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded abs wall)",
+     "material_volume_m3": 1.3513256420132922e-06,
+     "area_m2": 0.0006703004176653235,
+     "wall_thickness_m": {
+      "min": 0.001143,
+      "nominal": 0.002016,
+      "max": 0.003556
+     },
+     "wall_ref": "moulded_abs_wall",
+     "mass_range_kg": [
+      0.0008121225800349526,
+      0.002574275348035322
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "etb_thermoplastics",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "abs (predictive prior)",
+      "source": "predicted",
+      "note": "Spring-loaded thumb button retracting the internal lid nose catch over a 4 mm stroke."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "power_lever",
+   "name": "Illuminated boil switch paddle",
+   "parent": "kettle_base_band",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "captured",
+   "subsystem": "handle_switch",
+   "triangles": 608,
+   "note": "22-degree latching power paddle tripped automatically at 100 C by the bimetallic steam disc.",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate at 1,200 kg/m³ over the mesh's closed volume of 3.123 cm³.",
+    "mass_kg": 0.003748,
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 3.123175836691966e-06,
+     "mass_range_kg": [
+      0.003747811004030359,
+      0.003747811004030359
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "source": "predicted",
+      "note": "22-degree latching power paddle tripped automatically at 100 C by the bimetallic steam disc."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "inner_lid_splash_plate",
+   "name": "Upper stainless splash baffle",
+   "parent": "kettle_lid",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "lid_mechanism",
+   "triangles": 960,
+   "note": "Stamped stainless condenser plate beneath the hinged lid (1 synthesized subcomponent).",
+   "physics": {
+    "material": "stainless steel (predictive prior)",
+    "mass_kg": 0.1134,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Stainless steel at 7,740 kg/m³ over the mesh's closed volume of 14.65 cm³.",
+    "density_kg_m3": 7740,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "stainless_steel",
+     "material_basis": "'stainless steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7480,
+      "nominal": 7740,
+      "max": 8000
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.4645000569740631e-05,
+     "mass_range_kg": [
+      0.10954460426165992,
+      0.11716000455792505
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "stainless steel (predictive prior)",
+      "mass_kg": 0.035,
+      "source": "predicted",
+      "note": "Stamped stainless condenser plate beneath the hinged lid (1 synthesized subcomponent)."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "bottom_heating_plate",
+   "name": "Chamber floor heating plate",
+   "parent": "kettle_vessel",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "heating_core",
+   "triangles": 11680,
+   "note": "Sealed stainless boil floor above the brazed 1500 W heating element (1 synthesized subcomponent).",
+   "physics": {
+    "material": "stainless steel (predictive prior)",
+    "mass_kg": 0.1838,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Stainless steel at 7,740 kg/m³ over the mesh's closed volume of 23.75 cm³.",
+    "density_kg_m3": 7740,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "stainless_steel",
+     "material_basis": "'stainless steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7480,
+      "nominal": 7740,
+      "max": 8000
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped; inward-wound surface (normals flipped), volume taken as enclosed)",
+     "material_volume_m3": 2.374989415420358e-05,
+     "mass_range_kg": [
+      0.17764920827344277,
+      0.18999915323362865
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "stainless steel (predictive prior)",
+      "mass_kg": 0.035,
+      "source": "predicted",
+      "note": "Sealed stainless boil floor above the brazed 1500 W heating element (1 synthesized subcomponent)."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "lid_latch_and_torsion",
+   "name": "Hinge torsion springs and retracting catch",
+   "parent": "kettle_lid",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "lid_mechanism",
+   "triangles": 18520,
+   "note": "Internal push-rod and nose catch inside hinged lid plus coaxial torsion springs at hinge pin. (4 synthesized subcomponents: Dual stainless torsion springs, bellcrank rod, and POM latch catch.)",
+   "physics": {
+    "material": "stainless steel (predictive prior)",
+    "mass_kg": 0.01293,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Stainless steel at 7,740 kg/m³ over the mesh's closed volume of 1.671 cm³.",
+    "density_kg_m3": 7740,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "stainless_steel",
+     "material_basis": "'stainless steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7480,
+      "nominal": 7740,
+      "max": 8000
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.6706056874036069e-06,
+     "mass_range_kg": [
+      0.012496130541778979,
+      0.013364845499228855
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "stainless steel (predictive prior)",
+      "mass_kg": 0.022,
+      "source": "predicted",
+      "note": "Internal push-rod and nose catch inside hinged lid plus coaxial torsion springs at hinge pin. (4 synthesized subcomponents: Dual stainless torsion springs, bellcrank rod, and POM latch catch.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "spout_scale_filter",
+   "name": "24-cell spout scale filter",
+   "parent": "kettle_vessel",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "boiling_chamber",
+   "triangles": 3088,
+   "note": "Snap-in removable limescale filter behind pouring spout throat. (2 synthesized subcomponents: 24-aperture perforated stainless mesh and moulded retention clip.)",
+   "physics": {
+    "material": "stainless steel (predictive prior)",
+    "mass_kg": 0.006237,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Stainless steel at 7,740 kg/m³ over the mesh's closed volume of 0.8059 cm³.",
+    "density_kg_m3": 7740,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "stainless_steel",
+     "material_basis": "'stainless steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7480,
+      "nominal": 7740,
+      "max": 8000
+     },
+     "volume_basis": "closed metric mesh volume (32 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 8.058706005846855e-07,
+     "mass_range_kg": [
+      0.006027912092373447,
+      0.006446964804677484
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "stainless steel (predictive prior)",
+      "mass_kg": 0.016,
+      "source": "predicted",
+      "note": "Snap-in removable limescale filter behind pouring spout throat. (2 synthesized subcomponents: 24-aperture perforated stainless mesh and moulded retention clip.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "steam_shutoff_rod",
+   "name": "Steam conduit, bimetal disc and trip rod",
+   "parent": "kettle_handle",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "handle_switch",
+   "triangles": 9668,
+   "note": "Channels 100°C boil steam down hollow handle onto bimetallic snap disc to trip power paddle. (4 synthesized subcomponents: Silicone-sealed steam duct, bimetallic snap disc, over-center trip rod, and helical spring.)",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "mass_kg": 0.005059,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate at 1,200 kg/m³ over the mesh's closed volume of 4.216 cm³.",
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 4.215652657506956e-06,
+     "mass_range_kg": [
+      0.005058783189008347,
+      0.005058783189008347
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "mass_kg": 0.034,
+      "source": "predicted",
+      "note": "Channels 100°C boil steam down hollow handle onto bimetallic snap disc to trip power paddle. (4 synthesized subcomponents: Silicone-sealed steam duct, bimetallic snap disc, over-center trip rod, and helical spring.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "concealed_heating_coil",
+   "name": "1500 W brazed element and Strix coupler",
+   "parent": "kettle_vessel",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "heating_core",
+   "triangles": 4208,
+   "note": "Under-floor die-cast diffuser, silicone seal, 1500W horseshoe element, 6x M4 brass nuts, and Strix coupler. (17 synthesized subcomponents: Strix U1855 coaxial coupler, ceramic cold-pin bushings, and brazed copper/Incoloy element.)",
+   "physics": {
+    "material": "copper (predictive prior)",
+    "mass_kg": 0.6015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Copper at 8,940 kg/m³ over the mesh's closed volume of 67.28 cm³.",
+    "density_kg_m3": 8940,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "copper",
+     "material_basis": "'copper (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 8790,
+      "nominal": 8940,
+      "max": 8940
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 6.728005415215613e-05,
+     "mass_range_kg": [
+      0.5913916759974523,
+      0.6014836841202758
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "copper (predictive prior)",
+      "mass_kg": 0.21,
+      "source": "predicted",
+      "note": "Under-floor die-cast diffuser, silicone seal, 1500W horseshoe element, 6x M4 brass nuts, and Strix coupler. (17 synthesized subcomponents: Strix U1855 coaxial coupler, ceramic cold-pin bushings, and brazed copper/Incoloy element.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "floor_spreader_and_probe",
+   "name": "18-fin thermal spreader and NTC probe",
+   "parent": "kettle_vessel",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "boiling_chamber",
+   "triangles": 504,
+   "note": "Internal stainless thermal spreader channels and submerged NTC temperature thermowell probe. (2 synthesized subcomponents: 18-fin stainless floor diffuser and hermetically sealed NTC thermowell.)",
+   "physics": {
+    "material": "aluminium alloy (predictive prior)",
+    "mass_kg": 0.05115,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Aluminium alloy at 2,720 kg/m³ over the mesh's closed volume of 18.8 cm³.",
+    "density_kg_m3": 2720,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium alloy (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.8804183604504984e-05,
+     "mass_range_kg": [
+      0.049643044715893155,
+      0.053215839600749104
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium alloy (predictive prior)",
+      "mass_kg": 0.068,
+      "source": "predicted",
+      "note": "Internal stainless thermal spreader channels and submerged NTC temperature thermowell probe. (2 synthesized subcomponents: 18-fin stainless floor diffuser and hermetically sealed NTC thermowell.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "power_base_connector_mount",
+   "name": "Coaxial base coupler tower mount",
+   "type": "fixed",
+   "parent": "power_base_body",
+   "child": "power_base_connector",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.02675
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "power_base_cord_mount",
+   "name": "Mains supply cord mount",
+   "type": "fixed",
+   "parent": "power_base_body",
+   "child": "power_base_cord",
+   "axis": null,
+   "origin": [
+    0.087937,
+    -0.168755,
+    0.004493
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "strix_ring_contacts_mount",
+   "name": "Coaxial base contacts and sensor board mount",
+   "type": "fixed",
+   "parent": "power_base_body",
+   "child": "strix_ring_contacts",
+   "axis": null,
+   "origin": [
+    0.0,
+    -0.002589,
+    0.01
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "kettle_lift_off",
+   "name": "Cordless pitcher lift-off",
+   "type": "prismatic",
+   "parent": "power_base_body",
+   "child": "kettle_vessel",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.018
+   ],
+   "limits": [
+    0.0,
+    0.06
+   ],
+   "source": "kettle_twin mobility.urdf + mechanism_explorer_trials_20261127/trial_03_electric_kettle"
+  },
+  {
+   "id": "water_max_fill_mark_mount",
+   "name": "Max-fill level indicator mount",
+   "type": "fixed",
+   "parent": "kettle_vessel",
+   "child": "water_max_fill_mark",
+   "axis": null,
+   "origin": [
+    0.0,
+    -0.067731,
+    0.117394
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "kettle_base_band_mount",
+   "name": "Lower stainless trim band mount",
+   "type": "fixed",
+   "parent": "kettle_vessel",
+   "child": "kettle_base_band",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0399
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "kettle_handle_mount",
+   "name": "Curved C-handle mount",
+   "type": "fixed",
+   "parent": "kettle_vessel",
+   "child": "kettle_handle",
+   "axis": null,
+   "origin": [
+    0.0,
+    -0.090887,
+    0.132853
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "kettle_lid_hinge",
+   "name": "Upward lid hinge",
+   "type": "revolute",
+   "parent": "kettle_vessel",
+   "child": "kettle_lid",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    -0.0585,
+    0.2105
+   ],
+   "limits": [
+    0.0,
+    1.22
+   ],
+   "source": "kettle_twin mobility.urdf + mechanism_explorer_trials_20261127/trial_03_electric_kettle"
+  },
+  {
+   "id": "lid_release_button_press",
+   "name": "Lid release button press",
+   "type": "prismatic",
+   "parent": "kettle_handle",
+   "child": "lid_release_button",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "origin": [
+    0.0,
+    -0.1125,
+    0.206
+   ],
+   "limits": [
+    0.0,
+    0.0045
+   ],
+   "source": "kettle_twin mobility.urdf + mechanism_explorer_trials_20261127/trial_03_electric_kettle"
+  },
+  {
+   "id": "power_lever_pivot",
+   "name": "Boil power paddle latch",
+   "type": "revolute",
+   "parent": "kettle_base_band",
+   "child": "power_lever",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    -0.0735,
+    0.048
+   ],
+   "limits": [
+    0.0,
+    0.4
+   ],
+   "source": "kettle_twin mobility.urdf + mechanism_explorer_trials_20261127/trial_03_electric_kettle"
+  },
+  {
+   "id": "inner_lid_splash_plate_mount",
+   "name": "Upper stainless splash baffle mount",
+   "type": "fixed",
+   "parent": "kettle_lid",
+   "child": "inner_lid_splash_plate",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.1945
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "bottom_heating_plate_mount",
+   "name": "Chamber floor heating plate mount",
+   "type": "fixed",
+   "parent": "kettle_vessel",
+   "child": "bottom_heating_plate",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0532
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "lid_latch_and_torsion_mount",
+   "name": "Hinge torsion springs and retracting catch mount",
+   "type": "fixed",
+   "parent": "kettle_lid",
+   "child": "lid_latch_and_torsion",
+   "axis": null,
+   "origin": [
+    -1e-06,
+    0.000626,
+    0.202374
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "spout_scale_filter_mount",
+   "name": "24-cell spout scale filter mount",
+   "type": "fixed",
+   "parent": "kettle_vessel",
+   "child": "spout_scale_filter",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.056,
+    0.1755
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "steam_shutoff_rod_mount",
+   "name": "Steam conduit, bimetal disc and trip rod mount",
+   "type": "fixed",
+   "parent": "kettle_handle",
+   "child": "steam_shutoff_rod",
+   "axis": null,
+   "origin": [
+    0.000241,
+    -0.112843,
+    0.134853
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "concealed_heating_coil_mount",
+   "name": "1500 W brazed element and Strix coupler mount",
+   "type": "fixed",
+   "parent": "kettle_vessel",
+   "child": "concealed_heating_coil",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.04205
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  },
+  {
+   "id": "floor_spreader_and_probe_mount",
+   "name": "18-fin thermal spreader and NTC probe mount",
+   "type": "fixed",
+   "parent": "kettle_vessel",
+   "child": "floor_spreader_and_probe",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0665
+   ],
+   "limits": null,
+   "source": "kettle_twin / predictive_interior_assembly.v1"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "view": {
+  "azimuth_deg": -48,
+  "elevation_deg": 22
+ },
+ "readouts": [
+  "joint:kettle_lid_hinge",
+  "joint:lid_release_button_press",
+  "joint:power_lever_pivot",
+  "joint:kettle_lift_off"
+ ],
+ "teardown": {
+  "worthy": true,
+  "subsystems": [
+   {
+    "id": "lid_mechanism",
+    "name": "Hinged lid, springs and latch",
+    "parts": [
+     "kettle_lid",
+     "lid_release_button",
+     "inner_lid_splash_plate",
+     "lid_latch_and_torsion"
+    ]
+   },
+   {
+    "id": "boiling_chamber",
+    "name": "Stainless pitcher and scale filter",
+    "parts": [
+     "kettle_vessel",
+     "water_max_fill_mark",
+     "spout_scale_filter",
+     "floor_spreader_and_probe"
+    ]
+   },
+   {
+    "id": "handle_switch",
+    "name": "Handle, steam duct and power switch",
+    "parts": [
+     "kettle_handle",
+     "power_lever",
+     "steam_shutoff_rod"
+    ]
+   },
+   {
+    "id": "heating_core",
+    "name": "1500 W heating element and cordless base",
+    "parts": [
+     "kettle_base_band",
+     "bottom_heating_plate",
+     "concealed_heating_coil",
+     "power_base_body",
+     "power_base_connector",
+     "power_base_cord",
+     "strix_ring_contacts"
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "status": "pass",
+  "reviewed_at": "2026-11-28T00:28:09Z",
+  "checks": [
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "note": "18 parts: 10 photo-textured HCRG lab twin parts (stainless vessel, max-fill mark, lower band, curved handle, upward-opening lid, thumb release button, boil switch paddle, cordless dock, coupler tower and supply cord) plus 8 cavity-bounded interior assemblies (249 subcomponents: dual hinge torsion springs and retracting catch, splash baffle, 24-cell scale filter, 18-fin floor spreader and NTC probe, sealed boil plate, 1500 W brazed horseshoe element with Strix coupler, curved handle steam conduit with bimetallic disc, and 360-degree base ring contacts)."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "note": "All 4 moving joints verified across lower, mid and upper limits: lid hinges +68.0 degrees upward without inward vessel collision (carrying splash baffle and torsion latch), thumb button slides 4.0 mm down into the handle, power paddle pivots 22 degrees at the lower skirt, and the cordless pitcher lifts 48 mm vertically off the Strix dock while leaving the base, cord and ring contacts stationary."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "note": "Motion tracks match the 20.0 s 60 fps film (public/gallery/kettle.mp4): button press and +68-degree upward lid release (0-5.2 s), chamber cutaway and lid closure (5.2-10.8 s), 1500 W paddle latch and 100 C steam trip release (11.0-17.0 s), and cordless lift-off from the 360-degree Strix base (17.2-20.0 s)."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "note": "Verified live on /gallery/electric-kettle at 1440x900 and 390x844 with zero console or page errors: home view, X-ray revealing the 1500 W brazed element, 24-cell filter and curved handle steam conduit, subsystem isolation and Take apart disassembly, and selected interior part physics inspection.",
+    "reviewed_at": "2026-11-28T00:28:09Z"
+   },
+   {
+    "name": "physics plausible",
+    "result": "fail",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "3 of 19 rows fail the physics plausibility checks (Brushed stainless steel pitcher, Hamilton Beach 1.7 L kettle, Lower stainless trim band). Reasons per row in the evidence file."
+   }
+  ]
+ }
+}

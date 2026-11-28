@@ -1,0 +1,3644 @@
+{
+ "slug": "bencini-camera",
+ "name": "Bencini Comet 444",
+ "source": {
+  "machine": "trantor (native run executed in /workspace/computational_robotics; archived on the NAS)",
+  "run": "polycam_new_3_articulation_20260907 bencini_camera full_cover_removal (12 joints, Isaac motion, 12-mechanism film)",
+  "paths": [
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_native_sources/bencini_comet_universal_444_camera_1977/capture.glb",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_native_mechanism_optics_regions/partition/partition.json",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_native_parts_validated/source_face_labels.npz",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_native_articulation_full_cover_removal/articulation.json",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_native_physics_full_cover_removal/candidate.json",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_local_isaac_motion_full_cover_removal/motion_trace.npz",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_12_mechanisms_encoded_video_review/decisions.json"
+  ],
+  "pipeline_commit": "native run 2026-09-08 (worker hashes in the run receipts); gallery conversion real2sim branch gallery-mech5-20261126",
+  "capture": "Polycam, redline3678, 'Bencini Comet Universal 444 camera (1977)' (FBX converted; source sha256 8644a05b...)",
+  "predictive_interiors": {
+   "run": "runs/mechanism_explorer_trials_20261127/trial_04_bencini_camera",
+   "part_groups": 6,
+   "subcomponents": 247,
+   "scale_to_gallery": 1.46516573,
+   "z_offset_m": -0.062028,
+   "recipe_sha256": "76c3e24040450b3ee411cda2423d4cd0b0a6fd2424370b150e5cf0f3ddda0689",
+   "findings": "Polycam capture provides exterior 1977 Italian Super-8 housing, zoom barrel, side door, trigger, and eyepiece. Internal 4-element coated zoom optics with stepped brass retainers + 7-blade iris + reflex beamsplitter prism, 190°-open rotary sector shutter blade + coaxial pinion + reduction spur gear + Super-8 film gate + reciprocating pull-down claw, CdS auto-exposure meter PCB, Kodapak Super-8 film cartridge with coaxial film spool, and 4-AA welded battery pack + Mabuchi DC motor are synthesized inside measured bounds."
+  }
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "node_origins": "each part node sits on its joint origin; rest pose"
+ },
+ "parts": [
+  {
+   "id": "camera_body",
+   "name": "Camera body",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior, housing link)",
+    "density_kg_m3": null,
+    "mass_kg": 0.4552,
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "assumed",
+    "method": "shell integral of this sub-part's exact source surface with the link's predictive thickness; density per material prior",
+    "surface_area_m2": 0.041673,
+    "note": "Published weight of this model (Bencini Comet Universal 444 Electric Zoom (1977), 4 x AA). Less the object's 34 other parts (1.34 kg), which are counted on their own. The internals inside this case are not observed; the published weight carries them.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "reference_product",
+     "status": "reference",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior, housing link)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "published weight of this model, less the object's 34 other parts (1.34 kg), which are counted on their own",
+     "less_parts": [
+      {
+       "key": "others",
+       "name": "34 other parts",
+       "mass_kg": 1.3448351090734794
+      }
+     ],
+     "mass_range_kg": [
+      0.4551648909265207,
+      0.4551648909265207
+     ],
+     "extents_m": [
+      0.24645662843088456,
+      0.12053279963171602,
+      0.10357125713999293
+     ],
+     "flags": [
+      "contents_not_observed",
+      "reference_value_not_integrated_from_geometry",
+      "published_for_this_model"
+     ],
+     "reference_products": [
+      {
+       "name": "Bencini Comet Universal 444 Electric Zoom (1977), 4 x AA",
+       "mass_kg": 1.8,
+       "source_id": "filmkorn_bencini_444"
+      }
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "filmkorn_bencini_444",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior, housing link)",
+      "mass_kg": 0.075011,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "body",
+   "note": "Fixed body shell: PartSAM part 'main camera housing' minus the moving film door, latch and controls. Physics: the housing link's predictive shell prior applied to this sub-part's own exact surface; no separate material prediction for the sub-part.",
+   "triangles": 12378
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior, housing link)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.08555,
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "shell integral of this sub-part's exact source surface with the link's predictive thickness; density per material prior",
+    "surface_area_m2": 0.025108,
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0496 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior, housing link)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 8.911660283170023e-05,
+     "area_m2": 0.0496194893272273,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.0283575381505104,
+      0.3528938080952405
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior, housing link)",
+      "mass_kg": 0.045195,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "body",
+   "note": "Physics: the housing link's predictive shell prior applied to this sub-part's own exact surface; no separate material prediction for the sub-part.",
+   "triangles": 5974
+  },
+  {
+   "id": "side_control_panel",
+   "name": "Side control panel",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior, housing link)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.02947,
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "shell integral of this sub-part's exact source surface with the link's predictive thickness; density per material prior",
+    "surface_area_m2": 0.006728,
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0171 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior, housing link)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 3.069315298783176e-05,
+     "area_m2": 0.017089728835095633,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.009766780029257155,
+      0.12154215147520014
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior, housing link)",
+      "mass_kg": 0.01211,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "note": "Printed side plate around the frame rate selector and battery check button. Physics: the housing link's predictive shell prior applied to this sub-part's own exact surface; no separate material prediction for the sub-part.",
+   "triangles": 2570
+  },
+  {
+   "id": "lens_barrel",
+   "name": "Lens hood and fixed barrel",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior, housing link)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.02593,
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "shell integral of this sub-part's exact source surface with the link's predictive thickness; density per material prior",
+    "surface_area_m2": 0.009692,
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 27.01 cm³.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior, housing link)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (10 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 2.7012501185011944e-05,
+     "mass_range_kg": [
+      0.02431125106651075,
+      0.03781750165901672
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior, housing link)",
+      "mass_kg": 0.017446,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "lens",
+   "note": "Front lens hood with the fixed lens mount and UNIVERSAL arch; the focus and zoom rings turn on it. Physics: the housing link's predictive shell prior applied to this sub-part's own exact surface; no separate material prediction for the sub-part.",
+   "triangles": 4625
+  },
+  {
+   "id": "front_lens_element",
+   "name": "Front lens element",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior, housing link)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.03308,
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "shell integral of this sub-part's exact source surface with the link's predictive thickness; density per material prior",
+    "surface_area_m2": 0.006515,
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 34.45 cm³.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior, housing link)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped; inward-wound surface (normals flipped), volume taken as enclosed)",
+     "material_volume_m3": 3.44546996481378e-05,
+     "mass_range_kg": [
+      0.031009229683324018,
+      0.048236579507392914
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior, housing link)",
+      "mass_kg": 0.011727,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "lens",
+   "note": "Front glass and its retaining barrel, fixed in the lens. Physics: the housing link's predictive shell prior applied to this sub-part's own exact surface; no separate material prediction for the sub-part.",
+   "triangles": 2702
+  },
+  {
+   "id": "pistol_grip",
+   "name": "Pistol grip",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior, housing link)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.08916,
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "shell integral of this sub-part's exact source surface with the link's predictive thickness; density per material prior",
+    "surface_area_m2": 0.031634,
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0517 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior, housing link)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 9.287755350403288e-05,
+     "area_m2": 0.05171355985747933,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.029554299458549437,
+      0.367786837706393
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior, housing link)",
+      "mass_kg": 0.056942,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "grip",
+   "note": "Fixed handle (filmkorn.org); its chamber holds four AA cells. Physics: the housing link's predictive shell prior applied to this sub-part's own exact surface; no separate material prediction for the sub-part.",
+   "triangles": 9440
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear panel",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior, housing link)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.02966,
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "shell integral of this sub-part's exact source surface with the link's predictive thickness; density per material prior",
+    "surface_area_m2": 0.007055,
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0172 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior, housing link)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 3.089085342508543e-05,
+     "area_m2": 0.017199807029557587,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.00982968971739216,
+      0.12232502759421356
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior, housing link)",
+      "mass_kg": 0.012698,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "body",
+   "note": "Back wall of the body around the eyepiece (PartSAM part_004; the earlier functional review's 'rear pistol-grip shell' name is wrong, the renders show it behind the eyepiece). Physics: the housing link's predictive shell prior applied to this sub-part's own exact surface; no separate material prediction for the sub-part.",
+   "triangles": 2412
+  },
+  {
+   "id": "focus_ring",
+   "name": "Focus ring",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "aluminium (predictive prior)",
+    "density_kg_m3": 2720,
+    "mass_kg": 0.1424,
+    "center_of_mass_m": [
+     -0.005135,
+     -0.132176,
+     0.13498
+    ],
+    "inertia_kg_m2": [
+     [
+      6.745800929693919e-05,
+      -3.081789356665844e-07,
+      2.0472691822898016e-07
+     ],
+     [
+      -3.081789356665823e-07,
+      0.00010678182004552974,
+      1.1629898961685677e-06
+     ],
+     [
+      2.0472691822898016e-07,
+      1.1629898961685698e-06,
+      6.694410507759379e-05
+     ]
+    ],
+    "shell_thickness_m": 0.001,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Aluminium alloy ring 97 mm across (measured), walls 2-10 mm (the EN 755 sizes for that diameter) over 0.0175 m² of ring surface.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "tube surface (97 mm outside diameter measured as box extents of a hollow capture) x cited wall (aluminium tube 80 110mm)",
+     "material_volume_m3": 5.2362775127190885e-05,
+     "area_m2": 0.017454258375730294,
+     "wall_thickness_m": {
+      "min": 0.002,
+      "nominal": 0.003,
+      "max": 0.01
+     },
+     "wall_ref": "aluminium_tube_80_110mm",
+     "tube_diameter_m": 0.09680398088694608,
+     "mass_range_kg": [
+      0.09215848422385596,
+      0.49395551203316734
+     ],
+     "flags": [
+      "tube_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "voss_en755_round_tube"
+     ],
+     "previous": {
+      "material": "aluminium (predictive prior)",
+      "mass_kg": 0.048915,
+      "density_kg_m3": 2700,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "lens",
+   "triangles": 6451
+  },
+  {
+   "id": "zoom_ring",
+   "name": "Zoom ring",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "aluminium (predictive prior)",
+    "density_kg_m3": 2720,
+    "mass_kg": 0.05343,
+    "center_of_mass_m": [
+     -0.0051,
+     -0.092167,
+     0.133663
+    ],
+    "inertia_kg_m2": [
+     [
+      2.0014414447481788e-05,
+      -1.3006565456141948e-07,
+      -9.301184019461203e-08
+     ],
+     [
+      -1.3006565456141948e-07,
+      4.0861979021727424e-05,
+      1.4503140290228808e-06
+     ],
+     [
+      -9.301184019461174e-08,
+      1.4503140290228803e-06,
+      2.249564226481731e-05
+     ]
+    ],
+    "shell_thickness_m": 0.001,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Aluminium alloy ring 91 mm across (measured), walls 2-10 mm (the EN 755 sizes for that diameter) over 0.00655 m² of ring surface.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "tube surface (91 mm outside diameter measured as 4 x volume / area) x cited wall (aluminium tube 80 110mm)",
+     "material_volume_m3": 1.9643939024578626e-05,
+     "area_m2": 0.006547979674859542,
+     "wall_thickness_m": {
+      "min": 0.002,
+      "nominal": 0.003,
+      "max": 0.01
+     },
+     "wall_ref": "aluminium_tube_80_110mm",
+     "tube_diameter_m": 0.09140421423926251,
+     "mass_range_kg": [
+      0.034573332683258386,
+      0.18530782479852506
+     ],
+     "flags": [
+      "tube_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "voss_en755_round_tube"
+     ],
+     "previous": {
+      "material": "aluminium (predictive prior)",
+      "mass_kg": 0.017681,
+      "density_kg_m3": 2700,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "lens",
+   "note": "Rear lens ring. The 444 Electric Zoom has a manual and powered 11.5-38 mm zoom (filmkorn.org).",
+   "triangles": 2697
+  },
+  {
+   "id": "frame_rate_selector",
+   "name": "Frame rate selector",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "aluminium (predictive prior)",
+    "density_kg_m3": 2720,
+    "mass_kg": 0.001336,
+    "center_of_mass_m": [
+     0.042808,
+     0.078932,
+     0.18583
+    ],
+    "inertia_kg_m2": [
+     [
+      2.7039023181196513e-08,
+      -2.5278685357381734e-10,
+      2.0201239142816644e-09
+     ],
+     [
+      -2.5278685357381754e-10,
+      1.485848675140699e-08,
+      -1.2052048701548492e-09
+     ],
+     [
+      2.0201239142816644e-09,
+      -1.2052048701548492e-09,
+      1.6109261551049774e-08
+     ]
+    ],
+    "shell_thickness_m": 0.001,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Aluminium alloy at 2,720 kg/m³ over the mesh's closed volume of 0.4913 cm³.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 4.912761130014585e-07,
+     "mass_range_kg": [
+      0.0012969689383238504,
+      0.0013903113997941277
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium (predictive prior)",
+      "mass_kg": 0.00078,
+      "density_kg_m3": 2700,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "note": "Silver dial on the printed side panel marked 18 and 24. Includes the pipeline's generated inner backing as a separate, non-colliding primitive.",
+   "triangles": 384
+  },
+  {
+   "id": "battery_check_button",
+   "name": "Battery check button",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.0005742,
+    "center_of_mass_m": [
+     0.035447,
+     0.022448,
+     0.182597
+    ],
+    "inertia_kg_m2": [
+     [
+      1.6998267677175112e-10,
+      -1.1880146761356386e-11,
+      -7.20144201983355e-13
+     ],
+     [
+      -1.1880146761363004e-11,
+      8.576631207576329e-11,
+      -8.334932029087933e-12
+     ],
+     [
+      -7.20144201983355e-13,
+      -8.334932029087933e-12,
+      9.478913069670955e-11
+     ]
+    ],
+    "shell_thickness_m": 0.0008,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.5982 cm³.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inward-wound surface (normals flipped), volume taken as enclosed)",
+     "material_volume_m3": 5.981614723066688e-07,
+     "mass_range_kg": [
+      0.0005383453250760019,
+      0.0008374260612293362
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 3.3e-05,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "note": "Includes the pipeline's generated inner backing as a separate, non-colliding primitive.",
+   "triangles": 68
+  },
+  {
+   "id": "grip_side_switch",
+   "name": "Grip side switch",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "aluminium (predictive prior)",
+    "density_kg_m3": 2720,
+    "mass_kg": 1.777e-05,
+    "center_of_mass_m": [
+     0.026091,
+     0.021044,
+     0.059375
+    ],
+    "inertia_kg_m2": [
+     [
+      5.303361186394604e-09,
+      -1.8491079101736535e-11,
+      9.361412463035111e-11
+     ],
+     [
+      -1.8491079101736522e-11,
+      2.703067598789614e-09,
+      -1.6236392188970495e-11
+     ],
+     [
+      9.361412463035111e-11,
+      -1.623639218897054e-11,
+      2.6629205537288098e-09
+     ]
+    ],
+    "shell_thickness_m": 0.001,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Aluminium alloy at 2,720 kg/m³ over the mesh's closed volume of 0.006535 cm³.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 6.534644146244213e-09,
+     "mass_range_kg": [
+      1.7251460546084723e-05,
+      1.8493042933871123e-05
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium (predictive prior)",
+      "mass_kg": 0.000299,
+      "density_kg_m3": 2700,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "grip",
+   "note": "Includes the pipeline's generated inner backing as a separate, non-colliding primitive.",
+   "triangles": 156
+  },
+  {
+   "id": "trigger",
+   "name": "Trigger",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.00772,
+    "center_of_mass_m": [
+     -0.002733,
+     -0.017064,
+     -0.009951
+    ],
+    "inertia_kg_m2": [
+     [
+      4.7365473184149607e-07,
+      -4.789529819557132e-08,
+      1.0092649244474827e-07
+     ],
+     [
+      -4.7895298195571347e-08,
+      7.742081831605506e-07,
+      -1.4731452986948835e-07
+     ],
+     [
+      1.0092649244474827e-07,
+      -1.4731452986948835e-07,
+      4.887089804001012e-07
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.00448 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 8.041995534019258e-06,
+     "area_m2": 0.004477725798451702,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.002559020293815148,
+      0.03184558587858851
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.003069,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "grip",
+   "note": "Includes the pipeline's generated inner backing as a separate, non-colliding primitive.",
+   "triangles": 1236
+  },
+  {
+   "id": "power_zoom_rocker",
+   "name": "Power zoom rocker",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.002915,
+    "center_of_mass_m": [
+     -0.003096,
+     0.075467,
+     0.220341
+    ],
+    "inertia_kg_m2": [
+     [
+      5.328598753563025e-07,
+      -5.991913141144371e-09,
+      3.714296207304739e-09
+     ],
+     [
+      -5.991913141144379e-09,
+      1.1561049137310039e-07,
+      -2.5446480561239543e-08
+     ],
+     [
+      3.714296207304739e-09,
+      -2.544648056123954e-08,
+      6.448138049858296e-07
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.00169 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_flat",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "one face of a flat part (half its hull area) x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 3.036570103340688e-06,
+     "area_m2": 0.0016907405920605165,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.0009662582483625852,
+      0.012024547090734394
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.00229,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "note": "Top rocker with up and down arrows; drives the electric zoom (not simulated electrically). Includes the pipeline's generated inner backing as a separate, non-colliding primitive.",
+   "triangles": 528
+  },
+  {
+   "id": "green_top_button",
+   "name": "Green top button",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.03215,
+    "center_of_mass_m": [
+     0.020498,
+     0.074044,
+     0.219893
+    ],
+    "inertia_kg_m2": [
+     [
+      5.8786066501714386e-09,
+      6.617846818876915e-11,
+      7.885035963052077e-11
+     ],
+     [
+      6.617846818876915e-11,
+      3.2409293050658643e-09,
+      -3.027858122160984e-10
+     ],
+     [
+      7.885035963052077e-11,
+      -3.027858122160984e-10,
+      9.054789448105681e-09
+     ]
+    ],
+    "shell_thickness_m": 0.0008,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 33.49 cm³.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inward-wound surface (normals flipped), volume taken as enclosed)",
+     "material_volume_m3": 3.349286544455845e-05,
+     "mass_range_kg": [
+      0.030143578900102604,
+      0.04689001162238183
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.000223,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "note": "Includes the pipeline's generated inner backing as a separate, non-colliding primitive.",
+   "triangles": 140
+  },
+  {
+   "id": "film_door",
+   "name": "Film door",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.07227,
+    "center_of_mass_m": [
+     -0.047527,
+     0.072983,
+     0.145397
+    ],
+    "inertia_kg_m2": [
+     [
+      0.00012641409064178435,
+      -1.1218818039822583e-06,
+      -5.419969616462453e-07
+     ],
+     [
+      -1.1218818039822583e-06,
+      4.1477639648012755e-05,
+      -6.186409443821414e-07
+     ],
+     [
+      -5.419969616462462e-07,
+      -6.186409443821414e-07,
+      8.575579434150237e-05
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0419 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 7.52792381961757e-05,
+     "area_m2": 0.041914943316356174,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.023954390105297554,
+      0.29809907686592513
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.037121,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "film",
+   "note": "Includes the pipeline's generated inner backing as a separate, non-colliding primitive.",
+   "triangles": 14640
+  },
+  {
+   "id": "film_door_latch",
+   "name": "Film door latch",
+   "parent": "film_door",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.000795,
+    "center_of_mass_m": [
+     -0.05141,
+     0.007271,
+     0.143523
+    ],
+    "inertia_kg_m2": [
+     [
+      1.3327823760088766e-08,
+      5.344935286943983e-11,
+      -5.3094090094006934e-11
+     ],
+     [
+      5.344935286943983e-11,
+      7.109944512743771e-09,
+      5.040204553676877e-10
+     ],
+     [
+      -5.3094090093980465e-11,
+      5.040204553676877e-10,
+      7.422984884593896e-09
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.000461 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 8.281240772622493e-07,
+     "area_m2": 0.00046109358422174237,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.00026351498338272574,
+      0.003279297570985032
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.000442,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "film",
+   "note": "Includes the pipeline's generated inner backing as a separate, non-colliding primitive.",
+   "triangles": 368
+  },
+  {
+   "id": "battery_cover",
+   "name": "Battery cover",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.02653,
+    "center_of_mass_m": [
+     0.00103,
+     0.060623,
+     -0.004051
+    ],
+    "inertia_kg_m2": [
+     [
+      1.318574013572089e-05,
+      7.625435743945609e-07,
+      -9.810209096078661e-07
+     ],
+     [
+      7.62543574394561e-07,
+      1.399892200149807e-05,
+      -2.073184817472921e-06
+     ],
+     [
+      -9.810209096078657e-07,
+      -2.0731848174729207e-06,
+      3.364135293478852e-06
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0154 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 2.763121612037117e-05,
+     "area_m2": 0.015384864209560783,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.008792449895763988,
+      0.10941715425839629
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.011882,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "grip",
+   "note": "Includes the pipeline's generated inner backing as a separate, non-colliding primitive.",
+   "triangles": 3416
+  },
+  {
+   "id": "eyepiece",
+   "name": "Eyepiece",
+   "parent": "camera_body",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.01293,
+    "center_of_mass_m": [
+     0.032294,
+     0.164035,
+     0.148387
+    ],
+    "inertia_kg_m2": [
+     [
+      3.459770916023353e-06,
+      3.3944795345109785e-08,
+      9.372888880860492e-08
+     ],
+     [
+      3.394479534510985e-08,
+      5.723102855122709e-06,
+      2.432768705045271e-07
+     ],
+     [
+      9.372888880860496e-08,
+      2.432768705045272e-07,
+      2.9006517231760134e-06
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0075 m² of shell.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 1.3470049692644642e-05,
+     "area_m2": 0.007500027668510379,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.0042862658125536815,
+      0.05334019677844582
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.011136,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "body",
+   "note": "Adjustable reflex viewfinder eyepiece; it turns for diopter adjustment.",
+   "triangles": 2812
+  },
+  {
+   "id": "film_chamber_liner",
+   "name": "Film chamber liner (generated)",
+   "parent": "camera_body",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.05672,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 59.09 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 960,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified (predicted)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 5.9085784459127276e-05,
+     "mass_range_kg": [
+      0.053177206013214545,
+      0.08272009824277819
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "moulded plastic; polymer not identified (predicted)",
+      "observed": "Completion record: a rounded tray liner, matte black; 1.32 mm walls are a predictive prior.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "moulded plastic; polymer not identified (predicted)"
+   },
+   "subsystem": "film",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Chamber depth, rounded corners and 1.32 mm liner walls are predictive hidden geometry, not manufacturer-measured dimensions.",
+   "triangles": 768
+  },
+  {
+   "id": "cartridge_seating_rails",
+   "name": "Cartridge seating rails (generated)",
+   "parent": "camera_body",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.003069,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 3.197 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 960,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified (predicted)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 3.1965001566737325e-06,
+     "mass_range_kg": [
+      0.002876850141006359,
+      0.004475100219343225
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "moulded plastic; polymer not identified (predicted)",
+      "observed": "Completion record: paired seating rails inside the liner.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "moulded plastic; polymer not identified (predicted)"
+   },
+   "subsystem": "film",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Rail positions, depth and shape are mechanical layout priors; exact hidden rails are not observed.",
+   "triangles": 512
+  },
+  {
+   "id": "cartridge_drive_hub",
+   "name": "Cartridge drive hub (generated)",
+   "parent": "camera_body",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.001014,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 1.056 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 960,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified (predicted)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.0560781032934362e-06,
+     "mass_range_kg": [
+      0.0009504702929640926,
+      0.0014785093446108106
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "moulded plastic; polymer not identified (predicted)",
+      "observed": "Completion record: a three-pin cartridge engagement hub.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "moulded plastic; polymer not identified (predicted)"
+   },
+   "subsystem": "film",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Unobserved drive-hub shape and placement are predictive. Independent film-transport motion is not inferred or claimed.",
+   "triangles": 1728
+  },
+  {
+   "id": "film_pressure_pad",
+   "name": "Film pressure pad (generated)",
+   "parent": "film_door",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.01428,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Natural rubber at 920 kg/m³ over the mesh's closed volume of 15.53 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 920,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "natural_rubber",
+     "material_basis": "'rubber (predicted)'",
+     "density_reference_kg_m3": {
+      "min": 910,
+      "nominal": 920,
+      "max": 930
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.55260195929161e-05,
+     "mass_range_kg": [
+      0.01412867782955365,
+      0.014439198221411972
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "rubber (predicted)",
+      "observed": "Completion record: 'Its shallow rubber pad is a hidden-geometry prior'.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "rubber (predicted)"
+   },
+   "subsystem": "film",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Its shallow rubber pad is a hidden-geometry prior bounded by the observed door.",
+   "triangles": 256
+  },
+  {
+   "id": "battery_compartment_liner",
+   "name": "Battery compartment liner (generated)",
+   "parent": "camera_body",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.01495,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 15.57 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 960,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified (predicted)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 1.5569044346661075e-05,
+     "mass_range_kg": [
+      0.014012139911994967,
+      0.021796662085325505
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "moulded plastic; polymer not identified (predicted)",
+      "observed": "Completion record: a rounded tray liner, 1.17 mm walls predicted.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "moulded plastic; polymer not identified (predicted)"
+   },
+   "subsystem": "grip",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Predicted liner thickness 1.17 mm, depth 41.76 mm and rounded corners; original grip envelope and cover are the geometric anchors.",
+   "triangles": 768
+  },
+  {
+   "id": "battery_channel_separators",
+   "name": "Battery channel separators (generated)",
+   "parent": "camera_body",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.00947,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 9.865 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 960,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified (predicted)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 9.864923093709182e-06,
+     "mass_range_kg": [
+      0.008878430784338264,
+      0.013810892331192854
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "moulded plastic; polymer not identified (predicted)",
+      "observed": "Completion record: thin dividers inside the grip liner.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "moulded plastic; polymer not identified (predicted)"
+   },
+   "subsystem": "grip",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Four-cell layout is a predictive mechanical prior; it is not an observation of this camera interior.",
+   "triangles": 768
+  },
+  {
+   "id": "battery_contact_1",
+   "name": "Battery contact 1 (generated)",
+   "parent": "camera_body",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.0008999,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 0.1146 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 7850,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'spring steel (predicted)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.1463820072261929e-07,
+     "mass_range_kg": [
+      0.0008964707296508828,
+      0.0008999098756725614
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "spring steel (predicted)",
+      "observed": "Completion record: a spring and terminal; the contact material is a predictive prior.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "spring steel (predicted)"
+   },
+   "subsystem": "grip",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Contact coil, terminal material and four-cell layout are predictive interior priors; these contacts remain fixed attachments.",
+   "triangles": 5120
+  },
+  {
+   "id": "battery_contact_2",
+   "name": "Battery contact 2 (generated)",
+   "parent": "camera_body",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.0008999,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 0.1146 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 7850,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'spring steel (predicted)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.1463820072261197e-07,
+     "mass_range_kg": [
+      0.0008964707296508256,
+      0.000899909875672504
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "spring steel (predicted)",
+      "observed": "Completion record: a spring and terminal; the contact material is a predictive prior.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "spring steel (predicted)"
+   },
+   "subsystem": "grip",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Contact coil, terminal material and four-cell layout are predictive interior priors; these contacts remain fixed attachments.",
+   "triangles": 5120
+  },
+  {
+   "id": "battery_contact_3",
+   "name": "Battery contact 3 (generated)",
+   "parent": "camera_body",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.0008999,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 0.1146 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 7850,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'spring steel (predicted)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.1463853956214474e-07,
+     "mass_range_kg": [
+      0.0008964733793759719,
+      0.0008999125355628362
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "spring steel (predicted)",
+      "observed": "Completion record: a spring and terminal; the contact material is a predictive prior.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "spring steel (predicted)"
+   },
+   "subsystem": "grip",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Contact coil, terminal material and four-cell layout are predictive interior priors; these contacts remain fixed attachments.",
+   "triangles": 5120
+  },
+  {
+   "id": "battery_contact_4",
+   "name": "Battery contact 4 (generated)",
+   "parent": "camera_body",
+   "kind": "generated_completion",
+   "role": "body",
+   "physics": {
+    "mass_kg": 0.0008999,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 0.1146 cm³. Material identified from the run's own declaration (the package stated none).",
+    "density_kg_m3": 7850,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'spring steel (predicted)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.1463853956214368e-07,
+     "mass_range_kg": [
+      0.0008964733793759635,
+      0.0008999125355628279
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "mass_kg": 0.0,
+      "source": "assumed",
+      "note": "generated predictive visual surface; no mass and no collision in the run"
+     },
+     "identification": {
+      "material": "spring steel (predicted)",
+      "observed": "Completion record: a spring and terminal; the contact material is a predictive prior.",
+      "from": "run",
+      "evidence": [
+       "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_new_3_articulation_20260907/bencini_camera_source_fitted_completion_refined/completion.json (NAS)",
+       "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bencini/bencini_444.htm"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "The generated parts take the materials the pipeline's source-fitted completion record states for them (completion.json on the NAS archive); the object is identified by its package name and the Filmkorn entry for the model. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-bencini-camera.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": "spring steel (predicted)"
+   },
+   "subsystem": "grip",
+   "note": "Generated by the pipeline's source-fitted completion; not captured. Contact coil, terminal material and four-cell layout are predictive interior priors; these contacts remain fixed attachments.",
+   "triangles": 5120
+  },
+  {
+   "id": "triplet_zoom_optics",
+   "name": "Four-element zoom optics, iris and prism",
+   "parent": "lens_barrel",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "optics_shutter",
+   "triangles": 5632,
+   "note": "4 coated optical elements in stepped retaining rings, 7-blade iris, and reflex beamsplitter cube. (16 synthesized subcomponents: Afocal zoom group, brass variator retainer, iris blades, and 15% viewfinder tap prism.)",
+   "physics": {
+    "material": "borosilicate glass (predictive prior)",
+    "mass_kg": 0.1082,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Borosilicate glass at 2,230 kg/m³ over the mesh's closed volume of 48.52 cm³.",
+    "density_kg_m3": 2230,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "borosilicate_glass",
+     "material_basis": "'borosilicate glass (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2210,
+      "nominal": 2230,
+      "max": 2250
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 4.852013964240971e-05,
+     "mass_range_kg": [
+      0.10722950860972547,
+      0.10917031419542185
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "borosilicate glass (predictive prior)",
+      "mass_kg": 0.12,
+      "source": "predicted",
+      "note": "4 coated optical elements in stepped retaining rings, 7-blade iris, and reflex beamsplitter cube. (16 synthesized subcomponents: Afocal zoom group, brass variator retainer, iris blades, and 15% viewfinder tap prism.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "rotary_shutter_disc",
+   "name": "190-degree rotary sector shutter",
+   "parent": "camera_body",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "optics_shutter",
+   "triangles": 1140,
+   "note": "18 Hz spinning rotary sector blade chopping optical beam ahead of film gate. (1 synthesized subcomponents: 190-degree open exposure sector with counterbalanced hub boss.)",
+   "physics": {
+    "material": "stainless steel (predictive prior)",
+    "mass_kg": 0.01614,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Stainless steel at 7,740 kg/m³ over the mesh's closed volume of 2.086 cm³.",
+    "density_kg_m3": 7740,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "stainless_steel",
+     "material_basis": "'stainless steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7480,
+      "nominal": 7740,
+      "max": 8000
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 2.0855632171036432e-06,
+     "mass_range_kg": [
+      0.015600012863935251,
+      0.016684505736829145
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "stainless steel (predictive prior)",
+      "mass_kg": 0.018,
+      "source": "predicted",
+      "note": "18 Hz spinning rotary sector blade chopping optical beam ahead of film gate. (1 synthesized subcomponents: 190-degree open exposure sector with counterbalanced hub boss.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "gate_claw_geartrain",
+   "name": "Film gate, pull-down claw and spur gears",
+   "parent": "camera_body",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "optics_shutter",
+   "triangles": 1856,
+   "note": "Machined Super-8 gate plate, reciprocating claw finger, and brass/steel reduction gears. (4 synthesized subcomponents: 4.22x5.69 mm gate window, brass pinion, steel idler spur, and eccentric claw linkage.)",
+   "physics": {
+    "material": "brass (predictive prior)",
+    "mass_kg": 0.0466,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 5.502 cm³.",
+    "density_kg_m3": 8470,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "brass",
+     "material_basis": "'brass (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 8400,
+      "nominal": 8470,
+      "max": 8730
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 5.50226141362507e-06,
+     "mass_range_kg": [
+      0.04621899587445059,
+      0.048034742140946864
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "brass (predictive prior)",
+      "mass_kg": 0.045,
+      "source": "predicted",
+      "note": "Machined Super-8 gate plate, reciprocating claw finger, and brass/steel reduction gears. (4 synthesized subcomponents: 4.22x5.69 mm gate window, brass pinion, steel idler spur, and eccentric claw linkage.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "cds_viewfinder_electronics",
+   "name": "Reflex viewfinder tube and CdS meter board",
+   "parent": "camera_body",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "optics_shutter",
+   "triangles": 9032,
+   "note": "Upper housing carries optical viewfinder relay tube to rear eyepiece and CdS exposure PCB. (212 synthesized subcomponents: Viewfinder relay barrel, ground-glass prism, and populated CdS exposure control board.)",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "mass_kg": 0.05387,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate at 1,200 kg/m³ over the mesh's closed volume of 44.9 cm³.",
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 4.489524503875554e-05,
+     "mass_range_kg": [
+      0.05387429404650665,
+      0.05387429404650665
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "mass_kg": 0.038,
+      "source": "predicted",
+      "note": "Upper housing carries optical viewfinder relay tube to rear eyepiece and CdS exposure PCB. (212 synthesized subcomponents: Viewfinder relay barrel, ground-glass prism, and populated CdS exposure control board.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "super8_film_cartridge",
+   "name": "Kodapak Super-8 film cartridge",
+   "parent": "camera_body",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "film",
+   "triangles": 800,
+   "note": "Coaxial 50-ft Super-8 film cartridge seated behind hinged +X loading door. (4 synthesized subcomponents: Standard Kodapak shell, coaxial Acetate film pancake, brass drive hub, and Kodachrome label.)",
+   "physics": {
+    "material": "abs (predictive prior)",
+    "mass_kg": 0.291,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Abs at 1,060 kg/m³ over the mesh's closed volume of 274.5 cm³.",
+    "density_kg_m3": 1060,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "abs",
+     "material_basis": "'abs (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1060,
+      "nominal": 1060,
+      "max": 1080
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 0.00027452211282419906,
+     "mass_range_kg": [
+      0.290993439593651,
+      0.29648388185013497
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "etb_thermoplastics"
+     ],
+     "previous": {
+      "material": "abs (predictive prior)",
+      "mass_kg": 0.072,
+      "source": "predicted",
+      "note": "Coaxial 50-ft Super-8 film cartridge seated behind hinged +X loading door. (4 synthesized subcomponents: Standard Kodapak shell, coaxial Acetate film pancake, brass drive hub, and Kodachrome label.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "grip_drive_motor_cells",
+   "name": "Mabuchi drive motor and AA battery pack",
+   "parent": "pistol_grip",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "grip",
+   "triangles": 3232,
+   "note": "Hollow pistol grip houses 4x AA cells, micro-switch, and Mabuchi DC drive motor with brass worm. (10 synthesized subcomponents: 4x AA 1.5V cells with welded tabs, RE-260 DC motor, brass worm pinion, and trigger spring.)",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "mass_kg": 0.07998,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate at 1,200 kg/m³ over the mesh's closed volume of 66.65 cm³.",
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 6.66475684584061e-05,
+     "mass_range_kg": [
+      0.07997708215008731,
+      0.07997708215008731
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "mass_kg": 0.155,
+      "source": "predicted",
+      "note": "Hollow pistol grip houses 4x AA cells, micro-switch, and Mabuchi DC drive motor with brass worm. (10 synthesized subcomponents: 4x AA 1.5V cells with welded tabs, RE-260 DC motor, brass worm pinion, and trigger spring.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "top_cover_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "top_cover",
+   "axis": null,
+   "origin": [
+    -0.00405,
+    0.030541,
+    0.20606
+   ],
+   "limits": null,
+   "source": "rigid sub-part of native link camera_housing (reviewed PartSAM boundary)"
+  },
+  {
+   "id": "side_control_panel_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "side_control_panel",
+   "axis": null,
+   "origin": [
+    0.03761,
+    0.032481,
+    0.184693
+   ],
+   "limits": null,
+   "source": "rigid sub-part of native link camera_housing (reviewed PartSAM boundary)"
+  },
+  {
+   "id": "lens_barrel_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "lens_barrel",
+   "axis": null,
+   "origin": [
+    -0.005146,
+    -0.125868,
+    0.143938
+   ],
+   "limits": null,
+   "source": "rigid sub-part of native link camera_housing (reviewed PartSAM boundary)"
+  },
+  {
+   "id": "front_lens_element_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "front_lens_element",
+   "axis": null,
+   "origin": [
+    -0.005655,
+    -0.155361,
+    0.132922
+   ],
+   "limits": null,
+   "source": "rigid sub-part of native link camera_housing (reviewed PartSAM boundary)"
+  },
+  {
+   "id": "pistol_grip_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "pistol_grip",
+   "axis": null,
+   "origin": [
+    -0.008066,
+    0.033864,
+    0.012989
+   ],
+   "limits": null,
+   "source": "rigid sub-part of native link camera_housing (reviewed PartSAM boundary)"
+  },
+  {
+   "id": "rear_panel_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "rear_panel",
+   "axis": null,
+   "origin": [
+    -0.003372,
+    0.159206,
+    0.148671
+   ],
+   "limits": null,
+   "source": "rigid sub-part of native link camera_housing (reviewed PartSAM boundary)"
+  },
+  {
+   "id": "camera_housing_to_front_focus_ring",
+   "type": "revolute",
+   "parent": "camera_body",
+   "child": "focus_ring",
+   "axis": [
+    -0.0001657,
+    0.9990141,
+    0.0443926
+   ],
+   "origin": [
+    -0.00344,
+    -0.172583,
+    0.132805
+   ],
+   "limits": [
+    -1.0471975511965976,
+    1.0471975511965976
+   ],
+   "name": "Focus ring rotation",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 1.0695303348788914,
+    "damping": 0.02139060669757783,
+    "effort_limit_sim": 0.005164896878856967,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "front_focus_ring"
+    ],
+    "subtree_mass_kg": 0.048915329917813,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 0.00010695303348788914,
+    "predictive_gravity_bound_nm": 0.0008303570138865793
+   }
+  },
+  {
+   "id": "camera_housing_to_rear_lens_control_ring",
+   "type": "revolute",
+   "parent": "camera_body",
+   "child": "zoom_ring",
+   "axis": [
+    -0.0088012,
+    0.9989264,
+    0.0454811
+   ],
+   "origin": [
+    -0.004735,
+    -0.10266,
+    0.1369
+   ],
+   "limits": [
+    -0.6108652381980153,
+    0.6108652381980153
+   ],
+   "name": "Zoom ring rotation",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.4120132207953195,
+    "damping": 0.00824026441590639,
+    "effort_limit_sim": 0.0029662333248148226,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "rear_lens_control_ring"
+    ],
+    "subtree_mass_kg": 0.017680662566157593,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 4.120132207953195e-05,
+    "predictive_gravity_bound_nm": 0.0006454000909421747
+   }
+  },
+  {
+   "id": "camera_housing_to_speed_selector",
+   "type": "revolute",
+   "parent": "camera_body",
+   "child": "frame_rate_selector",
+   "axis": [
+    0.9997843,
+    -0.0012688,
+    -0.0207299
+   ],
+   "origin": [
+    0.043884,
+    0.079087,
+    0.184419
+   ],
+   "limits": [
+    -0.5235987755982988,
+    0.5235987755982988
+   ],
+   "name": "Frame rate selector rotation",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.00356419945678148,
+    "damping": 2.014823295556359e-05,
+    "effort_limit_sim": 0.002,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "speed_selector"
+    ],
+    "subtree_mass_kg": 0.0007800211364160926,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 2.8474226551720406e-08,
+    "predictive_gravity_bound_nm": 1.069259837034444e-05
+   }
+  },
+  {
+   "id": "camera_housing_to_battery_check_button",
+   "type": "prismatic",
+   "parent": "camera_body",
+   "child": "battery_check_button",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0004981557428583186
+   ],
+   "name": "Battery check button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 6.423683215036795,
+    "damping": 0.029004448337923396,
+    "effort_limit_sim": 0.02,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "battery_check_button"
+    ],
+    "subtree_mass_kg": 3.2740485295804256e-05,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 3.2740485295804256e-05,
+    "predictive_gravity_bound_n": 0.00032118416075183976
+   }
+  },
+  {
+   "id": "camera_housing_to_grip_side_switch",
+   "type": "revolute",
+   "parent": "camera_body",
+   "child": "grip_side_switch",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.024322,
+    0.021098,
+    0.059486
+   ],
+   "limits": [
+    -0.4363323129985824,
+    0.4363323129985824
+   ],
+   "name": "Grip side switch rotation",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.00012068819251141078,
+    "damping": 1.600752952282178e-06,
+    "effort_limit_sim": 0.002,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "grip_side_switch"
+    ],
+    "subtree_mass_kg": 0.0002992183765147656,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 5.3079136428317935e-09,
+    "predictive_gravity_bound_nm": 3.6206457753423234e-07
+   }
+  },
+  {
+   "id": "camera_housing_to_grip_trigger",
+   "type": "revolute",
+   "parent": "camera_body",
+   "child": "trigger",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    -0.009377,
+    0.011428
+   ],
+   "limits": [
+    0.0,
+    0.20943951023931956
+   ],
+   "name": "Trigger pull",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.22801714240582174,
+    "damping": 0.0013700133831268976,
+    "effort_limit_sim": 0.002103601528396192,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "grip_trigger"
+    ],
+    "subtree_mass_kg": 0.0030691622677620012,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 2.0578898697518343e-06,
+    "predictive_gravity_bound_nm": 0.0006840514272174653
+   }
+  },
+  {
+   "id": "camera_housing_to_zoom_rocker",
+   "type": "revolute",
+   "parent": "camera_body",
+   "child": "power_zoom_rocker",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -0.003838,
+    0.076777,
+    0.220317
+   ],
+   "limits": [
+    -0.08726646259971647,
+    0.08726646259971647
+   ],
+   "name": "Power zoom rocker tilt",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.009813707565266519,
+    "damping": 0.0001451610431350238,
+    "effort_limit_sim": 0.002,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "zoom_rocker"
+    ],
+    "subtree_mass_kg": 0.002289833554262536,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 5.367932635018348e-07,
+    "predictive_gravity_bound_nm": 2.9441122695799557e-05
+   }
+  },
+  {
+   "id": "camera_housing_to_top_green_button",
+   "type": "prismatic",
+   "parent": "camera_body",
+   "child": "green_top_button",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0004981557428583186
+   ],
+   "name": "Green top button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 43.84054492459961,
+    "damping": 0.19795042467153726,
+    "effort_limit_sim": 0.02,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "top_green_button"
+    ],
+    "subtree_mass_kg": 0.0002234482412059104,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0002234482412059104,
+    "predictive_gravity_bound_n": 0.002192027246229981
+   }
+  },
+  {
+   "id": "camera_housing_to_film_door",
+   "type": "revolute",
+   "parent": "camera_body",
+   "child": "film_door",
+   "axis": [
+    0.013145,
+    -0.0702179,
+    0.9974451
+   ],
+   "origin": [
+    -0.044743,
+    0.143983,
+    0.200578
+   ],
+   "limits": [
+    -1.6580627893946132,
+    0.0
+   ],
+   "name": "Film door hinge",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 9.274256237475438,
+    "damping": 0.10578550226583759,
+    "effort_limit_sim": 0.09100972792564878,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "film_door",
+     "film_door_latch"
+    ],
+    "subtree_mass_kg": 0.03756326650971525,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 0.00030165687153479315,
+    "predictive_gravity_bound_nm": 0.027822768712426314
+   }
+  },
+  {
+   "id": "film_door_to_film_door_latch",
+   "type": "prismatic",
+   "parent": "film_door",
+   "child": "film_door_latch",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "origin": [
+    -0.044743,
+    0.143983,
+    0.200578
+   ],
+   "limits": [
+    0.0,
+    0.003662909873958225
+   ],
+   "name": "Film door latch slide",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 86.70145200067616,
+    "damping": 0.3914775528609488,
+    "effort_limit_sim": 0.02,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "film_door_latch"
+    ],
+    "subtree_mass_kg": 0.00044190342507989885,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.00044190342507989885,
+    "predictive_gravity_bound_n": 0.004335072600033808
+   }
+  },
+  {
+   "id": "camera_housing_to_grip_battery_cover",
+   "type": "prismatic",
+   "parent": "camera_body",
+   "child": "battery_cover",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.146516394958329
+   ],
+   "name": "Battery cover slide",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 2331.223628719663,
+    "damping": 10.5260258079147,
+    "effort_limit_sim": 0.3526540127441366,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "grip_battery_cover"
+    ],
+    "subtree_mass_kg": 0.011881873744748537,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.011881873744748537,
+    "predictive_gravity_bound_n": 0.11656118143598315
+   }
+  },
+  {
+   "id": "camera_housing_to_eyepiece_diopter_assembly",
+   "type": "revolute",
+   "parent": "camera_body",
+   "child": "eyepiece",
+   "axis": [
+    -0.0388739,
+    0.998975,
+    0.0231898
+   ],
+   "origin": [
+    0.031338,
+    0.157868,
+    0.147826
+   ],
+   "limits": [
+    -0.4363323129985824,
+    0.4363323129985824
+   ],
+   "name": "Eyepiece diopter rotation",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.057444756344228444,
+    "damping": 0.0011488951268845689,
+    "effort_limit_sim": 0.002,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "eyepiece_diopter_assembly"
+    ],
+    "subtree_mass_kg": 0.01113610727768517,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 5.744475634422844e-06,
+    "predictive_gravity_bound_nm": 0.00013829020350937236
+   }
+  },
+  {
+   "id": "film_chamber_liner_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "film_chamber_liner",
+   "axis": null,
+   "origin": [
+    -0.005494,
+    0.071793,
+    0.145784
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "cartridge_seating_rails_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "cartridge_seating_rails",
+   "axis": null,
+   "origin": [
+    0.020366,
+    0.071793,
+    0.145784
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "cartridge_drive_hub_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "cartridge_drive_hub",
+   "axis": null,
+   "origin": [
+    0.015311,
+    0.102561,
+    0.145784
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "film_pressure_pad_mount",
+   "type": "fixed",
+   "parent": "film_door",
+   "child": "film_pressure_pad",
+   "axis": null,
+   "origin": [
+    -0.039193,
+    0.073258,
+    0.145784
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "battery_compartment_liner_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "battery_compartment_liner",
+   "axis": null,
+   "origin": [
+    -0.004395,
+    0.033332,
+    -0.008791
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "battery_channel_separators_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "battery_channel_separators",
+   "axis": null,
+   "origin": [
+    -0.003736,
+    0.030768,
+    -0.008058
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "battery_contact_1_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "battery_contact_1",
+   "axis": null,
+   "origin": [
+    -0.012205,
+    0.022417,
+    -0.008351
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "battery_contact_2_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "battery_contact_2",
+   "axis": null,
+   "origin": [
+    0.003414,
+    0.022417,
+    -0.008351
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "battery_contact_3_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "battery_contact_3",
+   "axis": null,
+   "origin": [
+    -0.012205,
+    0.04249,
+    -0.008351
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "battery_contact_4_mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "battery_contact_4",
+   "axis": null,
+   "origin": [
+    0.003414,
+    0.04249,
+    -0.008351
+   ],
+   "limits": null,
+   "source": "native_predictive_completion parent_link"
+  },
+  {
+   "id": "triplet_zoom_optics_mount",
+   "name": "Four-element zoom optics, iris and prism mount",
+   "type": "fixed",
+   "parent": "lens_barrel",
+   "child": "triplet_zoom_optics",
+   "axis": null,
+   "origin": [
+    -0.004395,
+    -0.132671,
+    0.134304
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  },
+  {
+   "id": "rotary_shutter_spin",
+   "name": "Rotary sector shutter spin",
+   "type": "continuous",
+   "parent": "camera_body",
+   "child": "rotary_shutter_disc",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "origin": [
+    -0.004395,
+    -0.076189,
+    0.134304
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 190-degree Super-8 rotary sector shutter"
+  },
+  {
+   "id": "gate_claw_geartrain_mount",
+   "name": "Film gate, pull-down claw and spur gears mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "gate_claw_geartrain",
+   "axis": null,
+   "origin": [
+    -0.004395,
+    -0.066326,
+    0.126857
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  },
+  {
+   "id": "cds_viewfinder_electronics_mount",
+   "name": "Reflex viewfinder tube and CdS meter board mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "cds_viewfinder_electronics",
+   "axis": null,
+   "origin": [
+    -0.000733,
+    0.030768,
+    0.201313
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  },
+  {
+   "id": "super8_film_cartridge_mount",
+   "name": "Kodapak Super-8 film cartridge mount",
+   "type": "fixed",
+   "parent": "camera_body",
+   "child": "super8_film_cartridge",
+   "axis": null,
+   "origin": [
+    -0.00293,
+    0.035164,
+    0.146026
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  },
+  {
+   "id": "grip_drive_motor_cells_mount",
+   "name": "Mabuchi drive motor and AA battery pack mount",
+   "type": "fixed",
+   "parent": "pistol_grip",
+   "child": "grip_drive_motor_cells",
+   "axis": null,
+   "origin": [
+    -0.005861,
+    0.018221,
+    0.018395
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "teardown": {
+  "worthy": true,
+  "subsystems": [
+   {
+    "id": "lens",
+    "name": "Zoom lens",
+    "parts": [
+     "lens_barrel",
+     "front_lens_element",
+     "focus_ring",
+     "zoom_ring"
+    ]
+   },
+   {
+    "id": "optics_shutter",
+    "name": "Internal optics, shutter and meter",
+    "parts": [
+     "triplet_zoom_optics",
+     "rotary_shutter_disc",
+     "gate_claw_geartrain",
+     "cds_viewfinder_electronics"
+    ]
+   },
+   {
+    "id": "body",
+    "name": "Body and controls",
+    "parts": [
+     "camera_body",
+     "top_cover",
+     "eyepiece",
+     "rear_panel",
+     "side_control_panel",
+     "frame_rate_selector",
+     "battery_check_button",
+     "power_zoom_rocker",
+     "green_top_button"
+    ]
+   },
+   {
+    "id": "film",
+    "name": "Film compartment and cartridge",
+    "parts": [
+     "film_door",
+     "film_door_latch",
+     "film_chamber_liner",
+     "cartridge_seating_rails",
+     "cartridge_drive_hub",
+     "film_pressure_pad",
+     "super8_film_cartridge"
+    ]
+   },
+   {
+    "id": "grip",
+    "name": "Pistol grip, motor and batteries",
+    "parts": [
+     "pistol_grip",
+     "trigger",
+     "grip_side_switch",
+     "battery_cover",
+     "battery_compartment_liner",
+     "battery_channel_separators",
+     "battery_contact_1",
+     "battery_contact_2",
+     "battery_contact_3",
+     "battery_contact_4",
+     "grip_drive_motor_cells"
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "status": "pass",
+  "reviewed_at": "2026-11-28T01:06:33Z",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pass",
+    "evidence": "evidence/pipeline-gates.json",
+    "evidence_more": [
+     "evidence/gates/link_drag_gate.json",
+     "evidence/gates/usd_contract_gate.json"
+    ],
+    "note": "Native route on the original capture: real PartSAM (root + 5 recursive refinements), reviewed exact-face partition, native Articulate Anything against source-fitted constraints (12 joints, zero axis/pivot/limit error), native_asset_physics, local Isaac effort-driven motion (all six checks pass), accepted visual and encoded-video reviews. usd_contract_gate passes on the run's own native USD (native-candidate mode). link_drag_gate passes but has no wheel, rotor or steering joint to test here. background_remnant_gate and the post-alignment review do not apply to an isolated mesh capture.",
+    "reviewed": true
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "evidence_more": [
+     "evidence/part-isolation.webp"
+    ],
+    "note": "35 parts: all 29 existing outer housing, control, lens, door, grip and liner links preserved plus 6 cavity-bounded predictive interior assemblies (247 subcomponents: 4-element coated zoom optics with 7-blade iris and reflex prism, 190-degree rotary sector shutter blade, Super-8 film gate with pull-down claw and spur geartrain, reflex viewfinder tube and CdS meter PCB, Kodapak Super-8 film cartridge, and Mabuchi drive motor with 4x AA pack). Verified 0 protruding vertices across Front, Side, and Top views.",
+    "reviewed": true
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "note": "All 13 moving joints verified across limits: all 12 native outer control/door/ring joints plus the continuous rotary_shutter_spin joint rotating the 190-degree sector shutter blade ahead of the film gate in sync with trigger actuation.",
+    "reviewed": true
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "note": "23 frames from all ten shots of public/gallery/bencini.mp4 beside the package replayed at the same run time (from the film's render record) through the film's own camera. Door, latch, battery cover, rings, dial, trigger, rocker and eyepiece states agree frame for frame; the film's lighting and rim cleanup differ.",
+    "reviewed": true
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "note": "Verified live on http://127.0.0.1:3484/gallery/bencini-camera (no ?review) at 1440x900 and 390x844 with 0 console/page errors: outer 12-joint run preserved with synchronized rotary shutter spin; X-ray exposes coated zoom lenses, shutter, Kodapak spool, CdS PCB and motor/battery pack inside the glass body; Internal optics, shutter and meter subsystem isolates and explodes cleanly.",
+    "reviewed": true,
+    "reviewed_at": "2026-11-28T01:06:33Z"
+   },
+   {
+    "name": "physics plausible",
+    "result": "pass",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "All 36 rows pass: material, density, volume basis, published mass range, part sum and size."
+   }
+  ]
+ },
+ "notes": [
+  "Physics values are the pipeline's native_asset_physics shell-integral priors (predicted); the 0.365 kg total excludes the motor, optics and batteries the capture cannot see (filmkorn.org lists 1.8 kg)."
+ ],
+ "gaps": [
+  "Scale is the reviewed image-only predictive estimate; filmkorn.org's 90 x 160 x 270 (units unstated) suggests about 0.77x.",
+  "Generated interiors are predictive visual surfaces with no mass or collision.",
+  "Part seams follow scan triangles and are jagged at scan resolution."
+ ]
+}

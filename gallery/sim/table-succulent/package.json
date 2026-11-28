@@ -1,0 +1,4230 @@
+{
+ "slug": "table-succulent",
+ "name": "Table succulent",
+ "source": {
+  "machine": "siracusa (PartSAM via the model host; real2sim source_foliage_partition) and this Mac (physics, MuJoCo run, evidence)",
+  "run": "isolated native part route on the original Polycam scan; no recorded motion exists (the typing run keeps the plant still)",
+  "paths": [
+   "NAS archives/computational_robotics/scenes/polycam/polycam_new_scenes/small_succulent/real2sim/photogrammetry/source_mesh.glb (sha256 6da472cd..., the typing run's data/polycam_new_glb/small_succulent.glb)",
+   "NAS archives/computational_robotics/out/corridor_dexmate_laptop_20261005_prime/usd_assets_002/table_succulent.usda (the run's placement and display scale)",
+   "siracusa:~/scratch/gallery_sim/table-succulent/{native_review_v1,parts_l1_recipe,parts_l1_request,parts_l1_result}",
+   "siracusa:/tmp/real2sim_model_service/jobs/parts/20261126-133047-table-succulent-e0e65a86cc",
+   "siracusa:~/scratch/gallery_sim/table-succulent/foliage_partition_v2/{partition.json,face_parts.npy} (the published partition, real2sim commit 24bf52b)"
+  ],
+  "pipeline_commit": "24bf52b (real2sim branch gallery-sim/laptop-props, worktree siracusa:~/scratch/gallery_sim/r2s-laptop-props; branch head dd82686 after merging gallery-sim/rudbeckia and the self-hosted Qwen patches; not pushed)",
+  "note": "real2sim native_mesh_review and the isolated native part request ran on the scan; PartSAM's 8-part result merged most leaves and the gravel. The published partition is real2sim's source_foliage_partition (organ_method random_walker_axis) run on siracusa; its face_parts are identical to the packaged parts."
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "note": "package: metres, +Z up, pot base at z=0, pot axis at x=y=0. Capture (provider-declared metric) scale; the typing run displayed this plant at 0.16 m tall (x1.4455 of the capture) on the table at (0.55, -0.13, 0.994) m."
+ },
+ "parts": [
+  {
+   "id": "pot",
+   "name": "Pot",
+   "parent": null,
+   "kind": "container",
+   "role": "body",
+   "physics": {
+    "material": "stoneware ceramic, textured glaze",
+    "density_kg_m3": 2000,
+    "mass_kg": 0.2677,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Fired clay walls 5-5 mm thick over 0.0268 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "fired_clay",
+     "material_basis": "'stoneware ceramic, textured glaze'",
+     "density_reference_kg_m3": {
+      "min": 1400,
+      "nominal": 2000,
+      "max": 2400
+     },
+     "volume_basis": "hull area less the open top x cited wall thickness (ceramic pot wall small)",
+     "material_volume_m3": 0.00013385884028855262,
+     "area_m2": 0.02677176805771052,
+     "wall_thickness_m": {
+      "min": 0.005,
+      "nominal": 0.005,
+      "max": 0.005
+     },
+     "wall_ref": "ceramic_pot_wall_small",
+     "mass_range_kg": [
+      0.18740237640397364,
+      0.3212612166925263
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "ikea_fjarilsbuske",
+      "ikea_korsbarsbjork"
+     ],
+     "previous": {
+      "material": "stoneware ceramic, textured glaze",
+      "mass_kg": 0.254903,
+      "density_kg_m3": 2300,
+      "source": "assumed",
+      "note": "Handbook stoneware density; 5 mm wall assumed (the scan sees only the outer and rim surfaces). wall_thickness_m: 0.005."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 44096
+  },
+  {
+   "id": "gravel",
+   "name": "Gravel top dressing",
+   "parent": "pot",
+   "kind": "substrate",
+   "role": "body",
+   "physics": {
+    "material": "sand",
+    "density_kg_m3": 1555,
+    "mass_kg": 0.00689,
+    "friction": 0.7,
+    "restitution": 0.05,
+    "stiffness": "rigid granular layer",
+    "source": "predicted",
+    "note": "Sand at 1,555 kg/m³ over the mesh's closed volume of 4.431 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "sand",
+     "material_basis": "part name 'Gravel top dressing'",
+     "density_reference_kg_m3": {
+      "min": 1282.0,
+      "nominal": 1555.0,
+      "max": 1603.0
+     },
+     "volume_basis": "closed metric mesh volume (4 open cut loops capped)",
+     "material_volume_m3": 4.431035968861711e-06,
+     "mass_range_kg": [
+      0.005680588112080713,
+      0.007102950658085323
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_dirt",
+      "etb_products"
+     ],
+     "previous": {
+      "material": "gravel top dressing (rounded pebbles)",
+      "mass_kg": 0.079996,
+      "density_kg_m3": 1550,
+      "source": "assumed",
+      "note": "Bulk density of loose pea gravel; 12 mm layer assumed. The potting mix under it is not observed and not modelled. fill_depth_m: 0.012. inferred_fill: declared layer depth."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 9542
+  },
+  {
+   "id": "rosette_base",
+   "name": "Rosette base",
+   "parent": "gravel",
+   "kind": "crown",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 7.986e-06,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.007986 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Rosette base'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (7 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 7.98648874193159e-09,
+     "mass_range_kg": [
+      7.98648874193159e-06,
+      7.98648874193159e-06
+     ],
+     "flags": [
+      "material_from_part_name",
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent stem tissue",
+      "mass_kg": 0.092915,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Hydrated plant tissue ~1000 kg/m3. volume_basis: convex hull of the captured organ surface x 1.00."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 943
+  },
+  {
+   "id": "apical_rosette",
+   "name": "Apical rosette (young leaves)",
+   "parent": "rosette_base",
+   "kind": "apical",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 5.65e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00024 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 5.650050161292674e-08,
+     "area_m2": 0.00023951039259400905,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.4250868359343538e-05,
+      0.00022401407019317666
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "young succulent leaves (apical rosette)",
+      "mass_kg": 0.001278,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1391
+  },
+  {
+   "id": "leaf_01",
+   "name": "Leaf 1",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 6.869e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000291 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 6.868536230712912e-08,
+     "area_m2": 0.0002911630449645151,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.732420117538865e-05,
+      0.000272324795955311
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001755,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1062
+  },
+  {
+   "id": "leaf_02",
+   "name": "Leaf 2",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 4.971e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000211 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 4.971287926421788e-08,
+     "area_m2": 0.0002107370888690881,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.2538856787710742e-05,
+      0.0001971023992192581
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.000598,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 782
+  },
+  {
+   "id": "leaf_03",
+   "name": "Leaf 3",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 7.798e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000331 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 7.798480579379173e-08,
+     "area_m2": 0.0003305841703848738,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.966975813789999e-05,
+      0.00030919537456097247
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.00196,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1116
+  },
+  {
+   "id": "leaf_04",
+   "name": "Leaf 4",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 9.357e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000397 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 9.357010680373005e-08,
+     "area_m2": 0.00039665157610737625,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.3600768778388884e-05,
+      0.000370988219133229
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.003813,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1377
+  },
+  {
+   "id": "leaf_05",
+   "name": "Leaf 5",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 8.531e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000362 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 8.530828960122989e-08,
+     "area_m2": 0.00036162903603743067,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.1516927644227125e-05,
+      0.0003382316374058089
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001654,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1199
+  },
+  {
+   "id": "leaf_06",
+   "name": "Leaf 6",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 8.273e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000351 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 8.273290123796483e-08,
+     "area_m2": 0.0003507117475115084,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.0867348976934747e-05,
+      0.0003280206974475138
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001988,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1236
+  },
+  {
+   "id": "leaf_07",
+   "name": "Leaf 7",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 7.969e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000338 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 7.96905286894428e-08,
+     "area_m2": 0.0003378148736305333,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.009998498101673e-05,
+      0.0003159582513066378
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001765,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1106
+  },
+  {
+   "id": "leaf_08",
+   "name": "Leaf 8",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 5.71e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000242 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 5.709930547128232e-08,
+     "area_m2": 0.00024204877266334175,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.4401901973468833e-05,
+      0.00022638821707202355
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001177,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 891
+  },
+  {
+   "id": "leaf_09",
+   "name": "Leaf 9",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 6.891e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000292 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 6.890989716739667e-08,
+     "area_m2": 0.00029211486717845134,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.7380834597117852e-05,
+      0.0002732150352720055
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.0011,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 970
+  },
+  {
+   "id": "leaf_10",
+   "name": "Leaf 10",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 8.668e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000367 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 8.667772711672019e-08,
+     "area_m2": 0.000367434197188301,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.1862334732703908e-05,
+      0.0003436612046302179
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.002452,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1333
+  },
+  {
+   "id": "leaf_11",
+   "name": "Leaf 11",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 4.947e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00021 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 4.947145601660539e-08,
+     "area_m2": 0.00020971367535652986,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.2477963683713526e-05,
+      0.00019614520056096237
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001092,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 752
+  },
+  {
+   "id": "leaf_12",
+   "name": "Leaf 12",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 5.116e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000217 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 5.116444755377539e-08,
+     "area_m2": 0.00021689040929959895,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.2904979353326137e-05,
+      0.0002028575998179149
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001744,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 669
+  },
+  {
+   "id": "leaf_13",
+   "name": "Leaf 13",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 3.261e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000138 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 3.26144720882619e-08,
+     "area_m2": 0.00013825549846656167,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      8.226202158760418e-06,
+      0.00012931036771577514
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.000434,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 763
+  },
+  {
+   "id": "leaf_14",
+   "name": "Leaf 14",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 6.814e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000289 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 6.813822892144722e-08,
+     "area_m2": 0.0002888437003876525,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.7186200173065323e-05,
+      0.0002701555129725714
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001316,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1068
+  },
+  {
+   "id": "leaf_15",
+   "name": "Leaf 15",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0001012,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000429 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 1.0123059055765574e-07,
+     "area_m2": 0.00042912501296166064,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.5532938271218806e-05,
+      0.0004013606246230412
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.003585,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1314
+  },
+  {
+   "id": "leaf_16",
+   "name": "Leaf 16",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 5.569e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000236 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 5.569406434384648e-08,
+     "area_m2": 0.00023609183698112114,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.4047464300376708e-05,
+      0.0002208166951284426
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.002509,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 798
+  },
+  {
+   "id": "leaf_17",
+   "name": "Leaf 17",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 8.187e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000347 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 8.187296172500631e-08,
+     "area_m2": 0.0003470663913734901,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.065045028672266e-05,
+      0.00032461119585162527
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.002222,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1257
+  },
+  {
+   "id": "leaf_18",
+   "name": "Leaf 18",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 2.625e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000111 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 2.6246981090993193e-08,
+     "area_m2": 0.00011126316698174308,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      6.620158435413714e-06,
+      0.00010406444007802431
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.00045,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 650
+  },
+  {
+   "id": "leaf_19",
+   "name": "Leaf 19",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 3.488e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000148 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 3.488166440502808e-08,
+     "area_m2": 0.0001478663179526413,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      8.798045918182157e-06,
+      0.0001382993671811054
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.000731,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 605
+  },
+  {
+   "id": "leaf_20",
+   "name": "Leaf 20",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 7.321e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00031 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 7.320984983109683e-08,
+     "area_m2": 0.00031034272925433164,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.8465392390632733e-05,
+      0.0002902635546715764
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001808,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 926
+  },
+  {
+   "id": "leaf_21",
+   "name": "Leaf 21",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 4.704e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000199 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 4.703774495259439e-08,
+     "area_m2": 0.00019939696885372778,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.1864119646796802e-05,
+      0.0001864959849688916
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.00151,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 535
+  },
+  {
+   "id": "leaf_22",
+   "name": "Leaf 22",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 4.156e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000176 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 4.15566115735691e-08,
+     "area_m2": 0.00017616198208380288,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.048163793398627e-05,
+      0.00016476430184298084
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.000772,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 688
+  },
+  {
+   "id": "leaf_23",
+   "name": "Leaf 23",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 5.574e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000236 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 5.574495945545215e-08,
+     "area_m2": 0.00023630758565261614,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.406030134633066e-05,
+      0.00022101848486089188
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.000934,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 944
+  },
+  {
+   "id": "leaf_24",
+   "name": "Leaf 24",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 8.757e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000371 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 8.75744152274382e-08,
+     "area_m2": 0.00037123533373225183,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.2088502357068984e-05,
+      0.00034721640763977514
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.002087,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1164
+  },
+  {
+   "id": "leaf_25",
+   "name": "Leaf 25",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 1.358e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 5.76e-05 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 1.3580246735515472e-08,
+     "area_m2": 5.756781151129916e-05,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      3.4252847849222998e-06,
+      5.38431741065181e-05
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.00062,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 219
+  },
+  {
+   "id": "leaf_26",
+   "name": "Leaf 26",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 7.603e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000322 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 7.603372803396935e-08,
+     "area_m2": 0.0003223133871724008,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.9177646536757847e-05,
+      0.0003014597110223465
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001602,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1078
+  },
+  {
+   "id": "leaf_27",
+   "name": "Leaf 27",
+   "parent": "rosette_base",
+   "kind": "leaf",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 8.148e-05,
+    "friction": 0.6,
+    "restitution": 0.15,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000345 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 8.14759766406557e-08,
+     "area_m2": 0.000345383538112148,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.0550320517672805e-05,
+      0.00032303722319629205
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "succulent leaf (water-storing parenchyma with cuticle)",
+      "mass_kg": 0.001205,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Tissue density ~1000 kg/m3; effective flexural modulus 30 MPa assumed for a turgid leaf with its epidermis (parenchyma alone is ~1-10 MPa, Niklas 1992, Plant Biomechanics; the cuticle and epidermis stiffen the organ). volume_basis: convex hull of the captured organ surface x 0.85."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1136
+  }
+ ],
+ "joints": [
+  {
+   "id": "pot__gravel",
+   "type": "fixed",
+   "parent": "pot",
+   "child": "gravel",
+   "axis": null,
+   "origin": [
+    0.006151,
+    -0.001533,
+    0.066393
+   ],
+   "limits": null
+  },
+  {
+   "id": "gravel__rosette_base",
+   "type": "fixed",
+   "parent": "gravel",
+   "child": "rosette_base",
+   "axis": null,
+   "origin": [
+    -0.00212,
+    0.005516,
+    0.065887
+   ],
+   "limits": null
+  },
+  {
+   "id": "apical_rosette_base",
+   "name": "Apical rosette (young leaves) base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "apical_rosette",
+   "axis": [
+    0.906759,
+    0.42165,
+    -0.0
+   ],
+   "origin": [
+    0.001069,
+    -0.004932,
+    0.096187
+   ],
+   "limits": [
+    -0.175,
+    0.3
+   ],
+   "axes": [
+    [
+     0.906759,
+     0.42165,
+     -0.0
+    ],
+    [
+     -0.191955,
+     0.412798,
+     -0.890366
+    ],
+    [
+     -0.375423,
+     0.807347,
+     0.455246
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.175,
+     0.3
+    ],
+    [
+     -0.125,
+     0.25
+    ],
+    [
+     -0.325,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.76842906,
+   "stiffness_n_m_per_rad": [
+    0.76842906,
+    1.13572099,
+    0.61110101
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0114,
+    "section_thickness_m": 0.0094,
+    "length_m": 0.0179
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_01_base",
+   "name": "Leaf 1 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_01",
+   "axis": [
+    0.016091,
+    -0.999871,
+    0.0
+   ],
+   "origin": [
+    0.010466,
+    0.002616,
+    0.073316
+   ],
+   "limits": [
+    -0.0,
+    0.375
+   ],
+   "axes": [
+    [
+     0.016091,
+     -0.999871,
+     0.0
+    ],
+    [
+     0.577041,
+     0.009286,
+     -0.816663
+    ],
+    [
+     0.816557,
+     0.013141,
+     0.577115
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.375
+    ],
+    [
+     -0.125,
+     0.125
+    ],
+    [
+     -0.425,
+     0.05
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.39102454,
+   "stiffness_n_m_per_rad": [
+    0.39102454,
+    0.50011889,
+    0.29259601
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0102,
+    "section_thickness_m": 0.009,
+    "length_m": 0.0284
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_02_base",
+   "name": "Leaf 2 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_02",
+   "axis": [
+    0.556028,
+    -0.831164,
+    0.0
+   ],
+   "origin": [
+    0.001318,
+    -0.00213,
+    0.089665
+   ],
+   "limits": [
+    -0.6,
+    0.225
+   ],
+   "axes": [
+    [
+     0.556028,
+     -0.831164,
+     0.0
+    ],
+    [
+     0.56105,
+     0.375329,
+     -0.737801
+    ],
+    [
+     0.613234,
+     0.410238,
+     0.675018
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.6,
+     0.225
+    ],
+    [
+     -0.25,
+     0.575
+    ],
+    [
+     -0.6,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.06378885,
+   "stiffness_n_m_per_rad": [
+    0.06378885,
+    0.10461181,
+    0.05283485
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0069,
+    "section_thickness_m": 0.0054,
+    "length_m": 0.0244
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_03_base",
+   "name": "Leaf 3 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_03",
+   "axis": [
+    0.611683,
+    -0.791103,
+    0.0
+   ],
+   "origin": [
+    0.007919,
+    0.004054,
+    0.07879
+   ],
+   "limits": [
+    -0.375,
+    0.3
+   ],
+   "axes": [
+    [
+     0.611683,
+     -0.791103,
+     0.0
+    ],
+    [
+     0.311449,
+     0.240813,
+     -0.919243
+    ],
+    [
+     0.727217,
+     0.562285,
+     0.39369
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.375,
+     0.3
+    ],
+    [
+     -0.1,
+     0.15
+    ],
+    [
+     -0.6,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.42847358,
+   "stiffness_n_m_per_rad": [
+    0.42847358,
+    0.54127723,
+    0.31887641
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0105,
+    "section_thickness_m": 0.0094,
+    "length_m": 0.0298
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_04_base",
+   "name": "Leaf 4 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_04",
+   "axis": [
+    0.982176,
+    -0.187962,
+    0.0
+   ],
+   "origin": [
+    0.008939,
+    0.011887,
+    0.068988
+   ],
+   "limits": [
+    -0.0,
+    0.075
+   ],
+   "axes": [
+    [
+     0.982176,
+     -0.187962,
+     0.0
+    ],
+    [
+     0.126982,
+     0.66353,
+     -0.737295
+    ],
+    [
+     0.138583,
+     0.724154,
+     0.675571
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.075
+    ],
+    [
+     -0.0,
+     0.05
+    ],
+    [
+     -0.0,
+     0.025
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.65410542,
+   "stiffness_n_m_per_rad": [
+    0.65410542,
+    2.27346884,
+    0.67727893
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0177,
+    "section_thickness_m": 0.0095,
+    "length_m": 0.034
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_05_base",
+   "name": "Leaf 5 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_05",
+   "axis": [
+    0.978913,
+    0.204276,
+    -0.0
+   ],
+   "origin": [
+    0.001605,
+    -0.0026,
+    0.085218
+   ],
+   "limits": [
+    -0.25,
+    0.2
+   ],
+   "axes": [
+    [
+     0.978913,
+     0.204276,
+     -0.0
+    ],
+    [
+     -0.120663,
+     0.578232,
+     -0.8069
+    ],
+    [
+     -0.16483,
+     0.789885,
+     0.590688
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.25,
+     0.2
+    ],
+    [
+     -0.1,
+     0.375
+    ],
+    [
+     -0.475,
+     0.375
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.10268843,
+   "stiffness_n_m_per_rad": [
+    0.10268843,
+    0.2897062,
+    0.10108692
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0105,
+    "section_thickness_m": 0.0063,
+    "length_m": 0.0374
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_06_base",
+   "name": "Leaf 6 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_06",
+   "axis": [
+    0.929519,
+    -0.368775,
+    0.0
+   ],
+   "origin": [
+    0.004391,
+    0.004756,
+    0.084276
+   ],
+   "limits": [
+    -0.125,
+    0.575
+   ],
+   "axes": [
+    [
+     0.929519,
+     -0.368775,
+     0.0
+    ],
+    [
+     0.185125,
+     0.466618,
+     -0.864868
+    ],
+    [
+     0.318942,
+     0.803911,
+     0.501999
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.125,
+     0.575
+    ],
+    [
+     -0.2,
+     0.225
+    ],
+    [
+     -0.275,
+     0.475
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.28089342,
+   "stiffness_n_m_per_rad": [
+    0.28089342,
+    0.57260284,
+    0.25126511
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0115,
+    "section_thickness_m": 0.0081,
+    "length_m": 0.0319
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_07_base",
+   "name": "Leaf 7 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_07",
+   "axis": [
+    0.993945,
+    0.109883,
+    -0.0
+   ],
+   "origin": [
+    -0.001747,
+    0.021271,
+    0.076004
+   ],
+   "limits": [
+    -0.6,
+    0.175
+   ],
+   "axes": [
+    [
+     0.993945,
+     0.109883,
+     -0.0
+    ],
+    [
+     -0.070863,
+     0.640988,
+     -0.764273
+    ],
+    [
+     -0.08398,
+     0.759645,
+     0.644893
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.6,
+     0.175
+    ],
+    [
+     -0.3,
+     0.25
+    ],
+    [
+     -0.15,
+     0.2
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.46950193,
+   "stiffness_n_m_per_rad": [
+    0.46950193,
+    0.76368647,
+    0.38766963
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0114,
+    "section_thickness_m": 0.009,
+    "length_m": 0.0258
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_08_base",
+   "name": "Leaf 8 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_08",
+   "axis": [
+    0.770613,
+    0.637303,
+    -0.0
+   ],
+   "origin": [
+    -0.010427,
+    0.020788,
+    0.072407
+   ],
+   "limits": [
+    -0.0,
+    0.025
+   ],
+   "axes": [
+    [
+     0.770613,
+     0.637303,
+     -0.0
+    ],
+    [
+     -0.373211,
+     0.451278,
+     -0.810594
+    ],
+    [
+     -0.516594,
+     0.624654,
+     0.585609
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.025
+    ],
+    [
+     -0.025,
+     0.0
+    ],
+    [
+     -0.0,
+     0.325
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.25863671,
+   "stiffness_n_m_per_rad": [
+    0.25863671,
+    0.45998351,
+    0.22073527
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.01,
+    "section_thickness_m": 0.0075,
+    "length_m": 0.0237
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_09_base",
+   "name": "Leaf 9 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_09",
+   "axis": [
+    0.830729,
+    0.556677,
+    -0.0
+   ],
+   "origin": [
+    -0.006254,
+    -0.002694,
+    0.079412
+   ],
+   "limits": [
+    -0.075,
+    0.2
+   ],
+   "axes": [
+    [
+     0.830729,
+     0.556677,
+     -0.0
+    ],
+    [
+     -0.204927,
+     0.305812,
+     -0.929776
+    ],
+    [
+     -0.517585,
+     0.772392,
+     0.368125
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.075,
+     0.2
+    ],
+    [
+     -0.125,
+     0.225
+    ],
+    [
+     -0.375,
+     0.325
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.06079202,
+   "stiffness_n_m_per_rad": [
+    0.06079202,
+    0.14706243,
+    0.05734925
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0086,
+    "section_thickness_m": 0.0055,
+    "length_m": 0.0348
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_10_base",
+   "name": "Leaf 10 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_10",
+   "axis": [
+    -0.38499,
+    0.922921,
+    0.0
+   ],
+   "origin": [
+    -0.022393,
+    -0.011834,
+    0.074107
+   ],
+   "limits": [
+    -0.075,
+    0.1
+   ],
+   "axes": [
+    [
+     -0.38499,
+     0.922921,
+     0.0
+    ],
+    [
+     -0.56533,
+     -0.235824,
+     -0.790436
+    ],
+    [
+     -0.729509,
+     -0.30431,
+     0.612545
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.075,
+     0.1
+    ],
+    [
+     -0.2,
+     0.15
+    ],
+    [
+     -0.15,
+     0.15
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.83473764,
+   "stiffness_n_m_per_rad": [
+    0.83473764,
+    1.95887093,
+    0.7804211
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.015,
+    "section_thickness_m": 0.0098,
+    "length_m": 0.025
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_11_base",
+   "name": "Leaf 11 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_11",
+   "axis": [
+    0.548156,
+    0.836376,
+    -0.0
+   ],
+   "origin": [
+    -0.022255,
+    0.011385,
+    0.074613
+   ],
+   "limits": [
+    -0.5,
+    0.275
+   ],
+   "axes": [
+    [
+     0.548156,
+     0.836376,
+     -0.0
+    ],
+    [
+     -0.51549,
+     0.337849,
+     -0.787482
+    ],
+    [
+     -0.658631,
+     0.431663,
+     0.616338
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.5,
+     0.275
+    ],
+    [
+     -0.1,
+     0.3
+    ],
+    [
+     -0.3,
+     0.275
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.18302256,
+   "stiffness_n_m_per_rad": [
+    0.18302256,
+    0.30274699,
+    0.15208729
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0091,
+    "section_thickness_m": 0.0071,
+    "length_m": 0.0256
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_12_base",
+   "name": "Leaf 12 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_12",
+   "axis": [
+    -0.084474,
+    -0.996426,
+    0.0
+   ],
+   "origin": [
+    -0.023029,
+    0.006417,
+    0.075424
+   ],
+   "limits": [
+    -0.15,
+    0.15
+   ],
+   "axes": [
+    [
+     -0.084474,
+     -0.996426,
+     0.0
+    ],
+    [
+     0.095319,
+     -0.008081,
+     -0.995414
+    ],
+    [
+     0.991856,
+     -0.084086,
+     0.095661
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.15,
+     0.15
+    ],
+    [
+     -0.125,
+     0.1
+    ],
+    [
+     -0.15,
+     0.5
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.58626501,
+   "stiffness_n_m_per_rad": [
+    0.58626501,
+    1.34436764,
+    0.54431602
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0133,
+    "section_thickness_m": 0.0088,
+    "length_m": 0.0224
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_13_base",
+   "name": "Leaf 13 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_13",
+   "axis": [
+    0.457743,
+    0.889085,
+    -0.0
+   ],
+   "origin": [
+    -0.002122,
+    -0.002006,
+    0.092861
+   ],
+   "limits": [
+    -0.1,
+    0.225
+   ],
+   "axes": [
+    [
+     0.457743,
+     0.889085,
+     -0.0
+    ],
+    [
+     -0.567657,
+     0.292257,
+     -0.769644
+    ],
+    [
+     -0.684278,
+     0.352299,
+     0.638473
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.1,
+     0.225
+    ],
+    [
+     -0.15,
+     0.3
+    ],
+    [
+     -0.5,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.02225901,
+   "stiffness_n_m_per_rad": [
+    0.02225901,
+    0.03685932,
+    0.01850418
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0055,
+    "section_thickness_m": 0.0043,
+    "length_m": 0.0279
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_14_base",
+   "name": "Leaf 14 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_14",
+   "axis": [
+    0.168123,
+    0.985766,
+    -0.0
+   ],
+   "origin": [
+    -0.016332,
+    -0.002846,
+    0.088872
+   ],
+   "limits": [
+    -0.6,
+    0.2
+   ],
+   "axes": [
+    [
+     0.168123,
+     0.985766,
+     -0.0
+    ],
+    [
+     -0.678448,
+     0.11571,
+     -0.725479
+    ],
+    [
+     -0.715152,
+     0.12197,
+     0.688245
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.6,
+     0.2
+    ],
+    [
+     -0.6,
+     0.225
+    ],
+    [
+     -0.15,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.28329083,
+   "stiffness_n_m_per_rad": [
+    0.28329083,
+    0.53105211,
+    0.24632079
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0105,
+    "section_thickness_m": 0.0077,
+    "length_m": 0.0245
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_15_base",
+   "name": "Leaf 15 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_15",
+   "axis": [
+    0.339377,
+    0.94065,
+    -0.0
+   ],
+   "origin": [
+    -0.021305,
+    -0.011653,
+    0.070727
+   ],
+   "limits": [
+    -0.0,
+    0.175
+   ],
+   "axes": [
+    [
+     0.339377,
+     0.94065,
+     -0.0
+    ],
+    [
+     -0.426635,
+     0.153926,
+     -0.891229
+    ],
+    [
+     -0.838335,
+     0.302463,
+     0.453554
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.175
+    ],
+    [
+     -0.6,
+     0.05
+    ],
+    [
+     -0.2,
+     0.0
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.84325357,
+   "stiffness_n_m_per_rad": [
+    0.84325357,
+    2.11993023,
+    0.80437748
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0164,
+    "section_thickness_m": 0.0103,
+    "length_m": 0.0317
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_16_base",
+   "name": "Leaf 16 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_16",
+   "axis": [
+    -0.978876,
+    -0.204453,
+    0.0
+   ],
+   "origin": [
+    -0.008432,
+    -0.022513,
+    0.078108
+   ],
+   "limits": [
+    -0.15,
+    0.125
+   ],
+   "axes": [
+    [
+     -0.978876,
+     -0.204453,
+     0.0
+    ],
+    [
+     0.115477,
+     -0.552877,
+     -0.825223
+    ],
+    [
+     0.16872,
+     -0.807791,
+     0.564808
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.15,
+     0.125
+    ],
+    [
+     -0.2,
+     0.575
+    ],
+    [
+     -0.25,
+     0.125
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 1.7024962,
+   "stiffness_n_m_per_rad": [
+    1.7024962,
+    2.28388889,
+    1.30053071
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0141,
+    "section_thickness_m": 0.0122,
+    "length_m": 0.0219
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_17_base",
+   "name": "Leaf 17 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_17",
+   "axis": [
+    -0.463712,
+    0.885986,
+    0.0
+   ],
+   "origin": [
+    -0.021514,
+    -0.014635,
+    0.084934
+   ],
+   "limits": [
+    -0.2,
+    0.375
+   ],
+   "axes": [
+    [
+     -0.463712,
+     0.885986,
+     0.0
+    ],
+    [
+     -0.678713,
+     -0.355228,
+     -0.642776
+    ],
+    [
+     -0.569491,
+     -0.298063,
+     0.766054
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.2,
+     0.375
+    ],
+    [
+     -0.3,
+     0.4
+    ],
+    [
+     -0.225,
+     0.475
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 1.50181275,
+   "stiffness_n_m_per_rad": [
+    1.50181275,
+    1.59939729,
+    1.03271313
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0125,
+    "section_thickness_m": 0.0121,
+    "length_m": 0.0219
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_18_base",
+   "name": "Leaf 18 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_18",
+   "axis": [
+    -0.43535,
+    0.900261,
+    0.0
+   ],
+   "origin": [
+    -0.008088,
+    -0.004008,
+    0.094671
+   ],
+   "limits": [
+    -0.475,
+    0.25
+   ],
+   "axes": [
+    [
+     -0.43535,
+     0.900261,
+     0.0
+    ],
+    [
+     -0.72589,
+     -0.351027,
+     -0.591493
+    ],
+    [
+     -0.532499,
+     -0.257507,
+     0.80631
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.475,
+     0.25
+    ],
+    [
+     -0.375,
+     0.35
+    ],
+    [
+     -0.6,
+     0.225
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.0766871,
+   "stiffness_n_m_per_rad": [
+    0.0766871,
+    0.3568143,
+    0.08416137
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0096,
+    "section_thickness_m": 0.0044,
+    "length_m": 0.0159
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_19_base",
+   "name": "Leaf 19 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_19",
+   "axis": [
+    -0.603925,
+    0.797041,
+    0.0
+   ],
+   "origin": [
+    -0.008275,
+    -0.011484,
+    0.090846
+   ],
+   "limits": [
+    -0.275,
+    0.6
+   ],
+   "axes": [
+    [
+     -0.603925,
+     0.797041,
+     0.0
+    ],
+    [
+     -0.390354,
+     -0.295775,
+     -0.87186
+    ],
+    [
+     -0.694908,
+     -0.526538,
+     0.489755
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.275,
+     0.6
+    ],
+    [
+     -0.6,
+     0.15
+    ],
+    [
+     -0.6,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.29862273,
+   "stiffness_n_m_per_rad": [
+    0.29862273,
+    0.44787687,
+    0.23888598
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0089,
+    "section_thickness_m": 0.0073,
+    "length_m": 0.0169
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_20_base",
+   "name": "Leaf 20 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_20",
+   "axis": [
+    -0.851155,
+    0.524915,
+    0.0
+   ],
+   "origin": [
+    -0.010567,
+    -0.014986,
+    0.068792
+   ],
+   "limits": [
+    -0.0,
+    0.0
+   ],
+   "axes": [
+    [
+     -0.851155,
+     0.524915,
+     0.0
+    ],
+    [
+     -0.341693,
+     -0.554058,
+     -0.759122
+    ],
+    [
+     -0.398474,
+     -0.64613,
+     0.650949
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.05
+    ],
+    [
+     -0.05,
+     0.0
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.29742378,
+   "stiffness_n_m_per_rad": [
+    0.29742378,
+    0.6208259,
+    0.26811645
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0116,
+    "section_thickness_m": 0.008,
+    "length_m": 0.0293
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_21_base",
+   "name": "Leaf 21 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_21",
+   "axis": [
+    -0.999581,
+    0.028936,
+    0.0
+   ],
+   "origin": [
+    -0.001426,
+    -0.008214,
+    0.078268
+   ],
+   "limits": [
+    -0.225,
+    0.1
+   ],
+   "axes": [
+    [
+     -0.999581,
+     0.028936,
+     0.0
+    ],
+    [
+     -0.00935,
+     -0.322984,
+     -0.946358
+    ],
+    [
+     -0.027384,
+     -0.945962,
+     0.32312
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.225,
+     0.1
+    ],
+    [
+     -0.2,
+     0.1
+    ],
+    [
+     -0.6,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.22801129,
+   "stiffness_n_m_per_rad": [
+    0.22801129,
+    0.36827174,
+    0.18776344
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0099,
+    "section_thickness_m": 0.0078,
+    "length_m": 0.0296
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_22_base",
+   "name": "Leaf 22 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_22",
+   "axis": [
+    -0.996187,
+    0.087238,
+    0.0
+   ],
+   "origin": [
+    -0.000638,
+    -0.008685,
+    0.084928
+   ],
+   "limits": [
+    -0.175,
+    0.125
+   ],
+   "axes": [
+    [
+     -0.996187,
+     0.087238,
+     0.0
+    ],
+    [
+     -0.044703,
+     -0.510471,
+     -0.858732
+    ],
+    [
+     -0.074914,
+     -0.855459,
+     0.512424
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.175,
+     0.125
+    ],
+    [
+     -0.45,
+     0.25
+    ],
+    [
+     -0.575,
+     0.475
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.13069744,
+   "stiffness_n_m_per_rad": [
+    0.13069744,
+    0.1893188,
+    0.10309261
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0077,
+    "section_thickness_m": 0.0064,
+    "length_m": 0.0232
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_23_base",
+   "name": "Leaf 23 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_23",
+   "axis": [
+    -0.895654,
+    -0.444751,
+    0.0
+   ],
+   "origin": [
+    0.001086,
+    -0.01234,
+    0.090575
+   ],
+   "limits": [
+    -0.6,
+    0.15
+   ],
+   "axes": [
+    [
+     -0.895654,
+     -0.444751,
+     0.0
+    ],
+    [
+     0.347904,
+     -0.700622,
+     -0.62297
+    ],
+    [
+     0.277066,
+     -0.557966,
+     0.782246
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.6,
+     0.15
+    ],
+    [
+     -0.6,
+     0.475
+    ],
+    [
+     -0.6,
+     0.475
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.30703264,
+   "stiffness_n_m_per_rad": [
+    0.30703264,
+    0.53430828,
+    0.25998194
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0098,
+    "section_thickness_m": 0.0074,
+    "length_m": 0.0192
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_24_base",
+   "name": "Leaf 24 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_24",
+   "axis": [
+    -0.663885,
+    -0.747835,
+    0.0
+   ],
+   "origin": [
+    -0.000565,
+    -0.016214,
+    0.069238
+   ],
+   "limits": [
+    -0.0,
+    0.175
+   ],
+   "axes": [
+    [
+     -0.663885,
+     -0.747835,
+     0.0
+    ],
+    [
+     0.436742,
+     -0.387715,
+     -0.811747
+    ],
+    [
+     0.607053,
+     -0.538907,
+     0.584009
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.175
+    ],
+    [
+     -0.0,
+     0.575
+    ],
+    [
+     -0.025,
+     0.0
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.27290055,
+   "stiffness_n_m_per_rad": [
+    0.27290055,
+    0.35994226,
+    0.20695701
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.01,
+    "section_thickness_m": 0.0087,
+    "length_m": 0.0358
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_25_base",
+   "name": "Leaf 25 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_25",
+   "axis": [
+    -0.955622,
+    0.294596,
+    0.0
+   ],
+   "origin": [
+    0.018071,
+    -0.002493,
+    0.06894
+   ],
+   "limits": [
+    -0.0,
+    0.2
+   ],
+   "axes": [
+    [
+     -0.955622,
+     0.294596,
+     0.0
+    ],
+    [
+     -0.168995,
+     -0.548191,
+     -0.819101
+    ],
+    [
+     -0.241304,
+     -0.782751,
+     0.573649
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.2
+    ],
+    [
+     -0.0,
+     0.025
+    ],
+    [
+     -0.025,
+     0.0
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.08075624,
+   "stiffness_n_m_per_rad": [
+    0.08075624,
+    0.3193293,
+    0.08594106
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0096,
+    "section_thickness_m": 0.0048,
+    "length_m": 0.0199
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_26_base",
+   "name": "Leaf 26 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_26",
+   "axis": [
+    -0.460872,
+    -0.887467,
+    0.0
+   ],
+   "origin": [
+    0.006964,
+    -0.004288,
+    0.080669
+   ],
+   "limits": [
+    -0.125,
+    0.2
+   ],
+   "axes": [
+    [
+     -0.460872,
+     -0.887467,
+     0.0
+    ],
+    [
+     0.233153,
+     -0.121079,
+     -0.964873
+    ],
+    [
+     0.856293,
+     -0.444683,
+     0.262717
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.125,
+     0.2
+    ],
+    [
+     -0.225,
+     0.225
+    ],
+    [
+     -0.6,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.20569932,
+   "stiffness_n_m_per_rad": [
+    0.20569932,
+    0.52502945,
+    0.19706026
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0114,
+    "section_thickness_m": 0.0071,
+    "length_m": 0.0296
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_27_base",
+   "name": "Leaf 27 base",
+   "type": "spherical",
+   "parent": "rosette_base",
+   "child": "leaf_27",
+   "axis": [
+    -0.256307,
+    -0.966595,
+    0.0
+   ],
+   "origin": [
+    0.006848,
+    -0.003188,
+    0.084602
+   ],
+   "limits": [
+    -0.275,
+    0.575
+   ],
+   "axes": [
+    [
+     -0.256307,
+     -0.966595,
+     0.0
+    ],
+    [
+     0.63272,
+     -0.167775,
+     -0.755988
+    ],
+    [
+     0.730734,
+     -0.193765,
+     0.654586
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.275,
+     0.575
+    ],
+    [
+     -0.525,
+     0.4
+    ],
+    [
+     -0.6,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 2.0 mm from every other part at rest stay at least 0.6 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 4 mm excluded), capped at 0.6 rad",
+   "stiffness": 0.13345935,
+   "stiffness_n_m_per_rad": [
+    0.13345935,
+    0.3064113,
+    0.123956
+   ],
+   "damping_ratio": 0.12,
+   "stiffness_basis": {
+    "model": "elliptical leaf section (hull volume / length, own aspect ratio), k = EI/L",
+    "E_pa": 30000000.0,
+    "section_width_m": 0.0098,
+    "section_thickness_m": 0.0064,
+    "length_m": 0.0287
+   },
+   "source": "assumed"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "view": {
+  "azimuth_deg": -60,
+  "elevation_deg": 30
+ },
+ "teardown": {
+  "worthy": false
+ },
+ "physics_notes": "No pipeline property stage ran on this plant (the predictive physics prior is known to fail on plant organs: the rudbeckia run measured 625 g for a 3.7 g head). Every value is a stated handbook or class value with source 'assumed'. Joint stiffness is EI/L from each leaf's own captured volume and length; the scanned pose is held as the static equilibrium under gravity.",
+ "notes": "Parts are exact subsets of the original 81,610 scan triangles (31 parts: pot, gravel top dressing, rosette base, apical rosette of young central buds, and 27 complete mature leaves); no geometry moved or added. Joint limits are the measured range to first new contact with any other part. Motion is a simulated test (desk nudged 4 mm, then a 1 N fingertip press on leaf 11), MuJoCo RK4, not a recorded run.",
+ "stiffness_over_gravity_moment_min": 386.503,
+ "gate": {
+  "status": "pending",
+  "reviewed_at": "2026-11-27T16:53:50Z",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pending",
+    "evidence": "evidence/pipeline-gates.json",
+    "reason": "PartSAM ran (siracusa job 20261126-133047) and was rejected on review (evidence/partsam-preview.webp). real2sim source_foliage_partition (commit 24bf52b) reproduces the packaged parts face for face on siracusa. The photogrammetry route through link_drag_gate, background_remnant_gate and usd_contract_gate is blocked on GPU (prime, pgx and trantor running other users' jobs at 16:25 and 17:30 EST; siracusa reserved; the coordinator's shared Vast box declined pending Luke's direct confirmation). real2sim export-usd refuses this capture (no accepted ground alignment) and cannot write three-axis leaf joints. Qwen 3.6 stages: self-hosted vLLM route applied on the branch (53b2ef7, dd82686 = 4e44153, ebfabbb; no paid calls), but none can run yet: label-objects-vlm and the material audit consume fused objects, which sit behind ground alignment and metric scale (named human reviewer/authorizer pending). Metric scale: scale stage requires a named human authorizer; awaiting Luke (the permission check refuses agent- or relay-authorized scale records)."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "reason": "31 parts: Pot, Gravel top dressing, Rosette base, Apical rosette (young central buds only), and 27 individual mature leaves. Segmented by combining 21-view high-resolution SAM ViT-H automatic leaf masks (top-down, steep/low obliques, and tight crown close-ups) with a 3D concave dihedral valley and crevice-darkness random walker and convex leaf-margin coupling on the 81,610 source triangles: every mature leaf is whole from rosette base to apex with upper and lower surfaces coupled, stacked leaf pairs are separated along their concave valleys, and the apical rosette holds only the young central buds.",
+    "evidence_more": [
+     "evidence/leaf-observations.webp"
+    ]
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "reason": "Every mature leaf (27) and the apical bud cluster turns about its own shared-boundary base attachment on Rosette base across droop, sideways, and twist axes to its measured first-contact limits; Pot, Gravel top dressing, and Rosette base are rigidly tied."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "evidence_more": [
+     "evidence/sim-check.webp",
+     "evidence/sim-check.json",
+     "evidence/replay-sheet.webp"
+    ],
+    "reason": "Film: in typing.mp4 the plant stands still. Rendered through the run's own exterior (0:02) and over-shoulder (0:24) cameras and lights at the run's placement (package frame x1.4455, translate 0.55, -0.13, 0.994; fitted to the run's USD points with zero residual), the rest state lies on the film's plant in both overlays: same place, size, pot and leaf texture. Sim: the separate MuJoCo test (RK4, contacts disabled) never brings a leaf within 0.6 mm of another part or into the gravel (new-contact and sink counts 0 every frame), total energy never rises without an input, and it settles 0.03 s after the press ends; the desk nudge moves only the pot (leaves too stiff to sway visibly) (evidence/sim-check.json, run log inside)."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "reason": "Reviewed the live viewer at 1440x900 (guided tour, Leaf 11 selected, and fingertip press motion phase) and 390x844 mobile: all 31 parts render cleanly with crisp part outlines, Leaf 11 label sits on that leaf, pot stands on the floor with shadow, nothing clipped or floating."
+   },
+   {
+    "name": "physics plausible",
+    "result": "pass",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "All 32 rows pass: material, density, volume basis, published mass range, part sum and size."
+   }
+  ]
+ },
+ "gaps": [
+  "Photogrammetry route gates not run: no idle lab GPU (pipeline check)",
+  "Leaf-leaf and leaf-pot contact not simulated; the contact test runs on the geometry every frame instead (0 new contacts, 0 sinks)"
+ ]
+}

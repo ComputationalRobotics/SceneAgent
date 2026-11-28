@@ -1,0 +1,7416 @@
+{
+ "slug": "philodendron",
+ "name": "Philodendron",
+ "source": {
+  "machine": "siracusa (PartSAM via the model host; real2sim source_foliage_partition) and this Mac (physics, MuJoCo run, evidence)",
+  "run": "isolated native part route on the original Polycam scan; no recorded motion exists (the typing run keeps the plant still)",
+  "paths": [
+   "prime/pgx/siracusa:~/Research/computational_robotics/data_processed/philodendron/assets/philodendron.glb (sha256 672dfb3d..., the typing run's data/polycam_new_3_glb/philodendron.glb)",
+   "NAS archives/computational_robotics/out/corridor_dexmate_laptop_20261005_prime/usd_assets_002/background_philodendron.usda",
+   "siracusa:~/scratch/gallery_sim/philodendron/{native_review_v1,parts_l1_recipe,parts_l1_request,parts_l1_result}",
+   "siracusa:/tmp/real2sim_model_service/jobs/parts/20261126-133048-philodendron-0458e14b53",
+   "siracusa:~/scratch/gallery_sim/philodendron/foliage_partition_v1/{partition.json,face_parts.npy} (the published partition; foliage_partition_v1_recheck at commit 24bf52b is identical)"
+  ],
+  "pipeline_commit": "202b590, rechecked unchanged at 24bf52b (real2sim branch gallery-sim/laptop-props, worktree siracusa:~/scratch/gallery_sim/r2s-laptop-props; branch head dd82686 after merging gallery-sim/rudbeckia and the self-hosted Qwen patches; not pushed)",
+  "note": "real2sim native_mesh_review and the isolated native part request ran on the scan; PartSAM's 8-part result merged the planter with most leaves. The published partition is real2sim's source_foliage_partition run on siracusa; its face_parts are identical to the packaged parts."
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "note": "package: metres, +Z up, pot base at z=0, pot axis at x=y=0. Capture (provider-declared metric) scale; the typing run displayed this plant at 1.1 m tall (x4.5 of the capture) on the floor at (-1.05, -0.9, 0) m."
+ },
+ "parts": [
+  {
+   "id": "planter",
+   "name": "Planter",
+   "parent": null,
+   "kind": "container",
+   "role": "body",
+   "physics": {
+    "material": "ceramic planter, fluted",
+    "density_kg_m3": 2000,
+    "mass_kg": 1.922,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Fired clay walls 10-10 mm thick over 0.0961 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "fired_clay",
+     "material_basis": "'ceramic planter, fluted'",
+     "density_reference_kg_m3": {
+      "min": 1400,
+      "nominal": 2000,
+      "max": 2400
+     },
+     "volume_basis": "hull area less the open top x cited wall thickness (ceramic pot wall medium)",
+     "material_volume_m3": 0.0009609259397371965,
+     "area_m2": 0.09609259397371965,
+     "wall_thickness_m": {
+      "min": 0.01,
+      "nominal": 0.01,
+      "max": 0.01
+     },
+     "wall_ref": "ceramic_pot_wall_medium",
+     "mass_range_kg": [
+      1.3452963156320752,
+      2.3062222553692715
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "ikea_skogsvinbar"
+     ],
+     "previous": {
+      "material": "ceramic planter, fluted",
+      "mass_kg": 0.896974,
+      "density_kg_m3": 2000,
+      "source": "assumed",
+      "note": "Handbook ceramic/concrete density 2000 kg/m3; 6 mm wall assumed (only the outer and rim surfaces are captured). wall_thickness_m: 0.006."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 29093
+  },
+  {
+   "id": "potting_soil",
+   "name": "Potting soil",
+   "parent": "planter",
+   "kind": "substrate",
+   "role": "body",
+   "physics": {
+    "material": "potting mix",
+    "density_kg_m3": 492,
+    "mass_kg": 0.01594,
+    "friction": 0.9,
+    "restitution": 0.02,
+    "stiffness": "rigid fill",
+    "source": "predicted",
+    "note": "Potting mix at 492 kg/m³ over the mesh's closed volume of 32.39 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "potting_mix",
+     "material_basis": "part name 'Potting soil'",
+     "density_reference_kg_m3": {
+      "min": 373.0,
+      "nominal": 492.0,
+      "max": 611.0
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inward-wound surface (normals flipped), volume taken as enclosed)",
+     "material_volume_m3": 3.239057676923434e-05,
+     "mass_range_kg": [
+      0.01208168513492441,
+      0.019790642406002184
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "perlite_matkin"
+     ],
+     "previous": {
+      "material": "moist potting mix",
+      "mass_kg": 1.268815,
+      "density_kg_m3": 700,
+      "source": "assumed",
+      "note": "Bulk density of moist peat-based potting mix ~600-800 kg/m3; the fill below the captured soil surface is inferred down to the planter floor. fill_depth_m: 0.1145. inferred_fill: unobserved interior below the captured surface, filled to the planter floor."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 2425
+  },
+  {
+   "id": "stem_crown",
+   "name": "Stem crown",
+   "parent": "potting_soil",
+   "kind": "crown",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 5.874e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.05874 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Stem crown'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 5.874226889626714e-08,
+     "mass_range_kg": [
+      5.874226889626714e-05,
+      5.874226889626714e-05
+     ],
+     "flags": [
+      "material_from_part_name",
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous stem tissue",
+      "mass_kg": 0.005715,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Hydrated plant tissue ~1000 kg/m3; the crown is mostly petiole bases, hull fill 0.5 assumed. volume_basis: convex hull of the captured organ surface x 0.50."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 293
+  },
+  {
+   "id": "leaf_01_petiole",
+   "name": "Leaf 1 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 4.31e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.0431 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 1 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 4.3095456391502535e-08,
+     "mass_range_kg": [
+      4.309545639150253e-05,
+      4.309545639150253e-05
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 3.6e-05,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00069. length_m: 0.024."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 120
+  },
+  {
+   "id": "leaf_01_blade",
+   "name": "Leaf 1 blade",
+   "parent": "leaf_01_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.001319,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00559 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 1.3191043486574268e-06,
+     "area_m2": 0.005591794610671585,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.0003327117793349593,
+      0.005230005499361133
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.001398,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.005594."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 6606
+  },
+  {
+   "id": "leaf_02_petiole",
+   "name": "Leaf 2 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0005426,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.5426 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 2 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 5.426415350503833e-07,
+     "mass_range_kg": [
+      0.0005426415350503833,
+      0.0005426415350503833
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000342,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00165. length_m: 0.04."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 279
+  },
+  {
+   "id": "leaf_02_blade",
+   "name": "Leaf 2 blade",
+   "parent": "leaf_02_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 6.091e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000258 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 6.091258582974077e-08,
+     "area_m2": 0.0002582135897827078,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.5363708592071112e-05,
+      0.0002415071705237666
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000129,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.000516."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 355
+  },
+  {
+   "id": "leaf_03_petiole",
+   "name": "Leaf 3 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0001264,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.1264 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 3 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.2640157336714882e-07,
+     "mass_range_kg": [
+      0.00012640157336714882,
+      0.00012640157336714882
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000104,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00129. length_m: 0.02."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 176
+  },
+  {
+   "id": "leaf_03_blade",
+   "name": "Leaf 3 blade",
+   "parent": "leaf_03_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0004399,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00186 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 4.3990286997645703e-07,
+     "area_m2": 0.001864785375059165,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00011095472981602032,
+      0.001744133761292837
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000466,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.001865."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1894
+  },
+  {
+   "id": "leaf_04_petiole",
+   "name": "Leaf 4 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 8.409e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.08409 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 4 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 8.4089022551703e-08,
+     "mass_range_kg": [
+      8.4089022551703e-05,
+      8.4089022551703e-05
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000269,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00154. length_m: 0.036."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 225
+  },
+  {
+   "id": "leaf_04_blade",
+   "name": "Leaf 4 blade",
+   "parent": "leaf_04_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0004101,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00174 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 4.100942819078266e-07,
+     "area_m2": 0.0017384242556499644,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00010343624321117288,
+      0.0016259482063094117
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000435,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.001738."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1617
+  },
+  {
+   "id": "leaf_05_petiole",
+   "name": "Leaf 5 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0006133,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.6133 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 5 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 6.133138948578395e-07,
+     "mass_range_kg": [
+      0.0006133138948578395,
+      0.0006133138948578395
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000374,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00125. length_m: 0.076."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 602
+  },
+  {
+   "id": "leaf_05_blade",
+   "name": "Leaf 5 blade",
+   "parent": "leaf_05_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0007437,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00315 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 7.437187886812981e-07,
+     "area_m2": 0.003152686683685028,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00018758485767925916,
+      0.0029487078552506065
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000788,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.003153."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 3150
+  },
+  {
+   "id": "leaf_06_petiole",
+   "name": "Leaf 6 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 1.459e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.01459 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 6 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.4593757191727546e-08,
+     "mass_range_kg": [
+      1.4593757191727546e-05,
+      1.4593757191727546e-05
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000133,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00188. length_m: 0.012."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 42
+  },
+  {
+   "id": "leaf_06_blade",
+   "name": "Leaf 6 blade",
+   "parent": "leaf_06_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0002651,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00112 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 2.6508044767819045e-07,
+     "area_m2": 0.0011236983793055976,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      6.686005356868305e-05,
+      0.0010509950941645255
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000562,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.002247."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1110
+  },
+  {
+   "id": "leaf_07_petiole",
+   "name": "Leaf 7 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0004803,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.4803 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 7 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 4.803264077700342e-07,
+     "mass_range_kg": [
+      0.0004803264077700342,
+      0.0004803264077700342
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000254,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.0015. length_m: 0.036."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 200
+  },
+  {
+   "id": "leaf_07_blade",
+   "name": "Leaf 7 blade",
+   "parent": "leaf_07_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.001487,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.0063 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 1.4871595161370942e-06,
+     "area_m2": 0.006304194642378526,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.0003750995812215223,
+      0.005896313249016636
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.003152,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.012608."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 8651
+  },
+  {
+   "id": "leaf_08_petiole",
+   "name": "Leaf 8 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0006509,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.6509 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 8 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 6.508940582820444e-07,
+     "mass_range_kg": [
+      0.0006508940582820444,
+      0.0006508940582820444
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000496,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00209. length_m: 0.036."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 384
+  },
+  {
+   "id": "leaf_08_blade",
+   "name": "Leaf 8 blade",
+   "parent": "leaf_08_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 9.735e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000413 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 9.734938977160567e-08,
+     "area_m2": 0.0004126722754201173,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      2.455400038749698e-05,
+      0.00038597237920043575
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000206,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.000825."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 305
+  },
+  {
+   "id": "leaf_09_petiole",
+   "name": "Leaf 9 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 1.267e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.01267 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 9 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.2667236814549286e-08,
+     "mass_range_kg": [
+      1.2667236814549286e-05,
+      1.2667236814549286e-05
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000109,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00147. length_m: 0.016."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 74
+  },
+  {
+   "id": "leaf_09_blade",
+   "name": "Leaf 9 blade",
+   "parent": "leaf_09_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0004886,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00207 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 4.886373415986747e-07,
+     "area_m2": 0.0020713749113975186,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00012324680722815236,
+      0.0019373569546300992
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000518,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.002071."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1528
+  },
+  {
+   "id": "leaf_10_petiole",
+   "name": "Leaf 10 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 3.948e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.03948 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 10 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 3.948304330629538e-08,
+     "mass_range_kg": [
+      3.948304330629538e-05,
+      3.948304330629538e-05
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 6.8e-05,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00134. length_m: 0.012."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 75
+  },
+  {
+   "id": "leaf_10_blade",
+   "name": "Leaf 10 blade",
+   "parent": "leaf_10_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0002464,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00104 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 2.4635977139866623e-07,
+     "area_m2": 0.0010443398533220272,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      6.213822127266062e-05,
+      0.000976771064812092
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000522,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.002089."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1259
+  },
+  {
+   "id": "leaf_11_petiole",
+   "name": "Leaf 11 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 2.713e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.02713 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 11 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 2.713272271262664e-08,
+     "mass_range_kg": [
+      2.713272271262664e-05,
+      2.713272271262664e-05
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000284,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.0018. length_m: 0.028."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 220
+  },
+  {
+   "id": "leaf_11_blade",
+   "name": "Leaf 11 blade",
+   "parent": "leaf_11_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0004846,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00205 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 4.845981396870446e-07,
+     "area_m2": 0.002054252393756018,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00012222801742848308,
+      0.0019213422638800037
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000514,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.002054."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1923
+  },
+  {
+   "id": "leaf_12_petiole",
+   "name": "Leaf 12 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0004529,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.4529 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 12 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 4.5286267474653265e-07,
+     "mass_range_kg": [
+      0.00045286267474653263,
+      0.00045286267474653263
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000283,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00123. length_m: 0.06."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 407
+  },
+  {
+   "id": "leaf_12_blade",
+   "name": "Leaf 12 blade",
+   "parent": "leaf_12_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.000673,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00285 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 6.730339823666592e-07,
+     "area_m2": 0.0028530478269040236,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00016975634570078938,
+      0.0026684556325033333
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000713,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.002853."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 2657
+  },
+  {
+   "id": "leaf_13_blade",
+   "name": "Leaf 13 blade",
+   "parent": "stem_crown",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0002061,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000874 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 2.061181999192655e-07,
+     "area_m2": 0.0008737524371312654,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      5.198827000931029e-05,
+      0.0008172206544488726
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000437,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.001748."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 968
+  },
+  {
+   "id": "leaf_14_petiole",
+   "name": "Leaf 14 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0006547,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.6547 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 14 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 6.547340328767084e-07,
+     "mass_range_kg": [
+      0.0006547340328767084,
+      0.0006547340328767084
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000704,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00216. length_m: 0.048."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 339
+  },
+  {
+   "id": "leaf_14_blade",
+   "name": "Leaf 14 blade",
+   "parent": "leaf_14_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0001367,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00058 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 1.3673041504222888e-07,
+     "area_m2": 0.0005796117636381046,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      3.448689993646723e-05,
+      0.0005421108825307192
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000145,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.00058."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 789
+  },
+  {
+   "id": "leaf_15_petiole",
+   "name": "Leaf 15 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0001712,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.1712 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 15 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 1.7118845413884394e-07,
+     "mass_range_kg": [
+      0.00017118845413884395,
+      0.00017118845413884395
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 6.5e-05,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00093. length_m: 0.024."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 149
+  },
+  {
+   "id": "leaf_15_blade",
+   "name": "Leaf 15 blade",
+   "parent": "leaf_15_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0007977,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00338 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 7.976909857286318e-07,
+     "area_m2": 0.0033814793799433313,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.0002011980231066282,
+      0.003162697664060998
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000845,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.003381."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 3187
+  },
+  {
+   "id": "leaf_16_petiole",
+   "name": "Leaf 16 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0009284,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.9284 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 16 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 9.283743019819078e-07,
+     "mass_range_kg": [
+      0.0009283743019819078,
+      0.0009283743019819078
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.00095,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00217. length_m: 0.064."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 706
+  },
+  {
+   "id": "leaf_16_blade",
+   "name": "Leaf 16 blade",
+   "parent": "leaf_16_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.000628,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00266 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 6.280166214891443e-07,
+     "area_m2": 0.0026622154365796703,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00015840181847649038,
+      0.002489970097832966
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000666,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.002664."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 3095
+  },
+  {
+   "id": "leaf_17_petiole",
+   "name": "Leaf 17 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.000105,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.105 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 17 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.0501159597494125e-07,
+     "mass_range_kg": [
+      0.00010501159597494125,
+      0.00010501159597494125
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000303,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00174. length_m: 0.032."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 259
+  },
+  {
+   "id": "leaf_17_blade",
+   "name": "Leaf 17 blade",
+   "parent": "leaf_17_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0004834,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00205 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 4.834036385077834e-07,
+     "area_m2": 0.0020491888024916634,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00012192673374825397,
+      0.0019166062869704528
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000512,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.002049."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 2459
+  },
+  {
+   "id": "leaf_18_petiole",
+   "name": "Leaf 18 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0007593,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.7593 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 18 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 7.593283894747792e-07,
+     "mass_range_kg": [
+      0.0007593283894747791,
+      0.0007593283894747791
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000374,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00114. length_m: 0.092."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 571
+  },
+  {
+   "id": "leaf_18_blade",
+   "name": "Leaf 18 blade",
+   "parent": "leaf_18_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.000641,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00272 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 6.410138609103081e-07,
+     "area_m2": 0.002717311830904231,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00016168005393880173,
+      0.002541501755444727
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000679,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.002717."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 3205
+  },
+  {
+   "id": "leaf_19_petiole",
+   "name": "Leaf 19 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 2.988e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.02988 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 19 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped; inward-wound surface (normals flipped), volume taken as enclosed)",
+     "material_volume_m3": 2.988273559246362e-08,
+     "mass_range_kg": [
+      2.9882735592463622e-05,
+      2.9882735592463622e-05
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 5.9e-05,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00125. length_m: 0.012."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 26
+  },
+  {
+   "id": "leaf_19_blade",
+   "name": "Leaf 19 blade",
+   "parent": "leaf_19_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0002965,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00126 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 2.965167279941307e-07,
+     "area_m2": 0.0012569594234596469,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      7.478908569584898e-05,
+      0.0011756341487618078
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000628,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.002514."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1432
+  },
+  {
+   "id": "leaf_20_blade",
+   "name": "Leaf 20 blade",
+   "parent": "stem_crown",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0007556,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.0032 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 7.556009055015316e-07,
+     "area_m2": 0.0032030559792349794,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00019058183076448127,
+      0.002995818257378476
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.001602,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.006406."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 2457
+  },
+  {
+   "id": "leaf_21_petiole",
+   "name": "Leaf 21 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.001712,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 1.712 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 21 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 1.7120112269210612e-06,
+     "mass_range_kg": [
+      0.0017120112269210612,
+      0.0017120112269210612
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.00089,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00165. length_m: 0.104."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 680
+  },
+  {
+   "id": "leaf_21_blade",
+   "name": "Leaf 21 blade",
+   "parent": "leaf_21_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0005333,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00226 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 5.333119500337458e-07,
+     "area_m2": 0.002260754345204518,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.0001345148835396688,
+      0.0021144835390697857
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000565,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.002261."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 2535
+  },
+  {
+   "id": "leaf_22_petiole",
+   "name": "Leaf 22 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 1.956e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.01956 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 22 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped; inward-wound surface (normals flipped), volume taken as enclosed)",
+     "material_volume_m3": 1.9559904863400185e-08,
+     "mass_range_kg": [
+      1.9559904863400185e-05,
+      1.9559904863400185e-05
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000211,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00145. length_m: 0.032."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 177
+  },
+  {
+   "id": "leaf_22_blade",
+   "name": "Leaf 22 blade",
+   "parent": "leaf_22_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0002407,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00102 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 2.406644620466162e-07,
+     "area_m2": 0.0010201969565350412,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      6.070171891383495e-05,
+      0.000954190213447224
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.00051,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.00204."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 507
+  },
+  {
+   "id": "leaf_23_blade",
+   "name": "Leaf 23 blade",
+   "parent": "stem_crown",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.000175,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000742 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 1.749581176860719e-07,
+     "area_m2": 0.0007416622199494359,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      4.412890208699143e-05,
+      0.0006936766743187074
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000371,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.001483."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 528
+  },
+  {
+   "id": "leaf_24_petiole",
+   "name": "Leaf 24 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0003974,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.3974 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 24 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 3.973662189342014e-07,
+     "mass_range_kg": [
+      0.0003973662189342014,
+      0.0003973662189342014
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000235,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00131. length_m: 0.044."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 378
+  },
+  {
+   "id": "leaf_24_blade",
+   "name": "Leaf 24 blade",
+   "parent": "leaf_24_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0005095,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00216 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 5.09519739029653e-07,
+     "area_m2": 0.002159897155700098,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.0001285138807641558,
+      0.0020201518097263016
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.00054,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.00216."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 2035
+  },
+  {
+   "id": "leaf_25_petiole",
+   "name": "Leaf 25 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0001378,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.1378 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 25 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.3775126507084955e-07,
+     "mass_range_kg": [
+      0.00013775126507084955,
+      0.00013775126507084955
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000104,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00117. length_m: 0.024."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 112
+  },
+  {
+   "id": "leaf_25_blade",
+   "name": "Leaf 25 blade",
+   "parent": "leaf_25_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0005067,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00215 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 5.06730415012239e-07,
+     "area_m2": 0.0021480729758891013,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00012781034206540151,
+      0.0020090926543490763
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.001074,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.004296."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 1774
+  },
+  {
+   "id": "leaf_26_petiole",
+   "name": "Leaf 26 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0002021,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.2021 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 26 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped; inward-wound surface (normals flipped), volume taken as enclosed)",
+     "material_volume_m3": 2.0206630647782452e-07,
+     "mass_range_kg": [
+      0.00020206630647782452,
+      0.00020206630647782452
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000835,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00246. length_m: 0.044."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 356
+  },
+  {
+   "id": "leaf_26_blade",
+   "name": "Leaf 26 blade",
+   "parent": "leaf_26_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 5.411e-05,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000229 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 5.410583136107384e-08,
+     "area_m2": 0.00022935918338734142,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      1.3646871411546814e-05,
+      0.00021451964422218044
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000115,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.000459."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 316
+  },
+  {
+   "id": "leaf_27_petiole",
+   "name": "Leaf 27 petiole",
+   "parent": "stem_crown",
+   "kind": "petiole",
+   "role": "body",
+   "physics": {
+    "material": "fresh plant tissue",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0002455,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant",
+    "source": "predicted",
+    "note": "Fresh plant tissue at 1,000 kg/m³ over the mesh's closed volume of 0.2455 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "part name 'Leaf 27 petiole'",
+     "density_reference_kg_m3": {
+      "min": 1000.0,
+      "nominal": 1000.0,
+      "max": 1000.0
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 2.454652948596903e-07,
+     "mass_range_kg": [
+      0.00024546529485969026,
+      0.00024546529485969026
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "herbaceous petiole",
+      "mass_kg": 0.000146,
+      "density_kg_m3": 1000,
+      "source": "assumed",
+      "note": "Petiole tissue ~1000 kg/m3. Young's modulus 150 MPa assumed: the scanned leaves stand on their own petioles, which needs EI/L above their gravity moment m g l; 25 MPa (a soft herbaceous value) fails that for most leaves, the 993 MPa Gerbera scape (PMC6769141) bounds it from above. radius_m: 0.00152. length_m: 0.02."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 136
+  },
+  {
+   "id": "leaf_27_blade",
+   "name": "Leaf 27 blade",
+   "parent": "leaf_27_petiole",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0008817,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.00374 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 8.817181050435092e-07,
+     "area_m2": 0.0037376774270602344,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      0.00022239180691008395,
+      0.0034958496975294375
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000934,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 2. one_side_area_m2: 0.003738."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 4312
+  },
+  {
+   "id": "leaf_28_blade",
+   "name": "Leaf 28 blade",
+   "parent": "stem_crown",
+   "kind": "blade",
+   "role": "body",
+   "physics": {
+    "material": "leaf lamina",
+    "density_kg_m3": 1000,
+    "mass_kg": 0.0002068,
+    "friction": 0.6,
+    "restitution": 0.1,
+    "stiffness": "compliant at its base",
+    "source": "predicted",
+    "note": "60-935 g/m² (fresh leaf lamina) over 0.000877 m².",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "fresh_plant_tissue",
+     "material_basis": "'leaf lamina'",
+     "density_reference_kg_m3": {
+      "min": 1000,
+      "nominal": 1000,
+      "max": 1000
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (fresh leaf lamina)",
+     "material_volume_m3": 2.0678466912733565e-07,
+     "area_m2": 0.0008765776563261367,
+     "areal_density_kg_m2": {
+      "min": 0.0595,
+      "nominal": 0.2359,
+      "max": 0.9353
+     },
+     "areal_ref": "fresh_leaf_lamina",
+     "mass_range_kg": [
+      5.215637055140513e-05,
+      0.0008198630819618356
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "poorter2009_lma",
+      "ryser2008_jxb",
+      "vile2005_annbot"
+     ],
+     "previous": {
+      "material": "leaf lamina",
+      "mass_kg": 0.000438,
+      "density_kg_m3": null,
+      "source": "assumed",
+      "note": "Areal density 0.25 kg/m2 assumed (0.3 mm lamina at ~850 kg/m3). Blade base modelled on its midrib (0.8 x petiole radius) with 150 MPa, so each scanned blade holds its own weight; lamina-only values (20 MPa, Liang & Mahadevan 2011) cannot. areal_density_kg_m2: 0.25. captured_layers: 1. one_side_area_m2: 0.001753."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "face_count": 842
+  }
+ ],
+ "joints": [
+  {
+   "id": "planter__potting_soil",
+   "type": "fixed",
+   "parent": "planter",
+   "child": "potting_soil",
+   "axis": null,
+   "origin": [
+    -0.058578,
+    0.038151,
+    0.14326
+   ],
+   "limits": null
+  },
+  {
+   "id": "potting_soil__stem_crown",
+   "type": "fixed",
+   "parent": "potting_soil",
+   "child": "stem_crown",
+   "axis": null,
+   "origin": [
+    -0.015938,
+    -0.005629,
+    0.13178
+   ],
+   "limits": null
+  },
+  {
+   "id": "leaf_01_petiole_base",
+   "name": "Leaf 1 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_01_petiole",
+   "axis": [
+    0.538215,
+    -0.842807,
+    0.0
+   ],
+   "origin": [
+    -0.009481,
+    0.012524,
+    0.135267
+   ],
+   "limits": [
+    -0.075,
+    0.1
+   ],
+   "axes": [
+    [
+     0.538215,
+     -0.842807,
+     0.0
+    ],
+    [
+     0.780247,
+     0.498264,
+     -0.378085
+    ],
+    [
+     0.318652,
+     0.203491,
+     0.925771
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.075,
+     0.1
+    ],
+    [
+     -0.075,
+     0.075
+    ],
+    [
+     -0.125,
+     0.125
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00490874,
+   "stiffness_n_m_per_rad": [
+    0.00490874,
+    0.00490874,
+    0.00327249
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.001,
+    "length_m": 0.024
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_01_blade_base",
+   "name": "Leaf 1 blade base",
+   "type": "spherical",
+   "parent": "leaf_01_petiole",
+   "child": "leaf_01_blade",
+   "axis": [
+    -0.136538,
+    -0.990635,
+    0.0
+   ],
+   "origin": [
+    0.000951,
+    0.015771,
+    0.144949
+   ],
+   "limits": [
+    -0.05,
+    0.1
+   ],
+   "axes": [
+    [
+     -0.136538,
+     -0.990635,
+     0.0
+    ],
+    [
+     0.395679,
+     -0.054536,
+     -0.916768
+    ],
+    [
+     0.908183,
+     -0.125174,
+     0.39942
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.1
+    ],
+    [
+     -0.125,
+     0.125
+    ],
+    [
+     -0.1,
+     0.225
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00279067,
+   "stiffness_n_m_per_rad": [
+    0.00279067,
+    0.00279067,
+    0.00186044
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.0009,
+    "hinge_length_m": 0.0277
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_02_petiole_base",
+   "name": "Leaf 2 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_02_petiole",
+   "axis": [
+    -0.445557,
+    -0.895254,
+    0.0
+   ],
+   "origin": [
+    0.03607,
+    0.007829,
+    0.138771
+   ],
+   "limits": [
+    -0.175,
+    0.425
+   ],
+   "axes": [
+    [
+     -0.445557,
+     -0.895254,
+     0.0
+    ],
+    [
+     0.43837,
+     -0.218171,
+     -0.871913
+    ],
+    [
+     0.780584,
+     -0.388487,
+     0.48966
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.175,
+     0.425
+    ],
+    [
+     -0.05,
+     0.125
+    ],
+    [
+     -0.2,
+     0.575
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.02176452,
+   "stiffness_n_m_per_rad": [
+    0.02176452,
+    0.02176452,
+    0.01450968
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00165,
+    "length_m": 0.04
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_02_blade_base",
+   "name": "Leaf 2 blade base",
+   "type": "spherical",
+   "parent": "leaf_02_petiole",
+   "child": "leaf_02_blade",
+   "axis": [
+    -0.450547,
+    -0.892753,
+    0.0
+   ],
+   "origin": [
+    0.05017,
+    0.008224,
+    0.151519
+   ],
+   "limits": [
+    -0.8,
+    0.8
+   ],
+   "axes": [
+    [
+     -0.450547,
+     -0.892753,
+     0.0
+    ],
+    [
+     -0.037627,
+     0.018989,
+     -0.999111
+    ],
+    [
+     0.891959,
+     -0.450147,
+     -0.042147
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.8,
+     0.8
+    ],
+    [
+     -0.125,
+     0.1
+    ],
+    [
+     -0.8,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.04341083,
+   "stiffness_n_m_per_rad": [
+    0.04341083,
+    0.04341083,
+    0.02894055
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00132,
+    "hinge_length_m": 0.0082
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_03_petiole_base",
+   "name": "Leaf 3 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_03_petiole",
+   "axis": [
+    0.850943,
+    -0.525259,
+    0.0
+   ],
+   "origin": [
+    0.053433,
+    0.015433,
+    0.152505
+   ],
+   "limits": [
+    -0.15,
+    0.8
+   ],
+   "axes": [
+    [
+     0.850943,
+     -0.525259,
+     0.0
+    ],
+    [
+     0.018477,
+     0.029933,
+     -0.999381
+    ],
+    [
+     0.524933,
+     0.850416,
+     0.035177
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.15,
+     0.8
+    ],
+    [
+     -0.15,
+     0.325
+    ],
+    [
+     -0.8,
+     0.1
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01623425,
+   "stiffness_n_m_per_rad": [
+    0.01623425,
+    0.01623425,
+    0.01082284
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00129,
+    "length_m": 0.02
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_03_blade_base",
+   "name": "Leaf 3 blade base",
+   "type": "spherical",
+   "parent": "leaf_03_petiole",
+   "child": "leaf_03_blade",
+   "axis": [
+    0.024444,
+    -0.999701,
+    0.0
+   ],
+   "origin": [
+    0.06198,
+    0.017049,
+    0.156449
+   ],
+   "limits": [
+    -0.15,
+    0.8
+   ],
+   "axes": [
+    [
+     0.024444,
+     -0.999701,
+     0.0
+    ],
+    [
+     -0.383512,
+     -0.009377,
+     -0.923488
+    ],
+    [
+     0.923212,
+     0.022574,
+     -0.383627
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.15,
+     0.8
+    ],
+    [
+     -0.125,
+     0.3
+    ],
+    [
+     -0.35,
+     0.3
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.0086878,
+   "stiffness_n_m_per_rad": [
+    0.0086878,
+    0.0086878,
+    0.00579187
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00103,
+    "hinge_length_m": 0.0153
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_04_petiole_base",
+   "name": "Leaf 4 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_04_petiole",
+   "axis": [
+    0.28018,
+    -0.959947,
+    0.0
+   ],
+   "origin": [
+    0.016857,
+    0.032604,
+    0.142878
+   ],
+   "limits": [
+    -0.025,
+    0.575
+   ],
+   "axes": [
+    [
+     0.28018,
+     -0.959947,
+     0.0
+    ],
+    [
+     0.230848,
+     0.067378,
+     -0.970654
+    ],
+    [
+     0.931777,
+     0.271958,
+     0.24048
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.025,
+     0.575
+    ],
+    [
+     -0.075,
+     0.025
+    ],
+    [
+     -0.35,
+     0.275
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01848592,
+   "stiffness_n_m_per_rad": [
+    0.01848592,
+    0.01848592,
+    0.01232395
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00154,
+    "length_m": 0.036
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_04_blade_base",
+   "name": "Leaf 4 blade base",
+   "type": "spherical",
+   "parent": "leaf_04_petiole",
+   "child": "leaf_04_blade",
+   "axis": [
+    0.717137,
+    -0.696932,
+    0.0
+   ],
+   "origin": [
+    0.039561,
+    0.032074,
+    0.14331
+   ],
+   "limits": [
+    -0.075,
+    0.725
+   ],
+   "axes": [
+    [
+     0.717137,
+     -0.696932,
+     0.0
+    ],
+    [
+     0.034319,
+     0.035314,
+     -0.998787
+    ],
+    [
+     0.696087,
+     0.716267,
+     0.049244
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.075,
+     0.725
+    ],
+    [
+     -0.15,
+     0.05
+    ],
+    [
+     -0.4,
+     0.125
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.0163522,
+   "stiffness_n_m_per_rad": [
+    0.0163522,
+    0.0163522,
+    0.01090147
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00123,
+    "hinge_length_m": 0.0167
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_05_petiole_base",
+   "name": "Leaf 5 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_05_petiole",
+   "axis": [
+    -0.971522,
+    -0.236948,
+    0.0
+   ],
+   "origin": [
+    0.016674,
+    -0.005522,
+    0.157961
+   ],
+   "limits": [
+    -0.05,
+    0.05
+   ],
+   "axes": [
+    [
+     -0.971522,
+     -0.236948,
+     0.0
+    ],
+    [
+     0.231208,
+     -0.947985,
+     -0.218788
+    ],
+    [
+     0.051841,
+     -0.212557,
+     0.975772
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.05
+    ],
+    [
+     -0.3,
+     0.05
+    ],
+    [
+     -0.475,
+     0.075
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00380793,
+   "stiffness_n_m_per_rad": [
+    0.00380793,
+    0.00380793,
+    0.00253862
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00125,
+    "length_m": 0.076
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_05_blade_base",
+   "name": "Leaf 5 blade base",
+   "type": "spherical",
+   "parent": "leaf_05_petiole",
+   "child": "leaf_05_blade",
+   "axis": [
+    0.806014,
+    0.591897,
+    -0.0
+   ],
+   "origin": [
+    0.02253,
+    -0.01566,
+    0.195134
+   ],
+   "limits": [
+    -0.225,
+    0.8
+   ],
+   "axes": [
+    [
+     0.806014,
+     0.591897,
+     -0.0
+    ],
+    [
+     -0.051151,
+     0.069654,
+     -0.996259
+    ],
+    [
+     -0.589683,
+     0.802998,
+     0.086418
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.225,
+     0.8
+    ],
+    [
+     -0.075,
+     0.15
+    ],
+    [
+     -0.1,
+     0.475
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00880868,
+   "stiffness_n_m_per_rad": [
+    0.00880868,
+    0.00880868,
+    0.00587245
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.001,
+    "hinge_length_m": 0.0135
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_06_petiole_base",
+   "name": "Leaf 6 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_06_petiole",
+   "axis": [
+    0.999996,
+    -0.002944,
+    0.0
+   ],
+   "origin": [
+    0.004836,
+    0.044306,
+    0.146741
+   ],
+   "limits": [
+    -0.075,
+    0.575
+   ],
+   "axes": [
+    [
+     0.999996,
+     -0.002944,
+     0.0
+    ],
+    [
+     0.000459,
+     0.155799,
+     -0.987789
+    ],
+    [
+     0.002908,
+     0.987784,
+     0.155799
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.075,
+     0.575
+    ],
+    [
+     -0.225,
+     0.075
+    ],
+    [
+     -0.5,
+     0.05
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.12182801,
+   "stiffness_n_m_per_rad": [
+    0.12182801,
+    0.12182801,
+    0.08121868
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00188,
+    "length_m": 0.012
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_06_blade_base",
+   "name": "Leaf 6 blade base",
+   "type": "spherical",
+   "parent": "leaf_06_petiole",
+   "child": "leaf_06_blade",
+   "axis": [
+    0.686117,
+    -0.727491,
+    0.0
+   ],
+   "origin": [
+    0.009034,
+    0.052103,
+    0.149571
+   ],
+   "limits": [
+    -0.075,
+    0.625
+   ],
+   "axes": [
+    [
+     0.686117,
+     -0.727491,
+     0.0
+    ],
+    [
+     -0.062475,
+     -0.058922,
+     -0.996306
+    ],
+    [
+     0.724804,
+     0.683582,
+     -0.085878
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.075,
+     0.625
+    ],
+    [
+     -0.575,
+     0.1
+    ],
+    [
+     -0.7,
+     0.15
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.05111494,
+   "stiffness_n_m_per_rad": [
+    0.05111494,
+    0.05111494,
+    0.03407663
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.0015,
+    "hinge_length_m": 0.0117
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_07_petiole_base",
+   "name": "Leaf 7 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_07_petiole",
+   "axis": [
+    0.957581,
+    -0.288165,
+    0.0
+   ],
+   "origin": [
+    -0.009472,
+    0.012773,
+    0.143834
+   ],
+   "limits": [
+    -0.05,
+    0.125
+   ],
+   "axes": [
+    [
+     0.957581,
+     -0.288165,
+     0.0
+    ],
+    [
+     0.220247,
+     0.731886,
+     -0.644853
+    ],
+    [
+     0.185824,
+     0.617498,
+     0.764307
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.125
+    ],
+    [
+     -0.05,
+     0.075
+    ],
+    [
+     -0.05,
+     0.05
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01656709,
+   "stiffness_n_m_per_rad": [
+    0.01656709,
+    0.01656709,
+    0.01104472
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.0015,
+    "length_m": 0.036
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_07_blade_base",
+   "name": "Leaf 7 blade base",
+   "type": "spherical",
+   "parent": "leaf_07_petiole",
+   "child": "leaf_07_blade",
+   "axis": [
+    0.964431,
+    -0.264336,
+    0.0
+   ],
+   "origin": [
+    -0.007783,
+    0.025524,
+    0.161344
+   ],
+   "limits": [
+    -0.1,
+    0.1
+   ],
+   "axes": [
+    [
+     0.964431,
+     -0.264336,
+     0.0
+    ],
+    [
+     0.159683,
+     0.582604,
+     -0.796915
+    ],
+    [
+     0.210654,
+     0.768569,
+     0.604091
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.1,
+     0.1
+    ],
+    [
+     -0.075,
+     0.125
+    ],
+    [
+     -0.025,
+     0.05
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00823724,
+   "stiffness_n_m_per_rad": [
+    0.00823724,
+    0.00823724,
+    0.00549149
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.0012,
+    "hinge_length_m": 0.0297
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_08_petiole_base",
+   "name": "Leaf 8 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_08_petiole",
+   "axis": [
+    0.543544,
+    -0.839381,
+    0.0
+   ],
+   "origin": [
+    -0.030368,
+    0.03496,
+    0.130011
+   ],
+   "limits": [
+    -0.025,
+    0.0
+   ],
+   "axes": [
+    [
+     0.543544,
+     -0.839381,
+     0.0
+    ],
+    [
+     0.572802,
+     0.37092,
+     -0.73097
+    ],
+    [
+     0.613562,
+     0.397314,
+     0.68241
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.025,
+     0.0
+    ],
+    [
+     -0.0,
+     0.025
+    ],
+    [
+     -0.0,
+     0.0
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.06283169,
+   "stiffness_n_m_per_rad": [
+    0.06283169,
+    0.06283169,
+    0.04188779
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00209,
+    "length_m": 0.036
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_08_blade_base",
+   "name": "Leaf 8 blade base",
+   "type": "spherical",
+   "parent": "leaf_08_petiole",
+   "child": "leaf_08_blade",
+   "axis": [
+    0.879093,
+    -0.476649,
+    0.0
+   ],
+   "origin": [
+    -0.012454,
+    0.038929,
+    0.142687
+   ],
+   "limits": [
+    -0.8,
+    0.15
+   ],
+   "axes": [
+    [
+     0.879093,
+     -0.476649,
+     0.0
+    ],
+    [
+     0.097435,
+     0.179701,
+     -0.978884
+    ],
+    [
+     0.466585,
+     0.860531,
+     0.204416
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.8,
+     0.15
+    ],
+    [
+     -0.8,
+     0.3
+    ],
+    [
+     -0.8,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.10289026,
+   "stiffness_n_m_per_rad": [
+    0.10289026,
+    0.10289026,
+    0.0685935
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00167,
+    "hinge_length_m": 0.009
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_09_petiole_base",
+   "name": "Leaf 9 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_09_petiole",
+   "axis": [
+    -0.219321,
+    -0.975653,
+    0.0
+   ],
+   "origin": [
+    -0.002861,
+    0.036567,
+    0.175775
+   ],
+   "limits": [
+    -0.8,
+    0.275
+   ],
+   "axes": [
+    [
+     -0.219321,
+     -0.975653,
+     0.0
+    ],
+    [
+     -0.46703,
+     0.104986,
+     -0.877987
+    ],
+    [
+     0.856611,
+     -0.192561,
+     -0.478684
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.8,
+     0.275
+    ],
+    [
+     -0.4,
+     0.1
+    ],
+    [
+     -0.525,
+     0.2
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.03456085,
+   "stiffness_n_m_per_rad": [
+    0.03456085,
+    0.03456085,
+    0.02304057
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00147,
+    "length_m": 0.016
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_09_blade_base",
+   "name": "Leaf 9 blade base",
+   "type": "spherical",
+   "parent": "leaf_09_petiole",
+   "child": "leaf_09_blade",
+   "axis": [
+    0.989675,
+    0.143331,
+    -0.0
+   ],
+   "origin": [
+    0.004066,
+    0.041207,
+    0.174953
+   ],
+   "limits": [
+    -0.525,
+    0.4
+   ],
+   "axes": [
+    [
+     0.989675,
+     0.143331,
+     -0.0
+    ],
+    [
+     0.018056,
+     -0.124674,
+     -0.992033
+    ],
+    [
+     -0.142189,
+     0.98179,
+     -0.125975
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.525,
+     0.4
+    ],
+    [
+     -0.675,
+     0.175
+    ],
+    [
+     -0.8,
+     0.325
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01644362,
+   "stiffness_n_m_per_rad": [
+    0.01644362,
+    0.01644362,
+    0.01096241
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00118,
+    "hinge_length_m": 0.0138
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_10_petiole_base",
+   "name": "Leaf 10 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_10_petiole",
+   "axis": [
+    0.875582,
+    0.48307,
+    -0.0
+   ],
+   "origin": [
+    -0.032193,
+    0.047265,
+    0.149428
+   ],
+   "limits": [
+    -0.15,
+    0.075
+   ],
+   "axes": [
+    [
+     0.875582,
+     0.48307,
+     -0.0
+    ],
+    [
+     -0.148691,
+     0.269508,
+     -0.95145
+    ],
+    [
+     -0.459617,
+     0.833072,
+     0.307804
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.15,
+     0.075
+    ],
+    [
+     -0.1,
+     0.05
+    ],
+    [
+     -0.2,
+     0.075
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.03148344,
+   "stiffness_n_m_per_rad": [
+    0.03148344,
+    0.03148344,
+    0.02098896
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00134,
+    "length_m": 0.012
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_10_blade_base",
+   "name": "Leaf 10 blade base",
+   "type": "spherical",
+   "parent": "leaf_10_petiole",
+   "child": "leaf_10_blade",
+   "axis": [
+    -0.565681,
+    -0.824624,
+    0.0
+   ],
+   "origin": [
+    -0.031428,
+    0.048173,
+    0.15359
+   ],
+   "limits": [
+    -0.05,
+    0.225
+   ],
+   "axes": [
+    [
+     -0.565681,
+     -0.824624,
+     0.0
+    ],
+    [
+     -0.197462,
+     0.135456,
+     -0.970907
+    ],
+    [
+     0.800633,
+     -0.549224,
+     -0.239457
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.225
+    ],
+    [
+     -0.125,
+     0.05
+    ],
+    [
+     -0.1,
+     0.325
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01494098,
+   "stiffness_n_m_per_rad": [
+    0.01494098,
+    0.01494098,
+    0.00996066
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00107,
+    "hinge_length_m": 0.0104
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_11_petiole_base",
+   "name": "Leaf 11 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_11_petiole",
+   "axis": [
+    0.94939,
+    -0.314099,
+    0.0
+   ],
+   "origin": [
+    -0.044374,
+    0.046022,
+    0.143032
+   ],
+   "limits": [
+    -0.1,
+    0.8
+   ],
+   "axes": [
+    [
+     0.94939,
+     -0.314099,
+     0.0
+    ],
+    [
+     0.166679,
+     0.503801,
+     -0.847586
+    ],
+    [
+     0.266226,
+     0.80469,
+     0.530657
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.1,
+     0.8
+    ],
+    [
+     -0.025,
+     0.15
+    ],
+    [
+     -0.15,
+     0.1
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.04375709,
+   "stiffness_n_m_per_rad": [
+    0.04375709,
+    0.04375709,
+    0.02917139
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.0018,
+    "length_m": 0.028
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_11_blade_base",
+   "name": "Leaf 11 blade base",
+   "type": "spherical",
+   "parent": "leaf_11_petiole",
+   "child": "leaf_11_blade",
+   "axis": [
+    0.889539,
+    0.456859,
+    -0.0
+   ],
+   "origin": [
+    -0.045779,
+    0.05644,
+    0.154011
+   ],
+   "limits": [
+    -0.1,
+    0.8
+   ],
+   "axes": [
+    [
+     0.889539,
+     0.456859,
+     -0.0
+    ],
+    [
+     0.149276,
+     -0.290653,
+     -0.945112
+    ],
+    [
+     -0.431783,
+     0.840715,
+     -0.326745
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.1,
+     0.8
+    ],
+    [
+     -0.2,
+     0.1
+    ],
+    [
+     -0.625,
+     0.2
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.03459995,
+   "stiffness_n_m_per_rad": [
+    0.03459995,
+    0.03459995,
+    0.02306663
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00144,
+    "hinge_length_m": 0.0145
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_12_petiole_base",
+   "name": "Leaf 12 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_12_petiole",
+   "axis": [
+    0.229257,
+    0.973366,
+    -0.0
+   ],
+   "origin": [
+    -0.016457,
+    0.023634,
+    0.16152
+   ],
+   "limits": [
+    -0.025,
+    0.275
+   ],
+   "axes": [
+    [
+     0.229257,
+     0.973366,
+     -0.0
+    ],
+    [
+     -0.572587,
+     0.134861,
+     -0.808676
+    ],
+    [
+     -0.787138,
+     0.185394,
+     0.588254
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.025,
+     0.275
+    ],
+    [
+     -0.025,
+     0.8
+    ],
+    [
+     -0.1,
+     0.5
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00442316,
+   "stiffness_n_m_per_rad": [
+    0.00442316,
+    0.00442316,
+    0.00294878
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00123,
+    "length_m": 0.06
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_12_blade_base",
+   "name": "Leaf 12 blade base",
+   "type": "spherical",
+   "parent": "leaf_12_petiole",
+   "child": "leaf_12_blade",
+   "axis": [
+    0.378742,
+    0.925502,
+    -0.0
+   ],
+   "origin": [
+    -0.042651,
+    0.027824,
+    0.183913
+   ],
+   "limits": [
+    -0.05,
+    0.8
+   ],
+   "axes": [
+    [
+     0.378742,
+     0.925502,
+     -0.0
+    ],
+    [
+     0.094154,
+     -0.038531,
+     -0.994812
+    ],
+    [
+     -0.9207,
+     0.376777,
+     -0.101733
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.8
+    ],
+    [
+     -0.075,
+     0.1
+    ],
+    [
+     -0.125,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00689864,
+   "stiffness_n_m_per_rad": [
+    0.00689864,
+    0.00689864,
+    0.00459909
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00098,
+    "hinge_length_m": 0.0158
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_13_blade_base",
+   "name": "Leaf 13 blade base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_13_blade",
+   "axis": [
+    -0.149164,
+    0.988812,
+    0.0
+   ],
+   "origin": [
+    -0.012595,
+    0.020539,
+    0.12576
+   ],
+   "limits": [
+    -0.0,
+    0.175
+   ],
+   "axes": [
+    [
+     -0.149164,
+     0.988812,
+     0.0
+    ],
+    [
+     -0.20816,
+     -0.031401,
+     -0.977591
+    ],
+    [
+     -0.966654,
+     -0.145821,
+     0.210515
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.175
+    ],
+    [
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01657977,
+   "stiffness_n_m_per_rad": [
+    0.01657977,
+    0.01657977,
+    0.01105318
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.0012,
+    "hinge_length_m": 0.0147
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_14_petiole_base",
+   "name": "Leaf 14 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_14_petiole",
+   "axis": [
+    -0.378282,
+    0.92569,
+    0.0
+   ],
+   "origin": [
+    -0.011924,
+    0.018729,
+    0.129721
+   ],
+   "limits": [
+    -0.05,
+    0.075
+   ],
+   "axes": [
+    [
+     -0.378282,
+     0.92569,
+     0.0
+    ],
+    [
+     -0.90746,
+     -0.370832,
+     -0.197485
+    ],
+    [
+     -0.18281,
+     -0.074705,
+     0.980306
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.075
+    ],
+    [
+     -0.4,
+     0.3
+    ],
+    [
+     -0.65,
+     0.525
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.05348176,
+   "stiffness_n_m_per_rad": [
+    0.05348176,
+    0.05348176,
+    0.03565451
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00216,
+    "length_m": 0.048
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_14_blade_base",
+   "name": "Leaf 14 blade base",
+   "type": "spherical",
+   "parent": "leaf_14_petiole",
+   "child": "leaf_14_blade",
+   "axis": [
+    -0.155319,
+    0.987864,
+    0.0
+   ],
+   "origin": [
+    -0.020051,
+    0.016076,
+    0.151931
+   ],
+   "limits": [
+    -0.075,
+    0.275
+   ],
+   "axes": [
+    [
+     -0.155319,
+     0.987864,
+     0.0
+    ],
+    [
+     -0.381792,
+     -0.060028,
+     -0.922297
+    ],
+    [
+     -0.911104,
+     -0.14325,
+     0.386482
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.075,
+     0.275
+    ],
+    [
+     -0.8,
+     0.625
+    ],
+    [
+     -0.8,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.07322353,
+   "stiffness_n_m_per_rad": [
+    0.07322353,
+    0.07322353,
+    0.04881569
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00173,
+    "hinge_length_m": 0.0144
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_15_petiole_base",
+   "name": "Leaf 15 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_15_petiole",
+   "axis": [
+    -0.191678,
+    0.981458,
+    0.0
+   ],
+   "origin": [
+    -0.058159,
+    0.008719,
+    0.16478
+   ],
+   "limits": [
+    -0.8,
+    0.075
+   ],
+   "axes": [
+    [
+     -0.191678,
+     0.981458,
+     0.0
+    ],
+    [
+     -0.500395,
+     -0.097727,
+     -0.860264
+    ],
+    [
+     -0.844313,
+     -0.164894,
+     0.509849
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.8,
+     0.075
+    ],
+    [
+     -0.8,
+     0.05
+    ],
+    [
+     -0.25,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00490874,
+   "stiffness_n_m_per_rad": [
+    0.00490874,
+    0.00490874,
+    0.00327249
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.001,
+    "length_m": 0.024
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_15_blade_base",
+   "name": "Leaf 15 blade base",
+   "type": "spherical",
+   "parent": "leaf_15_petiole",
+   "child": "leaf_15_blade",
+   "axis": [
+    -0.09106,
+    0.995845,
+    0.0
+   ],
+   "origin": [
+    -0.073061,
+    0.007636,
+    0.17404
+   ],
+   "limits": [
+    -0.8,
+    0.225
+   ],
+   "axes": [
+    [
+     -0.09106,
+     0.995845,
+     0.0
+    ],
+    [
+     -0.055712,
+     -0.005094,
+     -0.998434
+    ],
+    [
+     -0.994286,
+     -0.090917,
+     0.055945
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.8,
+     0.225
+    ],
+    [
+     -0.8,
+     0.075
+    ],
+    [
+     -0.175,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00404149,
+   "stiffness_n_m_per_rad": [
+    0.00404149,
+    0.00404149,
+    0.00269433
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.0009,
+    "hinge_length_m": 0.0191
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_16_petiole_base",
+   "name": "Leaf 16 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_16_petiole",
+   "axis": [
+    -0.999624,
+    -0.027418,
+    0.0
+   ],
+   "origin": [
+    -0.019052,
+    0.021578,
+    0.15465
+   ],
+   "limits": [
+    -0.025,
+    0.175
+   ],
+   "axes": [
+    [
+     -0.999624,
+     -0.027418,
+     0.0
+    ],
+    [
+     0.026703,
+     -0.973548,
+     -0.226917
+    ],
+    [
+     0.006222,
+     -0.226832,
+     0.973914
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.025,
+     0.175
+    ],
+    [
+     -0.05,
+     0.15
+    ],
+    [
+     -0.7,
+     0.075
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.04112075,
+   "stiffness_n_m_per_rad": [
+    0.04112075,
+    0.04112075,
+    0.02741384
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00217,
+    "length_m": 0.064
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_16_blade_base",
+   "name": "Leaf 16 blade base",
+   "type": "spherical",
+   "parent": "leaf_16_petiole",
+   "child": "leaf_16_blade",
+   "axis": [
+    -0.99992,
+    0.012612,
+    0.0
+   ],
+   "origin": [
+    -0.022332,
+    0.015487,
+    0.185783
+   ],
+   "limits": [
+    -0.05,
+    0.8
+   ],
+   "axes": [
+    [
+     -0.99992,
+     0.012612,
+     0.0
+    ],
+    [
+     -0.010902,
+     -0.864288,
+     -0.502879
+    ],
+    [
+     -0.006342,
+     -0.502839,
+     0.864357
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.8
+    ],
+    [
+     -0.1,
+     0.8
+    ],
+    [
+     -0.5,
+     0.15
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.07093201,
+   "stiffness_n_m_per_rad": [
+    0.07093201,
+    0.07093201,
+    0.04728801
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00174,
+    "hinge_length_m": 0.0152
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_17_petiole_base",
+   "name": "Leaf 17 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_17_petiole",
+   "axis": [
+    0.162948,
+    0.986635,
+    -0.0
+   ],
+   "origin": [
+    -0.013406,
+    0.010506,
+    0.180989
+   ],
+   "limits": [
+    -0.05,
+    0.05
+   ],
+   "axes": [
+    [
+     0.162948,
+     0.986635,
+     -0.0
+    ],
+    [
+     -0.8916,
+     0.147252,
+     -0.428213
+    ],
+    [
+     -0.42249,
+     0.069776,
+     0.903678
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.05
+    ],
+    [
+     -0.05,
+     0.05
+    ],
+    [
+     -0.075,
+     0.075
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.03336943,
+   "stiffness_n_m_per_rad": [
+    0.03336943,
+    0.03336943,
+    0.02224628
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00174,
+    "length_m": 0.032
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_17_blade_base",
+   "name": "Leaf 17 blade base",
+   "type": "spherical",
+   "parent": "leaf_17_petiole",
+   "child": "leaf_17_blade",
+   "axis": [
+    -0.972438,
+    -0.23316,
+    0.0
+   ],
+   "origin": [
+    -0.018158,
+    0.00658,
+    0.196587
+   ],
+   "limits": [
+    -0.05,
+    0.1
+   ],
+   "axes": [
+    [
+     -0.972438,
+     -0.23316,
+     0.0
+    ],
+    [
+     0.150156,
+     -0.626253,
+     -0.765023
+    ],
+    [
+     0.178373,
+     -0.743938,
+     0.644003
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.1
+    ],
+    [
+     -0.05,
+     0.05
+    ],
+    [
+     -0.15,
+     0.325
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.0352955,
+   "stiffness_n_m_per_rad": [
+    0.0352955,
+    0.0352955,
+    0.02353033
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00139,
+    "hinge_length_m": 0.0124
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_18_petiole_base",
+   "name": "Leaf 18 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_18_petiole",
+   "axis": [
+    -0.927323,
+    0.374262,
+    0.0
+   ],
+   "origin": [
+    0.011244,
+    -0.011536,
+    0.156576
+   ],
+   "limits": [
+    -0.65,
+    0.05
+   ],
+   "axes": [
+    [
+     -0.927323,
+     0.374262,
+     0.0
+    ],
+    [
+     -0.293193,
+     -0.726456,
+     -0.62153
+    ],
+    [
+     -0.232615,
+     -0.576359,
+     0.78339
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.65,
+     0.05
+    ],
+    [
+     -0.375,
+     0.025
+    ],
+    [
+     -0.8,
+     0.1
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00213883,
+   "stiffness_n_m_per_rad": [
+    0.00213883,
+    0.00213883,
+    0.00142589
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00114,
+    "length_m": 0.092
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_18_blade_base",
+   "name": "Leaf 18 blade base",
+   "type": "spherical",
+   "parent": "leaf_18_petiole",
+   "child": "leaf_18_blade",
+   "axis": [
+    -0.434879,
+    0.900489,
+    0.0
+   ],
+   "origin": [
+    0.002952,
+    -0.036952,
+    0.194583
+   ],
+   "limits": [
+    -0.8,
+    0.175
+   ],
+   "axes": [
+    [
+     -0.434879,
+     0.900489,
+     0.0
+    ],
+    [
+     -0.528629,
+     -0.255294,
+     -0.809553
+    ],
+    [
+     -0.728994,
+     -0.352057,
+     0.587047
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.8,
+     0.175
+    ],
+    [
+     -0.725,
+     0.175
+    ],
+    [
+     -0.8,
+     0.1
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00507198,
+   "stiffness_n_m_per_rad": [
+    0.00507198,
+    0.00507198,
+    0.00338132
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00091,
+    "hinge_length_m": 0.0159
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_19_petiole_base",
+   "name": "Leaf 19 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_19_petiole",
+   "axis": [
+    -0.999524,
+    0.030847,
+    0.0
+   ],
+   "origin": [
+    -0.00196,
+    -0.016246,
+    0.136488
+   ],
+   "limits": [
+    -0.15,
+    0.1
+   ],
+   "axes": [
+    [
+     -0.999524,
+     0.030847,
+     0.0
+    ],
+    [
+     0.01202,
+     0.389479,
+     -0.920957
+    ],
+    [
+     -0.028409,
+     -0.920519,
+     -0.389664
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.15,
+     0.1
+    ],
+    [
+     -0.075,
+     0.15
+    ],
+    [
+     -0.525,
+     0.2
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.02398248,
+   "stiffness_n_m_per_rad": [
+    0.02398248,
+    0.02398248,
+    0.01598832
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00125,
+    "length_m": 0.012
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_19_blade_base",
+   "name": "Leaf 19 blade base",
+   "type": "spherical",
+   "parent": "leaf_19_petiole",
+   "child": "leaf_19_blade",
+   "axis": [
+    -0.81932,
+    0.573337,
+    0.0
+   ],
+   "origin": [
+    -0.000342,
+    -0.017955,
+    0.138559
+   ],
+   "limits": [
+    -0.15,
+    0.125
+   ],
+   "axes": [
+    [
+     -0.81932,
+     0.573337,
+     0.0
+    ],
+    [
+     -0.018034,
+     -0.025771,
+     -0.999505
+    ],
+    [
+     -0.573053,
+     -0.818914,
+     0.031454
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.15,
+     0.125
+    ],
+    [
+     -0.1,
+     0.125
+    ],
+    [
+     -0.225,
+     0.475
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00976236,
+   "stiffness_n_m_per_rad": [
+    0.00976236,
+    0.00976236,
+    0.00650824
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.001,
+    "hinge_length_m": 0.0121
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_20_blade_base",
+   "name": "Leaf 20 blade base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_20_blade",
+   "axis": [
+    -0.918132,
+    0.396275,
+    0.0
+   ],
+   "origin": [
+    -0.014229,
+    -0.005493,
+    0.139801
+   ],
+   "limits": [
+    -0.0,
+    0.0
+   ],
+   "axes": [
+    [
+     -0.918132,
+     0.396275,
+     0.0
+    ],
+    [
+     -0.03729,
+     -0.086397,
+     -0.995563
+    ],
+    [
+     -0.394517,
+     -0.914058,
+     0.094101
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01347995,
+   "stiffness_n_m_per_rad": [
+    0.01347995,
+    0.01347995,
+    0.00898663
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.0012,
+    "hinge_length_m": 0.0181
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_21_petiole_base",
+   "name": "Leaf 21 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_21_petiole",
+   "axis": [
+    -0.935516,
+    -0.353285,
+    0.0
+   ],
+   "origin": [
+    0.00243,
+    -0.012251,
+    0.133868
+   ],
+   "limits": [
+    -0.05,
+    0.025
+   ],
+   "axes": [
+    [
+     -0.935516,
+     -0.353285,
+     0.0
+    ],
+    [
+     0.158316,
+     -0.419228,
+     -0.893971
+    ],
+    [
+     0.315827,
+     -0.836324,
+     0.448125
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.025
+    ],
+    [
+     -0.025,
+     0.15
+    ],
+    [
+     -0.525,
+     0.05
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00840947,
+   "stiffness_n_m_per_rad": [
+    0.00840947,
+    0.00840947,
+    0.00560631
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00165,
+    "length_m": 0.104
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_21_blade_base",
+   "name": "Leaf 21 blade base",
+   "type": "spherical",
+   "parent": "leaf_21_petiole",
+   "child": "leaf_21_blade",
+   "axis": [
+    -0.999642,
+    0.026745,
+    0.0
+   ],
+   "origin": [
+    0.017512,
+    -0.051824,
+    0.152549
+   ],
+   "limits": [
+    -0.075,
+    0.075
+   ],
+   "axes": [
+    [
+     -0.999642,
+     0.026745,
+     0.0
+    ],
+    [
+     0.003142,
+     0.117454,
+     -0.993073
+    ],
+    [
+     -0.02656,
+     -0.992718,
+     -0.117496
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.075,
+     0.075
+    ],
+    [
+     -0.075,
+     0.8
+    ],
+    [
+     -0.35,
+     0.25
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01836438,
+   "stiffness_n_m_per_rad": [
+    0.01836438,
+    0.01836438,
+    0.01224292
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00132,
+    "hinge_length_m": 0.0195
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_22_petiole_base",
+   "name": "Leaf 22 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_22_petiole",
+   "axis": [
+    -0.999479,
+    0.032276,
+    0.0
+   ],
+   "origin": [
+    0.036859,
+    -0.069645,
+    0.155252
+   ],
+   "limits": [
+    -0.125,
+    0.05
+   ],
+   "axes": [
+    [
+     -0.999479,
+     0.032276,
+     0.0
+    ],
+    [
+     0.003468,
+     0.10738,
+     -0.994212
+    ],
+    [
+     -0.032089,
+     -0.993694,
+     -0.107436
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.125,
+     0.05
+    ],
+    [
+     -0.1,
+     0.075
+    ],
+    [
+     -0.15,
+     0.1
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01618086,
+   "stiffness_n_m_per_rad": [
+    0.01618086,
+    0.01618086,
+    0.01078724
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00145,
+    "length_m": 0.032
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_22_blade_base",
+   "name": "Leaf 22 blade base",
+   "type": "spherical",
+   "parent": "leaf_22_petiole",
+   "child": "leaf_22_blade",
+   "axis": [
+    -0.801154,
+    0.598459,
+    0.0
+   ],
+   "origin": [
+    0.051633,
+    -0.082807,
+    0.153786
+   ],
+   "limits": [
+    -0.225,
+    0.075
+   ],
+   "axes": [
+    [
+     -0.801154,
+     0.598459,
+     0.0
+    ],
+    [
+     0.088272,
+     0.11817,
+     -0.989062
+    ],
+    [
+     -0.591913,
+     -0.792391,
+     -0.1475
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.225,
+     0.075
+    ],
+    [
+     -0.8,
+     0.15
+    ],
+    [
+     -0.375,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.01563699,
+   "stiffness_n_m_per_rad": [
+    0.01563699,
+    0.01563699,
+    0.01042466
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00116,
+    "hinge_length_m": 0.0136
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_23_blade_base",
+   "name": "Leaf 23 blade base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_23_blade",
+   "axis": [
+    -0.674393,
+    -0.738373,
+    0.0
+   ],
+   "origin": [
+    -0.004958,
+    -0.049931,
+    0.123413
+   ],
+   "limits": [
+    -0.8,
+    0.225
+   ],
+   "axes": [
+    [
+     -0.674393,
+     -0.738373,
+     0.0
+    ],
+    [
+     0.462059,
+     -0.422022,
+     -0.779999
+    ],
+    [
+     0.57593,
+     -0.526026,
+     0.625781
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.8,
+     0.225
+    ],
+    [
+     -0.225,
+     0.175
+    ],
+    [
+     -0.225,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.02884055,
+   "stiffness_n_m_per_rad": [
+    0.02884055,
+    0.02884055,
+    0.01922703
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.0012,
+    "hinge_length_m": 0.0085
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_24_petiole_base",
+   "name": "Leaf 24 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_24_petiole",
+   "axis": [
+    -0.981299,
+    -0.19249,
+    0.0
+   ],
+   "origin": [
+    0.021951,
+    -0.017268,
+    0.161208
+   ],
+   "limits": [
+    -0.025,
+    0.55
+   ],
+   "axes": [
+    [
+     -0.981299,
+     -0.19249,
+     0.0
+    ],
+    [
+     0.075492,
+     -0.384853,
+     -0.919885
+    ],
+    [
+     0.177069,
+     -0.902682,
+     0.392188
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.025,
+     0.55
+    ],
+    [
+     -0.575,
+     0.175
+    ],
+    [
+     -0.8,
+     0.525
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00776612,
+   "stiffness_n_m_per_rad": [
+    0.00776612,
+    0.00776612,
+    0.00517741
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00131,
+    "length_m": 0.044
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_24_blade_base",
+   "name": "Leaf 24 blade base",
+   "type": "spherical",
+   "parent": "leaf_24_petiole",
+   "child": "leaf_24_blade",
+   "axis": [
+    -0.986308,
+    -0.164913,
+    0.0
+   ],
+   "origin": [
+    0.025204,
+    -0.035545,
+    0.173459
+   ],
+   "limits": [
+    -0.025,
+    0.8
+   ],
+   "axes": [
+    [
+     -0.986308,
+     -0.164913,
+     0.0
+    ],
+    [
+     -0.051324,
+     0.306955,
+     -0.950339
+    ],
+    [
+     0.156723,
+     -0.937327,
+     -0.311216
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.025,
+     0.8
+    ],
+    [
+     -0.8,
+     0.425
+    ],
+    [
+     -0.8,
+     0.325
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00907211,
+   "stiffness_n_m_per_rad": [
+    0.00907211,
+    0.00907211,
+    0.00604807
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00104,
+    "hinge_length_m": 0.0154
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_25_petiole_base",
+   "name": "Leaf 25 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_25_petiole",
+   "axis": [
+    -0.808713,
+    -0.588203,
+    0.0
+   ],
+   "origin": [
+    0.017628,
+    -0.00564,
+    0.127561
+   ],
+   "limits": [
+    -0.025,
+    0.075
+   ],
+   "axes": [
+    [
+     -0.808713,
+     -0.588203,
+     0.0
+    ],
+    [
+     -0.082534,
+     0.113475,
+     -0.990107
+    ],
+    [
+     0.582384,
+     -0.800712,
+     -0.140315
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.025,
+     0.075
+    ],
+    [
+     -0.05,
+     0.05
+    ],
+    [
+     -0.075,
+     0.1
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00933397,
+   "stiffness_n_m_per_rad": [
+    0.00933397,
+    0.00933397,
+    0.00622265
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00117,
+    "length_m": 0.024
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_25_blade_base",
+   "name": "Leaf 25 blade base",
+   "type": "spherical",
+   "parent": "leaf_25_petiole",
+   "child": "leaf_25_blade",
+   "axis": [
+    -0.897295,
+    -0.441431,
+    0.0
+   ],
+   "origin": [
+    0.028282,
+    -0.008525,
+    0.134364
+   ],
+   "limits": [
+    -0.05,
+    0.25
+   ],
+   "axes": [
+    [
+     -0.897295,
+     -0.441431,
+     0.0
+    ],
+    [
+     0.114017,
+     -0.231763,
+     -0.966067
+    ],
+    [
+     0.426452,
+     -0.866848,
+     0.258291
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.05,
+     0.25
+    ],
+    [
+     -0.05,
+     0.025
+    ],
+    [
+     -0.25,
+     0.6
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00469941,
+   "stiffness_n_m_per_rad": [
+    0.00469941,
+    0.00469941,
+    0.00313294
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00094,
+    "hinge_length_m": 0.0195
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_26_petiole_base",
+   "name": "Leaf 26 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_26_petiole",
+   "axis": [
+    -0.999959,
+    -0.009106,
+    0.0
+   ],
+   "origin": [
+    0.007273,
+    -0.015178,
+    0.126445
+   ],
+   "limits": [
+    -0.8,
+    0.8
+   ],
+   "axes": [
+    [
+     -0.999959,
+     -0.009106,
+     0.0
+    ],
+    [
+     -0.001155,
+     0.126847,
+     -0.991922
+    ],
+    [
+     0.009033,
+     -0.991881,
+     -0.126852
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.8,
+     0.8
+    ],
+    [
+     -0.075,
+     0.225
+    ],
+    [
+     -0.8,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.09767787,
+   "stiffness_n_m_per_rad": [
+    0.09767787,
+    0.09767787,
+    0.06511858
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00246,
+    "length_m": 0.044
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_26_blade_base",
+   "name": "Leaf 26 blade base",
+   "type": "spherical",
+   "parent": "leaf_26_petiole",
+   "child": "leaf_26_blade",
+   "axis": [
+    -0.784317,
+    0.62036,
+    0.0
+   ],
+   "origin": [
+    0.018893,
+    -0.032592,
+    0.124417
+   ],
+   "limits": [
+    -0.8,
+    0.8
+   ],
+   "axes": [
+    [
+     -0.784317,
+     0.62036,
+     0.0
+    ],
+    [
+     0.11668,
+     0.147517,
+     -0.982153
+    ],
+    [
+     -0.609288,
+     -0.77032,
+     -0.188084
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.8,
+     0.8
+    ],
+    [
+     -0.25,
+     0.625
+    ],
+    [
+     -0.8,
+     0.8
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.35207791,
+   "stiffness_n_m_per_rad": [
+    0.35207791,
+    0.35207791,
+    0.23471861
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00197,
+    "hinge_length_m": 0.005
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_27_petiole_base",
+   "name": "Leaf 27 petiole base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_27_petiole",
+   "axis": [
+    -0.816821,
+    -0.576891,
+    0.0
+   ],
+   "origin": [
+    0.009824,
+    -0.007155,
+    0.14348
+   ],
+   "limits": [
+    -0.25,
+    0.1
+   ],
+   "axes": [
+    [
+     -0.816821,
+     -0.576891,
+     0.0
+    ],
+    [
+     0.479497,
+     -0.678922,
+     -0.55601
+    ],
+    [
+     0.320757,
+     -0.454161,
+     0.831175
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.25,
+     0.1
+    ],
+    [
+     -0.2,
+     0.125
+    ],
+    [
+     -0.55,
+     0.175
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.03161737,
+   "stiffness_n_m_per_rad": [
+    0.03161737,
+    0.03161737,
+    0.02107825
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "round petiole, k = EI/L",
+    "E_pa": 150000000.0,
+    "radius_m": 0.00152,
+    "length_m": 0.02
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_27_blade_base",
+   "name": "Leaf 27 blade base",
+   "type": "spherical",
+   "parent": "leaf_27_petiole",
+   "child": "leaf_27_blade",
+   "axis": [
+    -0.441684,
+    -0.897171,
+    0.0
+   ],
+   "origin": [
+    0.016051,
+    -0.005897,
+    0.14918
+   ],
+   "limits": [
+    -0.25,
+    0.075
+   ],
+   "axes": [
+    [
+     -0.441684,
+     -0.897171,
+     0.0
+    ],
+    [
+     0.037954,
+     -0.018685,
+     -0.999105
+    ],
+    [
+     0.896367,
+     -0.441289,
+     0.042304
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.25,
+     0.075
+    ],
+    [
+     -0.525,
+     0.35
+    ],
+    [
+     -0.325,
+     0.625
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.00864002,
+   "stiffness_n_m_per_rad": [
+    0.00864002,
+    0.00864002,
+    0.00576002
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.00122,
+    "hinge_length_m": 0.03
+   },
+   "source": "assumed"
+  },
+  {
+   "id": "leaf_28_blade_base",
+   "name": "Leaf 28 blade base",
+   "type": "spherical",
+   "parent": "stem_crown",
+   "child": "leaf_28_blade",
+   "axis": [
+    0.641514,
+    0.767111,
+    -0.0
+   ],
+   "origin": [
+    -0.010763,
+    -0.009512,
+    0.125701
+   ],
+   "limits": [
+    -0.0,
+    0.0
+   ],
+   "axes": [
+    [
+     0.641514,
+     0.767111,
+     -0.0
+    ],
+    [
+     0.125991,
+     -0.105363,
+     -0.98642
+    ],
+    [
+     -0.756694,
+     0.632803,
+     -0.16424
+    ]
+   ],
+   "axis_names": [
+    "droop (pitch)",
+    "sideways (yaw)",
+    "twist"
+   ],
+   "limits_per_axis_rad": [
+    [
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0
+    ]
+   ],
+   "limits_basis": "range to first new contact on the captured surfaces: moved vertices that were more than 3.0 mm from every other part at rest stay at least 0.8 mm from them (surfaces already touching in the scan may slide; nothing sinks more than 1 mm below the substrate surface; attachment within 6 mm excluded), capped at 0.8 rad",
+   "stiffness": 0.02350971,
+   "stiffness_n_m_per_rad": [
+    0.02350971,
+    0.02350971,
+    0.01567314
+   ],
+   "damping_ratio": 0.1,
+   "stiffness_basis": {
+    "model": "blade base on its midrib, k = EI/L over 0.25 of the blade length",
+    "E_pa": 150000000.0,
+    "midrib_radius_m": 0.0012,
+    "hinge_length_m": 0.0104
+   },
+   "source": "assumed"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "view": {
+  "azimuth_deg": -60,
+  "elevation_deg": 30
+ },
+ "teardown": {
+  "worthy": false
+ },
+ "physics_notes": "No pipeline property stage ran on this plant. Every value is a stated handbook or class value with source 'assumed'. Petiole and midrib moduli were set so every scanned leaf holds its own weight (EI/L above m g l; the weakest joint has 2.7x margin); joint stiffness otherwise follows each petiole's measured girth and length. The scanned pose is the static equilibrium under gravity.",
+ "notes": "Parts are exact subsets of the original 100,000 scan triangles (55 parts: planter, potting soil, stem crown, 24 petioles and 28 whole leaf blades); no geometry moved or added. Joint limits are the measured range to first new contact. Motion is a simulated test (0.55 m/s draught across the plant, drag on every blade; MuJoCo RK4), not a recorded run.",
+ "stiffness_over_gravity_moment_min": 3.205,
+ "gate": {
+  "status": "pending",
+  "reviewed_at": "2026-11-27T17:03:53Z",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pending",
+    "evidence": "evidence/pipeline-gates.json",
+    "reason": "PartSAM ran (siracusa job 20261126-133048) and was rejected on review (evidence/partsam-preview.webp). real2sim source_foliage_partition (commit 202b590, unchanged at 24bf52b) reproduces the packaged parts face for face on siracusa. The photogrammetry route through link_drag_gate, background_remnant_gate and usd_contract_gate is blocked on GPU (prime, pgx and trantor running other users' jobs at 16:25 and 17:30 EST; siracusa reserved; the coordinator's shared Vast box declined pending Luke's direct confirmation). real2sim export-usd refuses this capture (no accepted ground alignment) and cannot write three-axis leaf joints. Qwen 3.6 stages: self-hosted vLLM route applied on the branch (53b2ef7, dd82686 = 4e44153, ebfabbb; no paid calls), but none can run yet: label-objects-vlm and the material audit consume fused objects, which sit behind ground alignment and metric scale (named human reviewer/authorizer pending). Metric scale: scale stage requires a named human authorizer; awaiting Luke (the permission check refuses agent- or relay-authorized scale records)."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "reason": "55 parts: Planter, Potting soil, Stem crown, 24 petioles, and 28 complete leaf blades. Segmented by combining 21 close-up interior/crown and oblique SAM ViT-H masks plus the 191 orbit leaf masks with a 3D concave contact-seam and colour-edge random walker and girth-based petiole/blade splitting: inner leaves are whole blades, welded neighbour contact strips split along the concave crease, and Stem crown holds only the central stem/sheath collar.",
+    "evidence_more": [
+     "evidence/leaf-observations.webp"
+    ]
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "reason": "Each of the 24 petioles turns about its Stem crown attachment and each of the 28 leaf blades turns about its petiole junction (or crown attachment where no narrow petiole is exposed) across droop, sideways, and twist axes to its measured first-contact limits."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "evidence_more": [
+     "evidence/sim-check.webp",
+     "evidence/sim-check.json",
+     "evidence/replay-sheet.webp"
+    ],
+    "reason": "Film: in typing.mp4 the plant stands still at the frame edge. Rendered through the run's own exterior (0:02) and over-shoulder (0:24) cameras and lights at the run's placement (package frame x4.4999, translate -1.05, -0.90, 0; fitted to the run's USD points with zero residual), the rest state lies on the film's leaves and ribbed planter in both overlays. Sim: the separate MuJoCo draught test (RK4, contacts disabled) never brings a leaf within 0.8 mm of another part or into the soil (new-contact and sink counts 0 every frame), total energy never rises without an input, and it settles 1.7 s after the draught has passed (largest vertex motion 4.3 mm) (evidence/sim-check.json, run log inside)."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "reason": "Reviewed the live viewer at 1440x900 (guided tour, Leaf 15 blade selected, and draught sway phase) and 390x844 mobile: all 55 parts load with clean blade/petiole outlines, Leaf 15 blade tag sits on that blade, planter stands on the floor, nothing clipped or floating."
+   },
+   {
+    "name": "physics plausible",
+    "result": "pass",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "All 56 rows pass: material, density, volume basis, published mass range, part sum and size."
+   }
+  ]
+ },
+ "gaps": [
+  "Photogrammetry route gates not run: no idle lab GPU (pipeline check)",
+  "Leaf-leaf contact not simulated; draught kept within contact-free envelope and verified on geometry every frame (0 new contacts, 0 sinks)"
+ ]
+}

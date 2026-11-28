@@ -1,0 +1,3339 @@
+{
+ "slug": "sony-cfs-43",
+ "name": "Sony CFS-43",
+ "source": {
+  "machine": "prime (native chain: partition, handoff, AA on OpenRouter qwen/qwen3.8-flash via the siracusa relay, scale, physics, gates); siracusa (inspection, context renders, PartSAM); motion = the film's MuJoCo recording",
+  "run": "sony-cfs-43 native chain 2026-11-26, prime ~/scratch/gsim_mech5/sony-cfs-43 (final Isaac motion run pending)",
+  "paths": [
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_example_photogrammetry_scenes/Vintage Sony Radio CFS-43.glb",
+   "/home/prime/scratch/gsim_mech5/sony-cfs-43/partition/partition.json",
+   "/home/prime/scratch/gsim_mech5/sony-cfs-43/handoff/handoff.json",
+   "/home/prime/scratch/gsim_mech5/sony-cfs-43/aa_q38f_01/articulation.json",
+   "/home/prime/scratch/gsim_mech5/sony-cfs-43/scale_review.json",
+   "/home/prime/scratch/gsim_mech5/sony-cfs-43/physics/candidate.json",
+   "/home/prime/scratch/gsim_mech5/sony-cfs-43/physics/mobility.urdf",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/polycam/polycam_example_photogrammetry_scenes/sony_radio-articulated-controls/physics/trajectory.npz"
+  ],
+  "source_sha256": "01d24381563bef5277347387d7798e90caf7d83c2faa31e8e405115bab73f4a1",
+  "pipeline_commit": "94f0f86",
+  "pipeline_branch": "gallery-sony-cfs-43-chain-20261126",
+  "predictive_interiors": {
+   "run": "runs/mechanism_explorer_trials_20261127/trial_02_sony_boombox",
+   "part_groups": 7,
+   "subcomponents": 429,
+   "recipe_sha256": "247b224cb5b52f676edda4ee294624df2f9c0447e2a606011b2048c77f13f8e9",
+   "findings": "Polycam capture provides textured exterior housing, 6 piano tape keys, 4 rotary knobs, function slider, cassette door, tape shell, and folding handle. Rear service screws, 4-spoke basket acoustic woofers with voice coils & tinsel leads, spinning brass capstan flywheel, belt-coupled tape transport with permalloy R/P & erase heads + pinch roller, populated AM/FM superheterodyne RF/IF board with interleaved 14-vane air tuning gang + copper-wound ferrite loopstick, and 6-cell D-battery pack are synthesized strictly inside chassis bounds."
+  }
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "node_origins": "each part node sits on its joint origin; rest pose"
+ },
+ "parts": [
+  {
+   "id": "cabinet",
+   "name": "Cabinet",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.5914,
+    "center_of_mass_m": [
+     -0.000252,
+     0.005388,
+     0.119255
+    ],
+    "inertia_kg_m2": [
+     [
+      0.006235167738348748,
+      0.0004950805274516012,
+      -4.025853757598969e-05
+     ],
+     [
+      0.0004950805274516012,
+      0.018625481867425707,
+      -0.00033836474615529306
+     ],
+     [
+      -4.0258537575989637e-05,
+      -0.00033836474615529284,
+      0.014974017646337691
+     ]
+    ],
+    "shell_thickness_m": 0.0025,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: silver-painted plastic cabinet shell, assumed 2.5 mm wall. Shell only: electronics, speakers, tape transport and batteries are not in the capture.",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.343 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 0.000616003649278883,
+     "area_m2": 0.34298644169202835,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.1960167514269942,
+      2.4393195733137056
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.6556114,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "cabinet",
+   "note": "Front fascia, top deck, rear panel and the printed scales and legends on them.",
+   "triangles": 45094
+  },
+  {
+   "id": "left_speaker_grille",
+   "name": "Left speaker grille",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "perforated steel sheet (predictive prior)",
+    "density_kg_m3": null,
+    "mass_kg": null,
+    "center_of_mass_m": [
+     -0.133994,
+     -0.067723,
+     0.105738
+    ],
+    "inertia_kg_m2": [
+     [
+      0.000232022347875994,
+      6.0219813810852355e-06,
+      -8.20833614287902e-06
+     ],
+     [
+      6.0219813810852355e-06,
+      0.00040187571967076184,
+      8.353931513416603e-06
+     ],
+     [
+      -8.20833614287902e-06,
+      8.35393151341682e-06,
+      0.00017204364697778976
+     ]
+    ],
+    "shell_thickness_m": 0.0006,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive perforated steel sheet grille (dark painted, regular round perforations in the scan texture), assumed 0.6 mm.",
+    "note": "Mass not resolved: no cited model for a metal part named 'Left speaker grille' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Left speaker grille' (may be hollow).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'perforated steel sheet (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a metal part named 'Left speaker grille' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "perforated steel sheet (predictive prior)",
+      "mass_kg": 0.1043672,
+      "density_kg_m3": 7850,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "cabinet",
+   "triangles": 1926
+  },
+  {
+   "id": "left_speaker_badge",
+   "name": "Left grille badge",
+   "parent": "left_speaker_grille",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "aluminium (predictive prior)",
+    "density_kg_m3": 2720,
+    "mass_kg": 0.006798,
+    "center_of_mass_m": [
+     -0.170303,
+     -0.071089,
+     0.162024
+    ],
+    "inertia_kg_m2": [
+     [
+      8.151017717905559e-08,
+      3.794208643935742e-08,
+      1.2612913958276916e-09
+     ],
+     [
+      3.794208643935742e-08,
+      6.331087867878333e-07,
+      1.060285527305902e-09
+     ],
+     [
+      1.261291395814139e-09,
+      1.0602855272991256e-09,
+      5.620844543607486e-07
+     ]
+    ],
+    "shell_thickness_m": 0.0005,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive ribbed aluminium badge plate, assumed 0.5 mm.",
+    "note": "Aluminium alloy at 2,720 kg/m³ over the mesh's closed volume of 2.499 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 2.499326976915356e-06,
+     "mass_range_kg": [
+      0.00659822321905654,
+      0.007073095344670457
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium (predictive prior)",
+      "mass_kg": 0.0018525,
+      "density_kg_m3": 2700,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "cabinet",
+   "triangles": 416
+  },
+  {
+   "id": "right_speaker_grille",
+   "name": "Right speaker grille",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "perforated steel sheet (predictive prior)",
+    "density_kg_m3": null,
+    "mass_kg": null,
+    "center_of_mass_m": [
+     0.134365,
+     -0.075999,
+     0.104544
+    ],
+    "inertia_kg_m2": [
+     [
+      0.0002320979875470906,
+      4.725841589374991e-06,
+      1.2902721116491064e-05
+     ],
+     [
+      4.725841589374991e-06,
+      0.0003998437723308004,
+      7.995937203051369e-06
+     ],
+     [
+      1.2902721116491064e-05,
+      7.995937203051369e-06,
+      0.0001698095085893259
+     ]
+    ],
+    "shell_thickness_m": 0.0006,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive perforated steel sheet grille (dark painted, regular round perforations in the scan texture), assumed 0.6 mm.",
+    "note": "Mass not resolved: no cited model for a metal part named 'Right speaker grille' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Right speaker grille' (may be hollow).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'perforated steel sheet (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a metal part named 'Right speaker grille' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "perforated steel sheet (predictive prior)",
+      "mass_kg": 0.1042061,
+      "density_kg_m3": 7850,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "cabinet",
+   "triangles": 1950
+  },
+  {
+   "id": "right_speaker_badge",
+   "name": "Right grille badge",
+   "parent": "right_speaker_grille",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "aluminium (predictive prior)",
+    "density_kg_m3": 2720,
+    "mass_kg": 0.007523,
+    "center_of_mass_m": [
+     0.173443,
+     -0.081432,
+     0.159995
+    ],
+    "inertia_kg_m2": [
+     [
+      8.267982446370961e-08,
+      -2.1475618692666007e-08,
+      3.799382371197762e-11
+     ],
+     [
+      -2.1475618692666007e-08,
+      6.47154168016113e-07,
+      5.132800496072079e-10
+     ],
+     [
+      3.799382371875388e-11,
+      5.132800496139842e-10,
+      5.754322254007785e-07
+     ]
+    ],
+    "shell_thickness_m": 0.0005,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive ribbed aluminium badge plate, assumed 0.5 mm.",
+    "note": "Aluminium alloy at 2,720 kg/m³ over the mesh's closed volume of 2.766 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "aluminium_alloy",
+     "material_basis": "'aluminium (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 2640,
+      "nominal": 2720,
+      "max": 2830
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 2.765875881336865e-06,
+     "mass_range_kg": [
+      0.007301912326729324,
+      0.007827428744183329
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "aluminium (predictive prior)",
+      "mass_kg": 0.0018839,
+      "density_kg_m3": 2700,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "cabinet",
+   "triangles": 546
+  },
+  {
+   "id": "battery_cover",
+   "name": "Battery compartment cover",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.02605,
+    "center_of_mass_m": [
+     0.061743,
+     0.05254,
+     0.055491
+    ],
+    "inertia_kg_m2": [
+     [
+      1.2635470055206281e-05,
+      3.5533029539244767e-06,
+      -2.6164477953820285e-08
+     ],
+     [
+      3.5533029539244767e-06,
+      0.00013075189632347505,
+      6.256577631352269e-07
+     ],
+     [
+      -2.6164477953820285e-08,
+      6.256577631352269e-07,
+      0.0001184409290429562
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: battery compartment cover, assumed 2 mm.",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0151 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_flat",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "one face of a flat part (half its hull area) x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 2.7131595379392253e-05,
+     "area_m2": 0.015106678941755151,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.00863346701521307,
+      0.10743870063376264
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0312677,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "cabinet",
+   "triangles": 2281
+  },
+  {
+   "id": "tuning_dial_window",
+   "name": "Tuning dial window",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "soda lime glass",
+    "density_kg_m3": 2500,
+    "mass_kg": 0.2328,
+    "center_of_mass_m": [
+     -0.007454,
+     0.002652,
+     0.229688
+    ],
+    "inertia_kg_m2": [
+     [
+      3.275613238608057e-06,
+      9.25497892519207e-06,
+      -7.058708170747633e-07
+     ],
+     [
+      9.254978925192069e-06,
+      0.00037345692813295155,
+      -7.917789211470633e-07
+     ],
+     [
+      -7.058708170747497e-07,
+      -7.917789211470633e-07,
+      0.00037186900497209
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive clear acrylic (PMMA, 1180 kg/m3) dial window, assumed 1.5 mm.",
+    "note": "Soda lime glass walls 2.4-3.2 mm thick over 0.0318 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "soda_lime_glass",
+     "material_basis": "part name 'Tuning dial window'",
+     "density_reference_kg_m3": {
+      "min": 2400.0,
+      "nominal": 2500.0,
+      "max": 2800.0
+     },
+     "volume_basis": "hull area x cited wall thickness (glass wine bottle wall)",
+     "material_volume_m3": 9.311707161180023e-05,
+     "area_m2": 0.03178057051597277,
+     "wall_thickness_m": {
+      "min": 0.00241,
+      "nominal": 0.00293,
+      "max": 0.00319
+     },
+     "wall_ref": "glass_wine_bottle_wall",
+     "mass_range_kg": [
+      0.1838188198643865,
+      0.2838640558486688
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "laposa2023_oenoone",
+      "nga_fm05_12"
+     ],
+     "previous": {
+      "material": "acrylic (predictive prior)",
+      "mass_kg": 0.0281047,
+      "density_kg_m3": 1180,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "radio",
+   "triangles": 2618
+  },
+  {
+   "id": "cassette",
+   "name": "Cassette in the deck",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "polystyrene (predictive prior)",
+    "density_kg_m3": 1050,
+    "mass_kg": 0.02296,
+    "center_of_mass_m": [
+     -0.000708,
+     -0.058682,
+     0.129945
+    ],
+    "inertia_kg_m2": [
+     [
+      2.798292360441785e-06,
+      2.3063832151556881e-07,
+      -1.3210310285107963e-08
+     ],
+     [
+      2.3063832151556887e-07,
+      1.124505178537394e-05,
+      -1.70371933434909e-08
+     ],
+     [
+      -1.3210310285107116e-08,
+      -1.70371933434909e-08,
+      9.388493725031547e-06
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive polystyrene cassette shell and transport insert surfaces seen through the door, assumed 1.5 mm.",
+    "note": "Polystyrene walls 0.89-3.8 mm thick over 0.0119 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "polystyrene",
+     "material_basis": "'polystyrene (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1050,
+      "nominal": 1050,
+      "max": 1050
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded polystyrene wall)",
+     "material_volume_m3": 2.1864484791143216e-05,
+     "area_m2": 0.011882872169099574,
+     "wall_thickness_m": {
+      "min": 0.000889,
+      "nominal": 0.00184,
+      "max": 0.00381
+     },
+     "wall_ref": "moulded_polystyrene_wall",
+     "mass_range_kg": [
+      0.011092067026245997,
+      0.04753743011248284
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "polystyrene (predictive prior)",
+      "mass_kg": 0.0111608,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "deck",
+   "note": "Stationary insert seen through the door window, with the fused inner window glazing (prior package).",
+   "triangles": 817
+  },
+  {
+   "id": "cassette_door",
+   "name": "Cassette door",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.01756,
+    "center_of_mass_m": [
+     -0.00324,
+     -0.067855,
+     0.132309
+    ],
+    "inertia_kg_m2": [
+     [
+      1.0371060898930741e-05,
+      4.966473532279503e-07,
+      -8.045637801434315e-08
+     ],
+     [
+      4.966473532279503e-07,
+      2.7168351512728906e-05,
+      5.312074603583949e-07
+     ],
+     [
+      -8.045637801434304e-08,
+      5.312074603583949e-07,
+      1.6894633790832954e-05
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: door frame with its clear window, assumed 2 mm.",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0102 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_flat",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "one face of a flat part (half its hull area) x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 1.829151122173384e-05,
+     "area_m2": 0.010184583085597908,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.005820489233419204,
+      0.07243275490477231
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0108993,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "deck",
+   "triangles": 726
+  },
+  {
+   "id": "key_pause",
+   "name": "Pause key",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.001461,
+    "center_of_mass_m": [
+     -0.043819,
+     -0.042257,
+     0.208735
+    ],
+    "inertia_kg_m2": [
+     [
+      5.2164851106600856e-08,
+      -3.0905633007250435e-10,
+      -2.701982350965411e-09
+     ],
+     [
+      -3.0905633007250445e-10,
+      2.8443536519750488e-08,
+      -4.638073438890455e-09
+     ],
+     [
+      -2.701982350965411e-09,
+      -4.638073438890455e-09,
+      6.717341195672587e-08
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: transport key cap, assumed 1.5 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 1.522 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.5217922632552152e-06,
+     "mass_range_kg": [
+      0.0013696130369296937,
+      0.0021305091685573014
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0009282,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "deck",
+   "triangles": 548
+  },
+  {
+   "id": "key_record",
+   "name": "Record key",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.001233,
+    "center_of_mass_m": [
+     -0.025859,
+     -0.043293,
+     0.208756
+    ],
+    "inertia_kg_m2": [
+     [
+      5.005281567363313e-08,
+      1.3112193976533355e-09,
+      -3.960803431869901e-12
+     ],
+     [
+      1.3112193976533353e-09,
+      2.8313910390564115e-08,
+      -5.948150253681779e-09
+     ],
+     [
+      -3.960803431870262e-12,
+      -5.948150253681779e-09,
+      6.709716848955187e-08
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: transport key cap, assumed 1.5 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 1.284 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.2839612609217535e-06,
+     "mass_range_kg": [
+      0.0011555651348295782,
+      0.001797545765290455
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0008747,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "deck",
+   "triangles": 630
+  },
+  {
+   "id": "key_cue",
+   "name": "Cue key",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.001248,
+    "center_of_mass_m": [
+     -0.007567,
+     -0.043781,
+     0.208565
+    ],
+    "inertia_kg_m2": [
+     [
+      4.990387254695364e-08,
+      3.9208965643892e-10,
+      8.816170709459325e-10
+     ],
+     [
+      3.9208965643891945e-10,
+      2.877029757699361e-08,
+      -6.836188772504758e-09
+     ],
+     [
+      8.816170709459325e-10,
+      -6.836188772504758e-09,
+      6.685426044744276e-08
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: transport key cap, assumed 1.5 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 1.3 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.2996297794110066e-06,
+     "mass_range_kg": [
+      0.0011696668014699058,
+      0.0018194816911754092
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0008755,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "deck",
+   "triangles": 537
+  },
+  {
+   "id": "key_play",
+   "name": "Play key",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.00124,
+    "center_of_mass_m": [
+     0.010213,
+     -0.044417,
+     0.208541
+    ],
+    "inertia_kg_m2": [
+     [
+      5.183477603142175e-08,
+      8.647950589293936e-10,
+      -1.4542922197741796e-09
+     ],
+     [
+      8.647950589293933e-10,
+      2.8615650918012883e-08,
+      -6.177870750134876e-09
+     ],
+     [
+      -1.4542922197741808e-09,
+      -6.177870750134876e-09,
+      6.829754993692667e-08
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: transport key cap, assumed 1.5 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 1.292 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.2917562389995174e-06,
+     "mass_range_kg": [
+      0.0011625806150995658,
+      0.0018084587345993245
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0008798,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "deck",
+   "triangles": 558
+  },
+  {
+   "id": "key_stop_eject",
+   "name": "Stop/eject key",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.001213,
+    "center_of_mass_m": [
+     0.028487,
+     -0.045116,
+     0.208455
+    ],
+    "inertia_kg_m2": [
+     [
+      5.556595240175821e-08,
+      1.4829134932279365e-09,
+      1.1420666869116183e-09
+     ],
+     [
+      1.482913493227936e-09,
+      3.170829499237094e-08,
+      -6.785734814647566e-09
+     ],
+     [
+      1.142066686911618e-09,
+      -6.785734814647567e-09,
+      7.362908397343475e-08
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: transport key cap, assumed 1.5 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 1.264 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.2638195611283346e-06,
+     "mass_range_kg": [
+      0.001137437605015501,
+      0.0017693473855796683
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0009063,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "deck",
+   "triangles": 565
+  },
+  {
+   "id": "key_review",
+   "name": "Review key",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.001341,
+    "center_of_mass_m": [
+     0.046181,
+     -0.045505,
+     0.208028
+    ],
+    "inertia_kg_m2": [
+     [
+      5.27767007846875e-08,
+      1.2477400015446976e-09,
+      2.2992555728263683e-09
+     ],
+     [
+      1.2477400015446968e-09,
+      2.7559290036856066e-08,
+      -6.260687212309851e-09
+     ],
+     [
+      2.2992555728263683e-09,
+      -6.260687212309851e-09,
+      6.611446894051547e-08
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: transport key cap, assumed 1.5 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 1.397 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.3968260735011089e-06,
+     "mass_range_kg": [
+      0.001257143466150998,
+      0.0019555565029015522
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0009138,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "deck",
+   "triangles": 485
+  },
+  {
+   "id": "volume_knob",
+   "name": "Volume knob",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.003672,
+    "center_of_mass_m": [
+     -0.16621,
+     -0.033012,
+     0.215087
+    ],
+    "inertia_kg_m2": [
+     [
+      1.48629441032515e-07,
+      -6.3866987507590245e-09,
+      1.2022207533589282e-09
+     ],
+     [
+      -6.386698750759022e-09,
+      1.5148261015465193e-07,
+      -6.6620585241042515e-09
+     ],
+     [
+      1.2022207533589282e-09,
+      -6.66205852410425e-09,
+      2.561748775947374e-07
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: knob cap, assumed 2 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 3.825 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 3.825464390610806e-06,
+     "mass_range_kg": [
+      0.0034429179515497255,
+      0.005355650146855129
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.002342,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "radio",
+   "triangles": 317
+  },
+  {
+   "id": "balance_knob",
+   "name": "Balance knob",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.001709,
+    "center_of_mass_m": [
+     -0.125555,
+     -0.033095,
+     0.214845
+    ],
+    "inertia_kg_m2": [
+     [
+      4.9015379050555424e-08,
+      -2.562232989894324e-10,
+      1.0370371976618657e-09
+     ],
+     [
+      -2.5622329898943173e-10,
+      5.3879418824353385e-08,
+      -1.8098825548549667e-10
+     ],
+     [
+      1.0370371976618657e-09,
+      -1.8098825548549393e-10,
+      7.238335376186092e-08
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: knob cap, assumed 2 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 1.78 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.7803473293991403e-06,
+     "mass_range_kg": [
+      0.0016023125964592262,
+      0.0024924862611587963
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0014362,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "radio",
+   "triangles": 208
+  },
+  {
+   "id": "tone_knob",
+   "name": "Tone knob",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.001692,
+    "center_of_mass_m": [
+     -0.090622,
+     -0.034136,
+     0.214111
+    ],
+    "inertia_kg_m2": [
+     [
+      4.9269811256878405e-08,
+      5.353484771973849e-10,
+      1.6573247107318393e-09
+     ],
+     [
+      5.353484771973849e-10,
+      5.0150259267663565e-08,
+      -4.358831075434124e-10
+     ],
+     [
+      1.6573247107318413e-09,
+      -4.358831075434126e-10,
+      7.249680282890577e-08
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: knob cap, assumed 2 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 1.763 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.7629958341587168e-06,
+     "mass_range_kg": [
+      0.0015866962507428452,
+      0.0024681941678222036
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0013999,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "radio",
+   "triangles": 179
+  },
+  {
+   "id": "tuning_knob",
+   "name": "Tuning knob",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.01579,
+    "center_of_mass_m": [
+     0.176692,
+     -0.045821,
+     0.216985
+    ],
+    "inertia_kg_m2": [
+     [
+      9.178215505438034e-07,
+      7.2448346765024374e-09,
+      4.3652538484623323e-10
+     ],
+     [
+      7.2448346765024325e-09,
+      9.508405363624623e-07,
+      -4.8082209147807677e-08
+     ],
+     [
+      4.3652538484622165e-10,
+      -4.808220914780769e-08,
+      1.474984188218639e-06
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: knob cap, assumed 2 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 16.45 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 1.6448326013011443e-05,
+     "mass_range_kg": [
+      0.014803493411710299,
+      0.02302765641821602
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0058238,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "radio",
+   "triangles": 603
+  },
+  {
+   "id": "function_switch",
+   "name": "Function switch",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.0005195,
+    "center_of_mass_m": [
+     0.127671,
+     -0.044862,
+     0.20837
+    ],
+    "inertia_kg_m2": [
+     [
+      1.1407780627430654e-08,
+      -2.1759331363858484e-10,
+      -7.884380448280863e-10
+     ],
+     [
+      -2.1759331363858458e-10,
+      1.5389714010624035e-08,
+      4.4923818694015377e-11
+     ],
+     [
+      -7.884380448280863e-10,
+      4.4923818694016204e-11,
+      1.4469265478798261e-08
+     ]
+    ],
+    "shell_thickness_m": 0.0015,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: slider cap, assumed 1.5 mm.",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.5411 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped)",
+     "material_volume_m3": 5.411131825660691e-07,
+     "mass_range_kg": [
+      0.0004870018643094622,
+      0.0007575584555924968
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0006054,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "radio",
+   "triangles": 402
+  },
+  {
+   "id": "antenna",
+   "name": "Rod antenna",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "chrome-plated steel (predictive prior)",
+    "density_kg_m3": 7850,
+    "mass_kg": 0.03313,
+    "center_of_mass_m": [
+     -0.001203,
+     0.038381,
+     0.252122
+    ],
+    "inertia_kg_m2": [
+     [
+      2.3710673197622901e-07,
+      4.1438446232504674e-06,
+      1.482275042982717e-07
+     ],
+     [
+      4.1438446232504674e-06,
+      0.0001259519826074551,
+      1.6172897261020997e-08
+     ],
+     [
+      1.4822750429827211e-07,
+      1.6172897261020997e-08,
+      0.00012610106391487553
+     ]
+    ],
+    "shell_thickness_m": 0.0005,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive chrome-plated steel telescopic rod (collapsed), assumed 0.5 mm wall.",
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 4.221 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'chrome-plated steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 4.220629697000289e-06,
+     "mass_range_kg": [
+      0.03300532423054226,
+      0.03313194312145227
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "chrome-plated steel (predictive prior)",
+      "mass_kg": 0.0142045,
+      "density_kg_m3": 7850,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "radio",
+   "triangles": 1159
+  },
+  {
+   "id": "carry_handle",
+   "name": "Carry handle",
+   "parent": "cabinet",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded polymer (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.2476,
+    "center_of_mass_m": [
+     0.002262,
+     -0.013445,
+     0.237145
+    ],
+    "inertia_kg_m2": [
+     [
+      6.886262616793537e-05,
+      6.120989520262714e-05,
+      2.1008814806376986e-07
+     ],
+     [
+      6.120989520262714e-05,
+      0.0021364049997190894,
+      6.6247947031334336e-06
+     ],
+     [
+      2.1008814806371565e-07,
+      6.6247947031334336e-06,
+      0.002077832731702279
+     ]
+    ],
+    "shell_thickness_m": 0.003,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive molded polymer (ABS/polystyrene class, 1050 kg/m3) from the actual source appearance: silver handle arms and bar, assumed 3 mm.",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.144 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded polymer (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 0.00025794005869543356,
+     "area_m2": 0.14361918635603205,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.08207836500247231,
+      1.0214196533641
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded polymer (predictive prior)",
+      "mass_kg": 0.0448334,
+      "density_kg_m3": 1050,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "handle",
+   "triangles": 3968
+  },
+  {
+   "id": "handle_grip",
+   "name": "Handle grip",
+   "parent": "carry_handle",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "vinyl or rubber (predictive prior)",
+    "density_kg_m3": 920,
+    "mass_kg": 0.1161,
+    "center_of_mass_m": [
+     0.001455,
+     -0.019647,
+     0.288279
+    ],
+    "inertia_kg_m2": [
+     [
+      7.300264420519926e-06,
+      2.683614655557172e-05,
+      1.4915976324986779e-06
+     ],
+     [
+      2.683614655557172e-05,
+      0.0008755057543698359,
+      2.9238536102749564e-07
+     ],
+     [
+      1.4915976324986914e-06,
+      2.9238536102749564e-07,
+      0.0008765161519487135
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "prior_evidence": "Predictive dark vinyl/rubber grip sleeve (1200 kg/m3), assumed 2 mm.",
+    "note": "Natural rubber at 920 kg/m³ over the mesh's closed volume of 126.2 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "natural_rubber",
+     "material_basis": "'vinyl or rubber (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 910,
+      "nominal": 920,
+      "max": 930
+     },
+     "volume_basis": "closed metric mesh volume (4 open cut loops capped)",
+     "material_volume_m3": 0.00012615048642720044,
+     "mass_range_kg": [
+      0.1147969426487524,
+      0.11731995237729641
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "vinyl or rubber (predictive prior)",
+      "mass_kg": 0.0635308,
+      "density_kg_m3": 1200,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "handle",
+   "triangles": 3686
+  },
+  {
+   "id": "rear_service_screws",
+   "name": "Rear cabinet machine screws",
+   "parent": "cabinet",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "cabinet",
+   "triangles": 4096,
+   "note": "Secures rear cabinet shell around battery and acoustic chambers. (24 synthesized subcomponents: 8x M3 pan-head fasteners and brass washers.)",
+   "physics": {
+    "material": "stainless steel (predictive prior)",
+    "mass_kg": 0.006913,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Stainless steel at 7,740 kg/m³ over the mesh's closed volume of 0.8931 cm³.",
+    "density_kg_m3": 7740,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "stainless_steel",
+     "material_basis": "'stainless steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7480,
+      "nominal": 7740,
+      "max": 8000
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 8.930964050969669e-07,
+     "mass_range_kg": [
+      0.006680361110125313,
+      0.007144771240775736
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "stainless steel (predictive prior)",
+      "mass_kg": 0.022,
+      "source": "predicted",
+      "note": "Secures rear cabinet shell around battery and acoustic chambers. (24 synthesized subcomponents: 8x M3 pan-head fasteners and brass washers.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "left_speaker_driver",
+   "name": "Left 100 mm woofer and voice coil",
+   "parent": "cabinet",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "speakers_power",
+   "triangles": 3256,
+   "note": "Full-range electro-dynamic loudspeaker behind left grille. (17 synthesized subcomponents: 4-spoke steel basket, ferrite ring magnet, pole plates, copper voice coil, ribbed cone, and tinsel leads.)",
+   "physics": {
+    "material": "carbon steel (predictive prior)",
+    "mass_kg": 0.5246,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 66.83 cm³.",
+    "density_kg_m3": 7850,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'carbon steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 6.682722667840259e-05,
+     "mass_range_kg": [
+      0.5225889126251082,
+      0.5245937294254603
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carbon steel (predictive prior)",
+      "mass_kg": 0.44,
+      "source": "predicted",
+      "note": "Full-range electro-dynamic loudspeaker behind left grille. (17 synthesized subcomponents: 4-spoke steel basket, ferrite ring magnet, pole plates, copper voice coil, ribbed cone, and tinsel leads.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "right_speaker_driver",
+   "name": "Right 100 mm woofer and voice coil",
+   "parent": "cabinet",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "speakers_power",
+   "triangles": 3256,
+   "note": "Full-range electro-dynamic loudspeaker behind right grille. (17 synthesized subcomponents: Symmetric 100mm driver with 4-spoke basket, ferrite magnet, and copper voice coil.)",
+   "physics": {
+    "material": "carbon steel (predictive prior)",
+    "mass_kg": 0.5246,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 66.83 cm³.",
+    "density_kg_m3": 7850,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'carbon steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 6.682740874681553e-05,
+     "mass_range_kg": [
+      0.5225903364000974,
+      0.524595158662502
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carbon steel (predictive prior)",
+      "mass_kg": 0.44,
+      "source": "predicted",
+      "note": "Full-range electro-dynamic loudspeaker behind right grille. (17 synthesized subcomponents: Symmetric 100mm driver with 4-spoke basket, ferrite magnet, and copper voice coil.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "capstan_flywheel_rotor",
+   "name": "Brass capstan flywheel and spindle",
+   "parent": "cabinet",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "transport",
+   "triangles": 2080,
+   "note": "High-inertia balanced brass capstan flywheel driven by flat belt during playback. (2 synthesized subcomponents: 54mm grooved brass rim and precision ground 2.2mm steel capstan shaft.)",
+   "physics": {
+    "material": "brass (predictive prior)",
+    "mass_kg": 0.1193,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 14.09 cm³.",
+    "density_kg_m3": 8470,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "brass",
+     "material_basis": "'brass (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 8400,
+      "nominal": 8470,
+      "max": 8730
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 1.4085367446828769e-05,
+     "mass_range_kg": [
+      0.11831708655336166,
+      0.12296525781081516
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals"
+     ],
+     "previous": {
+      "material": "brass (predictive prior)",
+      "mass_kg": 0.18,
+      "source": "predicted",
+      "note": "High-inertia balanced brass capstan flywheel driven by flat belt during playback. (2 synthesized subcomponents: 54mm grooved brass rim and precision ground 2.2mm steel capstan shaft.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "capstan_tape_transport",
+   "name": "Belt drive, reel gears and tape heads",
+   "parent": "cabinet",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "transport",
+   "triangles": 43080,
+   "note": "Mechanical tape deck frame, rubber belt loop, DC motor, reel gears, pinch roller, and R/P + erase heads. (20 synthesized subcomponents: Tangent elastomeric belt loop, 20-tooth Delrin reel gears, permalloy head stack, and key return springs.)",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "mass_kg": 0.04849,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate at 1,200 kg/m³ over the mesh's closed volume of 40.41 cm³.",
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 4.040619147424966e-05,
+     "mass_range_kg": [
+      0.048487429769099595,
+      0.048487429769099595
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "mass_kg": 0.36,
+      "source": "predicted",
+      "note": "Mechanical tape deck frame, rubber belt loop, DC motor, reel gears, pinch roller, and R/P + erase heads. (20 synthesized subcomponents: Tangent elastomeric belt loop, 20-tooth Delrin reel gears, permalloy head stack, and key return springs.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "rf_tuner_circuit",
+   "name": "Superheterodyne RF board and tuning gang",
+   "parent": "cabinet",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "radio",
+   "triangles": 38976,
+   "note": "Upper electronics shelf behind FM/AM dial scale and rotary potentiometer shafts. (332 synthesized subcomponents: Populated RF/IF/AF board, CXA1019/LA4182 DIP ICs, 14-vane air tuning gang, and wound ferrite bar antenna.)",
+   "physics": {
+    "material": "polycarbonate (predictive prior)",
+    "mass_kg": 0.07429,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Polycarbonate at 1,200 kg/m³ over the mesh's closed volume of 61.91 cm³.",
+    "density_kg_m3": 1200,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "polycarbonate",
+     "material_basis": "'polycarbonate (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 1200,
+      "nominal": 1200,
+      "max": 1200
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 6.190876538923862e-05,
+     "mass_range_kg": [
+      0.07429051846708634,
+      0.07429051846708634
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "polycarbonate (predictive prior)",
+      "mass_kg": 0.34,
+      "source": "predicted",
+      "note": "Upper electronics shelf behind FM/AM dial scale and rotary potentiometer shafts. (332 synthesized subcomponents: Populated RF/IF/AF board, CXA1019/LA4182 DIP ICs, 14-vane air tuning gang, and wound ferrite bar antenna.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "d_cell_power_bay",
+   "name": "Six-cell D battery pack",
+   "parent": "cabinet",
+   "kind": "predicted_interior",
+   "role": "body",
+   "geometry_source": "generated",
+   "subsystem": "speakers_power",
+   "triangles": 3440,
+   "note": "Lower-rear battery compartment carrying 6 cylindrical D-cells. (17 synthesized subcomponents: 6x 1.5V D-cells with positive caps and series nickel busbars.)",
+   "physics": {
+    "material": "carbon steel (predictive prior)",
+    "mass_kg": 0.9712,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "sources": {
+     "material": "predicted",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted"
+    },
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 123.7 cm³.",
+    "density_kg_m3": 7850,
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'carbon steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 0.0001237165016419182,
+     "mass_range_kg": [
+      0.9674630428398003,
+      0.9711745378890578
+     ],
+     "flags": [
+      "generated_geometry_exact"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carbon steel (predictive prior)",
+      "mass_kg": 0.62,
+      "source": "predicted",
+      "note": "Lower-rear battery compartment carrying 6 cylindrical D-cells. (17 synthesized subcomponents: 6x 1.5V D-cells with positive caps and series nickel busbars.)"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "cassette_door",
+   "type": "revolute",
+   "parent": "cabinet",
+   "child": "cassette_door",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -0.001894744,
+    -0.068716033,
+    0.089431895
+   ],
+   "limits": [
+    0.0,
+    0.9599310886
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 1.5284760489714804,
+    "damping": 0.013636925860063364,
+    "effort_limit_sim": 0.014516705854600293,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "cassette_door"
+    ],
+    "subtree_mass_kg": 0.01089929660599957,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 3.0416856554278726e-05,
+    "predictive_gravity_bound_nm": 0.0045854281469144414
+   },
+   "urdf_joint": "cabinet_to_cassette_door"
+  },
+  {
+   "id": "pause",
+   "type": "prismatic",
+   "parent": "cabinet",
+   "child": "key_pause",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "origin": [
+    -0.041840526,
+    -0.041945132,
+    0.201095448
+   ],
+   "limits": [
+    0.0,
+    0.003
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 182.1223443389996,
+    "damping": 0.8223254402080211,
+    "effort_limit_sim": 0.02755041376137364,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "key_pause"
+    ],
+    "subtree_mass_kg": 0.0009282484420947991,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0009282484420947991,
+    "predictive_gravity_bound_n": 0.009106117216949981
+   },
+   "urdf_joint": "cabinet_to_key_pause"
+  },
+  {
+   "id": "record",
+   "type": "prismatic",
+   "parent": "cabinet",
+   "child": "key_record",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "origin": [
+    -0.025807205,
+    -0.042870629,
+    0.201095448
+   ],
+   "limits": [
+    0.0,
+    0.003
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 171.60714412502196,
+    "damping": 0.7748468253449299,
+    "effort_limit_sim": 0.02595973515611953,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "key_record"
+    ],
+    "subtree_mass_kg": 0.0008746541494649437,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0008746541494649437,
+    "predictive_gravity_bound_n": 0.008580357206251098
+   },
+   "urdf_joint": "cabinet_to_key_record"
+  },
+  {
+   "id": "cue",
+   "type": "prismatic",
+   "parent": "cabinet",
+   "child": "key_cue",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "origin": [
+    -0.007772602,
+    -0.043646536,
+    0.201095448
+   ],
+   "limits": [
+    0.0,
+    0.003
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 171.76637030396515,
+    "damping": 0.7755657691854967,
+    "effort_limit_sim": 0.02598382197054886,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "key_cue"
+    ],
+    "subtree_mass_kg": 0.0008754656998163361,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0008754656998163361,
+    "predictive_gravity_bound_n": 0.008588318515198258
+   },
+   "urdf_joint": "cabinet_to_key_cue"
+  },
+  {
+   "id": "play",
+   "type": "prismatic",
+   "parent": "cabinet",
+   "child": "key_play",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "origin": [
+    0.010031327,
+    -0.04405546,
+    0.201095448
+   ],
+   "limits": [
+    0.0,
+    0.003
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 172.61641116808337,
+    "damping": 0.77940390464503,
+    "effort_limit_sim": 0.026112411230727398,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "key_play"
+    ],
+    "subtree_mass_kg": 0.0008797982220595484,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0008797982220595484,
+    "predictive_gravity_bound_n": 0.00863082055840417
+   },
+   "urdf_joint": "cabinet_to_key_play"
+  },
+  {
+   "id": "stop_eject",
+   "type": "prismatic",
+   "parent": "cabinet",
+   "child": "key_stop_eject",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "origin": [
+    0.028359516,
+    -0.044576227,
+    0.201095448
+   ],
+   "limits": [
+    0.0,
+    0.003
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 177.8183056391063,
+    "damping": 0.802891687960828,
+    "effort_limit_sim": 0.02689932370728173,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "key_stop_eject"
+    ],
+    "subtree_mass_kg": 0.000906311445663131,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.000906311445663131,
+    "predictive_gravity_bound_n": 0.008890915281955316
+   },
+   "urdf_joint": "cabinet_to_key_stop_eject"
+  },
+  {
+   "id": "review",
+   "type": "prismatic",
+   "parent": "cabinet",
+   "child": "key_review",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "origin": [
+    0.044694638,
+    -0.044975103,
+    0.201095448
+   ],
+   "limits": [
+    0.0,
+    0.003
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 179.29116069358824,
+    "damping": 0.8095419767292673,
+    "effort_limit_sim": 0.02712212869207798,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "key_review"
+    ],
+    "subtree_mass_kg": 0.0009138183521589615,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0009138183521589615,
+    "predictive_gravity_bound_n": 0.008964558034679413
+   },
+   "urdf_joint": "cabinet_to_key_review"
+  },
+  {
+   "id": "volume",
+   "type": "revolute",
+   "parent": "cabinet",
+   "child": "volume_knob",
+   "axis": [
+    0.0007474839,
+    -0.0631799461,
+    0.9980018716
+   ],
+   "origin": [
+    -0.16663021,
+    -0.032473445,
+    0.207715448
+   ],
+   "limits": [
+    -2.35619449,
+    2.35619449
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.0032210875310888162,
+    "damping": 5.7545244884405816e-05,
+    "effort_limit_sim": 0.002,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "volume_knob"
+    ],
+    "subtree_mass_kg": 0.002342004677213261,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 2.570137552026466e-07,
+    "predictive_gravity_bound_nm": 9.663262593266449e-06
+   },
+   "urdf_joint": "cabinet_to_volume_knob"
+  },
+  {
+   "id": "balance",
+   "type": "revolute",
+   "parent": "cabinet",
+   "child": "balance_knob",
+   "axis": [
+    -0.0785528074,
+    -0.025990271,
+    0.9965711025
+   ],
+   "origin": [
+    -0.124819778,
+    -0.033109074,
+    0.207038398
+   ],
+   "limits": [
+    -2.35619449,
+    2.35619449
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.001168656165807519,
+    "damping": 1.8366496609303427e-05,
+    "effort_limit_sim": 0.002,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "balance_knob"
+    ],
+    "subtree_mass_kg": 0.0014362046838476581,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 7.216155777231255e-08,
+    "predictive_gravity_bound_nm": 3.5059684974225576e-06
+   },
+   "urdf_joint": "cabinet_to_balance_knob"
+  },
+  {
+   "id": "tone",
+   "type": "revolute",
+   "parent": "cabinet",
+   "child": "tone_knob",
+   "axis": [
+    -0.0089473837,
+    -0.0122230485,
+    0.9998852641
+   ],
+   "origin": [
+    -0.090723254,
+    -0.034188648,
+    0.206567756
+   ],
+   "limits": [
+    -2.35619449,
+    2.35619449
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.0010169639561258006,
+    "damping": 1.7178172995397532e-05,
+    "effort_limit_sim": 0.002,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "tone_knob"
+    ],
+    "subtree_mass_kg": 0.0013999402659022027,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 7.25418107697668e-08,
+    "predictive_gravity_bound_nm": 3.0508918683774015e-06
+   },
+   "urdf_joint": "cabinet_to_tone_knob"
+  },
+  {
+   "id": "tuning",
+   "type": "revolute",
+   "parent": "cabinet",
+   "child": "tuning_knob",
+   "axis": [
+    -0.0010693292,
+    0.0135655944,
+    0.9999074113
+   ],
+   "origin": [
+    0.176579727,
+    -0.045431879,
+    0.204468727
+   ],
+   "limits": [
+    -6.283185307,
+    6.283185307
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.0147549110928936,
+    "damping": 0.000295098221857872,
+    "effort_limit_sim": 0.002,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "tuning_knob"
+    ],
+    "subtree_mass_kg": 0.005823833200619661,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 1.47549110928936e-06,
+    "predictive_gravity_bound_nm": 3.2714524477703894e-05
+   },
+   "urdf_joint": "cabinet_to_tuning_knob"
+  },
+  {
+   "id": "function_switch",
+   "type": "prismatic",
+   "parent": "cabinet",
+   "child": "function_switch",
+   "axis": [
+    0.0,
+    0.9917530375,
+    0.1281636168
+   ],
+   "origin": [
+    0.127579399,
+    -0.043705418,
+    0.200084919
+   ],
+   "limits": [
+    0.0,
+    0.014
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 118.7746738187355,
+    "damping": 0.5362957317952801,
+    "effort_limit_sim": 0.02,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "function_switch"
+    ],
+    "subtree_mass_kg": 0.0006053755036632797,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0006053755036632797,
+    "predictive_gravity_bound_n": 0.005938733690936775
+   },
+   "urdf_joint": "cabinet_to_function_switch"
+  },
+  {
+   "id": "carry_handle",
+   "type": "revolute",
+   "parent": "cabinet",
+   "child": "carry_handle",
+   "axis": [
+    -0.9995634579,
+    0.0295012114,
+    0.0016037748
+   ],
+   "origin": [
+    0.00234364,
+    -0.00770733,
+    0.171849495
+   ],
+   "limits": [
+    0.0,
+    2.443460953
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 33.9244878091834,
+    "damping": 0.3926998404791751,
+    "effort_limit_sim": 0.3337314980604193,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "carry_handle",
+     "handle_grip"
+    ],
+    "subtree_mass_kg": 0.10836426253072876,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 0.0011364443111107482,
+    "predictive_gravity_bound_nm": 0.10177346342755018
+   },
+   "urdf_joint": "cabinet_to_carry_handle"
+  },
+  {
+   "id": "antenna_swivel",
+   "type": "revolute",
+   "parent": "cabinet",
+   "child": "antenna",
+   "axis": [
+    0.0315098551,
+    0.997991119,
+    0.05496231
+   ],
+   "origin": [
+    0.1633855,
+    0.033889103,
+    0.250583094
+   ],
+   "limits": [
+    0.0,
+    1.570796327
+   ],
+   "source": "native Articulate Anything joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 7.648009621602294,
+    "damping": 0.12505377470808562,
+    "effort_limit_sim": 0.08161192028847816,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "revolute",
+    "subtree_links": [
+     "antenna"
+    ],
+    "subtree_mass_kg": 0.01420445710873761,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 0.0005111933477623002,
+    "predictive_gravity_bound_nm": 0.022944028864806884
+   },
+   "urdf_joint": "cabinet_to_antenna"
+  },
+  {
+   "id": "left_speaker_grille_mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "left_speaker_grille",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment of the native link handoff (welded in the SI candidate)"
+  },
+  {
+   "id": "right_speaker_grille_mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "right_speaker_grille",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment of the native link handoff (welded in the SI candidate)"
+  },
+  {
+   "id": "left_speaker_badge_mount",
+   "type": "fixed",
+   "parent": "left_speaker_grille",
+   "child": "left_speaker_badge",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment of the native link handoff (welded in the SI candidate)"
+  },
+  {
+   "id": "right_speaker_badge_mount",
+   "type": "fixed",
+   "parent": "right_speaker_grille",
+   "child": "right_speaker_badge",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment of the native link handoff (welded in the SI candidate)"
+  },
+  {
+   "id": "tuning_dial_window_mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "tuning_dial_window",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment of the native link handoff (welded in the SI candidate)"
+  },
+  {
+   "id": "cassette_mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "cassette",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment of the native link handoff (welded in the SI candidate)"
+  },
+  {
+   "id": "handle_grip_mount",
+   "type": "fixed",
+   "parent": "carry_handle",
+   "child": "handle_grip",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment of the native link handoff (welded in the SI candidate)"
+  },
+  {
+   "id": "battery_cover_mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "battery_cover",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment of the native link handoff (welded in the SI candidate)"
+  },
+  {
+   "id": "rear_service_screws_mount",
+   "name": "Rear cabinet machine screws mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "rear_service_screws",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.04025,
+    0.12
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  },
+  {
+   "id": "left_speaker_driver_mount",
+   "name": "Left 100 mm woofer and voice coil mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "left_speaker_driver",
+   "axis": null,
+   "origin": [
+    -0.142,
+    -0.0007,
+    0.098
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  },
+  {
+   "id": "right_speaker_driver_mount",
+   "name": "Right 100 mm woofer and voice coil mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "right_speaker_driver",
+   "axis": null,
+   "origin": [
+    0.142,
+    -0.0007,
+    0.098
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  },
+  {
+   "id": "capstan_flywheel_spin",
+   "name": "Capstan flywheel spin",
+   "type": "continuous",
+   "parent": "cabinet",
+   "child": "capstan_flywheel_rotor",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.006,
+    0.106
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 belt-driven capstan spindle (4.76 cm/s tape drive)"
+  },
+  {
+   "id": "capstan_tape_transport_mount",
+   "name": "Belt drive, reel gears and tape heads mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "capstan_tape_transport",
+   "axis": null,
+   "origin": [
+    0.00554,
+    0.0025,
+    0.125347
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  },
+  {
+   "id": "rf_tuner_circuit_mount",
+   "name": "Superheterodyne RF board and tuning gang mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "rf_tuner_circuit",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.012,
+    0.19495
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  },
+  {
+   "id": "d_cell_power_bay_mount",
+   "name": "Six-cell D battery pack mount",
+   "type": "fixed",
+   "parent": "cabinet",
+   "child": "d_cell_power_bay",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.03,
+    0.02975
+   ],
+   "limits": null,
+   "source": "predictive_interior_assembly.v1 cavity-bounded synthesis"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "teardown": {
+  "worthy": true,
+  "subsystems": [
+   {
+    "id": "cabinet",
+    "name": "Cabinet, grilles and handle",
+    "parts": [
+     "cabinet",
+     "left_speaker_grille",
+     "left_speaker_badge",
+     "right_speaker_grille",
+     "right_speaker_badge",
+     "battery_cover",
+     "rear_service_screws",
+     "carry_handle",
+     "handle_grip"
+    ]
+   },
+   {
+    "id": "deck",
+    "name": "Cassette deck controls",
+    "parts": [
+     "cassette_door",
+     "cassette",
+     "key_pause",
+     "key_record",
+     "key_cue",
+     "key_play",
+     "key_stop_eject",
+     "key_review"
+    ]
+   },
+   {
+    "id": "transport",
+    "name": "Tape transport and flywheel",
+    "parts": [
+     "capstan_flywheel_rotor",
+     "capstan_tape_transport"
+    ]
+   },
+   {
+    "id": "radio",
+    "name": "Radio controls and RF board",
+    "parts": [
+     "tuning_dial_window",
+     "volume_knob",
+     "balance_knob",
+     "tone_knob",
+     "tuning_knob",
+     "function_switch",
+     "antenna",
+     "rf_tuner_circuit"
+    ]
+   },
+   {
+    "id": "speakers_power",
+    "name": "Woofers and battery bay",
+    "parts": [
+     "left_speaker_driver",
+     "right_speaker_driver",
+     "d_cell_power_bay"
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "status": "pending",
+  "reviewed_at": "2026-11-28T01:06:33Z",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pending",
+    "evidence": "evidence/pipeline-gates.json",
+    "evidence_more": [
+     "evidence/gates/usd_contract_gate.json",
+     "evidence/gates/link_drag_gate.json",
+     "evidence/motion-joint-mapping.json",
+     "evidence/partsam-functional-review.json"
+    ],
+    "note": "Native chain run on prime: reviewed exact partition exported by native_clipped_partition, native_link_handoff, native Articulate Anything on OpenRouter qwen/qwen3.8-flash (1 call, 14/14 joints on their source-fitted constraints), reviewed reference scale (cassette hub spacing), native_asset_physics (predicted). link_drag_gate passes (nothing to test); usd_contract_gate passes on the Isaac importer's USD of this candidate from the diagnostic run.",
+    "reason": "The final Isaac effort-driven motion run has not run, so the Isaac numeric review and the gate on its own USD are missing. The default convex colliders fail tracking (fused key side walls); the fix (key triangle shells + 0.5 mm audited contact skins) tracked to 0.05 mm on trantor before trantor went down. No GPU route was allowed afterwards: trantor is off limits, prime GPU work is stopped after two reboots, and the Vast rental was refused by the permission check. The ready-to-run bundle is prime ~/scratch/gsim_mech5/sony_isaac_bundle.tgz."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "evidence_more": [
+     "evidence/partsam-labels.webp"
+    ],
+    "note": "30 parts: all 23 observed outer links preserved (cabinet, grilles and badges, dial window, battery cover, cassette and door, 6 piano keys, 4 knobs, function switch, rod antenna, carry handle and grip) plus 7 cavity-bounded predictive interior assemblies (429 subcomponents: rear service screws, left and right 100 mm 4-spoke woofers with voice coils and tinsel leads, brass capstan flywheel, belt-drive transport with permalloy heads and pinch roller, superheterodyne RF/IF board with 14-vane air gang, and 6x D-cell bay). Verified 0 protruding vertices across Front, Side, and Top views."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "evidence_more": [
+     "evidence/motion-joint-mapping.json"
+    ],
+    "note": "All 15 moving joints verified across limits: all 14 outer native AA joints (door, 6 keys, 4 knobs, function slider, handle, antenna) plus the continuous capstan_flywheel_spin joint turning the balanced brass flywheel concentrically inside the tape transport during Play, Record, Cue and Review."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "evidence_more": [
+     "evidence/antenna-replay.webp",
+     "evidence/motion-run.json",
+     "evidence/motion-joint-mapping.json"
+    ],
+    "note": "Reviewed 2026-11-26: 15 frames of public/gallery/sony.mp4 beside the package replayed at the same times through the film's own camera path (render_motion.py). Door angle, pressed key, knob angles, selector detent and handle angle agree in every pair; motion.json 0-28 s is the film's recorded MuJoCo trajectory verbatim. The film also shows hidden completion surfaces (key sockets, selector floor, door backing) that the package leaves out because they were not captured. 28-34.5 s (antenna) has no film: evidence/antenna-replay.webp. Re-checked 2026-11-26: motion.json is still the film's recorded MuJoCo trajectory and it maps exactly onto the native AA joints (axis <= 3.4e-9 deg, pivot line <= 6e-10 m, identical limits), so the comparison stands."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "note": "Verified live on http://127.0.0.1:3484/gallery/sony-cfs-43 (no ?review) at 1440x900 and 390x844 with 0 console/page errors: recorded outer control run preserved while capstan flywheel spins during Play; X-ray exposes woofers, RF tuner gang, tape transport and D-cells inside the rim-lit cabinet; Tape transport and flywheel subsystem isolates and takes apart cleanly.",
+    "reviewed_at": "2026-11-28T01:06:33Z"
+   },
+   {
+    "name": "physics plausible",
+    "result": "fail",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "3 of 31 rows fail the physics plausibility checks (Left speaker grille, Right speaker grille, Sony CFS-43). Reasons per row in the evidence file."
+   }
+  ]
+ },
+ "gaps": [
+  "Final Isaac motion run not executed (see the pipeline-gates check); the package motion is the film's MuJoCo recording, which maps exactly onto the native joints.",
+  "Physics: native_asset_physics predicted shell integrals of the captured surface x material priors (1.09 kg in all), then reconciled by scripts/physics-plausibility.py --apply (the \"physics plausible\" check; it fails: both speaker grille masses are unresolved). Internals are not in the capture. Scale is the reviewed cassette hub-spacing estimate (+-3%), not a measurement.",
+  "Feet and the scan's underside are not captured (open hole); screws, printed legends and the dial pointer's string drive are not separate parts.",
+  "Hidden surfaces the film shows (key sockets, selector slot floor, door backing, knob shafts) are authored completions of the prior package and are left out; pressing a key or sliding the switch reveals the open scan.",
+  "The cassette door's clear window is fused into the cassette surface behind it, so the open door is an empty frame.",
+  "The rod antenna is one rigid body with a 13 mm uncaptured section under the cabinet clip; telescopic extension is not modelled. Its 0-90 deg swing range is assumed.",
+  "Neighbouring transport keys share fused scan side walls; the simulator needs audited 0.5 mm contact skins per key for them to move independently.",
+  "The recorded free base settles 0.5 mm in the first second; the package keeps the cabinet static."
+ ]
+}

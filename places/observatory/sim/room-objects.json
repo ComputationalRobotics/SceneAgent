@@ -1,0 +1,1529 @@
+{
+ "schema": "sceneagent.place_sim.v1",
+ "place": "observatory",
+ "generated_at": "2026-11-26T18:31:08+00:00",
+ "frame": "LiveScene's observatory frame, metres, z up: p = 3.7028187232023315 x the run's aligned Gaussian position (the room splats' uniform scale; no rotation or offset). Object splats are already in this frame (positions and scales multiplied; SH unchanged).",
+ "source": {
+  "machine": "NAS (seldon), read through prime; the run was on invictus",
+  "paths": [
+   "/volume1/homes/seldon/archives/spark_archive_20261021/invictus/Research/computational_robotics/data/observatory_interior_20261012/real2sim/gaussians/point_cloud.ply",
+   "/volume1/homes/seldon/archives/spark_archive_20261021/invictus/Research/computational_robotics/data/observatory_interior_20261012/real2sim/objects_consolidated.json",
+   "/volume1/homes/seldon/archives/spark_archive_20261021/invictus/Research/computational_robotics/out/observatory_interior_20261012/resume_20261017/wall_controls_gaussian_binding_r4/binding/source_body_labels.npz",
+   "/volume1/homes/seldon/archives/spark_archive_20261021/invictus/Research/computational_robotics/out/observatory_interior_20261012/resume_20261017/wall_controls_source_visual_replacement_r4/replacement/replacement.json"
+  ],
+  "notes": [
+   "Room objects only. The telescope, dome shutters and wall controls are the parent's workcell package.",
+   "Each splat is the object's point_indices trimmed by the pipeline's own robust inlier rule (real2sim/src/assignment.py summarize_assigned_points), minus rows the room export gave to the telescope, dome and wall-control bodies or suppressed. Nothing else is filtered.",
+   "SPZ v3 with SH3, like the room splats; Spark 2.1 reads v3.",
+   "Built by scripts/places-observatory-room-objects.py and scripts/places-observatory-room-package.py."
+  ]
+ },
+ "objects": [
+  {
+   "id": "95",
+   "name": "Observing ladder",
+   "split": false,
+   "unsplit_reason": "The run's Gaussian membership for this object is not the object, so it is shown as a pin only. The membership is the whole room: 1,247,772 rows over 9.2 x 8.7 x 9.9 m (walls, dome, desks). It is not the ladder, so no splat; the pin stays.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Observing ladder",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "wood",
+      "mass_kg": 12.5,
+      "density_kg_m3": 500.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.4,
+      "restitution": 0.2,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "wood",
+    "mass_kg": 12.5,
+    "density_kg_m3": 500.0,
+    "static_friction": 0.6,
+    "dynamic_friction": 0.4,
+    "restitution": 0.2,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "gate": {
+    "status": "fail",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "fail",
+      "evidence": "evidence/room-95.webp",
+      "note": "The membership is the whole room: 1,247,772 rows over 9.2 x 8.7 x 9.9 m (walls, dome, desks). It is not the ladder, so no splat; the pin stays."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "27",
+   "name": "Stair door",
+   "split": false,
+   "unsplit_reason": "The run's Gaussian membership for this object is not the object, so it is shown as a pin only. The membership is mostly haze seen through the glazed door, reaching about 1.5 m outside the east wall (4.3 m long). Not a door shape, so no splat; the pin stays.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Stair door",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "metal",
+      "mass_kg": 12.0,
+      "density_kg_m3": 7800.0,
+      "static_friction": 0.6116407513618469,
+      "dynamic_friction": 0.5165785551071167,
+      "restitution": 0.18354198336601257,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "metal",
+    "mass_kg": 12.0,
+    "density_kg_m3": 7800.0,
+    "static_friction": 0.6116407513618469,
+    "dynamic_friction": 0.5165785551071167,
+    "restitution": 0.18354198336601257,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "gate": {
+    "status": "fail",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "fail",
+      "evidence": "evidence/room-27.webp",
+      "note": "The membership is mostly haze seen through the glazed door, reaching about 1.5 m outside the east wall (4.3 m long). Not a door shape, so no splat; the pin stays."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "name": "Telescope plinth",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Telescope plinth",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "fabric",
+      "mass_kg": 12.5,
+      "density_kg_m3": 125.0,
+      "static_friction": 0.85,
+      "dynamic_friction": 0.75,
+      "restitution": 0.05,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "fabric",
+    "mass_kg": 12.5,
+    "density_kg_m3": 125.0,
+    "static_friction": 0.85,
+    "dynamic_friction": 0.75,
+    "restitution": 0.05,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/10.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-10.webp",
+      "note": "The carpeted plinth box with the pier's footprint cut out (13,497 pier rows belong to the telescope body). Thin floor streaks radiate from its foot."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 99,138 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "name": "CRT monitor",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "CRT monitor",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "plastic",
+      "mass_kg": 0.955917185328427,
+      "density_kg_m3": 739.9775403800893,
+      "static_friction": 0.5717413425445557,
+      "dynamic_friction": 0.4733860194683075,
+      "restitution": 0.20503118634223938,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "plastic",
+    "mass_kg": 0.955917185328427,
+    "density_kg_m3": 739.9775403800893,
+    "static_friction": 0.5717413425445557,
+    "dynamic_friction": 0.4733860194683075,
+    "restitution": 0.20503118634223938,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/12.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-12.webp",
+      "note": "The CRT monitor's casing and bezel; the dark screen face is sparse. A faint halo of loose Gaussians around it."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 16,606 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "19",
+   "name": "LCD monitor",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "LCD monitor",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "plastic",
+      "mass_kg": 2.5,
+      "density_kg_m3": 1000.0,
+      "static_friction": 0.4,
+      "dynamic_friction": 0.3,
+      "restitution": 0.1,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "plastic",
+    "mass_kg": 2.5,
+    "density_kg_m3": 1000.0,
+    "static_friction": 0.4,
+    "dynamic_friction": 0.3,
+    "restitution": 0.1,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/19.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-19.webp",
+      "note": "The LCD monitor and the keyboard area in front of it on the desk."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 14,940 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "15",
+   "name": "Logbook desk",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Logbook desk",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "wood",
+      "mass_kg": 12.5,
+      "density_kg_m3": 650.0,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.4,
+      "restitution": 0.1,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "wood",
+    "mass_kg": 12.5,
+    "density_kg_m3": 650.0,
+    "static_friction": 0.5,
+    "dynamic_friction": 0.4,
+    "restitution": 0.1,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/15.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-15.webp",
+      "note": "The desk's top with the papers and the open logbook on it; the legs are not in the membership. Shares rows with the logbook (393)."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 86,720 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "246",
+   "name": "Optics desk",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Optics desk",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "wood",
+      "mass_kg": 15.0,
+      "density_kg_m3": 600.0,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.4,
+      "restitution": 0.1,
+      "collision": "box",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "wood",
+    "mass_kg": 15.0,
+    "density_kg_m3": 600.0,
+    "static_friction": 0.5,
+    "dynamic_friction": 0.4,
+    "restitution": 0.1,
+    "collision": "box",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/246.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-246.webp",
+      "note": "The white double-pedestal desk with its drawers and the items on its top."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 35,745 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "81",
+   "name": "Tall filing cabinet",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Tall filing cabinet",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "metal",
+      "mass_kg": 45.0,
+      "density_kg_m3": 7800.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.5,
+      "restitution": 0.1,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "metal",
+    "mass_kg": 45.0,
+    "density_kg_m3": 7800.0,
+    "static_friction": 0.6,
+    "dynamic_friction": 0.5,
+    "restitution": 0.1,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/81.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-81.webp",
+      "note": "The cabinet's front with four drawer handles and its top; the sides are sparse."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 16,479 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "142",
+   "name": "Chalkboard",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Chalkboard",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "wood",
+      "mass_kg": 12.5,
+      "density_kg_m3": 650.0,
+      "static_friction": 0.45,
+      "dynamic_friction": 0.35,
+      "restitution": 0.15,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "wood",
+    "mass_kg": 12.5,
+    "density_kg_m3": 650.0,
+    "static_friction": 0.45,
+    "dynamic_friction": 0.35,
+    "restitution": 0.15,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/142.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-142.webp",
+      "note": "The green board in its frame on the A-frame legs. Clean."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 133,404 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "31",
+   "name": "Presentation table",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Presentation table",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "plastic",
+      "mass_kg": 12.5,
+      "density_kg_m3": 650.0,
+      "static_friction": 0.4,
+      "dynamic_friction": 0.3,
+      "restitution": 0.1,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "plastic",
+    "mass_kg": 12.5,
+    "density_kg_m3": 650.0,
+    "static_friction": 0.4,
+    "dynamic_friction": 0.3,
+    "restitution": 0.1,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/31.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-31.webp",
+      "note": "The table top and its T base. A small stray cluster about 1.5 m away is part of the membership."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 46,167 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "53",
+   "name": "Exit door",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Exit door",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "metal",
+      "mass_kg": 25.0,
+      "density_kg_m3": 7850.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.4,
+      "restitution": 0.2,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "metal",
+    "mass_kg": 25.0,
+    "density_kg_m3": 7850.0,
+    "static_friction": 0.6,
+    "dynamic_friction": 0.4,
+    "restitution": 0.2,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/53.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-53.webp",
+      "note": "The grey door with its papers. A blue item on the wall beside it is in the membership."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 93,681 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "66",
+   "name": "Electrical panel",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Electrical panel",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "metal",
+      "mass_kg": 0.6404331764214454,
+      "density_kg_m3": 7850.0,
+      "static_friction": 0.6244131326675415,
+      "dynamic_friction": 0.4672333300113678,
+      "restitution": 0.1658414900302887,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "metal",
+    "mass_kg": 0.6404331764214454,
+    "density_kg_m3": 7850.0,
+    "static_friction": 0.6244131326675415,
+    "dynamic_friction": 0.4672333300113678,
+    "restitution": 0.1658414900302887,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/66.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-66.webp",
+      "note": "The grey electrical cabinet with its labels and blue conduit. 3,176 rows that belong to the wall-control bodies are left out."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 59,106 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "531",
+   "name": "Armillary sphere",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Armillary sphere",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "metal",
+      "mass_kg": 1.2,
+      "density_kg_m3": 7800.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.4,
+      "restitution": 0.1,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "metal",
+    "mass_kg": 1.2,
+    "density_kg_m3": 7800.0,
+    "static_friction": 0.6,
+    "dynamic_friction": 0.4,
+    "restitution": 0.1,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/531.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-531.webp",
+      "note": "The sphere of rings and its stand, with a loose trail of Gaussians behind it. Its identity was not reviewed by the run."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 25,501 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "13",
+   "name": "Grey office chair",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Grey office chair",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "fabric",
+      "mass_kg": 12.5,
+      "density_kg_m3": 478.9051639255491,
+      "static_friction": 0.5796073079109192,
+      "dynamic_friction": 0.44917580485343933,
+      "restitution": 0.026307862251996994,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "fabric",
+    "mass_kg": 12.5,
+    "density_kg_m3": 478.9051639255491,
+    "static_friction": 0.5796073079109192,
+    "dynamic_friction": 0.44917580485343933,
+    "restitution": 0.026307862251996994,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/13.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-13.webp",
+      "note": "The grey office chair: back, seat, column and five-star base. Clean."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 35,341 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "18",
+   "name": "Red office chair",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Red office chair",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "fabric",
+      "mass_kg": 12.5,
+      "density_kg_m3": 335.17712339556067,
+      "static_friction": 0.5272083282470703,
+      "dynamic_friction": 0.4427850842475891,
+      "restitution": 0.11942150443792343,
+      "collision": "convex_hull",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "fabric",
+    "mass_kg": 12.5,
+    "density_kg_m3": 335.17712339556067,
+    "static_friction": 0.5272083282470703,
+    "dynamic_friction": 0.4427850842475891,
+    "restitution": 0.11942150443792343,
+    "collision": "convex_hull",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/18.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-18.webp",
+      "note": "The red office chair, sparse (13,346 rows) but its back, seat and base read."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 13,346 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "0",
+   "name": "Beige armchair",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Beige armchair",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "fabric",
+      "mass_kg": 12.5,
+      "density_kg_m3": 120.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.4,
+      "restitution": 0.0,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "fabric",
+    "mass_kg": 12.5,
+    "density_kg_m3": 120.0,
+    "static_friction": 0.6,
+    "dynamic_friction": 0.4,
+    "restitution": 0.0,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/0.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-0.webp",
+      "note": "The beige armchair. Clean, with a little wall colour at its back."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 48,298 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "1",
+   "name": "Red office chair",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Red office chair",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "fabric",
+      "mass_kg": 12.5,
+      "density_kg_m3": 490.6339160738807,
+      "static_friction": 0.5710808038711548,
+      "dynamic_friction": 0.4222467243671417,
+      "restitution": 0.053823355585336685,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "fabric",
+    "mass_kg": 12.5,
+    "density_kg_m3": 490.6339160738807,
+    "static_friction": 0.5710808038711548,
+    "dynamic_friction": 0.4222467243671417,
+    "restitution": 0.053823355585336685,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/1.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-1.webp",
+      "note": "The red office chair with a short trail of floor Gaussians."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 27,184 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "80",
+   "name": "Red office chair",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Red office chair",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "fabric",
+      "mass_kg": 12.0,
+      "density_kg_m3": 504.6574156152778,
+      "static_friction": 0.6080161929130554,
+      "dynamic_friction": 0.4386436641216278,
+      "restitution": 0.05779539793729782,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "fabric",
+    "mass_kg": 12.0,
+    "density_kg_m3": 504.6574156152778,
+    "static_friction": 0.6080161929130554,
+    "dynamic_friction": 0.4386436641216278,
+    "restitution": 0.05779539793729782,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/80.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-80.webp",
+      "note": "The red office chair, with some orange wall colour beside it and a trail of floor Gaussians."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 31,597 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "2",
+   "name": "Lavender chair",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Lavender chair",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "fabric",
+      "mass_kg": 0.9865188776977776,
+      "density_kg_m3": 570.6189501635014,
+      "static_friction": 0.5705811977386475,
+      "dynamic_friction": 0.4790439009666443,
+      "restitution": 0.12884384393692017,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "fabric",
+    "mass_kg": 0.9865188776977776,
+    "density_kg_m3": 570.6189501635014,
+    "static_friction": 0.5705811977386475,
+    "dynamic_friction": 0.4790439009666443,
+    "restitution": 0.12884384393692017,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/2.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-2.webp",
+      "note": "The lavender chair on its fixed legs, with a little blue wall colour at its back."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 22,633 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "77",
+   "name": "Lavender chair",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Lavender chair",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "fabric",
+      "mass_kg": 4.5,
+      "density_kg_m3": 1200,
+      "static_friction": 0.5753687620162964,
+      "dynamic_friction": 0.4616784453392029,
+      "restitution": 0.062305327504873276,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "fabric",
+    "mass_kg": 4.5,
+    "density_kg_m3": 1200,
+    "static_friction": 0.5753687620162964,
+    "dynamic_friction": 0.4616784453392029,
+    "restitution": 0.062305327504873276,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/77.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-77.webp",
+      "note": "The lavender chair on its fixed legs. Clean."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 21,853 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "378",
+   "name": "Short filing cabinet",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Short filing cabinet",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "metal",
+      "mass_kg": 15.684238310642316,
+      "density_kg_m3": 7800.0,
+      "static_friction": 0.6018539071083069,
+      "dynamic_friction": 0.47687408328056335,
+      "restitution": 0.17391133308410645,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "metal",
+    "mass_kg": 15.684238310642316,
+    "density_kg_m3": 7800.0,
+    "static_friction": 0.6018539071083069,
+    "dynamic_friction": 0.47687408328056335,
+    "restitution": 0.17391133308410645,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/378.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-378.webp",
+      "note": "Sparse (6,943 rows): mostly the cabinet's top edge and its two drawer handles."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 6,943 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "427",
+   "name": "Disconnect cabinet",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Disconnect cabinet",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "metal",
+      "mass_kg": 15.0,
+      "density_kg_m3": 7850.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.5,
+      "restitution": 0.1,
+      "collision": "box",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "metal",
+    "mass_kg": 15.0,
+    "density_kg_m3": 7850.0,
+    "static_friction": 0.6,
+    "dynamic_friction": 0.5,
+    "restitution": 0.1,
+    "collision": "box",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/427.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-427.webp",
+      "note": "The wall-mounted disconnect box with its labels. Clean."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 18,402 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "50",
+   "name": "Pedestal fan",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Pedestal fan",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "metal",
+      "mass_kg": 4.5,
+      "density_kg_m3": 1000.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.4,
+      "restitution": 0.15,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "metal",
+    "mass_kg": 4.5,
+    "density_kg_m3": 1000.0,
+    "static_friction": 0.6,
+    "dynamic_friction": 0.4,
+    "restitution": 0.15,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/50.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-50.webp",
+      "note": "The pedestal fan: guard, column and base. A patch of floor and a red item on the wall are in the membership."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 84,303 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "140",
+   "name": "Fire extinguisher",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Fire extinguisher",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "metal",
+      "mass_kg": 5.0,
+      "density_kg_m3": 7850.0,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.4,
+      "restitution": 0.2,
+      "collision": "cylinder",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "metal",
+    "mass_kg": 5.0,
+    "density_kg_m3": 7850.0,
+    "static_friction": 0.5,
+    "dynamic_friction": 0.4,
+    "restitution": 0.2,
+    "collision": "cylinder",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/140.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-140.webp",
+      "note": "The red extinguisher with its yellow label. Clean."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 9,565 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "393",
+   "name": "Logbook",
+   "split": false,
+   "unsplit_reason": "The run stopped before SAM3D and part decomposition, so the object has no mesh, parts or joints; it is shown as its own segmented capture Gaussians.",
+   "parts": [
+    {
+     "id": "body",
+     "name": "Logbook",
+     "parent": null,
+     "role": "body",
+     "physics": {
+      "material": "paper_cardboard",
+      "mass_kg": 0.45,
+      "density_kg_m3": 700.0,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.4,
+      "restitution": 0.1,
+      "collision": "mesh",
+      "source": "predicted",
+      "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+     }
+    }
+   ],
+   "joints": [],
+   "physics": {
+    "material": "paper_cardboard",
+    "mass_kg": 0.45,
+    "density_kg_m3": 700.0,
+    "static_friction": 0.5,
+    "dynamic_friction": 0.4,
+    "restitution": 0.1,
+    "collision": "mesh",
+    "source": "predicted",
+    "basis": "physics_head_fusion in objects_consolidated.json; fused at 5.758 m per capture unit, masses as recorded"
+   },
+   "splat": "objects/393.spz",
+   "gate": {
+    "status": "pending",
+    "checks": [
+     {
+      "name": "segmented capture Gaussians are the object",
+      "result": "pass",
+      "evidence": "evidence/room-393.webp",
+      "note": "The open logbook with a strip of the desk top round it. Shares rows with the logbook desk (15)."
+     },
+     {
+      "name": "splat lands on the room",
+      "result": "pass",
+      "evidence": "evidence/room-alignment-check.json",
+      "note": "All 13,573 rows equal their served room rows within 0.57 mm."
+     },
+     {
+      "name": "parts match the object",
+      "result": "pending",
+      "note": "No part decomposition exists: the run stopped before SAM3D."
+     }
+    ]
+   }
+  }
+ ],
+ "gate": {
+  "status": "pending",
+  "checks": [
+   {
+    "name": "segmented capture Gaussians are the object",
+    "result": "pass",
+    "note": "23 of 25 memberships are the object; 2 (ladder, stair door) are not and stay pins."
+   },
+   {
+    "name": "splats land on the room",
+    "result": "pass",
+    "evidence": "evidence/room-alignment-check.json"
+   },
+   {
+    "name": "parts match the objects",
+    "result": "pending",
+    "note": "The observatory run stopped before SAM3D and part decomposition for these objects."
+   }
+  ]
+ }
+}

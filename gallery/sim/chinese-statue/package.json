@@ -1,0 +1,1239 @@
+{
+ "slug": "chinese-statue",
+ "name": "Chinese statue",
+ "source": {
+  "machine": "pgx (film run, archived to NAS pgx_out), siracusa model host (PartSAM), pgx (packaging)",
+  "run": "isaac_lab_scenes studio_sunglasses_statue, take out/statue_front_final_v5 (8 Sep 2026; the statue film); statue asset 3dmodels/chinese-statue/chinese_statue.usda",
+  "paths": [
+   "pgx:~/Research/computational_robotics/3dmodels/chinese-statue/chinese_statue.usda (349,824 vertices, 600,506 triangles, 8192 px texture; converted from Downloads/chinese-statue.zip nr1.blend; conversion.json height 1.2 m, source_scale 0.0317, yaw -90)",
+   "NAS archives/computational_robotics/scenes/isaac_lab/pgx_out/statue_front_final_v5/ (report, audit, starting USD, 3 state checkpoints; no per-step trace)",
+   "siracusa:~/scratch/gallery_sim/chinese-statue/parts_l1_textured/ (PartSAM job 20261126-144845-chinese_statue-20024af683) and rec_part_000|003|004/ (recursive jobs)",
+   "pgx:~/scratch/gallery_sim/chinese-statue/pkg/ (packaging, capped scope gsim-statue-pkg)"
+  ],
+  "pipeline_commit": "real2sim 5ff5c648 (siracusa origin/main, model host); fix 8d72bc1f on branch gallery-sim/totoro-statue (pgx worktree, not pushed)"
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "origin": "statue asset frame: base on z = 0, figure faces -x; the film places it at (0.125, 0.530) yawed -90 deg"
+ },
+ "parts": [
+  {
+   "id": "plinth",
+   "name": "Plinth",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "pedestal",
+     "base"
+    ],
+    "triangles": 89085,
+    "note": "Carved stone base block cut cleanly at its flat carved top plane (z = 0.2568 m)."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Plinth' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Plinth' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Plinth' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "throne_back",
+   "name": "Throne back",
+   "parent": "plinth",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [],
+    "triangles": 59133,
+    "note": "Carved stone throne backrest panel behind the figure and armrests."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Throne back' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Throne back' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Throne back' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "throne_seat",
+   "name": "Throne seat and sides",
+   "parent": "plinth",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [],
+    "triangles": 26749,
+    "note": "Carved stone throne sides and seat front flanking the lap robe."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Granite stone at 2,700 kg/m\u00b3 over the mesh's closed volume of 868.6 cm\u00b3.",
+    "mass_kg": 2.345,
+    "density_kg_m3": 2700,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 0.0008686231213932004,
+     "mass_range_kg": [
+      2.258420115622321,
+      2.432144739900961
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "right_armrest",
+   "name": "Right lion armrest",
+   "parent": "throne_back",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "armrest",
+     "lion"
+    ],
+    "triangles": 46549,
+    "note": "Complete carved guardian lion and armrest on the statue's right (+y) side."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Right lion armrest' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Right lion armrest' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Right lion armrest' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "left_armrest",
+   "name": "Left lion armrest",
+   "parent": "throne_seat",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "armrest",
+     "lion"
+    ],
+    "triangles": 42085,
+    "note": "Complete carved guardian lion and armrest on the statue's left (-y) side."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Left lion armrest' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Left lion armrest' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Left lion armrest' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "lap_robe",
+   "name": "Lap robe",
+   "parent": "plinth",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "lap"
+    ],
+    "triangles": 85129,
+    "note": "Carved stone robe draped across the lap and knees down to the plinth."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Lap robe' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Lap robe' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Lap robe' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "upper_body",
+   "name": "Upper body",
+   "parent": "lap_robe",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [],
+    "triangles": 108993,
+    "note": "Carved stone torso, shoulders, collar, and sleeves."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Upper body' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Upper body' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Upper body' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "tablet",
+   "name": "Tablet",
+   "parent": "left_hand",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [],
+    "triangles": 14327,
+    "note": "Carved stone ceremonial tablet held in the left hand."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Tablet' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Tablet' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Tablet' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "beads",
+   "name": "Bead necklace",
+   "parent": "upper_body",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "necklace",
+     "beads"
+    ],
+    "triangles": 15363,
+    "note": "Carved stone bead necklace loop and central pendant over the chest."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Bead necklace' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Bead necklace' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Bead necklace' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "name": "Head",
+   "parent": "upper_body",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [],
+    "triangles": 12106,
+    "note": "Back of the carved stone head, ears, and neck below the cap rim."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Head' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Head' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Head' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "hat",
+   "name": "Hat",
+   "parent": "head",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "hat"
+    ],
+    "triangles": 50667,
+    "note": "Carved stone cap crown and brim snapped along the cap rim groove."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Hat' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Hat' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Hat' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "face",
+   "name": "Face",
+   "parent": "head",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "face"
+    ],
+    "triangles": 18950,
+    "note": "Carved stone forehead, brows, eyes, nose, and cheeks down to the moustache crease."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Face' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Face' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Face' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "beard",
+   "name": "Beard",
+   "parent": "face",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "beard",
+     "moustache"
+    ],
+    "triangles": 13576,
+    "note": "Carved stone moustache and beard below the nose and cheeks."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Beard' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Beard' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Beard' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "right_hand",
+   "name": "Right hand",
+   "parent": "upper_body",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "hand"
+    ],
+    "triangles": 8910,
+    "note": "Complete carved stone right hand resting on the right knee."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Right hand' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Right hand' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Right hand' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "left_hand",
+   "name": "Left hand",
+   "parent": "lap_robe",
+   "kind": "mechanical",
+   "role": "body",
+   "segmentation": {
+    "stage": "real2sim observation route (ingest-photogrammetry -> align-ground-plane -> GroundingDINO+SAM 32 orbit views -> reviewed SplatGraph) + 8 close-up SAM ViT-H anatomical views + PartSAM + 3D welded-mesh carved-groove Random Walker",
+    "labels": [
+     "hand"
+    ],
+    "triangles": 8884,
+    "note": "Complete carved stone left hand and fingers grasping the tablet."
+   },
+   "physics": {
+    "material": "carved stone (the scan; one monolithic carving)",
+    "stiffness": "rigid",
+    "friction": 0.5,
+    "restitution": 0.0,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Left hand' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a unknown part named 'Left hand' (may be hollow).",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "granite_stone",
+     "material_basis": "'carved stone (the scan; one monolithic carving)'",
+     "density_reference_kg_m3": {
+      "min": 2600,
+      "nominal": 2700,
+      "max": 2800
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Left hand' (may be hollow)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "carved stone (the scan; one monolithic carving)",
+      "source": "assumed",
+      "note": "The run treats the statue as one static triangle-mesh collider (studio_sunglasses_statue: kind 'static', collider 'triangleMesh') with PhysX default contact material (friction 0.5, restitution 0.0) and no dynamic mass; surface-partitioned features of a monolithic carving have open interior cut boundaries so hollow vs solid interior thickness is unobserved from exterior photogrammetry."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "throne_back_fixed",
+   "type": "fixed",
+   "parent": "plinth",
+   "child": "throne_back",
+   "axis": null,
+   "origin": [
+    0.1276,
+    0.1507,
+    0.2577
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 141 shared 3D boundary vertices with plinth."
+  },
+  {
+   "id": "throne_seat_fixed",
+   "type": "fixed",
+   "parent": "plinth",
+   "child": "throne_seat",
+   "axis": null,
+   "origin": [
+    0.1296,
+    -0.1003,
+    0.2579
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 82 shared 3D boundary vertices with plinth."
+  },
+  {
+   "id": "right_armrest_fixed",
+   "type": "fixed",
+   "parent": "throne_back",
+   "child": "right_armrest",
+   "axis": null,
+   "origin": [
+    0.1171,
+    0.2588,
+    0.5036
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 309 shared 3D boundary vertices with throne_back."
+  },
+  {
+   "id": "left_armrest_fixed",
+   "type": "fixed",
+   "parent": "throne_seat",
+   "child": "left_armrest",
+   "axis": null,
+   "origin": [
+    0.0377,
+    -0.2354,
+    0.5045
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 585 shared 3D boundary vertices with throne_seat."
+  },
+  {
+   "id": "lap_robe_fixed",
+   "type": "fixed",
+   "parent": "plinth",
+   "child": "lap_robe",
+   "axis": null,
+   "origin": [
+    -0.1195,
+    -0.0096,
+    0.2573
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 450 shared 3D boundary vertices with plinth."
+  },
+  {
+   "id": "upper_body_fixed",
+   "type": "fixed",
+   "parent": "lap_robe",
+   "child": "upper_body",
+   "axis": null,
+   "origin": [
+    -0.0644,
+    0.0731,
+    0.7076
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 196 shared 3D boundary vertices with lap_robe."
+  },
+  {
+   "id": "tablet_fixed",
+   "type": "fixed",
+   "parent": "left_hand",
+   "child": "tablet",
+   "axis": null,
+   "origin": [
+    -0.0861,
+    -0.1508,
+    0.7107
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 159 shared 3D boundary vertices with left_hand."
+  },
+  {
+   "id": "beads_fixed",
+   "type": "fixed",
+   "parent": "upper_body",
+   "child": "beads",
+   "axis": null,
+   "origin": [
+    -0.0255,
+    0.0178,
+    0.8879
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 767 shared 3D boundary vertices with upper_body."
+  },
+  {
+   "id": "head_fixed",
+   "type": "fixed",
+   "parent": "upper_body",
+   "child": "head",
+   "axis": null,
+   "origin": [
+    0.0683,
+    0.0532,
+    1.0294
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 240 shared 3D boundary vertices with upper_body."
+  },
+  {
+   "id": "hat_fixed",
+   "type": "fixed",
+   "parent": "head",
+   "child": "hat",
+   "axis": null,
+   "origin": [
+    0.0877,
+    0.0377,
+    1.1051
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 168 shared 3D boundary vertices with head."
+  },
+  {
+   "id": "face_fixed",
+   "type": "fixed",
+   "parent": "head",
+   "child": "face",
+   "axis": null,
+   "origin": [
+    0.0285,
+    0.0454,
+    1.0622
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 167 shared 3D boundary vertices with head."
+  },
+  {
+   "id": "beard_fixed",
+   "type": "fixed",
+   "parent": "face",
+   "child": "beard",
+   "axis": null,
+   "origin": [
+    -0.0349,
+    0.0208,
+    1.0316
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 222 shared 3D boundary vertices with face."
+  },
+  {
+   "id": "right_hand_fixed",
+   "type": "fixed",
+   "parent": "upper_body",
+   "child": "right_hand",
+   "axis": null,
+   "origin": [
+    -0.0801,
+    0.1717,
+    0.6244
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 68 shared 3D boundary vertices with upper_body."
+  },
+  {
+   "id": "left_hand_fixed",
+   "type": "fixed",
+   "parent": "lap_robe",
+   "child": "left_hand",
+   "axis": null,
+   "origin": [
+    -0.0735,
+    -0.1153,
+    0.6555
+   ],
+   "limits": null,
+   "note": "One monolithic carved stone: 209 shared 3D boundary vertices with lap_robe."
+  }
+ ],
+ "motion": "motion.json",
+ "robots": [
+  {
+   "id": "holder",
+   "name": "Left Panda + Sharpa Wave (holder)",
+   "spec": "robots/holder.json",
+   "motion": "robots.holder"
+  },
+  {
+   "id": "opener",
+   "name": "Right Panda + Sharpa Wave (opener)",
+   "spec": "robots/opener.json",
+   "motion": "robots.opener"
+  },
+  {
+   "id": "sunglasses",
+   "name": "Articulated sunglasses",
+   "mesh": "robots/sunglasses.glb",
+   "motion": "node_poses.sunglasses",
+   "note": "Articulated acetate sunglasses donned on the statue by the two arms: front frame and two temples on 105-degree spring hinges."
+  }
+ ],
+ "teardown": {
+  "worthy": false
+ },
+ "view": {
+  "azimuth_deg": 180,
+  "elevation_deg": 12
+ },
+ "notes": {
+  "scale": "Film scale: the statue stands 1.20 m including its stone base (isaac_lab_scenes/scenes/studio_sunglasses_statue.py STATUE_HEIGHT_M = 1.20; 3dmodels/chinese-statue/conversion.json height_m 1.2), set by the head width of this stylised figure; never measured.",
+  "parts": "The statue is one monolithic carved stone, so every part is a carved anatomical/architectural feature and every joint is fixed. Parts combine the reviewed 32-view GroundingDINO+SAM SplatGraph memberships and PartSAM segments with 8 high-resolution close-up SAM ViT-H renders (head front/left/right/back, right hand, left hand + tablet, and both guardian lion armrests), snapped to 3D carved dihedral grooves via a welded-mesh Random Walker and single-component cleanup so every feature is whole with zero stray patches.",
+  "motion": "The monolithic stone statue remains static throughout the run while two Franka Panda + Sharpa Wave arms open and don a pair of articulated sunglasses (studio_sunglasses_statue, take statue_front_final_v5). Steps 720..7374 (up to stand_off_L) come verbatim from the passive PhysX recording (gallery_recording.npz); steps 7374..30930 (left temple opening, bimanual rim transfer, carry, nose seating, and symmetric park) are reconstructed from the take's saved checkpoints (opened_state.npz, left_corner_state.npz, both_sides_state.npz), 100-step waypoint/prop logs, collision-screened joint paths, rigid bimanual flange-to-rim IK, and statue_run_audit.json (final sunglasses root [0.1506, 0.6054, 1.0715] m, hinges +105.30\u00b0/+105.45\u00b0). Played at 8.7905x to match statue.mp4 (28.63 s)."
+ },
+ "gate": {
+  "status": "fail",
+  "reviewed_at": "2026-11-27",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pending",
+    "evidence": "evidence/pipeline-gates.json",
+    "reason": "Observation route ran on prime (ingest-photogrammetry, stage, align-ground-plane, ground-observations, review-grounded-observations, splatgraph-from-observations) plus 8 close-up SAM ViT-H anatomical views. Publication gates not run: SAM3D needs a model service and Qwen 3.6 stages need paid OpenRouter authorization; scale stage requires a named human authorizer."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "reason": "15 single-component carved parts combining reviewed 32-view GroundingDINO+SAM SplatGraph memberships, PartSAM, 8 close-up SAM ViT-H renders (head front/left/right/back, right hand, left hand + tablet, both guardian lion armrests), and 3D welded-mesh carved-groove Random Walker: hat follows the cap rim groove cleanly, face covers forehead/brows/eyes/nose/cheeks to the carved moustache crease, beard covers moustache and beard, head unifies the back cranium and ears, both hands and both lion armrests are complete, plinth cuts flat at z = 0.2568 m, and zero stray patches exist anywhere."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "reason": "14 fixed joints at shared 3D boundary centroids along the anatomical tree (plinth -> throne_back, throne_seat, lap_robe; throne_seat -> right/left lion armrests; lap_robe -> upper_body -> beads, right_hand, left_hand -> tablet, head -> hat, face -> beard). Exploded view separates all 15 carved features cleanly with zero stray fragments."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "reason": "Full 251.7 s PhysX routine (studio_sunglasses_statue, take statue_front_final_v5) played at 8.7905x to match statue.mp4 (28.63 s): steps 720..7374 verbatim from passive PhysX recording (gallery_recording.npz), steps 7374..30930 reconstructed from saved take checkpoints (opened_state.npz, left_corner_state.npz, both_sides_state.npz), 100-step waypoint/prop logs, rigid bimanual flange-to-rim IK, and statue_run_audit.json. All 8 phases match statue.mp4 and v5_take.mp4 side by side."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-1440.webp",
+    "reason": "Verified live at http://127.0.0.1:3484/gallery/chinese-statue at 1440x900 and 390x844 mobile (also evidence/viewer-390.webp and evidence/viewer-sheet.webp): all 15 parts, two Panda + Sharpa Wave arms, and articulated sunglasses load and play cleanly with accurate part outlines, tag anchors, and physics inspector cards."
+   },
+   {
+    "name": "physics plausible",
+    "result": "fail",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "15 of 16 rows unresolved in physics-plausibility.py: the statue is a static triangle-mesh collider in the run and exterior photogrammetry does not observe whether the monolithic stone carving is solid or hollow inside."
+   }
+  ]
+ }
+}

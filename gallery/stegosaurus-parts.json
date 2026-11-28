@@ -1,0 +1,155 @@
+{
+ "frame": "capture Z-up, ground at z = 0, reconstruction units",
+ "gaussians": 179692,
+ "of": 479461,
+ "dropped_transparent": 40,
+ "excluded": [
+  "display_model_large",
+  "display_model_small",
+  "mounting_hardware",
+  "museum_sign",
+  "floor and plinth"
+ ],
+ "bounds": {
+  "min": [
+   -0.3993,
+   -0.9584,
+   -0.0074
+  ],
+  "max": [
+   1.536,
+   1.6537,
+   1.39
+  ]
+ },
+ "note": "Regional decomposition, not a per-bone anatomical inventory. Plates and ribs are grouped families; scapulae belong to the forelimb regions.",
+ "parts": [
+  {
+   "key": "dorsal_plates",
+   "label": "Dorsal plates",
+   "colour": "#dd945f",
+   "gaussians": 41239,
+   "anchor": [
+    0.4853,
+    0.3637,
+    1.0821
+   ]
+  },
+  {
+   "key": "forelimb_A",
+   "label": "Forelimb A",
+   "colour": "#b25334",
+   "gaussians": 9253,
+   "anchor": [
+    0.1149,
+    -0.3275,
+    0.3237
+   ]
+  },
+  {
+   "key": "forelimb_B",
+   "label": "Forelimb B",
+   "colour": "#7fa8d9",
+   "gaussians": 16355,
+   "anchor": [
+    -0.2588,
+    -0.2455,
+    0.3916
+   ]
+  },
+  {
+   "key": "hindlimb_A",
+   "label": "Hindlimb A",
+   "colour": "#6f8f3a",
+   "gaussians": 7968,
+   "anchor": [
+    0.472,
+    0.1019,
+    0.3441
+   ]
+  },
+  {
+   "key": "hindlimb_B",
+   "label": "Hindlimb B",
+   "colour": "#d9a2b5",
+   "gaussians": 8104,
+   "anchor": [
+    0.3816,
+    0.5525,
+    0.3967
+   ]
+  },
+  {
+   "key": "neck",
+   "label": "Neck",
+   "colour": "#a6d9cc",
+   "gaussians": 6792,
+   "anchor": [
+    -0.2593,
+    -0.4838,
+    0.6597
+   ]
+  },
+  {
+   "key": "pelvis",
+   "label": "Pelvis",
+   "colour": "#43a36b",
+   "gaussians": 9154,
+   "anchor": [
+    0.4613,
+    0.3999,
+    0.8037
+   ]
+  },
+  {
+   "key": "ribcage_and_dorsal_spine",
+   "label": "Ribcage and spine",
+   "colour": "#e2ca83",
+   "gaussians": 31391,
+   "anchor": [
+    0.1024,
+    -0.0203,
+    0.8814
+   ]
+  },
+  {
+   "key": "skull",
+   "label": "Skull",
+   "colour": "#c897d8",
+   "gaussians": 5978,
+   "anchor": [
+    -0.3571,
+    -0.8253,
+    0.6064
+   ]
+  },
+  {
+   "key": "tail",
+   "label": "Tail",
+   "colour": "#4d97cb",
+   "gaussians": 37245,
+   "anchor": [
+    0.8863,
+    0.9095,
+    0.5407
+   ]
+  },
+  {
+   "key": "tail_spikes",
+   "label": "Tail spikes",
+   "colour": "#cf596d",
+   "gaussians": 6213,
+   "anchor": [
+    1.4157,
+    1.4633,
+    0.1881
+   ]
+  }
+ ],
+ "sources": {
+  "point_cloud.ply": "1b2938790adc1cf50b155544765cc03101e19a32a1aff86816b0a198f4e10828",
+  "skinning_source.npz": "67a95ce6f4403f17367a4284a5bb5486f23536256cc33090c6ea0674b401392d",
+  "parts.json": "c861d39b0d905235aa6b0f66216f0d6fe8c13a8229fe0a80386a5a949003dce4",
+  "archive": "seldon NAS archives/spark_archive_20261021/prime/.local/share/real2sim-work/stego-nocollar/scenes/stegosaurus"
+ }
+}

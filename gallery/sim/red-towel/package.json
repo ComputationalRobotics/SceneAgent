@@ -1,0 +1,686 @@
+{
+ "slug": "red-towel",
+ "name": "Red striped towel",
+ "source": {
+  "machine": "prime (film run, 2026-09-09); pgx (record-only re-simulation for the trajectory)",
+  "run": "deformables_3 red_striped_towel; Isaac Lab scene deformables_3_towel, final2_towel take",
+  "paths": [
+   "/volume1/homes/seldon/archives/computational_robotics/deformable_meshes/deformables_3_scenes_pgx/red_striped_towel (NAS)",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/isaac_lab/prime_out/deformables_3/final2_towel (NAS)",
+   "pgx:~/Research/computational_robotics/isaac_lab_scenes/assets/deformables_3/red_striped_towel_cloth.npz",
+   "pgx:~/scratch/gallery_sim/cloth/ils/isaac_lab_scenes/out/gsim_towel (re-simulation)"
+  ],
+  "pipeline_commit": "unrecorded (real2sim, September 2026; 41-stage plan)"
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "origin": "the run's table frame: bench top at z = 0 (the run put this on a 0.994 m packing table)"
+ },
+ "parts": [
+  {
+   "id": "towel",
+   "name": "Hand towel",
+   "parent": "dowel",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "model": "Newton VBD cloth: the scanned towel welded to one sheet, decimated to 7033 particles / 13589 triangles, fold reconstructed around the dowel",
+   "segmentation": {
+    "source": "real2sim deformables_3 red_striped_towel: object 0 'red striped hand towel' (reviewed identity, fabric)",
+    "part_graph": "PartSAM's 8 regions on the SAM3D shell (4 main_body, 4 edge) were reviewed and not used: noisy blotches that follow no hem, border or seam of the towel"
+   },
+   "physics": {
+    "material": "fabric (cotton terry)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.45,
+    "mass_kg": 0.1139,
+    "stretch_stiffness": 3000.0,
+    "stretch_damping": 0.001,
+    "bend_stiffness": 0.05,
+    "bend_damping": 0.001,
+    "contact_radius_m": 0.003,
+    "friction": 0.6,
+    "predicted": {
+     "material": "fabric",
+     "static_friction": 0.654,
+     "dynamic_friction": 0.42,
+     "restitution": 0.14,
+     "density_kg_m3": 500.9,
+     "deformability": 0.525
+    },
+    "source": "predicted",
+    "sources": {
+     "predicted": "physics prior v2 fused over the towel's Gaussians; material confirmed by the identity review. Its density (501 kg/m3 over a shell) is not used.",
+     "assumed": "handbook cotton-terry values the run authored: 0.45 kg/m2, tri_ke 3e3, edge_ke 0.05, friction 0.6",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "density_kg_m3": 1550,
+    "note": "400-900 g/m² (terry towel) over 0.182 m².",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton terry)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (terry towel)",
+     "material_volume_m3": 7.351504242184179e-05,
+     "area_m2": 0.18231730520616765,
+     "areal_density_kg_m2": {
+      "min": 0.4,
+      "nominal": 0.625,
+      "max": 0.9
+     },
+     "areal_ref": "terry_towel",
+     "mass_range_kg": [
+      0.07292692208246707,
+      0.16408557468555088
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "companystore_towel_gsm",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton terry)",
+      "mass_kg": 0.164,
+      "source": "assumed"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "dowel",
+   "name": "Wooden dowel",
+   "parent": "upright_left",
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "authored_from_capture",
+   "model": "static: the run's drawn round bar along the fitted axis (0.80 m, tilted 3.5 degrees as scanned) at the scanned 6.2 mm radius, coloured from the scanned rod surface; collider an 11.2 mm square box on the same axis",
+   "segmentation": {
+    "source": "real2sim deformables_3 red_striped_towel: object 1 'wooden dowel rod'",
+    "part_graph": "PartSAM's 8 lengthwise strips (wooden shaft / decorative wrap) on the SAM3D rod were reviewed and not used: they split one turned dowel along its length"
+   },
+   "geometry": {
+    "axis": [
+     0.99252,
+     -0.106,
+     -0.06055
+    ],
+    "centre": [
+     -0.00223,
+     -0.01438,
+     0.52084
+    ],
+    "length_m": 0.8032,
+    "scan_radius_m": 0.0062,
+    "collider": "box 0.0112 x 0.0112 x 0.823 m"
+   },
+   "physics": {
+    "material": "wood",
+    "stiffness": "rigid",
+    "motion": "static",
+    "friction": 0.6,
+    "density_kg_m3": 448,
+    "mass_kg": 0.04293,
+    "restitution": 0.187,
+    "predicted": {
+     "static_friction": 0.598,
+     "dynamic_friction": 0.464,
+     "rigidity": 0.891
+    },
+    "source": "predicted",
+    "sources": {
+     "predicted": "physics prior v2, material corrected to wood by the identity review; mass = predicted density x the scanned 6.2 mm radius x 0.80 m (the prior's own 0.66 kg object mass is not used)",
+     "assumed": "friction 0.6 authored for the run; static collider in the run",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "Softwood lumber at 448 kg/m³ over the mesh's closed volume of 95.83 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "softwood_lumber",
+     "material_basis": "identified as wood; class range, nominal softwood lumber",
+     "density_reference_kg_m3": {
+      "min": 392,
+      "nominal": 448,
+      "max": 762
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 9.58285931450707e-05,
+     "mass_range_kg": [
+      0.03756480851286772,
+      0.07302138797654388
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "dettmer2015_mdf",
+      "dettmer2015_pb",
+      "etb_solids",
+      "etb_wood",
+      "fpl_wh2021_ch5"
+     ],
+     "previous": {
+      "material": "wood",
+      "mass_kg": 0.0911,
+      "density_kg_m3": 944.6,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "upright_left",
+   "name": "Left upright",
+   "parent": "foot_left",
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "authored",
+   "model": "authored stand piece (not in the capture): capsule r 12 mm",
+   "physics": {
+    "material": "wood",
+    "stiffness": "rigid",
+    "motion": "static",
+    "friction": 0.6,
+    "mass_kg": 0.1081,
+    "source": "predicted",
+    "sources": {
+     "assumed": "authored for the run so the captured rod has something holding it up; not captured, not predicted; a static collider with no mass in the run",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "density_kg_m3": 448,
+    "note": "Softwood lumber at 448 kg/m³ over the mesh's closed volume of 241.3 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "softwood_lumber",
+     "material_basis": "identified as wood; class range, nominal softwood lumber",
+     "density_reference_kg_m3": {
+      "min": 392,
+      "nominal": 448,
+      "max": 762
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 0.00024128989521604076,
+     "mass_range_kg": [
+      0.09458563892468798,
+      0.18386290015462306
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "dettmer2015_mdf",
+      "dettmer2015_pb",
+      "etb_solids",
+      "etb_wood",
+      "fpl_wh2021_ch5"
+     ],
+     "previous": {
+      "material": "wood",
+      "mass_kg": null,
+      "source": "assumed"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "foot_left",
+   "name": "Left foot",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "authored",
+   "model": "authored stand piece (not in the capture): box 180 x 100 x 20 mm",
+   "physics": {
+    "material": "wood",
+    "stiffness": "rigid",
+    "motion": "static",
+    "friction": 0.6,
+    "mass_kg": 0.1613,
+    "source": "predicted",
+    "sources": {
+     "assumed": "authored for the run so the captured rod has something holding it up; not captured, not predicted; a static collider with no mass in the run",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "density_kg_m3": 448,
+    "note": "Softwood lumber at 448 kg/m³ over the mesh's closed volume of 360 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "softwood_lumber",
+     "material_basis": "identified as wood; class range, nominal softwood lumber",
+     "density_reference_kg_m3": {
+      "min": 392,
+      "nominal": 448,
+      "max": 762
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 0.00036000000491738293,
+     "mass_range_kg": [
+      0.14112000192761412,
+      0.2743200037470458
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "dettmer2015_mdf",
+      "dettmer2015_pb",
+      "etb_solids",
+      "etb_wood",
+      "fpl_wh2021_ch5"
+     ],
+     "previous": {
+      "material": "wood",
+      "mass_kg": null,
+      "source": "assumed"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "upright_right",
+   "name": "Right upright",
+   "parent": "foot_right",
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "authored",
+   "model": "authored stand piece (not in the capture): capsule r 12 mm",
+   "physics": {
+    "material": "wood",
+    "stiffness": "rigid",
+    "motion": "static",
+    "friction": 0.6,
+    "mass_kg": 0.09873,
+    "source": "predicted",
+    "sources": {
+     "assumed": "authored for the run so the captured rod has something holding it up; not captured, not predicted; a static collider with no mass in the run",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "density_kg_m3": 448,
+    "note": "Softwood lumber at 448 kg/m³ over the mesh's closed volume of 220.4 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "softwood_lumber",
+     "material_basis": "identified as wood; class range, nominal softwood lumber",
+     "density_reference_kg_m3": {
+      "min": 392,
+      "nominal": 448,
+      "max": 762
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 0.00022037874813981661,
+     "mass_range_kg": [
+      0.08638846927080811,
+      0.16792860608254026
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "dettmer2015_mdf",
+      "dettmer2015_pb",
+      "etb_solids",
+      "etb_wood",
+      "fpl_wh2021_ch5"
+     ],
+     "previous": {
+      "material": "wood",
+      "mass_kg": null,
+      "source": "assumed"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "foot_right",
+   "name": "Right foot",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "origin": "authored",
+   "model": "authored stand piece (not in the capture): box 180 x 100 x 20 mm",
+   "physics": {
+    "material": "wood",
+    "stiffness": "rigid",
+    "motion": "static",
+    "friction": 0.6,
+    "mass_kg": 0.1613,
+    "source": "predicted",
+    "sources": {
+     "assumed": "authored for the run so the captured rod has something holding it up; not captured, not predicted; a static collider with no mass in the run",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "density_kg_m3": 448,
+    "note": "Softwood lumber at 448 kg/m³ over the mesh's closed volume of 360 cm³.",
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "softwood_lumber",
+     "material_basis": "identified as wood; class range, nominal softwood lumber",
+     "density_reference_kg_m3": {
+      "min": 392,
+      "nominal": 448,
+      "max": 762
+     },
+     "volume_basis": "closed metric mesh volume (closed surfaces)",
+     "material_volume_m3": 0.00035999999821186013,
+     "mass_range_kg": [
+      0.14111999929904917,
+      0.2743199986374374
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "dettmer2015_mdf",
+      "dettmer2015_pb",
+      "etb_solids",
+      "etb_wood",
+      "fpl_wh2021_ch5"
+     ],
+     "previous": {
+      "material": "wood",
+      "mass_kg": null,
+      "source": "assumed"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "dowel_on_left_upright",
+   "type": "fixed",
+   "parent": "upright_left",
+   "child": "dowel",
+   "axis": null,
+   "origin": [
+    -0.40083,
+    0.02819,
+    0.54515
+   ],
+   "limits": null
+  },
+  {
+   "id": "dowel_on_right_upright",
+   "type": "fixed",
+   "parent": "upright_right",
+   "child": "dowel",
+   "axis": null,
+   "origin": [
+    0.39636,
+    -0.05696,
+    0.49652
+   ],
+   "limits": null,
+   "note": "closes the stand; all stand pieces are static colliders in the run"
+  },
+  {
+   "id": "left_upright_in_foot",
+   "type": "fixed",
+   "parent": "foot_left",
+   "child": "upright_left",
+   "axis": null,
+   "origin": [
+    -0.40083,
+    0.02819,
+    0.02
+   ],
+   "limits": null
+  },
+  {
+   "id": "right_upright_in_foot",
+   "type": "fixed",
+   "parent": "foot_right",
+   "child": "upright_right",
+   "axis": null,
+   "origin": [
+    0.39636,
+    -0.05696,
+    0.02
+   ],
+   "limits": null
+  },
+  {
+   "id": "towel_over_dowel",
+   "type": "contact",
+   "parent": "dowel",
+   "child": "towel",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "no joint: the towel hangs over the dowel by friction (mu 0.6) and contact alone, as in the run"
+  }
+ ],
+ "attachments": [
+  {
+   "id": "hand",
+   "kind": "kinematic particle patch",
+   "part": "towel",
+   "particles": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    22,
+    6618,
+    6619,
+    6620,
+    6622,
+    6623,
+    6624,
+    6627,
+    6628,
+    6631,
+    6632,
+    6635,
+    6636,
+    6640
+   ],
+   "radius_m": 0.045,
+   "pinched_at_s": 1.5,
+   "released_at_s": 7.708,
+   "note": "the fold apex over the dowel and the particles within 45 mm, driven along the run's scripted path (up off the rod, out, hold, down to the bench); a stand-in for a hand, not a robot"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "vertex_motion": [
+  {
+   "part": "towel",
+   "file": "motion/towel.vtx.bin",
+   "model": "Newton VBD cloth, 7033 particles / 13589 triangles (re-simulated run)",
+   "frames": 336,
+   "vertices": 7033,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 13.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.279019,
+    -0.090785,
+    -0.11155
+   ],
+   "max": [
+    0.246296,
+    0.46565,
+    0.76176
+   ],
+   "max_quantization_error_m": 6.662923429101575e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  }
+ ],
+ "ground": {
+  "note": "The bench top (z = 0) is the run's support; it is not part of the capture and not in parts.glb"
+ },
+ "teardown": {
+  "worthy": false,
+  "subsystems": []
+ },
+ "glb_report": {
+  "nodes": [
+   {
+    "name": "towel_mesh",
+    "vertices": 14238,
+    "triangles": 13589
+   },
+   {
+    "name": "dowel_mesh",
+    "vertices": 66,
+    "triangles": 128
+   },
+   {
+    "name": "upright_left_mesh",
+    "vertices": 266,
+    "triangles": 528
+   },
+   {
+    "name": "foot_left_mesh",
+    "vertices": 8,
+    "triangles": 12
+   },
+   {
+    "name": "upright_right_mesh",
+    "vertices": 266,
+    "triangles": 528
+   },
+   {
+    "name": "foot_right_mesh",
+    "vertices": 8,
+    "triangles": 12
+   }
+  ],
+  "vid_roundtrip": {
+   "vertices": 14238,
+   "max_rest_mismatch_m": 2.7418136649970393e-08,
+   "vid_min": 0,
+   "vid_max": 7032,
+   "particles_covered": 7033
+  },
+  "bytes": 1099476
+ },
+ "notes": {
+  "origin": "captured = geometry from the capture (scan surface or the run's reviewed segmentation of it); authored_from_capture = a simulation body the run authored to the capture's dimensions and appearance; authored = added by the run, not in the capture",
+  "node_layout": "parts.glb: each part is an empty identity node named by part id with one child node '<id>_mesh' holding its single primitive. Node transforms are identity; POSITION is float32 in the package frame (metres, Z up).",
+  "vertex_motion": {
+   "what": "Soft and flexible parts move by per-frame vertex positions, not by joints. Each entry of package.json vertex_motion names a part, a binary file and its decoding.",
+   "binary_layout": "file = little-endian uint16, frame-major: frames x vertices x 3 (x, y, z); value q decodes to min[axis] + q / 65535 * (max[axis] - min[axis]) using that entry's min and max; no header.",
+   "timing": "frame k is the state at t = t0_s + k / fps (seconds on the motion.json clock); between frames interpolate positions linearly; before t0_s hold frame 0, after the last frame hold the last frame. Rest geometry in parts.glb is the state before frame 0.",
+   "vertex_mapping": "the part's '<id>_mesh' primitive carries a float32 attribute _VID (integer-valued). For GLB vertex i, position[i] = frame[_VID[i]] (a row of the motion file). Several GLB vertices may share a row (face-varying UV seams split a particle) and several parts may share one file (regions of one simulated cloth): load each file once and index it per part.",
+   "apply": "write the decoded positions straight into the mesh's POSITION buffer (package frame; the node and its parent are identity), then recompute vertex normals from the triangles every frame (the stored NORMAL is the rest pose's, quantized). Keep material double-sided for cloth.",
+   "bounds": "update the bounding sphere/box per frame or disable frustum culling for these meshes; cloth can leave its rest bounds (it falls, swings, unrolls)."
+  },
+  "objects_keyframes": "motion.json objects[<part id>] keyframes are rigid transforms applied to that part's rest-pose geometry: T(t) * T(rest)^-1 (position_xyz, rotation_wxyz), set as the part node's local transform.",
+  "fixtures": "motion.json fixtures (when present) are the scripted force fixtures or kinematic patches that drove the cloth (target_xyz per keyframe, force_limit_n; 0 = released). They are not robots and need not be drawn; drawing a small dark block at target_xyz while force_limit_n > 0 matches the run's own film."
+ },
+ "gate": {
+  "status": "pending",
+  "reviewed_at": "2026-11-26T23:06:24+00:00",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pending",
+    "evidence": "evidence/pipeline-gates.json",
+    "reason": "Qwen 3.6 stages need the siracusa relay (paid OpenRouter); awaiting Luke's decision",
+    "detail": "Moved forward with current real2sim (branch gallery-sim/cloth 54a6378 on origin/main 5ff5c64), on pgx at the run's recorded paths, 2026-11-26: ground-surface mask review prepared and applied (19 of 19 masks accepted: each covers only the capture's support plane), source-bound identity review prepared and applied (towel = objects 0 and 2, one instance; wooden rod = object 1). 21 of 49 stages are now current (evidence/pipeline-status.json). Metric scale (stage 7) is already current, so no scale stage ran. Blocked at stage 22, Infer predictive object infills: the plan runs it with --provider openrouter --model qwen/qwen3.6-35b-a3b, which goes through the siracusa relay to paid OpenRouter. Stages 22-49 are therefore not run, including all four publication gates (link_drag_gate, background_remnant_gate, usd_contract_gate, post-alignment review). The declared-support route for the background-completion refusal (gallery-sim/rudbeckia) applies at stage 42, which is not reached. The September run's own publication was refused at background completion (held-out coverage 0.765 < 0.85)."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "reason": "Hand towel (one cloth sheet, as the capture shows) and Wooden dowel are the capture's two reviewed objects; PartSAM's towel blotches and the dowel's lengthwise strips were reviewed and rejected as crossing no real boundary. The dowel is drawn as the run drew it, a round bar on the scanned axis at the scanned radius, coloured from the scan. The two uprights and feet are the run's authored stand (origin: authored), not captured parts."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/attachment-sweep.webp",
+    "reason": "The 32-particle hand patch at the fold apex lifts the towel off the dowel, holds, lowers and releases at 7.7 s; the stand stays static; the towel then piles on the bench. The package's own files replay the same states: evidence/package-replay-check.webp."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare-1.webp",
+    "reason": "The film take saved frames only, so the scene was re-run record-only from the same code (isaac_lab_scenes 9e775b8), bundle and parameters in a rebuilt isaac-lab-newton image (Isaac Lab a4b93d6, newton 1.5.1, warp 1.16.0). Its spawn, after-10-step and settled statistics equal the film run's report, the fold is taken at 1.50 s (32 particles) and released at 7.71 s as in the film, and the replay matches the film at 8 moments including the final pile (film-compare-1.webp, film-compare-2.webp)."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-1440.webp",
+    "reason": "Live review page at 1440 px (viewer-1440.webp) and 390 px (viewer-390.webp) at 1 s (the hand takes the fold) and 5 s (held clear of the dowel, swinging): the viewer now frames the whole clip from the vertex_motion bounds, so the lifted towel stays in the plate; labels sit on the right parts; the stand stands on the floor; no stripes, nothing clipped or sliced. The towel is held up by the run's kinematic hand patch, which the viewer does not draw (motion.json fixtures; the phase caption names it)."
+   },
+   {
+    "name": "physics plausible",
+    "result": "pass",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "All 7 rows pass: material, density, volume basis, published mass range, part sum and size."
+   }
+  ]
+ }
+}

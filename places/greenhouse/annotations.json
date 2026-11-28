@@ -1,0 +1,26 @@
+{
+ "schema": "sceneagent.place_annotations.v1",
+ "place": "greenhouse",
+ "physics": "authored",
+ "source": {
+  "host": "siracusa",
+  "path": "/home/lrh/Research/computational_robotics/scope/scripts/simulate_botanical_house.py",
+  "sha256": "9aada1558c5b3cd3422cfa746785bc4b5964d9b912eaf7d0735dd7ba06589e6c",
+  "bytes": 18711
+ },
+ "frame": "LiveScene's garden frame, metres, z up (public/pipeline/garden/scene.json). Positions are each prop's bounds centre, or its bloom for the flower, at the replay's first frame.",
+ "made_by": "scripts/build_place_annotations.py",
+ "scene": {
+  "path": "public/pipeline/garden/scene.json",
+  "sha256": "db1ce41d0cac073cefff4d49bc30f80cfd2ea30f9634fa3b6e01752c1c87099b"
+ },
+ "notes": [
+  "No physics was predicted for the greenhouse. These values were set by hand for the MuJoCo simulation in simulate_botanical_house.py, which calls them assumptions, not measured material properties. The solar panel has no body in that simulation."
+ ],
+ "objects": [
+  {"id":"wooden_table","label":"Wooden table","name":"Wooden table","detail":"Hand-placed prop","position":[6.5,-0.4,0.3705],"follow":{"object":"wooden_table","local":[0.0,0.0,0.3705]},"rank":1,"authored":{"motion_type":"static","material":"wood","friction":0.7,"collision":"tabletop box"}},
+  {"id":"glass","label":"Glass of water","name":"Glass of water","detail":"Hand-placed prop","position":[6.6,-0.4,0.796],"follow":{"object":"glass","local":[0.0,0.0,0.055]},"rank":1,"authored":{"motion_type":"dynamic","mass_kg":0.245,"material":"glass with water","friction":0.25,"collision":"open cavity: 64 wall wedges and solid base","note":"132 g glass and 113 g water"}},
+  {"id":"rudbeckia","label":"Rudbeckia","name":"Rudbeckia, long stem","detail":"Hand-placed prop","position":[6.5953,-0.4663,0.929],"follow":{"object":"rudbeckia","local":[-0.0067,-0.0151,0.193]},"rank":1,"authored":{"motion_type":"dynamic","mass_kg":0.004,"material":"stem, leaves and bloom","friction":0.65,"collision":"surface-segmented convex compound"}},
+  {"id":"solar_panel","label":"Small solar panel","name":"Small solar panel","detail":"Hand-placed prop","position":[7.1304,-0.4789,0.8124],"follow":{"object":"solar_panel","local":[0.0,-0.0231,0.0714]},"rank":1,"authored":null}
+ ]
+}

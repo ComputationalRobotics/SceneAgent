@@ -1,0 +1,3959 @@
+{
+ "slug": "rx-480",
+ "name": "RX 480 graphics card",
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "hierarchy": "parts.glb nodes nest by part parent; each part node sits on its joint origin with identity rotation; the mesh hangs on <id>__geom",
+  "joint_frame": "joint origin and axis are in the object root frame at rest, which equals the part node's local frame"
+ },
+ "motion": "motion.json",
+ "robots": null,
+ "parts": [
+  {
+   "id": "pcb",
+   "name": "Printed circuit board",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Plate_mat sheet with the PCIe x16 edge connector tongue; the gold contacts are texture on the tongue.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Printed circuit board' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Printed circuit board' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Printed circuit board' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "backplate",
+   "name": "Backplate",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Sapphire Nitro backplate with its GPU window.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Backplate' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Backplate' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Backplate' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "io_bracket",
+   "name": "I/O bracket",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Dual-slot bracket with the vent grille.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'I/O bracket' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'I/O bracket' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'I/O bracket' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "dvi_port",
+   "name": "DVI-D port",
+   "parent": "io_bracket",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Bracket-side shell and the connector body behind it.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'DVI-D port' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'DVI-D port' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'DVI-D port' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "dvi_jack_screw_upper",
+   "name": "DVI jack screw (upper)",
+   "parent": "dvi_port",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "dvi_jack_screw_lower",
+   "name": "DVI jack screw (lower)",
+   "parent": "dvi_port",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "hdmi_port_1",
+   "name": "HDMI port 1",
+   "parent": "io_bracket",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Counted from the PCB edge connector side of the bracket.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'HDMI port 1' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'HDMI port 1' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'HDMI port 1' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "hdmi_port_2",
+   "name": "HDMI port 2",
+   "parent": "io_bracket",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Counted from the PCB edge connector side of the bracket.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'HDMI port 2' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'HDMI port 2' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'HDMI port 2' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "hdmi_port_3",
+   "name": "HDMI port 3",
+   "parent": "io_bracket",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Counted from the PCB edge connector side of the bracket.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'HDMI port 3' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'HDMI port 3' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'HDMI port 3' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "hdmi_port_4",
+   "name": "HDMI port 4",
+   "parent": "io_bracket",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Counted from the PCB edge connector side of the bracket.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'HDMI port 4' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'HDMI port 4' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'HDMI port 4' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "power_connector",
+   "name": "8-pin PCIe power connector",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "four_pin_header",
+   "name": "Four-pin header",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "four_pin_header_pin_1",
+   "name": "Four-pin header pin 1",
+   "parent": "four_pin_header",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "four_pin_header_pin_2",
+   "name": "Four-pin header pin 2",
+   "parent": "four_pin_header",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "four_pin_header_pin_3",
+   "name": "Four-pin header pin 3",
+   "parent": "four_pin_header",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "four_pin_header_pin_4",
+   "name": "Four-pin header pin 4",
+   "parent": "four_pin_header",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "vrm_choke_1",
+   "name": "VRM choke 1",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'VRM choke 1' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'VRM choke 1' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'VRM choke 1' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "vrm_choke_2",
+   "name": "VRM choke 2",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'VRM choke 2' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'VRM choke 2' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'VRM choke 2' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "vrm_choke_3",
+   "name": "VRM choke 3",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'VRM choke 3' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'VRM choke 3' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'VRM choke 3' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "vrm_choke_4",
+   "name": "VRM choke 4",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'VRM choke 4' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'VRM choke 4' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'VRM choke 4' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "io_chip_large",
+   "name": "Chip beside the display outputs (large)",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Chip beside the display outputs (large)' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Chip beside the display outputs (large)' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Chip beside the display outputs (large)' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "io_chip_small_1",
+   "name": "Chip beside the display outputs (small) 1",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Chip beside the display outputs (small) 1' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Chip beside the display outputs (small) 1' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Chip beside the display outputs (small) 1' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "io_chip_small_2",
+   "name": "Chip beside the display outputs (small) 2",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Chip beside the display outputs (small) 2' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Chip beside the display outputs (small) 2' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Chip beside the display outputs (small) 2' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "edge_chip",
+   "name": "Chip at the top edge near the bracket",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Chip at the top edge near the bracket' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Chip at the top edge near the bracket' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Chip at the top edge near the bracket' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "smd_part_vrm",
+   "name": "Small component below the VRM plate",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Small component below the VRM plate' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Small component below the VRM plate' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Small component below the VRM plate' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_base_plate",
+   "name": "Heatsink base plate",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "The cooler contact plate over the GPU package (untextured white in the source).",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink base plate' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink base plate' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink base plate' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "vrm_cooling_plate",
+   "name": "VRM cooling plate",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'VRM cooling plate' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'VRM cooling plate' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'VRM cooling plate' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "cooler_standoff_1",
+   "name": "Cooler mounting standoff 1",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Cooler mounting standoff 1' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Cooler mounting standoff 1' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Cooler mounting standoff 1' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "cooler_standoff_2",
+   "name": "Cooler mounting standoff 2",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Cooler mounting standoff 2' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Cooler mounting standoff 2' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Cooler mounting standoff 2' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "cooler_standoff_3",
+   "name": "Cooler mounting standoff 3",
+   "parent": "pcb",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Cooler mounting standoff 3' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Cooler mounting standoff 3' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Cooler mounting standoff 3' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "bracket_end_post",
+   "name": "Post at the bracket end of the cooler",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Post at the bracket end of the cooler' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Post at the bracket end of the cooler' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Post at the bracket end of the cooler' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatpipe_under_fan_1",
+   "name": "Heatpipe under fan 1",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatpipe under fan 1' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatpipe under fan 1' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatpipe under fan 1' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatpipe_under_fan_2",
+   "name": "Heatpipe under fan 2",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatpipe under fan 2' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatpipe under fan 2' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatpipe under fan 2' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "short_heatpipe",
+   "name": "Short heatpipe",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Short heatpipe' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Short heatpipe' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Short heatpipe' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "flat_heatpipe_between_the_fans",
+   "name": "Flat heatpipe between the fans",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Flat heatpipe between the fans' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Flat heatpipe between the fans' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Flat heatpipe between the fans' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_01",
+   "name": "Heatsink fin 1",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 1' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 1' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 1' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_02",
+   "name": "Heatsink fin 2",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 2' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 2' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 2' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_03",
+   "name": "Heatsink fin 3",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 3' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 3' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 3' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_04",
+   "name": "Heatsink fin 4",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 4' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 4' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 4' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_05",
+   "name": "Heatsink fin 5",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 5' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 5' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 5' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_06",
+   "name": "Heatsink fin 6",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 6' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 6' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 6' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_07",
+   "name": "Heatsink fin 7",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 7' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 7' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 7' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_08",
+   "name": "Heatsink fin 8",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 8' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 8' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 8' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_09",
+   "name": "Heatsink fin 9",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 9' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 9' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 9' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_10",
+   "name": "Heatsink fin 10",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 10' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 10' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 10' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_11",
+   "name": "Heatsink fin 11",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 11' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 11' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 11' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_12",
+   "name": "Heatsink fin 12",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 12' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 12' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 12' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_13",
+   "name": "Heatsink fin 13",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 13' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 13' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 13' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_14",
+   "name": "Heatsink fin 14",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 14' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 14' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 14' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_15",
+   "name": "Heatsink fin 15",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 15' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 15' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 15' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_16",
+   "name": "Heatsink fin 16",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 16' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 16' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 16' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_17",
+   "name": "Heatsink fin 17",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 17' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 17' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 17' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_18",
+   "name": "Heatsink fin 18",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 18' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 18' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 18' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_19",
+   "name": "Heatsink fin 19",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 19' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 19' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 19' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_20",
+   "name": "Heatsink fin 20",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 20' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 20' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 20' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_21",
+   "name": "Heatsink fin 21",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 21' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 21' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 21' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_22",
+   "name": "Heatsink fin 22",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 22' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 22' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 22' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_23",
+   "name": "Heatsink fin 23",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 23' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 23' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 23' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_24",
+   "name": "Heatsink fin 24",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 24' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 24' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 24' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_25",
+   "name": "Heatsink fin 25",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 25' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 25' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 25' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_26",
+   "name": "Heatsink fin 26",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 26' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 26' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 26' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_27",
+   "name": "Heatsink fin 27",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 27' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 27' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 27' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_28",
+   "name": "Heatsink fin 28",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 28' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 28' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 28' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_29",
+   "name": "Heatsink fin 29",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 29' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 29' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 29' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_30",
+   "name": "Heatsink fin 30",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 30' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 30' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 30' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_31",
+   "name": "Heatsink fin 31",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 31' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 31' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 31' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_32",
+   "name": "Heatsink fin 32",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 32' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 32' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 32' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "heatsink_fin_33",
+   "name": "Heatsink fin 33",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Fins counted from the PCB edge connector side upward.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Heatsink fin 33' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Heatsink fin 33' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Heatsink fin 33' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_shroud",
+   "name": "Fan shroud",
+   "parent": "heatsink_base_plate",
+   "kind": "mechanical",
+   "role": "body",
+   "note": "Front cover with both fan openings plus its side skirts and end caps, modelled as separate pieces of one moulding.",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Fan shroud' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Fan shroud' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Fan shroud' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_strut",
+   "name": "Fan 1 motor strut",
+   "parent": "fan_shroud",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Fan 1 motor strut' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Fan 1 motor strut' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Fan 1 motor strut' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_hub",
+   "name": "Fan 1 hub",
+   "parent": "fan_1_strut",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Fan 1 hub' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Fan 1 hub' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Fan 1 hub' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_blade_1",
+   "name": "Fan 1 blade 1",
+   "parent": "fan_1_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_blade_2",
+   "name": "Fan 1 blade 2",
+   "parent": "fan_1_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_blade_3",
+   "name": "Fan 1 blade 3",
+   "parent": "fan_1_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_blade_4",
+   "name": "Fan 1 blade 4",
+   "parent": "fan_1_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_blade_5",
+   "name": "Fan 1 blade 5",
+   "parent": "fan_1_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_blade_6",
+   "name": "Fan 1 blade 6",
+   "parent": "fan_1_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_blade_7",
+   "name": "Fan 1 blade 7",
+   "parent": "fan_1_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_blade_8",
+   "name": "Fan 1 blade 8",
+   "parent": "fan_1_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_1_blade_9",
+   "name": "Fan 1 blade 9",
+   "parent": "fan_1_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_strut",
+   "name": "Fan 2 motor strut",
+   "parent": "fan_shroud",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Fan 2 motor strut' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Fan 2 motor strut' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Fan 2 motor strut' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_hub",
+   "name": "Fan 2 hub",
+   "parent": "fan_2_strut",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Fan 2 hub' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Fan 2 hub' (may be hollow).",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Fan 2 hub' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_blade_1",
+   "name": "Fan 2 blade 1",
+   "parent": "fan_2_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_blade_2",
+   "name": "Fan 2 blade 2",
+   "parent": "fan_2_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_blade_3",
+   "name": "Fan 2 blade 3",
+   "parent": "fan_2_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_blade_4",
+   "name": "Fan 2 blade 4",
+   "parent": "fan_2_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_blade_5",
+   "name": "Fan 2 blade 5",
+   "parent": "fan_2_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_blade_6",
+   "name": "Fan 2 blade 6",
+   "parent": "fan_2_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_blade_7",
+   "name": "Fan 2 blade 7",
+   "parent": "fan_2_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_blade_8",
+   "name": "Fan 2 blade 8",
+   "parent": "fan_2_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  },
+  {
+   "id": "fan_2_blade_9",
+   "name": "Fan 2 blade 9",
+   "parent": "fan_2_hub",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: material 'None' has no reference density. Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; material 'None' has no reference density.",
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "material 'None' has no reference density",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    },
+    "material": null
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "fan_1_spin",
+   "type": "continuous",
+   "parent": "fan_1_strut",
+   "child": "fan_1_hub",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    0.048119,
+    0.026247,
+    0.068566
+   ],
+   "limits": null,
+   "basis": "Axis through the centre of the fan 1 hub disc (bounding-box centre of the hub component), normal to the card face; the nine blades are fixed to the hub."
+  },
+  {
+   "id": "fan_2_spin",
+   "type": "continuous",
+   "parent": "fan_2_strut",
+   "child": "fan_2_hub",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "origin": [
+    -0.057668,
+    0.026247,
+    0.068566
+   ],
+   "limits": null,
+   "basis": "Axis through the centre of the fan 2 hub disc (bounding-box centre of the hub component), normal to the card face; the nine blades are fixed to the hub."
+  }
+ ],
+ "teardown": {
+  "worthy": true,
+  "subsystems": [
+   {
+    "id": "fans",
+    "name": "Fans",
+    "parts": [
+     "fan_1_strut",
+     "fan_1_hub",
+     "fan_1_blade_1",
+     "fan_1_blade_2",
+     "fan_1_blade_3",
+     "fan_1_blade_4",
+     "fan_1_blade_5",
+     "fan_1_blade_6",
+     "fan_1_blade_7",
+     "fan_1_blade_8",
+     "fan_1_blade_9",
+     "fan_2_strut",
+     "fan_2_hub",
+     "fan_2_blade_1",
+     "fan_2_blade_2",
+     "fan_2_blade_3",
+     "fan_2_blade_4",
+     "fan_2_blade_5",
+     "fan_2_blade_6",
+     "fan_2_blade_7",
+     "fan_2_blade_8",
+     "fan_2_blade_9"
+    ]
+   },
+   {
+    "id": "cooler",
+    "name": "Cooler",
+    "parts": [
+     "heatsink_base_plate",
+     "vrm_cooling_plate",
+     "fan_shroud",
+     "bracket_end_post",
+     "cooler_standoff_1",
+     "cooler_standoff_2",
+     "cooler_standoff_3",
+     "heatpipe_under_fan_1",
+     "heatpipe_under_fan_2",
+     "short_heatpipe",
+     "flat_heatpipe_between_the_fans",
+     "heatsink_fin_01",
+     "heatsink_fin_02",
+     "heatsink_fin_03",
+     "heatsink_fin_04",
+     "heatsink_fin_05",
+     "heatsink_fin_06",
+     "heatsink_fin_07",
+     "heatsink_fin_08",
+     "heatsink_fin_09",
+     "heatsink_fin_10",
+     "heatsink_fin_11",
+     "heatsink_fin_12",
+     "heatsink_fin_13",
+     "heatsink_fin_14",
+     "heatsink_fin_15",
+     "heatsink_fin_16",
+     "heatsink_fin_17",
+     "heatsink_fin_18",
+     "heatsink_fin_19",
+     "heatsink_fin_20",
+     "heatsink_fin_21",
+     "heatsink_fin_22",
+     "heatsink_fin_23",
+     "heatsink_fin_24",
+     "heatsink_fin_25",
+     "heatsink_fin_26",
+     "heatsink_fin_27",
+     "heatsink_fin_28",
+     "heatsink_fin_29",
+     "heatsink_fin_30",
+     "heatsink_fin_31",
+     "heatsink_fin_32",
+     "heatsink_fin_33"
+    ]
+   },
+   {
+    "id": "board",
+    "name": "Circuit board",
+    "parts": [
+     "pcb",
+     "power_connector",
+     "four_pin_header",
+     "io_chip_large",
+     "edge_chip",
+     "smd_part_vrm",
+     "four_pin_header_pin_1",
+     "four_pin_header_pin_2",
+     "four_pin_header_pin_3",
+     "four_pin_header_pin_4",
+     "vrm_choke_1",
+     "vrm_choke_2",
+     "vrm_choke_3",
+     "vrm_choke_4",
+     "io_chip_small_1",
+     "io_chip_small_2"
+    ]
+   },
+   {
+    "id": "io",
+    "name": "Display outputs and bracket",
+    "parts": [
+     "io_bracket",
+     "dvi_port",
+     "dvi_jack_screw_upper",
+     "dvi_jack_screw_lower",
+     "hdmi_port_1",
+     "hdmi_port_2",
+     "hdmi_port_3",
+     "hdmi_port_4"
+    ]
+   },
+   {
+    "id": "backplate",
+    "name": "Backplate",
+    "parts": [
+     "backplate"
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "status": "fail",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pending",
+    "evidence": "evidence/pipeline-gates.json",
+    "note": "link_drag_gate (real2sim 3137163) fails on its wheel model: it reads each fan rotor as a wheel and counts the pitched blades beside a 1.5 mm tip band as carried (evidence/link-drag-gate.json); the blades are the rotor. USD export and usd_contract_gate are blocked until the physics-plausibility stage resolves a mass; Articulate Anything needs an API key or the siracusa GPU and was not run."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "note": "91 parts: PCB, backplate, I/O bracket with DVI-D port, its two jack screws and four HDMI ports, power connector, four-pin header and pins, chips and chokes, heatsink base plate, VRM plate, standoffs, four heatpipes, 33 heatsink fins, fan shroud, two fan struts, two hubs and 18 blades (evidence/link-parts-*.webp). The GPU, memory and power stages are texture on the PCB in the source and stay there. The shroud skirts and caps are modelled as separate pieces of one moulding and are grouped."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "note": "Both fan rotors turn about their hub axes inside the shroud openings; blade 1 in crimson shows the rotation."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "note": "The insertion is the run force model that drove gpu-install.mp4 and motherboard-latch.mp4, re-executed unchanged; the latch film maps exactly to run frames 156-324 and the card height matches at every compared moment. The run fit-corrected the card body to 220 mm and held it with two Panda arms and Sharpa hands; the package keeps the source proportions and has no hands or slot."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "note": "Review copy at 1440 and 390 px (viewer 4fa668a): hovering the fan 1 hub and a fan 1 blade names them on the right parts; the tour, subsystem isolation and phase captions play; nothing clipped, falling or sliced."
+   },
+   {
+    "name": "physics plausible",
+    "result": "fail",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "92 of 92 rows fail the physics plausibility checks (8-pin PCIe power connector, Backplate, Chip at the top edge near the bracket, Chip beside the display outputs (large), Chip beside the display outputs (small) 1, Chip beside the display outputs (small) 2, and more). Reasons per row in the evidence file."
+   }
+  ],
+  "reviewed_at": "2026-11-26T22:36:34Z"
+ },
+ "source": {
+  "machine": "trantor",
+  "run": "rx-480 component recovery pkg_v1 + GPU-install run force model (prime, 2026-09-08) + MuJoCo fan rollout mjcf_fans (2026-11-26)",
+  "paths": [
+   "/home/trantor/gallery_sim_work/rx-480/pipeline/conversion/capture.glb",
+   "/home/trantor/gallery_sim_work/rx-480/review/comp/components.json",
+   "/home/trantor/gallery_sim_work/rx-480/pkg_v1/gallery_build_spec.json",
+   "/home/prime/Research/computational_robotics/scripts/gpu_insertion_dynamics.py",
+   "/home/trantor/gallery_sim_work/rx-480/mjcf_fans/trajectory.json"
+  ],
+  "pipeline_commit": "real2sim 660198c (gallery_package_mjcf); conversion by real2sim scripts/convert_native_capture.py (implementation sha256 754f4122...)",
+  "capture": "Sketchfab model \"RX 480 GPU\" by Igor.Jop (CC BY 4.0): a Sapphire Nitro RX 480, 18,873 faces in 12 source objects, 7 PBR materials",
+  "scale": {
+   "mm_per_source_unit": 0.835,
+   "basis": "the uniform factor at which the PCIe x16 contact segments match the PCI Express CEM contact pitch (GPU-install run calibration)",
+   "check": "I/O bracket 121.2 mm against the 120.0 mm full-height standard; fan diameter 94.3 mm; card 231 x 124 mm",
+   "physically_measured": false
+  },
+  "motion_source": "Insertion: the GPU-install run force model (same script, same numbers as the films). Fan spin: a separate MuJoCo rollout of the package joints; the run never powered the card."
+ },
+ "view": {
+  "azimuth_deg": 60,
+  "elevation_deg": 20
+ },
+ "readouts": [
+  "signal:stroke_mm",
+  "signal:press_N",
+  "signal:connector_N",
+  "joint:fan_1_spin"
+ ]
+}

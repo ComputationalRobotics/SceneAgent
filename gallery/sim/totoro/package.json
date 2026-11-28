@@ -1,0 +1,871 @@
+{
+ "slug": "totoro",
+ "name": "Totoro plush",
+ "source": {
+  "machine": "trantor (film take and re-run), siracusa model host (PartSAM)",
+  "run": "isaac_lab_scenes studio_totoro_sharpa, take out/totoro_sharpa_fuzzy_v13 (12 Oct 2026, the gallery film), re-run 26 Nov 2026 from its frozen source with per-frame recording",
+  "paths": [
+   "NAS archives/computational_robotics/scenes/isaac_lab/trantor_out/totoro_sharpa_fuzzy_v13/ (film take: studio_totoro_sharpa_squeeze.mp4 = public/gallery/totoro.mp4 before compression, audit, stage states, frozen source and assets)",
+   "trantor:~/scratch/gallery_sim/totoro/rerun_v13/ (run.sh, run.log, out/totoro_sharpa_fuzzy_v13_rerun/gallery_recording.npz, audit, mp4)",
+   "trantor:~/Research/computational_robotics/3dmodels/plush/totoro_studio_small/totoro.usda (sha256 fdfc4ddb..., the run asset: 7,261 nodes, 29,159 tets, 29,006-vertex scan skin, embedding 80c05a5e...)",
+   "siracusa:~/scratch/gallery_sim/totoro/parts_l1_textured/ (PartSAM job 20261126-144843-totoro-0065497b44) and rec_part_000|001|004/ (recursive jobs)"
+  ],
+  "pipeline_commit": "real2sim 5ff5c648 (siracusa origin/main; model host); isaac_lab_scenes c03ff8d + frozen run source",
+  "image": "isaac-lab-newton-totoro:20261012 (sha256:78ab4009...; the take itself used sha256:4558171a..., rebuilt the same day)"
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "origin": "run world frame lowered by the bench top (z0 = 0.994051 m); plush rests at about (0.04, 0.03, 0)"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "name": "Body",
+   "parent": null,
+   "kind": "soft",
+   "role": "body",
+   "soft_body": "filling",
+   "segmentation": {
+    "stage": "real2sim observation route: ingest-photogrammetry -> stage-photogrammetry-source -> align-ground-plane (reviewed explicit z=0 plane) -> ground-observations (GroundingDINO+SAM, 32 staged views) -> review-grounded-observations -> splatgraph-from-observations (--photogrammetry-visible-points) -> lifted to the 58,008 scan triangles, reconciled with PartSAM",
+    "labels": [],
+    "triangles": 44032,
+    "note": "The dark fur shell: head, flanks, back and both arms. The arms are moulded bulges of this shell; no sewn seam separates them in the scan, so they are not separate parts."
+   },
+   "physics": {
+    "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+    "friction": 1.5,
+    "stiffness": "soft (carried by the filling)",
+    "source": "predicted",
+    "note": "390-1,000 g/m² (woven canvas) over 0.331 m².",
+    "mass_kg": 0.1657,
+    "density_kg_m3": 1550,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (woven canvas)",
+     "material_volume_m3": 0.00010689425398803173,
+     "area_m2": 0.33137218736289836,
+     "areal_density_kg_m2": {
+      "min": 0.39,
+      "nominal": 0.5,
+      "max": 1.0
+     },
+     "areal_ref": "woven_canvas",
+     "mass_range_kg": [
+      0.12923515307153036,
+      0.33137218736289836
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "wikipedia_cellulose_fiber",
+      "wikipedia_cotton_duck"
+     ],
+     "previous": {
+      "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+      "source": "assumed",
+      "note": "Contact friction of the plush in the run (robot pad pairs report 1.5; bench pairs 0.949 = sqrt(0.6 x 1.5)). Not measured."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "belly_panel",
+   "name": "Belly panel",
+   "parent": "body",
+   "kind": "soft",
+   "role": "feature",
+   "soft_body": "filling",
+   "segmentation": {
+    "stage": "real2sim observation route: ingest-photogrammetry -> stage-photogrammetry-source -> align-ground-plane (reviewed explicit z=0 plane) -> ground-observations (GroundingDINO+SAM, 32 staged views) -> review-grounded-observations -> splatgraph-from-observations (--photogrammetry-visible-points) -> lifted to the 58,008 scan triangles, reconciled with PartSAM",
+    "labels": [
+     "belly"
+    ],
+    "triangles": 5886,
+    "note": "Cream belly fabric with its chevrons; edge snapped to the cream/dark seam in the scan texture."
+   },
+   "physics": {
+    "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+    "friction": 1.5,
+    "stiffness": "soft (carried by the filling)",
+    "source": "predicted",
+    "note": "Mass not resolved: no cited areal density for the fabric 'plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)'. Fails the plausibility gate: no density or no reference range; no cited areal density for the fabric 'plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)'.",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited areal density for the fabric 'plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)'",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+      "source": "assumed",
+      "note": "Contact friction of the plush in the run (robot pad pairs report 1.5; bench pairs 0.949 = sqrt(0.6 x 1.5)). Not measured."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "right_ear",
+   "name": "Right ear",
+   "parent": "body",
+   "kind": "soft",
+   "role": "feature",
+   "soft_body": "filling",
+   "segmentation": {
+    "stage": "real2sim observation route: ingest-photogrammetry -> stage-photogrammetry-source -> align-ground-plane (reviewed explicit z=0 plane) -> ground-observations (GroundingDINO+SAM, 32 staged views) -> review-grounded-observations -> splatgraph-from-observations (--photogrammetry-visible-points) -> lifted to the 58,008 scan triangles, reconciled with PartSAM",
+    "labels": [
+     "ear"
+    ],
+    "triangles": 2327,
+    "note": "Ear masks lifted, cut at the ear base where PartSAM agreed."
+   },
+   "physics": {
+    "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+    "friction": 1.5,
+    "stiffness": "soft (carried by the filling)",
+    "source": "predicted",
+    "note": "Mass not resolved: 'Right ear' carries its object's fabric material, which does not describe it. Fails the plausibility gate: no density or no reference range; 'Right ear' carries its object's fabric material, which does not describe it.",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "'Right ear' carries its object's fabric material, which does not describe it",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+      "source": "assumed",
+      "note": "Contact friction of the plush in the run (robot pad pairs report 1.5; bench pairs 0.949 = sqrt(0.6 x 1.5)). Not measured."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "left_ear",
+   "name": "Left ear",
+   "parent": "body",
+   "kind": "soft",
+   "role": "feature",
+   "soft_body": "filling",
+   "segmentation": {
+    "stage": "real2sim observation route: ingest-photogrammetry -> stage-photogrammetry-source -> align-ground-plane (reviewed explicit z=0 plane) -> ground-observations (GroundingDINO+SAM, 32 staged views) -> review-grounded-observations -> splatgraph-from-observations (--photogrammetry-visible-points) -> lifted to the 58,008 scan triangles, reconciled with PartSAM",
+    "labels": [
+     "ear"
+    ],
+    "triangles": 2445,
+    "note": "Ear masks lifted, cut at the ear base where PartSAM agreed."
+   },
+   "physics": {
+    "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+    "friction": 1.5,
+    "stiffness": "soft (carried by the filling)",
+    "source": "predicted",
+    "note": "Mass not resolved: 'Left ear' carries its object's fabric material, which does not describe it. Fails the plausibility gate: no density or no reference range; 'Left ear' carries its object's fabric material, which does not describe it.",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "'Left ear' carries its object's fabric material, which does not describe it",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+      "source": "assumed",
+      "note": "Contact friction of the plush in the run (robot pad pairs report 1.5; bench pairs 0.949 = sqrt(0.6 x 1.5)). Not measured."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "tail",
+   "name": "Tail",
+   "parent": "body",
+   "kind": "soft",
+   "role": "feature",
+   "soft_body": "filling",
+   "segmentation": {
+    "stage": "real2sim observation route: ingest-photogrammetry -> stage-photogrammetry-source -> align-ground-plane (reviewed explicit z=0 plane) -> ground-observations (GroundingDINO+SAM, 32 staged views) -> review-grounded-observations -> splatgraph-from-observations (--photogrammetry-visible-points) -> lifted to the 58,008 scan triangles, reconciled with PartSAM",
+    "labels": [
+     "tail"
+    ],
+    "triangles": 1670,
+    "note": "Round tail bump at the back, lifted from tail masks."
+   },
+   "physics": {
+    "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+    "friction": 1.5,
+    "stiffness": "soft (carried by the filling)",
+    "source": "predicted",
+    "note": "Mass not resolved: 'Tail' carries its object's fabric material, which does not describe it. Fails the plausibility gate: no density or no reference range; 'Tail' carries its object's fabric material, which does not describe it.",
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "sources": {
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "'Tail' carries its object's fabric material, which does not describe it",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "plush pile fabric: the captured scan skin, bound to the filling boundary (no separate shell mechanics in the run)",
+      "source": "assumed",
+      "note": "Contact friction of the plush in the run (robot pad pairs report 1.5; bench pairs 0.949 = sqrt(0.6 x 1.5)). Not measured."
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "right_eye",
+   "name": "Right eye",
+   "parent": "body",
+   "kind": "soft",
+   "role": "feature",
+   "soft_body": "filling",
+   "segmentation": {
+    "stage": "real2sim observation route: ingest-photogrammetry -> stage-photogrammetry-source -> align-ground-plane (reviewed explicit z=0 plane) -> ground-observations (GroundingDINO+SAM, 32 staged views) -> review-grounded-observations -> splatgraph-from-observations (--photogrammetry-visible-points) -> lifted to the 58,008 scan triangles, reconciled with PartSAM",
+    "labels": [
+     "eye"
+    ],
+    "triangles": 281,
+    "note": "White eye with its pupil; edge snapped to the white ring."
+   },
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Right eye' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Right eye' (may be hollow).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Right eye' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "left_eye",
+   "name": "Left eye",
+   "parent": "body",
+   "kind": "soft",
+   "role": "feature",
+   "soft_body": "filling",
+   "segmentation": {
+    "stage": "real2sim observation route: ingest-photogrammetry -> stage-photogrammetry-source -> align-ground-plane (reviewed explicit z=0 plane) -> ground-observations (GroundingDINO+SAM, 32 staged views) -> review-grounded-observations -> splatgraph-from-observations (--photogrammetry-visible-points) -> lifted to the 58,008 scan triangles, reconciled with PartSAM",
+    "labels": [
+     "eye"
+    ],
+    "triangles": 248,
+    "note": "White eye with its pupil; edge snapped to the white ring."
+   },
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Left eye' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Left eye' (may be hollow).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Left eye' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "nose",
+   "name": "Nose",
+   "parent": "body",
+   "kind": "soft",
+   "role": "feature",
+   "soft_body": "filling",
+   "segmentation": {
+    "stage": "real2sim observation route: ingest-photogrammetry -> stage-photogrammetry-source -> align-ground-plane (reviewed explicit z=0 plane) -> ground-observations (GroundingDINO+SAM, 32 staged views) -> review-grounded-observations -> splatgraph-from-observations (--photogrammetry-visible-points) -> lifted to the 58,008 scan triangles, reconciled with PartSAM",
+    "labels": [
+     "nose"
+    ],
+    "triangles": 155,
+    "note": "Dark oval nose on top of the face."
+   },
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Nose' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Nose' (may be hollow).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Nose' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "grin",
+   "name": "Grin",
+   "parent": "body",
+   "kind": "soft",
+   "role": "feature",
+   "soft_body": "filling",
+   "segmentation": {
+    "stage": "real2sim observation route: ingest-photogrammetry -> stage-photogrammetry-source -> align-ground-plane (reviewed explicit z=0 plane) -> ground-observations (GroundingDINO+SAM, 32 staged views) -> review-grounded-observations -> splatgraph-from-observations (--photogrammetry-visible-points) -> lifted to the 58,008 scan triangles, reconciled with PartSAM",
+    "labels": [
+     "mouth",
+     "teeth"
+    ],
+    "triangles": 964,
+    "note": "White teeth band with its stitched lines; edge snapped to the white band."
+   },
+   "physics": {
+    "mass_kg": null,
+    "density_kg_m3": null,
+    "source": "predicted",
+    "note": "Mass not resolved: no cited model for a unknown part named 'Grin' (may be hollow). Fails the plausibility gate: material 'None' has no reference density; no density or no reference range; no cited model for a unknown part named 'Grin' (may be hollow).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "status": "unresolved",
+     "flags": [
+      "unresolved"
+     ],
+     "unresolved_reason": "no cited model for a unknown part named 'Grin' (may be hollow)",
+     "checks": {
+      "material_identified": "fail",
+      "density_matches_material": "fail",
+      "mass_follows_volume_basis": "fail"
+     },
+     "failed": [
+      "material_identified",
+      "density_matches_material",
+      "mass_follows_volume_basis"
+     ],
+     "source_ids": [],
+     "previous": {},
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [],
+ "soft_bodies": [
+  {
+   "id": "filling",
+   "name": "Filling",
+   "parts": [
+    "body",
+    "belly_panel",
+    "right_ear",
+    "left_ear",
+    "tail",
+    "right_eye",
+    "left_eye",
+    "nose",
+    "grin"
+   ],
+   "model": "Newton VBD volumetric neo-Hookean tetrahedra (fTetWild), studio compaction energy below J = 0.4",
+   "nodes": 7261,
+   "tetrahedra": 29159,
+   "node_motion": {
+    "file": "motion/filling_nodes.vtx.bin",
+    "frames": 72,
+    "vertices": 7261,
+    "fps": 12.0,
+    "t0_s": 0.0,
+    "duration_s": 5.916666666666667,
+    "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+    "min": [
+     -0.232914,
+     -0.278213,
+     0.00294
+    ],
+    "max": [
+     0.3239,
+     0.253325,
+     0.641995
+    ],
+    "max_quantization_error_m": 4.875662671155467e-06,
+    "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+   },
+   "skin_binding": "each skin vertex = sum of 3 node positions x nonnegative barycentric weights (run embedding totoro.embedding.npz, 80c05a5e...); motion/skin.vtx.bin is that skin, precomputed per frame",
+   "physics": {
+    "material": "polyester fibre fill (loose)",
+    "density_kg_m3": 45.0,
+    "mass_kg": 2.8614144,
+    "mu_Pa": 4000.0,
+    "lambda_Pa": 1000.0,
+    "E_Pa": 8800.0,
+    "poisson": 0.1,
+    "k_damp": 4.0,
+    "particle_radius_m": 0.003,
+    "stiffness": "soft",
+    "source": "assumed",
+    "sources": {
+     "mass_kg": "assumed"
+    },
+    "note": "The run's own assumed filling parameters (README studio_totoro_sharpa: \"Density (45 kg/m3), stiffness, damping and friction remain assumed parameters\"); mass is the simulator sum of the lumped tet masses."
+   }
+  }
+ ],
+ "motion": "motion.json",
+ "vertex_motion": [
+  {
+   "part": "body",
+   "file": "motion/skin.vtx.bin",
+   "model": "Newton VBD volumetric FEM (scan skin carried by the filling boundary)",
+   "frames": 72,
+   "vertices": 29006,
+   "fps": 12.0,
+   "t0_s": 0.0,
+   "duration_s": 5.916666666666667,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.232558,
+    -0.277795,
+    0.00294
+   ],
+   "max": [
+    0.323549,
+    0.253199,
+    0.641852
+   ],
+   "max_quantization_error_m": 4.874576504554362e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "belly_panel",
+   "file": "motion/skin.vtx.bin",
+   "model": "Newton VBD volumetric FEM (scan skin carried by the filling boundary)",
+   "frames": 72,
+   "vertices": 29006,
+   "fps": 12.0,
+   "t0_s": 0.0,
+   "duration_s": 5.916666666666667,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.232558,
+    -0.277795,
+    0.00294
+   ],
+   "max": [
+    0.323549,
+    0.253199,
+    0.641852
+   ],
+   "max_quantization_error_m": 4.874576504554362e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "right_ear",
+   "file": "motion/skin.vtx.bin",
+   "model": "Newton VBD volumetric FEM (scan skin carried by the filling boundary)",
+   "frames": 72,
+   "vertices": 29006,
+   "fps": 12.0,
+   "t0_s": 0.0,
+   "duration_s": 5.916666666666667,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.232558,
+    -0.277795,
+    0.00294
+   ],
+   "max": [
+    0.323549,
+    0.253199,
+    0.641852
+   ],
+   "max_quantization_error_m": 4.874576504554362e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "left_ear",
+   "file": "motion/skin.vtx.bin",
+   "model": "Newton VBD volumetric FEM (scan skin carried by the filling boundary)",
+   "frames": 72,
+   "vertices": 29006,
+   "fps": 12.0,
+   "t0_s": 0.0,
+   "duration_s": 5.916666666666667,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.232558,
+    -0.277795,
+    0.00294
+   ],
+   "max": [
+    0.323549,
+    0.253199,
+    0.641852
+   ],
+   "max_quantization_error_m": 4.874576504554362e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "tail",
+   "file": "motion/skin.vtx.bin",
+   "model": "Newton VBD volumetric FEM (scan skin carried by the filling boundary)",
+   "frames": 72,
+   "vertices": 29006,
+   "fps": 12.0,
+   "t0_s": 0.0,
+   "duration_s": 5.916666666666667,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.232558,
+    -0.277795,
+    0.00294
+   ],
+   "max": [
+    0.323549,
+    0.253199,
+    0.641852
+   ],
+   "max_quantization_error_m": 4.874576504554362e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "right_eye",
+   "file": "motion/skin.vtx.bin",
+   "model": "Newton VBD volumetric FEM (scan skin carried by the filling boundary)",
+   "frames": 72,
+   "vertices": 29006,
+   "fps": 12.0,
+   "t0_s": 0.0,
+   "duration_s": 5.916666666666667,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.232558,
+    -0.277795,
+    0.00294
+   ],
+   "max": [
+    0.323549,
+    0.253199,
+    0.641852
+   ],
+   "max_quantization_error_m": 4.874576504554362e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "left_eye",
+   "file": "motion/skin.vtx.bin",
+   "model": "Newton VBD volumetric FEM (scan skin carried by the filling boundary)",
+   "frames": 72,
+   "vertices": 29006,
+   "fps": 12.0,
+   "t0_s": 0.0,
+   "duration_s": 5.916666666666667,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.232558,
+    -0.277795,
+    0.00294
+   ],
+   "max": [
+    0.323549,
+    0.253199,
+    0.641852
+   ],
+   "max_quantization_error_m": 4.874576504554362e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "nose",
+   "file": "motion/skin.vtx.bin",
+   "model": "Newton VBD volumetric FEM (scan skin carried by the filling boundary)",
+   "frames": 72,
+   "vertices": 29006,
+   "fps": 12.0,
+   "t0_s": 0.0,
+   "duration_s": 5.916666666666667,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.232558,
+    -0.277795,
+    0.00294
+   ],
+   "max": [
+    0.323549,
+    0.253199,
+    0.641852
+   ],
+   "max_quantization_error_m": 4.874576504554362e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "grin",
+   "file": "motion/skin.vtx.bin",
+   "model": "Newton VBD volumetric FEM (scan skin carried by the filling boundary)",
+   "frames": 72,
+   "vertices": 29006,
+   "fps": 12.0,
+   "t0_s": 0.0,
+   "duration_s": 5.916666666666667,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.232558,
+    -0.277795,
+    0.00294
+   ],
+   "max": [
+    0.323549,
+    0.253199,
+    0.641852
+   ],
+   "max_quantization_error_m": 4.874576504554362e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  }
+ ],
+ "robots": [
+  {
+   "id": "panda_sharpa",
+   "spec": "robots/panda_sharpa.json",
+   "motion": "robots.panda_sharpa"
+  }
+ ],
+ "teardown": {
+  "worthy": false
+ },
+ "notes": {
+  "vertex_motion": "Every skin part node carries a float _VID naming its row in motion/skin.vtx.bin (29,006 rows = the scan skin vertices; rows are shared by all five parts, UV-seam duplicates point at the same row). uint16 xyz little-endian, frame-major 72 x 29006 x 3, position = min + q/65535 (max - min), package frame, 12 fps from t = 0, linear between frames. The parts.glb rest pose is frame 0 (settled on the bench, before contact). The filling nodes (motion/filling_nodes.vtx.bin, 7,261 rows) are given for physics use; the viewer needs only skin.vtx.bin.",
+  "scale": "The run uses the capture at 0.85 x its Polycam provider-declared coordinate size (original extents 0.624 x 0.600 x 0.760 m; FBX header declares centimetres while its coordinates are metre-valued). The film plush is 0.646 m tall. Factor film / provider-declared = 0.85 (the studio assets 0.310 m and 0.460 m are 0.408 and 0.605). Physical size never measured.",
+  "mass": "Recorded discrepancy, not edited: the run filling sums to 2.861 kg (45 kg/m3 x 63.6 L); data_processed/totoro/objects.json and runtime_validation.json say 142.27 kg (\"composite_plastic\" density on the 0.76 m provider-declared extents), its totoro.usda says 0.45 kg, and HANDOFF_studio_totoro.md uses 346 g for a 310 mm plush.",
+  "parts": "Parts come from the real2sim observation route on the textured scan: the rest skin was ingested with ingest-photogrammetry (64 orbit views, 400k surface Gaussians), staged, aligned to the reviewed z = 0 support plane, observed with GroundingDINO + SAM over 32 staged views (785 masks for eye, nose, mouth, teeth, whiskers, ear, arm, belly, tail), reviewed mask by mask (153 accepted), and turned into memberships by splatgraph-from-observations with mesh visibility. Memberships were lifted to the 58,008 scan triangles through each Gaussian's source triangle, reconciled with PartSAM (ear, belly and body segments agreed), and every light/dark edge was snapped to the scan's own colour edge. The arms are moulded bulges of the body shell with no sewn seam in the scan, so they stay part of the body. The scan shows no whiskers; every whisker mask was the grin or eye fur.",
+  "motion": "Real re-run of the film scene from the take's frozen source and assets with passive recording (no change to physics or control). Verdict matches the film take: GRASPED, SQUEEZED AND RELEASED; five digits loaded 0.75 s; local compression 4.76 % (take 4.26 %); mass identical. Not bit-identical (GPU, rebuilt image).",
+  "viewer": "vertex_motion as above; robots via robots/panda_sharpa.json."
+ },
+ "gate": {
+  "status": "fail",
+  "reviewed_at": "2026-11-27",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pending",
+    "evidence": "evidence/pipeline-gates.json",
+    "reason": "Observation route ran through the pipeline (ingest-photogrammetry, stage, align-ground-plane, ground-observations, review-grounded-observations, splatgraph-from-observations). Publication gates not run: Qwen 3.6 stages need the siracusa relay (paid OpenRouter); awaiting Luke's decision. Scale stage requires a named human authorizer; awaiting Luke (the permission check refuses agent- or relay-authorized scale records). SAM3D needs a model service (siracusa's bills OpenRouter) and no lab GPU had room."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "reason": "9 parts from reviewed GroundingDINO+SAM memberships lifted to the scan triangles and reconciled with PartSAM: body, belly panel, both ears, tail, both eyes, nose, grin. Every edge sits on the scan's own edge (link sheet). The arms are moulded bulges of the body shell with no sewn seam in the scan (close-ups), so they stay in the body; the scan has no whiskers. Also evidence/arms-no-seam.webp."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "reason": "One soft body, no rigid joints. Every part binds its vertices to rows of the shared skin motion (_VID), checked by count and sums after packing for all 9 parts; the sweep shows the filling deforming the skin as one body."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "reason": "Film, re-run of the same take, and the package replay of the recorded state at frames 6, 20, 34, 48, 62: hand and plush poses agree frame for frame."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-1440.webp",
+    "reason": "Review copy at 1440 and 390 px: 9 parts, the tags for Left eye, Grin, Belly panel and Nose land on those parts. Also evidence/viewer-390.webp."
+   },
+   {
+    "name": "physics plausible",
+    "result": "fail",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "9 of 10 rows fail the physics plausibility checks (Belly panel, Grin, Left ear, Left eye, Nose, Right ear, and more). Reasons per row in the evidence file."
+   }
+  ]
+ },
+ "view": {
+  "azimuth_deg": 155,
+  "elevation_deg": 14
+ }
+}

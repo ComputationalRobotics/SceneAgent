@@ -1,0 +1,1811 @@
+{
+ "slug": "anorak",
+ "name": "Dept Artiste anorak",
+ "source": {
+  "machine": "trantor (run); archived on the seldon NAS via prime",
+  "run": "deformables_2 hoodie (out/deformables_unwind/hoodie), 2026-09-09",
+  "paths": [
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/isaac_lab/trantor_out/deformables_unwind/hoodie/trajectory.npz",
+   "/volume1/homes/seldon/archives/computational_robotics/scenes/isaac_lab/trantor_out/deformables_unwind/deformables_2_all_assets_isaac_lab.zip",
+   "/volume1/homes/seldon/archives/computational_robotics/deformable_meshes/deformables_2_scenes_pgx/hoodie/real2sim"
+  ],
+  "pipeline_commit": "unrecorded (real2sim, September 2026; the run's plan has the 41-stage layout)",
+  "runtime": {
+   "image": "isaac-lab-newton:latest",
+   "image_id": "sha256:4558171ad40c4e93640010c02f03b2d1e7122f633da3fbf4d06d7992e12aac61",
+   "installed_distributions": {
+    "isaaclab": "16.4.0",
+    "newton": "1.5.1",
+    "warp-lang": "1.16.0"
+   }
+  }
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "origin": "garment rest pose as spawned in the run (capture canonical frame + 12 mm), floor at z = 0"
+ },
+ "view": {
+  "azimuth_deg": -18,
+  "elevation_deg": 16
+ },
+ "parts": [
+  {
+   "id": "body",
+   "name": "Body",
+   "parent": null,
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Main front and back cotton-fleece torso shell.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [],
+    "review_notes": "main front and back cotton-fleece torso shell"
+   },
+   "geometry": {
+    "triangles": 6402,
+    "particles": 3527,
+    "area_m2": 0.7452
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.1052,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.351 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 6.784735930707674e-05,
+     "area_m2": 0.35054468975322983,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.08763617243830746,
+      0.15774511038895342
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.2571,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "hood",
+   "name": "Hood",
+   "parent": "body",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Two-panel hood and inner hood lining from SAM detections 12 and 13.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [
+     "12",
+     "13"
+    ],
+    "review_notes": {
+     "12": "Wrong class: the QA tile is the hoodie's hood, labelled \"fabric tote bag\". No tote bag exists in this capture.",
+     "13": "Correct sub-part (pocket region), fully nested in accepted object 0 (containment 1.000). Belongs to the part graph."
+    }
+   },
+   "geometry": {
+    "triangles": 1264,
+    "particles": 695,
+    "area_m2": 0.103
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.01546,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.0515 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 9.971924084185843e-06,
+     "area_m2": 0.05152160776829352,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.01288040194207338,
+      0.023184723495732085
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.0355,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "left_sleeve",
+   "name": "Left sleeve",
+   "parent": "body",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Left arm sleeve panel from SAM detection 2.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [
+     "2"
+    ],
+    "review_notes": {
+     "2": "Correct sub-part (sleeve) but fully nested in accepted object 0 (containment 1.000). Sleeves belong to the recursive part graph, not the top-level object set; keeping it here would fragment the garment into separate simulated assets."
+    }
+   },
+   "geometry": {
+    "triangles": 2049,
+    "particles": 1108,
+    "area_m2": 0.2023
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.03035,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.101 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 1.9581159990523984e-05,
+     "area_m2": 0.10116932661770725,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.025292331654426813,
+      0.04552619697796827
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.0698,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "right_sleeve",
+   "name": "Right sleeve",
+   "parent": "body",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Right arm sleeve panel from SAM detection 4.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [
+     "4"
+    ],
+    "review_notes": {
+     "4": "Correct sub-part (the other sleeve), fully nested in accepted object 0 (containment 0.999). Same reasoning as object 2."
+    }
+   },
+   "geometry": {
+    "triangles": 2159,
+    "particles": 1155,
+    "area_m2": 0.255
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.03825,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.128 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 2.46795809070051e-05,
+     "area_m2": 0.12751116801952636,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.03187779200488159,
+      0.05738002560878686
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.088,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "left_cuff",
+   "name": "Left cuff band",
+   "parent": "left_sleeve",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Ribbed distal wrist cuff band on the left sleeve (with woven cuff label).",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [
+     "2"
+    ],
+    "review_notes": {
+     "2": "Correct sub-part (sleeve) but fully nested in accepted object 0 (containment 1.000). Sleeves belong to the recursive part graph, not the top-level object set; keeping it here would fragment the garment into separate simulated assets."
+    }
+   },
+   "geometry": {
+    "triangles": 160,
+    "particles": 108,
+    "area_m2": 0.013
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.001952,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.00651 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 1.259459378799839e-06,
+     "area_m2": 0.006507206790465835,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.0016268016976164587,
+      0.002928243055709626
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.0045,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "right_cuff",
+   "name": "Right cuff band",
+   "parent": "right_sleeve",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Ribbed distal wrist cuff band on the right sleeve.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [
+     "4"
+    ],
+    "review_notes": {
+     "4": "Correct sub-part (the other sleeve), fully nested in accepted object 0 (containment 0.999). Same reasoning as object 2."
+    }
+   },
+   "geometry": {
+    "triangles": 127,
+    "particles": 86,
+    "area_m2": 0.0129
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.001932,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.00644 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 1.246457621926856e-06,
+     "area_m2": 0.00644003104662209,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.0016100077616555224,
+      0.00289801397097994
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.0044,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "front_placket",
+   "name": "Front placket panel",
+   "parent": "body",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Snap-button V-neck placket and lapels above the chest storm flap.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [],
+    "review_notes": "snap-button V-neck placket and lapels above the chest storm flap"
+   },
+   "geometry": {
+    "triangles": 627,
+    "particles": 351,
+    "area_m2": 0.0429
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.006435,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.0215 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 4.151881137916406e-06,
+     "area_m2": 0.021451385879234765,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.005362846469808691,
+      0.009653123645655645
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.0148,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "chest_pocket_flap",
+   "name": "Chest pocket flap",
+   "parent": "body",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Horizontal 3D storm flap overhanging the centre chest zipper.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [],
+    "review_notes": "horizontal 3D storm flap overhanging the centre chest zipper"
+   },
+   "geometry": {
+    "triangles": 242,
+    "particles": 143,
+    "area_m2": 0.0169
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.002537,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.00846 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 1.636785994901867e-06,
+     "area_m2": 0.008456727640326313,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.0021141819100815784,
+      0.0038055274381468412
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.0058,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "left_pocket",
+   "name": "Left front pocket",
+   "parent": "body",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Curved lower-left patch pocket from grounded SAM mask.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [
+     "10"
+    ],
+    "review_notes": {
+     "10": "Correct sub-part (kangaroo pocket), fully nested in accepted object 0 (containment 1.000). Belongs to the part graph."
+    }
+   },
+   "geometry": {
+    "triangles": 560,
+    "particles": 311,
+    "area_m2": 0.0662
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.009926,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.0331 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 6.4039303440358835e-06,
+     "area_m2": 0.0330869734441854,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.00827174336104635,
+      0.014889138049883432
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.0228,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "right_pocket",
+   "name": "Right front pocket",
+   "parent": "body",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Curved lower-right patch pocket from grounded SAM mask.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [
+     "14"
+    ],
+    "review_notes": {
+     "14": "Wrong class: the QA tile is a flat fabric panel of the hoodie, labelled \"denim shorts\". No shorts exist in this capture."
+    }
+   },
+   "geometry": {
+    "triangles": 581,
+    "particles": 326,
+    "area_m2": 0.0695
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.01042,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.0347 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 6.721257448940884e-06,
+     "area_m2": 0.0347264968195279,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.008681624204881975,
+      0.015626923568787556
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.024,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "waist_panel",
+   "name": "Drawstring waist panel",
+   "parent": "body",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Centre waist drawstring casing and cord panel between the front pockets.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [
+     "8"
+    ],
+    "review_notes": {
+     "8": "Wrong class: the QA tile is the hoodie's lower hem/waistband band, labelled \"white fabric bag\". No bag exists in this capture."
+    }
+   },
+   "geometry": {
+    "triangles": 167,
+    "particles": 112,
+    "area_m2": 0.0187
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.002802,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.00934 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 1.8075997846472803e-06,
+     "area_m2": 0.009339265554010948,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.002334816388502737,
+      0.004202669499304926
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.0064,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "bottom_hem",
+   "name": "Bottom hem",
+   "parent": "body",
+   "kind": "soft",
+   "role": "body",
+   "origin": "captured",
+   "note": "Continuous drawstring hem band around the lower edge of the anorak.",
+   "model": "cloth region of one connected Newton VBD shell (triangle FEM membrane + discrete-shell bending)",
+   "segmentation": {
+    "source": "real2sim grounded SAM segmentation + geodesic seam/overhang refinement on the simulated shell",
+    "run_object_ids": [],
+    "review_notes": "continuous drawstring hem band around the lower edge of the anorak"
+   },
+   "geometry": {
+    "triangles": 479,
+    "particles": 301,
+    "area_m2": 0.0584
+   },
+   "physics": {
+    "material": "fabric (cotton fleece)",
+    "stiffness": "cloth",
+    "area_density_kg_m2": 0.345,
+    "mass_kg": 0.006027,
+    "stretch_stiffness": 15000.0,
+    "area_stiffness": 15000.0,
+    "bend_stiffness": 0.04,
+    "stretch_damping": 0.001,
+    "bend_damping": 0.0001,
+    "contact_radius_m": 0.004,
+    "friction": 0.643,
+    "dynamic_friction": 0.432,
+    "restitution": 0.138,
+    "density_kg_m3": 1550,
+    "source": "predicted",
+    "sources": {
+     "material_and_friction": "predicted (physics prior v2 fused over the hoodie's Gaussians, Qwen-audited to fabric)",
+     "cloth_constants": "assumed: reconstruction priors authored for the run (0.345 kg/m2, stretch 1.5e4, bend 0.04)",
+     "density_kg_m3": "assumed",
+     "mass_kg": "predicted",
+     "material": "predicted"
+    },
+    "note": "250-450 g/m\u00b2 (cotton fleece) over 0.0201 m\u00b2.",
+    "reconciliation": {
+     "model": "lamina",
+     "status": "resolved",
+     "material_key": "cotton_fibre",
+     "material_basis": "'fabric (cotton fleece)'",
+     "density_reference_kg_m3": {
+      "min": 1500,
+      "nominal": 1550,
+      "max": 1600
+     },
+     "volume_basis": "one-sided area (half of the two-sided surface) x cited areal density (cotton fleece)",
+     "material_volume_m3": 3.888142163375215e-06,
+     "area_m2": 0.020088734510771943,
+     "areal_density_kg_m2": {
+      "min": 0.25,
+      "nominal": 0.3,
+      "max": 0.45
+     },
+     "areal_ref": "cotton_fleece",
+     "mass_range_kg": [
+      0.005022183627692986,
+      0.009039930529847374
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "alibaba_fleece_guide",
+      "wikipedia_cellulose_fiber"
+     ],
+     "previous": {
+      "material": "fabric (cotton fleece)",
+      "mass_kg": 0.0201,
+      "density_kg_m3": 1550,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "hood_seam",
+   "type": "fixed",
+   "parent": "body",
+   "child": "hood",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: hood shares its boundary particles with body in the Newton VBD shell"
+  },
+  {
+   "id": "left_sleeve_seam",
+   "type": "fixed",
+   "parent": "body",
+   "child": "left_sleeve",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: left_sleeve shares its boundary particles with body in the Newton VBD shell"
+  },
+  {
+   "id": "right_sleeve_seam",
+   "type": "fixed",
+   "parent": "body",
+   "child": "right_sleeve",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: right_sleeve shares its boundary particles with body in the Newton VBD shell"
+  },
+  {
+   "id": "left_cuff_seam",
+   "type": "fixed",
+   "parent": "left_sleeve",
+   "child": "left_cuff",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: left_cuff shares its boundary particles with left_sleeve in the Newton VBD shell"
+  },
+  {
+   "id": "right_cuff_seam",
+   "type": "fixed",
+   "parent": "right_sleeve",
+   "child": "right_cuff",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: right_cuff shares its boundary particles with right_sleeve in the Newton VBD shell"
+  },
+  {
+   "id": "front_placket_seam",
+   "type": "fixed",
+   "parent": "body",
+   "child": "front_placket",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: front_placket shares its boundary particles with body in the Newton VBD shell"
+  },
+  {
+   "id": "chest_pocket_flap_seam",
+   "type": "fixed",
+   "parent": "body",
+   "child": "chest_pocket_flap",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: chest_pocket_flap shares its boundary particles with body in the Newton VBD shell"
+  },
+  {
+   "id": "left_pocket_seam",
+   "type": "fixed",
+   "parent": "body",
+   "child": "left_pocket",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: left_pocket shares its boundary particles with body in the Newton VBD shell"
+  },
+  {
+   "id": "right_pocket_seam",
+   "type": "fixed",
+   "parent": "body",
+   "child": "right_pocket",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: right_pocket shares its boundary particles with body in the Newton VBD shell"
+  },
+  {
+   "id": "waist_panel_seam",
+   "type": "fixed",
+   "parent": "body",
+   "child": "waist_panel",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: waist_panel shares its boundary particles with body in the Newton VBD shell"
+  },
+  {
+   "id": "bottom_hem_seam",
+   "type": "fixed",
+   "parent": "body",
+   "child": "bottom_hem",
+   "axis": null,
+   "origin": null,
+   "limits": null,
+   "compliance": "continuous cloth: bottom_hem shares its boundary particles with body in the Newton VBD shell"
+  }
+ ],
+ "attachments": [
+  {
+   "id": "shoulder_fixture_right",
+   "kind": "force-limited surface fixture",
+   "part": "garment",
+   "particles": [
+    1832,
+    1955,
+    2005,
+    2048,
+    2131,
+    2149,
+    2196,
+    2275,
+    2277,
+    2334,
+    2368,
+    2397,
+    2402,
+    2414,
+    2482,
+    2499,
+    2546,
+    2558,
+    2626,
+    2728,
+    2730,
+    2780,
+    2789,
+    2903,
+    2960,
+    3313,
+    3409,
+    3423
+   ],
+   "site_xyz": [
+    -0.025,
+    -0.19,
+    0.752
+   ],
+   "spring_n_per_m": 600.0,
+   "damping_n_s_per_m": 4.0,
+   "force_limit_n": 18.0,
+   "released_at_s": 6.5,
+   "note": "A finite patch of 28 particles at the shoulder pulled by a bounded spring toward a scripted target; not a robot grasp"
+  },
+  {
+   "id": "shoulder_fixture_left",
+   "kind": "force-limited surface fixture",
+   "part": "garment",
+   "particles": [
+    1432,
+    1607,
+    1613,
+    1721,
+    1794,
+    1888,
+    1968,
+    2087,
+    2219,
+    2259,
+    2377,
+    2465,
+    2481,
+    2604,
+    2690,
+    2716,
+    2739,
+    2949,
+    2977,
+    3141,
+    3176,
+    3282,
+    3485,
+    3501,
+    3670,
+    3747,
+    3896,
+    4117
+   ],
+   "site_xyz": [
+    -0.025,
+    0.19,
+    0.752
+   ],
+   "spring_n_per_m": 600.0,
+   "damping_n_s_per_m": 4.0,
+   "force_limit_n": 18.0,
+   "released_at_s": 6.5,
+   "note": "A finite patch of 28 particles at the shoulder pulled by a bounded spring toward a scripted target; not a robot grasp"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "vertex_motion": [
+  {
+   "part": "body",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "hood",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "left_sleeve",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "right_sleeve",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "left_cuff",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "right_cuff",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "front_placket",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "chest_pocket_flap",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "left_pocket",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "right_pocket",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "waist_panel",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  },
+  {
+   "part": "bottom_hem",
+   "file": "motion/garment.vtx.bin",
+   "model": "Newton VBD cloth shell, 7465 particles / 14817 triangles",
+   "frames": 216,
+   "vertices": 7465,
+   "fps": 24.0,
+   "t0_s": 0.041666666666666664,
+   "duration_s": 8.958333333333334,
+   "format": "uint16 xyz, little-endian, frame-major (frames x vertices x 3); position = min + q / 65535 * (max - min)",
+   "min": [
+    -0.284201,
+    -0.320794,
+    0.001702
+   ],
+   "max": [
+    0.314895,
+    0.334541,
+    1.037732
+   ],
+   "max_quantization_error_m": 7.904400572855685e-06,
+   "vertex_order": "original order; map to the parts.glb node through its _VID attribute (meshopt reordered the vertices)"
+  }
+ ],
+ "ground": {
+  "note": "The run's floor is a static plane at z = 0 (the capture's declared synthetic support); it is not in parts.glb"
+ },
+ "teardown": {
+  "worthy": false,
+  "subsystems": []
+ },
+ "glb_report": {
+  "nodes": [
+   {
+    "name": "body_mesh",
+    "vertices": 18801,
+    "triangles": 6402
+   },
+   {
+    "name": "hood_mesh",
+    "vertices": 3719,
+    "triangles": 1264
+   },
+   {
+    "name": "left_sleeve_mesh",
+    "vertices": 6054,
+    "triangles": 2049
+   },
+   {
+    "name": "right_sleeve_mesh",
+    "vertices": 6371,
+    "triangles": 2159
+   },
+   {
+    "name": "left_cuff_mesh",
+    "vertices": 478,
+    "triangles": 160
+   },
+   {
+    "name": "right_cuff_mesh",
+    "vertices": 377,
+    "triangles": 127
+   },
+   {
+    "name": "front_placket_mesh",
+    "vertices": 1851,
+    "triangles": 627
+   },
+   {
+    "name": "chest_pocket_flap_mesh",
+    "vertices": 710,
+    "triangles": 242
+   },
+   {
+    "name": "left_pocket_mesh",
+    "vertices": 1650,
+    "triangles": 560
+   },
+   {
+    "name": "right_pocket_mesh",
+    "vertices": 1700,
+    "triangles": 581
+   },
+   {
+    "name": "waist_panel_mesh",
+    "vertices": 497,
+    "triangles": 167
+   },
+   {
+    "name": "bottom_hem_mesh",
+    "vertices": 1401,
+    "triangles": 479
+   }
+  ],
+  "vid_roundtrip": {
+   "body": {
+    "vertices": 18801,
+    "max_rest_mismatch_m": 2.4318695057701234e-08,
+    "vid_min": 39,
+    "vid_max": 7459,
+    "particles_covered": 3527
+   },
+   "hood": {
+    "vertices": 3719,
+    "max_rest_mismatch_m": 2.4318695057701234e-08,
+    "vid_min": 0,
+    "vid_max": 4943,
+    "particles_covered": 695
+   },
+   "left_sleeve": {
+    "vertices": 6054,
+    "max_rest_mismatch_m": 2.4318695057701234e-08,
+    "vid_min": 417,
+    "vid_max": 7275,
+    "particles_covered": 1108
+   },
+   "right_sleeve": {
+    "vertices": 6371,
+    "max_rest_mismatch_m": 2.4318695057701234e-08,
+    "vid_min": 13,
+    "vid_max": 7429,
+    "particles_covered": 1155
+   },
+   "left_cuff": {
+    "vertices": 478,
+    "max_rest_mismatch_m": 5.4836273299940785e-09,
+    "vid_min": 2350,
+    "vid_max": 7392,
+    "particles_covered": 108
+   },
+   "right_cuff": {
+    "vertices": 377,
+    "max_rest_mismatch_m": 1.9669532808075374e-09,
+    "vid_min": 3669,
+    "vid_max": 7456,
+    "particles_covered": 86
+   },
+   "front_placket": {
+    "vertices": 1851,
+    "max_rest_mismatch_m": 2.4318695057701234e-08,
+    "vid_min": 3697,
+    "vid_max": 6404,
+    "particles_covered": 351
+   },
+   "chest_pocket_flap": {
+    "vertices": 710,
+    "max_rest_mismatch_m": 2.4318695057701234e-08,
+    "vid_min": 5060,
+    "vid_max": 6487,
+    "particles_covered": 143
+   },
+   "left_pocket": {
+    "vertices": 1650,
+    "max_rest_mismatch_m": 9.417533863853578e-09,
+    "vid_min": 2363,
+    "vid_max": 7461,
+    "particles_covered": 311
+   },
+   "right_pocket": {
+    "vertices": 1700,
+    "max_rest_mismatch_m": 9.417533863853578e-09,
+    "vid_min": 2200,
+    "vid_max": 7464,
+    "particles_covered": 326
+   },
+   "waist_panel": {
+    "vertices": 497,
+    "max_rest_mismatch_m": 9.417533863853578e-09,
+    "vid_min": 2072,
+    "vid_max": 6313,
+    "particles_covered": 112
+   },
+   "bottom_hem": {
+    "vertices": 1401,
+    "max_rest_mismatch_m": 5.4836273299940785e-09,
+    "vid_min": 547,
+    "vid_max": 7285,
+    "particles_covered": 301
+   }
+  },
+  "bytes": 1256104
+ },
+ "notes": {
+  "origin": "captured = geometry from the capture (scan surface or the run's reviewed segmentation of it); authored_from_capture = a simulation body the run authored to the capture's dimensions and appearance; authored = added by the run, not in the capture",
+  "node_layout": "parts.glb: each part is an empty identity node named by part id with one child node '<id>_mesh' holding its single primitive. Node transforms are identity; POSITION is float32 in the package frame (metres, Z up).",
+  "vertex_motion": {
+   "what": "Soft and flexible parts move by per-frame vertex positions, not by joints. Each entry of package.json vertex_motion names a part, a binary file and its decoding.",
+   "binary_layout": "file = little-endian uint16, frame-major: frames x vertices x 3 (x, y, z); value q decodes to min[axis] + q / 65535 * (max[axis] - min[axis]) using that entry's min and max; no header.",
+   "timing": "frame k is the state at t = t0_s + k / fps (seconds on the motion.json clock); between frames interpolate positions linearly; before t0_s hold frame 0, after the last frame hold the last frame. Rest geometry in parts.glb is the state before frame 0.",
+   "vertex_mapping": "the part's '<id>_mesh' primitive carries a float32 attribute _VID (integer-valued). For GLB vertex i, position[i] = frame[_VID[i]] (a row of the motion file). Several GLB vertices may share a row (face-varying UV seams split a particle) and several parts may share one file (regions of one simulated cloth): load each file once and index it per part.",
+   "apply": "write the decoded positions straight into the mesh's POSITION buffer (package frame; the node and its parent are identity), then recompute vertex normals from the triangles every frame (the stored NORMAL is the rest pose's, quantized). Keep material double-sided for cloth.",
+   "bounds": "update the bounding sphere/box per frame or disable frustum culling for these meshes; cloth can leave its rest bounds (it falls, swings, unrolls)."
+  },
+  "objects_keyframes": "motion.json objects[<part id>] keyframes are rigid transforms applied to that part's rest-pose geometry: T(t) * T(rest)^-1 (position_xyz, rotation_wxyz), set as the part node's local transform.",
+  "fixtures": "motion.json fixtures (when present) are the scripted force fixtures or kinematic patches that drove the cloth (target_xyz per keyframe, force_limit_n; 0 = released). They are not robots and need not be drawn; drawing a small dark block at target_xyz while force_limit_n > 0 matches the run's own film."
+ },
+ "gate": {
+  "status": "pending",
+  "reviewed_at": "2026-11-27T18:06:19+00:00",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pending",
+    "evidence": "evidence/pipeline-gates.json",
+    "reason": "Qwen 3.6 stages need the siracusa relay (paid OpenRouter); awaiting Luke's decision",
+    "detail": "Moved forward with current real2sim (branch gallery-sim/cloth 54a6378 on origin/main 5ff5c64), on pgx at the run's recorded paths, 2026-11-26: ground-surface mask review prepared and applied (92 of 92 masks accepted: each covers only the capture's support plane, with the object outside it), SplatGraph (11) rebuilt from the reviewed observations and OpenCLIP features lifted (12). 12 of 49 stages are now current (evidence/pipeline-status.json). Metric scale (stage 7) is already current, so no scale stage ran. Stages 13-18 need the GPU: queued on pgx (~/scratch/gallery_sim/cloth/gpu_stages.sh, log gpu_stages.log, 4 h deadline, starts only when no other process holds the GPU); at 17:58 the GPU was held by another user's pi05 policy server and trantor's by other agents' SAM3D jobs, so they had not run. Stage 19 (Refine object identities and materials with Qwen 3.6) and later Qwen stages run with --provider openrouter, which goes through the siracusa relay to paid OpenRouter, so the chain stops there until that is decided. Stages 19-49 are not run, including all four publication gates (link_drag_gate, background_remnant_gate, usd_contract_gate, post-alignment review). The September run stopped after its accepted-object material review (stage 25 of its 41-stage plan) and never reached publication. At 18:06 (2026-11-26) no lab GPU had room for stages 13-18: pgx held by another user's pi05 policy server (left untouched), trantor at 92 % GPU with 34 GB RAM available (under the 60 GB cap), prime at 96 % GPU with Blender renders. The single queue for them stays on pgx (gpu_stages.sh; starts only when no other process holds the GPU; 4 h deadline; then writes status_after_gpu_<scene>.json); no second queue was started."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "reason": "12 garment parts partitioning all 14,817 triangles once: Body, Hood, Left sleeve, Right sleeve, Left cuff band, Right cuff band, Front placket panel, Chest pocket flap, Left front pocket, Right front pocket, Drawstring waist panel, and continuous Bottom hem."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/attachment-sweep.webp",
+    "reason": "All 12 cloth regions share boundary particles through _VID into motion/garment.vtx.bin, moving seamlessly under the two 28-particle shoulder fixtures through lift, spread, sway, release, and floor drape."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare-1.webp",
+    "reason": "Decoded 12-part package replay matches public/gallery/anorak.mp4 at all 8 moments (film-compare.webp, film-compare-1.webp, film-compare-2.webp) with lossless _VID particle trajectories."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-1440.webp",
+    "reason": "Live page /gallery/anorak at 1440 px and 390 px with front-3/4 view az=-18, el=16: opens facing the front D\u00c9PT. print, V-neck snap placket, chest storm flap, twin front pockets, cuffs, and hem; stays centered on the plate from lift to floor drape."
+   },
+   {
+    "name": "physics plausible",
+    "result": "pass",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "All 13 rows pass: material, density, volume basis, published mass range, part sum and size."
+   }
+  ]
+ }
+}

@@ -1,0 +1,5185 @@
+{
+  "slug": "observatory-telescope",
+  "name": "Alvan Clark refractor",
+  "source": {
+    "machine": "trantor (native chain 2026-11-26) from the run's hash-bound web derivatives on Luke's Mac; run executed on invictus, its directory now on the unmounted amaryl drive",
+    "run": "observatory_interior_20261012 / resume_20261017 / cinematic_dexmate_20261018_r1 / continuous_episode_r4 (telescope 32)",
+    "paths": [
+      "/Users/lrh/Research/computational_robotics/sceneagent-site/public/pipeline/observatory/body-0*-sh3-v3-10b4894bc5.spz",
+      "/Users/lrh/Research/computational_robotics/website/public/pipeline/observatory/gaussian-bodies.json",
+      "/Users/lrh/Research/computational_robotics/website/public/pipeline/observatory/motion.json",
+      "/Users/lrh/Research/computational_robotics/website/public/pipeline/observatory/observatory-replay.source.json",
+      "/Users/lrh/Research/computational_robotics/website/public/pipeline/observatory/telescope-motion.json",
+      "/Users/lrh/Research/computational_robotics/website/public/pipeline/observatory/telescope-specimen.source.json",
+      "/Users/lrh/Research/computational_robotics/website/public/pipeline/observatory/telescope-workcell.glb",
+      "/Users/lrh/Research/computational_robotics/website/public/pipeline/observatory/telescope-workcell.source.json",
+      "invictus:/home/invictus/Research/computational_robotics/out/observatory_interior_20261012 (origin_path; moved, now amaryl out/observatory_interior_20261012/dexmate_observatory_cinematic_scene/payload/...)"
+    ],
+    "pipeline_commit": "real2sim gallery-observatory-telescope-chain-20261126 2805188 (from gallery-mech5-20261126 e894da3); native AA worker = siracusa real2sim main 5ff5c64",
+    "upstream_unavailable": [
+      "resume_20261017/telescope_source_parametric_r6/geometry/{equatorial_components.glb,manifest.json}",
+      "resume_20261017/telescope_parametric_collision_r3/physics/{candidate.json,mobility.urdf}",
+      "cinematic_dexmate_20261018_r1/continuous_episode_r4/validation/trace.npz"
+    ],
+    "derivation": "the run's 61 closed source-fitted components recovered byte for byte from telescope-workcell.glb (real2sim.source_published_derivative), grouped by review into 46 parts inside the run's 8 links; joints from native Articulate Anything against axes re-measured from the run's recorded poses and source-fitted shafts; physics from native_asset_physics; motion = the run's recorded slew, then the local Isaac run"
+  },
+  "frame": {
+    "up": "z",
+    "units": "m",
+    "node_origins": "each part node sits on its joint origin; rest pose"
+  },
+  "parts": [
+    {
+      "id": "pier_column",
+      "name": "Pier column",
+      "parent": null,
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.560519,
+          0.031582,
+          1.252654
+        ],
+        "inertia_kg_m2": [
+          [
+            524.945588387,
+            4.093777088,
+            -3.722e-06
+          ],
+          [
+            4.093777088,
+            535.29806773,
+            -1.54e-06
+          ],
+          [
+            -3.722e-06,
+            -1.54e-06,
+            94.626699722
+          ]
+        ],
+        "volume_m3": 1.149040009,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_surface_shell_with_explicit_wall_thickness of the exact source-fitted solids x density prior",
+        "wall_thickness_m": 0.012,
+        "note": "Mass not resolved: no cited model for a metal part named 'Pier column' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Pier column' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Pier column' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 680.143125,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "pier",
+      "note": "Tapered pier fitted as a closed box; interior not observed. Its mass is a 12 mm cast-iron wall over the fitted surface: an empty column with an access door, not a solid block.",
+      "source": {
+        "link": "fixed_pier",
+        "source_nodes": [
+          "pier_cast_body"
+        ]
+      },
+      "triangles": 12
+    },
+    {
+      "id": "pier_access_door",
+      "name": "Pier access door",
+      "parent": "pier_column",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.882611,
+          -0.080392,
+          0.75
+        ],
+        "inertia_kg_m2": [
+          [
+            1.214497747,
+            -0.033212234,
+            0.149522342
+          ],
+          [
+            -0.033212234,
+            1.13050949,
+            -0.051981024
+          ],
+          [
+            0.149522342,
+            -0.051981024,
+            0.152984885
+          ]
+        ],
+        "volume_m3": 0.002255163,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Pier access door' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Pier access door' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Pier access door' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 16.237175,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "pier",
+      "note": "Thin panel on the sloping east face; the run gives it no hinge, so it stays fixed.",
+      "source": {
+        "link": "fixed_pier",
+        "source_nodes": [
+          "pier_front_door"
+        ]
+      },
+      "triangles": 12
+    },
+    {
+      "id": "north_bearing_pedestal",
+      "name": "North bearing pedestal",
+      "parent": "pier_column",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.380463,
+          0.094178,
+          2.889286
+        ],
+        "inertia_kg_m2": [
+          [
+            8.199199138,
+            0.121816136,
+            0.188519644
+          ],
+          [
+            0.121816136,
+            8.507253913,
+            -0.06553753
+          ],
+          [
+            0.188519644,
+            -0.06553753,
+            1.71303457
+          ]
+        ],
+        "volume_m3": 0.028932793,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: a metal north bearing pedestal may be hollow and no wall thickness is cited for it. Fails the plausibility gate: no density or no reference range; a metal north bearing pedestal may be hollow and no wall thickness is cited for it.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "a metal north bearing pedestal may be hollow and no wall thickness is cited for it",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 208.316112,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "pier",
+      "source": {
+        "link": "fixed_pier",
+        "source_nodes": [
+          "north_pier_arm"
+        ]
+      },
+      "triangles": 672
+    },
+    {
+      "id": "north_polar_bearing",
+      "name": "North polar bearing",
+      "parent": "north_bearing_pedestal",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.387121,
+          0.091863,
+          3.24523
+        ],
+        "inertia_kg_m2": [
+          [
+            0.889402528,
+            -0.04301705,
+            -0.135391585
+          ],
+          [
+            -0.04301705,
+            0.780619544,
+            0.047068517
+          ],
+          [
+            -0.135391585,
+            0.047068517,
+            0.913807756
+          ]
+        ],
+        "volume_m3": 0.011053307,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'North polar bearing' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'North polar bearing' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'North polar bearing' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 79.583812,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "pier",
+      "source": {
+        "link": "fixed_pier",
+        "source_nodes": [
+          "north_bearing_housing"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "south_bearing_pedestal",
+      "name": "South bearing pedestal",
+      "parent": "pier_column",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.767582,
+          -0.040403,
+          2.680795
+        ],
+        "inertia_kg_m2": [
+          [
+            0.58115035,
+            0.032616147,
+            0.030462507
+          ],
+          [
+            0.032616147,
+            0.663631112,
+            -0.010590198
+          ],
+          [
+            0.030462507,
+            -0.010590198,
+            0.578269262
+          ]
+        ],
+        "volume_m3": 0.009419696,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: a metal south bearing pedestal may be hollow and no wall thickness is cited for it. Fails the plausibility gate: no density or no reference range; a metal south bearing pedestal may be hollow and no wall thickness is cited for it.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "a metal south bearing pedestal may be hollow and no wall thickness is cited for it",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 67.821808,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "pier",
+      "source": {
+        "link": "fixed_pier",
+        "source_nodes": [
+          "south_pier_arm"
+        ]
+      },
+      "triangles": 576
+    },
+    {
+      "id": "south_polar_bearing",
+      "name": "South polar bearing",
+      "parent": "south_bearing_pedestal",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.779894,
+          -0.044683,
+          2.815464
+        ],
+        "inertia_kg_m2": [
+          [
+            0.88940254,
+            -0.043017067,
+            -0.135391585
+          ],
+          [
+            -0.043017067,
+            0.780619569,
+            0.047068487
+          ],
+          [
+            -0.135391585,
+            0.047068487,
+            0.913807783
+          ]
+        ],
+        "volume_m3": 0.011053307,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'South polar bearing' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'South polar bearing' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'South polar bearing' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 79.583813,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "pier",
+      "source": {
+        "link": "fixed_pier",
+        "source_nodes": [
+          "south_bearing_housing"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "south_bearing_end_ring",
+      "name": "South bearing end ring",
+      "parent": "south_polar_bearing",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": 7200,
+        "mass_kg": 10.47,
+        "center_of_mass_m": [
+          0.855426,
+          -0.070942,
+          2.732818
+        ],
+        "inertia_kg_m2": [
+          [
+            0.09942443,
+            -0.010302724,
+            -0.03242673
+          ],
+          [
+            -0.010302724,
+            0.073370546,
+            0.011273061
+          ],
+          [
+            -0.03242673,
+            0.011273061,
+            0.105269562
+          ]
+        ],
+        "volume_m3": 0.001454382,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 1,455 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.0014545026650900593,
+          "mass_range_kg": [
+            9.890618122612404,
+            11.345120787702463
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 10.471554,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "pier",
+      "source": {
+        "link": "fixed_pier",
+        "source_nodes": [
+          "south_bearing_front_cap"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "polar_axis",
+      "name": "Polar axis",
+      "parent": "pier_column",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "steel",
+        "density_kg_m3": 7850,
+        "mass_kg": 80.36,
+        "center_of_mass_m": [
+          0.52913,
+          0.042494,
+          3.089846
+        ],
+        "inertia_kg_m2": [
+          [
+            3.928356867,
+            1.001699977,
+            3.152743271
+          ],
+          [
+            1.001699977,
+            6.461489498,
+            -1.096041848
+          ],
+          [
+            3.152743271,
+            -1.096041848,
+            3.360053312
+          ]
+        ],
+        "volume_m3": 0.010236391,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 1.024e+04 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "carbon_steel",
+          "material_basis": "'steel'",
+          "density_reference_kg_m3": {
+            "min": 7820,
+            "nominal": 7850,
+            "max": 7850
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.010236574830813134,
+          "mass_range_kg": [
+            80.05001517695871,
+            80.3571124218831
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "steel",
+            "mass_kg": 80.355669,
+            "density_kg_m3": 7850.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "polar_axis",
+      "source": {
+        "link": "ra_carrier",
+        "source_nodes": [
+          "polar_steel_shaft"
+        ]
+      },
+      "triangles": 384
+    },
+    {
+      "id": "hour_circle",
+      "name": "Hour circle",
+      "parent": "polar_axis",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.301736,
+          0.121547,
+          3.338656
+        ],
+        "inertia_kg_m2": [
+          [
+            3.291346,
+            -0.343828256,
+            -1.082161702
+          ],
+          [
+            -0.343828256,
+            2.421861469,
+            0.37621027
+          ],
+          [
+            -1.082161702,
+            0.37621027,
+            3.486413035
+          ]
+        ],
+        "volume_m3": 0.010314292,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Hour circle' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Hour circle' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Hour circle' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 74.262902,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "polar_axis",
+      "source": {
+        "link": "ra_carrier",
+        "source_nodes": [
+          "ra_setting_circle_face"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "hour_circle_scale",
+      "name": "Hour circle scale ring",
+      "parent": "hour_circle",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": 8470,
+        "mass_kg": 6.059,
+        "center_of_mass_m": [
+          0.301736,
+          0.121547,
+          3.338656
+        ],
+        "inertia_kg_m2": [
+          [
+            0.538708522,
+            -0.056304657,
+            -0.177212589
+          ],
+          [
+            -0.056304657,
+            0.396323804,
+            0.061607286
+          ],
+          [
+            -0.177212589,
+            0.061607286,
+            0.570652384
+          ]
+        ],
+        "volume_m3": 0.00071558,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 715.4 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.0007153911098923153,
+          "mass_range_kg": [
+            6.009285323095448,
+            6.245364389359913
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 6.082429,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "polar_axis",
+      "source": {
+        "link": "ra_carrier",
+        "source_nodes": [
+          "ra_setting_circle_rim"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "ra_wheel",
+      "name": "Right ascension wheel",
+      "parent": "polar_axis",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.622262,
+          0.010117,
+          2.987943
+        ],
+        "inertia_kg_m2": [
+          [
+            0.869440055,
+            -0.090664764,
+            -0.28535762
+          ],
+          [
+            -0.090664764,
+            0.640163948,
+            0.099203732
+          ],
+          [
+            -0.28535762,
+            0.099203732,
+            0.920877683
+          ]
+        ],
+        "volume_m3": 0.004354514,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Right ascension wheel' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Right ascension wheel' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Right ascension wheel' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 31.352499,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "polar_axis",
+      "note": "Perforated wheel on the polar axis between the bearings.",
+      "source": {
+        "link": "ra_carrier",
+        "source_nodes": [
+          "lower_perforated_polar_wheel"
+        ]
+      },
+      "triangles": 2200
+    },
+    {
+      "id": "declination_housing",
+      "name": "Declination axis housing",
+      "parent": "polar_axis",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": 7200,
+        "mass_kg": 154.5,
+        "center_of_mass_m": [
+          0.120627,
+          0.267157,
+          3.433808
+        ],
+        "inertia_kg_m2": [
+          [
+            3.385639691,
+            0.453208007,
+            -0.301552689
+          ],
+          [
+            0.453208007,
+            2.366616331,
+            0.792740142
+          ],
+          [
+            -0.301552689,
+            0.792740142,
+            3.030568258
+          ]
+        ],
+        "volume_m3": 0.021460787,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 2.146e+04 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.021460676749669384,
+          "mass_range_kg": [
+            145.9326018977518,
+            167.3932786474212
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 154.517666,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "polar_axis",
+      "source": {
+        "link": "ra_carrier",
+        "source_nodes": [
+          "declination_bearing_housing"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "declination_shaft",
+      "name": "Declination shaft",
+      "parent": "declination_housing",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "steel",
+        "density_kg_m3": 7850,
+        "mass_kg": 126.6,
+        "center_of_mass_m": [
+          0.054958,
+          0.439792,
+          3.318942
+        ],
+        "inertia_kg_m2": [
+          [
+            34.674132282,
+            9.097209692,
+            -6.053045205
+          ],
+          [
+            9.097209692,
+            14.219346866,
+            15.912614133
+          ],
+          [
+            -6.053045205,
+            15.912614133,
+            27.546809185
+          ]
+        ],
+        "volume_m3": 0.016123148,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 1.612e+04 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "carbon_steel",
+          "material_basis": "'steel'",
+          "density_reference_kg_m3": {
+            "min": 7820,
+            "nominal": 7850,
+            "max": 7850
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.01612122846856774,
+          "mass_range_kg": [
+            126.06800662419974,
+            126.55164347825676
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "steel",
+            "mass_kg": 126.566714,
+            "density_kg_m3": 7850.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "declination_axis",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "declination_steel_shaft"
+        ]
+      },
+      "triangles": 384
+    },
+    {
+      "id": "declination_circle",
+      "name": "Declination circle",
+      "parent": "declination_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          -0.083824,
+          0.804631,
+          3.076188
+        ],
+        "inertia_kg_m2": [
+          [
+            2.550854356,
+            -0.558142302,
+            0.371373866
+          ],
+          [
+            -0.558142302,
+            3.805820269,
+            -0.976289087
+          ],
+          [
+            0.371373866,
+            -0.976289087,
+            2.988138113
+          ]
+        ],
+        "volume_m3": 0.006338542,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Declination circle' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Declination circle' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Declination circle' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 45.637499,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "declination_axis",
+      "note": "Rim, hub and six spokes: one spoked casting.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "dec_setting_circle_rim",
+          "dec_setting_circle_hub",
+          "dec_setting_circle_spoke_0",
+          "dec_setting_circle_spoke_1",
+          "dec_setting_circle_spoke_2",
+          "dec_setting_circle_spoke_3",
+          "dec_setting_circle_spoke_4",
+          "dec_setting_circle_spoke_5"
+        ]
+      },
+      "triangles": 1608
+    },
+    {
+      "id": "declination_circle_scale",
+      "name": "Declination circle scale ring",
+      "parent": "declination_circle",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass, blackened scale",
+        "density_kg_m3": 8470,
+        "mass_kg": 10.36,
+        "center_of_mass_m": [
+          -0.084428,
+          0.806218,
+          3.075131
+        ],
+        "inertia_kg_m2": [
+          [
+            1.152338228,
+            -0.252573464,
+            0.168055499
+          ],
+          [
+            -0.252573464,
+            1.720241106,
+            -0.441795194
+          ],
+          [
+            0.168055499,
+            -0.441795194,
+            1.350219825
+          ]
+        ],
+        "volume_m3": 0.001222607,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 1,223 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "brass",
+          "material_basis": "'brass, blackened scale'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.0012226988858369703,
+          "mass_range_kg": [
+            10.27067064103055,
+            10.67416127335675
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass, blackened scale",
+            "mass_kg": 10.392163,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "declination_axis",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "dec_setting_circle_scale_band"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "counterweight_inner",
+      "name": "Inner counterweight",
+      "parent": "declination_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": 7200,
+        "mass_kg": 21.47,
+        "center_of_mass_m": [
+          -0.126093,
+          0.915748,
+          3.002253
+        ],
+        "inertia_kg_m2": [
+          [
+            0.146901034,
+            -0.030296492,
+            0.020158492
+          ],
+          [
+            -0.030296492,
+            0.215021733,
+            -0.052993864
+          ],
+          [
+            0.020158492,
+            -0.052993864,
+            0.170637206
+          ]
+        ],
+        "volume_m3": 0.002981971,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 2,982 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.002982004131075938,
+          "mass_range_kg": [
+            20.27762809131638,
+            23.25963222239232
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 21.470189,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "declination_axis",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "counterweight_0"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "counterweight_middle",
+      "name": "Middle counterweight",
+      "parent": "declination_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": 7200,
+        "mass_kg": 21.47,
+        "center_of_mass_m": [
+          -0.17138,
+          1.034803,
+          2.923037
+        ],
+        "inertia_kg_m2": [
+          [
+            0.14690102,
+            -0.030296487,
+            0.020158485
+          ],
+          [
+            -0.030296487,
+            0.21502171,
+            -0.052993864
+          ],
+          [
+            0.020158485,
+            -0.052993864,
+            0.170637195
+          ]
+        ],
+        "volume_m3": 0.00298197,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 2,982 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.0029819983353194432,
+          "mass_range_kg": [
+            20.277588680172215,
+            23.259587015491658
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 21.470187,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "declination_axis",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "counterweight_1"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "counterweight_outer",
+      "name": "Outer counterweight",
+      "parent": "declination_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": 7200,
+        "mass_kg": 21.47,
+        "center_of_mass_m": [
+          -0.218177,
+          1.157825,
+          2.841181
+        ],
+        "inertia_kg_m2": [
+          [
+            0.146901044,
+            -0.030296492,
+            0.020158485
+          ],
+          [
+            -0.030296492,
+            0.215021729,
+            -0.052993873
+          ],
+          [
+            0.020158485,
+            -0.052993873,
+            0.170637213
+          ]
+        ],
+        "volume_m3": 0.002981971,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 2,982 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.002982005128217258,
+          "mass_range_kg": [
+            20.277634871877353,
+            23.25964000009461
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 21.47019,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "declination_axis",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "counterweight_2"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "counterweight_nut",
+      "name": "Counterweight retaining nut",
+      "parent": "declination_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "steel",
+        "density_kg_m3": 7850,
+        "mass_kg": 0.4106,
+        "center_of_mass_m": [
+          -0.231763,
+          1.193542,
+          2.817416
+        ],
+        "inertia_kg_m2": [
+          [
+            0.000113748,
+            -6.572e-06,
+            4.373e-06
+          ],
+          [
+            -6.572e-06,
+            0.000128524,
+            -1.1495e-05
+          ],
+          [
+            4.373e-06,
+            -1.1495e-05,
+            0.000118897
+          ]
+        ],
+        "volume_m3": 5.2302e-05,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 52.3 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "carbon_steel",
+          "material_basis": "'steel'",
+          "density_reference_kg_m3": {
+            "min": 7820,
+            "nominal": 7850,
+            "max": 7850
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 5.230252366188572e-05,
+          "mass_range_kg": [
+            0.40900573503594634,
+            0.4105748107458029
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "steel",
+            "mass_kg": 0.410567,
+            "density_kg_m3": 7850.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "declination_axis",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "counterweight_retaining_nut"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "rear_rope_eye",
+      "name": "Rear guide-rope eye",
+      "parent": "declination_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          -0.245639,
+          1.172251,
+          2.793351
+        ],
+        "inertia_kg_m2": [
+          [
+            3.1791e-05,
+            -2.5e-08,
+            -7.113e-06
+          ],
+          [
+            -2.5e-08,
+            1.9415e-05,
+            1.4e-08
+          ],
+          [
+            -7.113e-06,
+            1.4e-08,
+            2.3504e-05
+          ]
+        ],
+        "volume_m3": 1.4466e-05,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Rear guide-rope eye' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Rear guide-rope eye' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Rear guide-rope eye' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 0.122962,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "declination_axis",
+      "note": "The run's rear guide rope ties here.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "counterweight_rope_eye"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "tube_saddle",
+      "name": "Tube saddle",
+      "parent": "declination_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.347717,
+          -0.329832,
+          3.83103
+        ],
+        "inertia_kg_m2": [
+          [
+            2.049583836,
+            0.018157466,
+            0.020524209
+          ],
+          [
+            0.018157466,
+            2.065612057,
+            0.031492658
+          ],
+          [
+            0.020524209,
+            0.031492658,
+            2.073346874
+          ]
+        ],
+        "volume_m3": 0.008844683,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Tube saddle' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Tube saddle' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Tube saddle' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 63.681718,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "optical_tube",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "blue_tube_saddle_band"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "optical_tube",
+      "name": "Optical tube",
+      "parent": "tube_saddle",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "rolled steel sheet, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.431248,
+          -0.201659,
+          3.975908
+        ],
+        "inertia_kg_m2": [
+          [
+            70.886442625,
+            -19.485080669,
+            -22.024660949
+          ],
+          [
+            -19.485080669,
+            53.686555117,
+            -33.795285224
+          ],
+          [
+            -22.024660949,
+            -33.795285224,
+            45.385044502
+          ]
+        ],
+        "volume_m3": 0.012117814,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Optical tube' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Optical tube' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "carbon_steel",
+          "material_basis": "'rolled steel sheet, painted'",
+          "density_reference_kg_m3": {
+            "min": 7820,
+            "nominal": 7850,
+            "max": 7850
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Optical tube' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "rolled steel sheet, painted",
+            "mass_kg": 95.124843,
+            "density_kg_m3": 7850.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "optical_tube",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "main_cream_tube"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "objective_cell",
+      "name": "Objective cell",
+      "parent": "optical_tube",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          1.06952,
+          0.777724,
+          5.082938
+        ],
+        "inertia_kg_m2": [
+          [
+            0.46285642,
+            0.091287679,
+            0.103185625
+          ],
+          [
+            0.091287679,
+            0.543437916,
+            0.158331167
+          ],
+          [
+            0.103185625,
+            0.158331167,
+            0.582330464
+          ]
+        ],
+        "volume_m3": 0.004222584,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Objective cell' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Objective cell' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Objective cell' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 30.402602,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "optical_tube",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "objective_cell"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "objective_lens",
+      "name": "Objective lens",
+      "parent": "objective_cell",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "crown and flint glass doublet",
+        "density_kg_m3": 2500,
+        "mass_kg": 3.545,
+        "center_of_mass_m": [
+          1.063574,
+          0.7686,
+          5.072625
+        ],
+        "inertia_kg_m2": [
+          [
+            0.020065906,
+            0.004066034,
+            0.004595981
+          ],
+          [
+            0.004066034,
+            0.02365508,
+            0.007052211
+          ],
+          [
+            0.004595981,
+            0.007052211,
+            0.025387388
+          ]
+        ],
+        "volume_m3": 0.001417769,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Soda lime glass at 2,500 kg/m³ over the mesh's closed volume of 1,418 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "soda_lime_glass",
+          "material_basis": "'crown and flint glass doublet'",
+          "density_reference_kg_m3": {
+            "min": 2400,
+            "nominal": 2500,
+            "max": 2800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.0014178529067270795,
+          "mass_range_kg": [
+            3.402846976144991,
+            3.9699881388358227
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_solids",
+            "nga_fm05_12"
+          ],
+          "previous": {
+            "material": "crown and flint glass doublet",
+            "mass_kg": 4.253307,
+            "density_kg_m3": 3000.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "optical_tube",
+      "note": "Fitted clear aperture 254 mm (10 in).",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "objective_lens_estimate"
+        ]
+      },
+      "triangles": 384
+    },
+    {
+      "id": "objective_cover",
+      "name": "Objective cover",
+      "parent": "objective_cell",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "steel sheet, painted black",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          1.095327,
+          0.817322,
+          5.127697
+        ],
+        "inertia_kg_m2": [
+          [
+            0.389655526,
+            0.078345306,
+            0.088556302
+          ],
+          [
+            0.078345306,
+            0.458812624,
+            0.135883452
+          ],
+          [
+            0.088556302,
+            0.135883452,
+            0.492191127
+          ]
+        ],
+        "volume_m3": 0.002455002,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Objective cover' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Objective cover' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "carbon_steel",
+          "material_basis": "'steel sheet, painted black'",
+          "density_reference_kg_m3": {
+            "min": 7820,
+            "nominal": 7850,
+            "max": 7850
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Objective cover' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "steel sheet, painted black",
+            "mass_kg": 19.271767,
+            "density_kg_m3": 7850.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "optical_tube",
+      "note": "Dust cap and its inner lip; fixed in the run.",
+      "source": {
+        "link": "objective_cover",
+        "source_nodes": [
+          "objective_cover_capture_state",
+          "objective_cover_end"
+        ]
+      },
+      "triangles": 1152
+    },
+    {
+      "id": "front_rope_eye",
+      "name": "Front guide-rope eye",
+      "parent": "optical_tube",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.813473,
+          0.609079,
+          4.638051
+        ],
+        "inertia_kg_m2": [
+          [
+            0.002387501,
+            0.000295025,
+            -0.000106157
+          ],
+          [
+            0.000295025,
+            0.001881336,
+            0.000515309
+          ],
+          [
+            -0.000106157,
+            0.000515309,
+            0.002261394
+          ]
+        ],
+        "volume_m3": 0.00033987,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Front guide-rope eye' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Front guide-rope eye' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Front guide-rope eye' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 2.447063,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "optical_tube",
+      "note": "Block and eye; the run's front guide rope ties here.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "front_rope_bracket",
+          "front_rope_eye"
+        ]
+      },
+      "triangles": 780
+    },
+    {
+      "id": "plate_camera_rear_ring",
+      "name": "Plate camera rear ring",
+      "parent": "optical_tube",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": 7200,
+        "mass_kg": 6.703,
+        "center_of_mass_m": [
+          0.372472,
+          -0.545777,
+          3.874866
+        ],
+        "inertia_kg_m2": [
+          [
+            0.081844878,
+            0.020023315,
+            -0.018261443
+          ],
+          [
+            0.020023315,
+            0.081154616,
+            0.034877185
+          ],
+          [
+            -0.018261443,
+            0.034877185,
+            0.060404156
+          ]
+        ],
+        "volume_m3": 0.000931035,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 931 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.000930976642315321,
+          "mass_range_kg": [
+            6.330641167744183,
+            7.261617810059503
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 6.703449,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "plate_camera",
+      "note": "Ring and foot.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "ross_clamp_-1",
+          "ross_mount_-1"
+        ]
+      },
+      "triangles": 780
+    },
+    {
+      "id": "plate_camera_front_ring",
+      "name": "Plate camera front ring",
+      "parent": "optical_tube",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": 7200,
+        "mass_kg": 6.703,
+        "center_of_mass_m": [
+          0.511227,
+          -0.332867,
+          4.115524
+        ],
+        "inertia_kg_m2": [
+          [
+            0.08184505,
+            0.020023349,
+            -0.018261491
+          ],
+          [
+            0.020023349,
+            0.081154757,
+            0.034877262
+          ],
+          [
+            -0.018261491,
+            0.034877262,
+            0.060404261
+          ]
+        ],
+        "volume_m3": 0.000931037,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 931 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.0009309787799557377,
+          "mass_range_kg": [
+            6.3306557036990165,
+            7.261634483654754
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 6.703466,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "plate_camera",
+      "note": "Ring and foot.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "ross_clamp_1",
+          "ross_mount_1"
+        ]
+      },
+      "triangles": 780
+    },
+    {
+      "id": "plate_camera",
+      "name": "Plate camera",
+      "parent": "plate_camera_rear_ring",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "rolled steel sheet, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.482846,
+          -0.487006,
+          4.066691
+        ],
+        "inertia_kg_m2": [
+          [
+            0.16720395,
+            -0.017069854,
+            -0.019294764
+          ],
+          [
+            -0.017069854,
+            0.15213614,
+            -0.029606386
+          ],
+          [
+            -0.019294764,
+            -0.029606386,
+            0.144863209
+          ]
+        ],
+        "volume_m3": 0.001132678,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Plate camera' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Plate camera' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "carbon_steel",
+          "material_basis": "'rolled steel sheet, painted'",
+          "density_reference_kg_m3": {
+            "min": 7820,
+            "nominal": 7850,
+            "max": 7850
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Plate camera' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "rolled steel sheet, painted",
+            "mass_kg": 8.891524,
+            "density_kg_m3": 7850.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "plate_camera",
+      "note": "The wide tube on the side of the telescope.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "ross_camera_tube"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "plate_camera_lens",
+      "name": "Plate camera lens",
+      "parent": "plate_camera",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": 8470,
+        "mass_kg": 7.909,
+        "center_of_mass_m": [
+          0.585921,
+          -0.328845,
+          4.245466
+        ],
+        "inertia_kg_m2": [
+          [
+            0.012949599,
+            -0.000637041,
+            -0.000720067
+          ],
+          [
+            -0.000637041,
+            0.012387268,
+            -0.001104895
+          ],
+          [
+            -0.000720067,
+            -0.001104895,
+            0.012115867
+          ]
+        ],
+        "volume_m3": 0.000933768,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 933.8 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.0009337932483994352,
+          "mass_range_kg": [
+            7.843863286555256,
+            8.15201505852707
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 7.937028,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "plate_camera",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "ross_brass_front"
+        ]
+      },
+      "triangles": 384
+    },
+    {
+      "id": "finder_rear_ring",
+      "name": "Finder rear ring",
+      "parent": "optical_tube",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": 7200,
+        "mass_kg": 1.499,
+        "center_of_mass_m": [
+          0.021547,
+          -1.0207,
+          2.979184
+        ],
+        "inertia_kg_m2": [
+          [
+            0.002607794,
+            9.5371e-05,
+            0.003674505
+          ],
+          [
+            9.5371e-05,
+            0.00891127,
+            0.000136102
+          ],
+          [
+            0.003674505,
+            0.000136102,
+            0.006888275
+          ]
+        ],
+        "volume_m3": 0.000208158,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 208.1 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.00020813933749515694,
+          "mass_range_kg": [
+            1.4153474949670672,
+            1.623486832462224
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 1.498736,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "finder",
+      "note": "Ring and foot.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "finder_clamp_-1",
+          "finder_mount_-1"
+        ]
+      },
+      "triangles": 780
+    },
+    {
+      "id": "finder_front_ring",
+      "name": "Finder front ring",
+      "parent": "optical_tube",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": 7200,
+        "mass_kg": 1.499,
+        "center_of_mass_m": [
+          0.176952,
+          -0.782242,
+          3.248722
+        ],
+        "inertia_kg_m2": [
+          [
+            0.002607793,
+            9.537e-05,
+            0.003674505
+          ],
+          [
+            9.537e-05,
+            0.00891127,
+            0.000136103
+          ],
+          [
+            0.003674505,
+            0.000136103,
+            0.006888277
+          ]
+        ],
+        "volume_m3": 0.000208158,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Cast iron at 7,200 kg/m³ over the mesh's closed volume of 208.1 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 0.0002081393873770135,
+          "mass_range_kg": [
+            1.4153478341636918,
+            1.6234872215407052
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 1.498736,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "finder",
+      "note": "Ring and foot.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "finder_clamp_1",
+          "finder_mount_1"
+        ]
+      },
+      "triangles": 780
+    },
+    {
+      "id": "finder",
+      "name": "Finder",
+      "parent": "finder_rear_ring",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "rolled steel sheet, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.170414,
+          -0.901616,
+          3.073051
+        ],
+        "inertia_kg_m2": [
+          [
+            0.0873555,
+            -0.024073897,
+            -0.027211548
+          ],
+          [
+            -0.024073897,
+            0.066104973,
+            -0.0417542
+          ],
+          [
+            -0.027211548,
+            -0.0417542,
+            0.055848435
+          ]
+        ],
+        "volume_m3": 0.000316448,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Finder' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Finder' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "carbon_steel",
+          "material_basis": "'rolled steel sheet, painted'",
+          "density_reference_kg_m3": {
+            "min": 7820,
+            "nominal": 7850,
+            "max": 7850
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Finder' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "rolled steel sheet, painted",
+            "mass_kg": 2.484119,
+            "density_kg_m3": 7850.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "finder",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "finder_tube"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "finder_eyepiece",
+      "name": "Finder eyepiece",
+      "parent": "finder",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          0.021748,
+          -1.129733,
+          2.815202
+        ],
+        "inertia_kg_m2": [
+          [
+            0.000491182,
+            -6.5813e-05,
+            -7.439e-05
+          ],
+          [
+            -6.5813e-05,
+            0.000433087,
+            -0.000114147
+          ],
+          [
+            -7.439e-05,
+            -0.000114147,
+            0.000405048
+          ]
+        ],
+        "volume_m3": 0.00011625,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Finder eyepiece' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Finder eyepiece' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Finder eyepiece' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 0.988127,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "finder",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "finder_eyepiece"
+        ]
+      },
+      "triangles": 384
+    },
+    {
+      "id": "focuser_flange",
+      "name": "Focuser flange",
+      "parent": "optical_tube",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "cast iron, painted",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          -0.207024,
+          -1.181043,
+          2.868877
+        ],
+        "inertia_kg_m2": [
+          [
+            0.440582907,
+            0.085822781,
+            0.097008487
+          ],
+          [
+            0.085822781,
+            0.516340593,
+            0.148852719
+          ],
+          [
+            0.097008487,
+            0.148852719,
+            0.552904817
+          ]
+        ],
+        "volume_m3": 0.005676071,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Focuser flange' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Focuser flange' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "cast_iron",
+          "material_basis": "'cast iron, painted'",
+          "density_reference_kg_m3": {
+            "min": 6800,
+            "nominal": 7200,
+            "max": 7800
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Focuser flange' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "cast iron, painted",
+            "mass_kg": 40.86771,
+            "density_kg_m3": 7200.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "rear_blue_cell"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "focuser_body",
+      "name": "Focuser body",
+      "parent": "focuser_flange",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          -0.222881,
+          -1.205375,
+          2.841373
+        ],
+        "inertia_kg_m2": [
+          [
+            0.05647795,
+            0.004439565,
+            0.005018198
+          ],
+          [
+            0.004439565,
+            0.060396851,
+            0.007700071
+          ],
+          [
+            0.005018198,
+            0.007700071,
+            0.062288301
+          ]
+        ],
+        "volume_m3": 0.001469216,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Focuser body' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Focuser body' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Focuser body' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 12.488338,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "focuser_fixed_housing"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "upper_pinion_bearing",
+      "name": "Upper pinion bearing",
+      "parent": "focuser_body",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": 8470,
+        "mass_kg": 0.4755,
+        "center_of_mass_m": [
+          -0.325087,
+          -1.208468,
+          2.814068
+        ],
+        "inertia_kg_m2": [
+          [
+            0.000633821,
+            -1.6636e-05,
+            -0.000338374
+          ],
+          [
+            -1.6636e-05,
+            0.000814954,
+            -2.8896e-05
+          ],
+          [
+            -0.000338374,
+            -2.8896e-05,
+            0.000239719
+          ]
+        ],
+        "volume_m3": 5.6148e-05,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 56.14 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "volume_basis": "closed metric mesh volume (4 open cut loops capped)",
+          "material_volume_m3": 5.613704046517823e-05,
+          "mass_range_kg": [
+            0.4715511399074971,
+            0.4900763632610059
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 0.477255,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "note": "Bearing boss and bracket.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "focus_pinion_bearing_-1",
+          "focus_pinion_support_-1"
+        ]
+      },
+      "triangles": 962
+    },
+    {
+      "id": "lower_pinion_bearing",
+      "name": "Lower pinion bearing",
+      "parent": "focuser_body",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": 8470,
+        "mass_kg": 0.4755,
+        "center_of_mass_m": [
+          -0.195038,
+          -1.208733,
+          2.739321
+        ],
+        "inertia_kg_m2": [
+          [
+            0.000633822,
+            -1.6636e-05,
+            -0.000338375
+          ],
+          [
+            -1.6636e-05,
+            0.000814956,
+            -2.8896e-05
+          ],
+          [
+            -0.000338375,
+            -2.8896e-05,
+            0.000239719
+          ]
+        ],
+        "volume_m3": 5.6148e-05,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 56.14 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+          "material_volume_m3": 5.614332768972955e-05,
+          "mass_range_kg": [
+            0.4716039525937282,
+            0.490131250731339
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 0.477256,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "note": "Bearing boss and bracket.",
+      "source": {
+        "link": "optical_carrier",
+        "source_nodes": [
+          "focus_pinion_bearing_1",
+          "focus_pinion_support_1"
+        ]
+      },
+      "triangles": 966
+    },
+    {
+      "id": "focus_pinion_shaft",
+      "name": "Focus pinion shaft",
+      "parent": "focuser_body",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "steel",
+        "density_kg_m3": 7850,
+        "mass_kg": 0.3707,
+        "center_of_mass_m": [
+          -0.28366,
+          -1.210648,
+          2.735646
+        ],
+        "inertia_kg_m2": [
+          [
+            0.000433948,
+            2.603e-06,
+            0.000734378
+          ],
+          [
+            2.603e-06,
+            0.001711656,
+            -1.496e-06
+          ],
+          [
+            0.000734378,
+            -1.496e-06,
+            0.00128957
+          ]
+        ],
+        "volume_m3": 4.7216e-05,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 47.22 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "carbon_steel",
+          "material_basis": "'steel'",
+          "density_reference_kg_m3": {
+            "min": 7820,
+            "nominal": 7850,
+            "max": 7850
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 4.722203938222644e-05,
+          "mass_range_kg": [
+            0.36927634796901077,
+            0.37069300915047754
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "steel",
+            "mass_kg": 0.370644,
+            "density_kg_m3": 7850.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "focus_knob",
+        "source_nodes": [
+          "focus_knob_shaft"
+        ]
+      },
+      "triangles": 384
+    },
+    {
+      "id": "focus_pinion",
+      "name": "Focus pinion",
+      "parent": "focus_pinion_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": 8470,
+        "mass_kg": 0.03877,
+        "center_of_mass_m": [
+          -0.28366,
+          -1.210648,
+          2.735646
+        ],
+        "inertia_kg_m2": [
+          [
+            1.64e-06,
+            0.0,
+            1.14e-07
+          ],
+          [
+            0.0,
+            1.838e-06,
+            -0.0
+          ],
+          [
+            1.14e-07,
+            -0.0,
+            1.772e-06
+          ]
+        ],
+        "volume_m3": 4.577e-06,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 4.577 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 4.577178250097845e-06,
+          "mass_range_kg": [
+            0.038448297300821895,
+            0.03995876612335418
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 0.038906,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "focus_knob",
+        "source_nodes": [
+          "focus_pinion_pitch_body"
+        ]
+      },
+      "triangles": 384
+    },
+    {
+      "id": "upper_focus_knob",
+      "name": "Upper focus knob",
+      "parent": "focus_pinion_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": 8470,
+        "mass_kg": 0.4084,
+        "center_of_mass_m": [
+          -0.387699,
+          -1.210436,
+          2.795444
+        ],
+        "inertia_kg_m2": [
+          [
+            0.000185577,
+            -1.49e-07,
+            -4.198e-05
+          ],
+          [
+            -1.49e-07,
+            0.000112538,
+            8.6e-08
+          ],
+          [
+            -4.198e-05,
+            8.6e-08,
+            0.000136666
+          ]
+        ],
+        "volume_m3": 4.822e-05,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 48.22 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 4.822071874121932e-05,
+          "mass_range_kg": [
+            0.4050540374262423,
+            0.4209668746108447
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 0.409873,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "focus_knob",
+        "source_nodes": [
+          "focus_knob_-1"
+        ]
+      },
+      "triangles": 384
+    },
+    {
+      "id": "lower_focus_knob",
+      "name": "Lower focus knob",
+      "parent": "focus_pinion_shaft",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": 8470,
+        "mass_kg": 0.4084,
+        "center_of_mass_m": [
+          -0.17962,
+          -1.21086,
+          2.675848
+        ],
+        "inertia_kg_m2": [
+          [
+            0.000185577,
+            -1.49e-07,
+            -4.198e-05
+          ],
+          [
+            -1.49e-07,
+            0.000112538,
+            8.6e-08
+          ],
+          [
+            -4.198e-05,
+            8.6e-08,
+            0.000136666
+          ]
+        ],
+        "volume_m3": 4.822e-05,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 48.22 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 4.8220702638044104e-05,
+          "mass_range_kg": [
+            0.4050539021595705,
+            0.420966734030125
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 0.409873,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "focus_knob",
+        "source_nodes": [
+          "focus_knob_1"
+        ]
+      },
+      "triangles": 384
+    },
+    {
+      "id": "drawtube",
+      "name": "Drawtube",
+      "parent": "focuser_body",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "steel",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          -0.28433,
+          -1.299663,
+          2.734796
+        ],
+        "inertia_kg_m2": [
+          [
+            0.06587915,
+            -0.010920234,
+            -0.012343511
+          ],
+          [
+            -0.010920234,
+            0.056239618,
+            -0.018940251
+          ],
+          [
+            -0.012343511,
+            -0.018940251,
+            0.051587136
+          ]
+        ],
+        "volume_m3": 0.001446456,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Drawtube' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Drawtube' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "carbon_steel",
+          "material_basis": "'steel'",
+          "density_reference_kg_m3": {
+            "min": 7820,
+            "nominal": 7850,
+            "max": 7850
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Drawtube' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals",
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "steel",
+            "mass_kg": 11.354677,
+            "density_kg_m3": 7850.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "focuser_drawtube",
+        "source_nodes": [
+          "focuser_drawtube"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "eyepiece",
+      "name": "Eyepiece",
+      "parent": "drawtube",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": null,
+        "mass_kg": null,
+        "center_of_mass_m": [
+          -0.343796,
+          -1.39091,
+          2.631656
+        ],
+        "inertia_kg_m2": [
+          [
+            0.002417201,
+            -0.000110991,
+            -0.000125456
+          ],
+          [
+            -0.000110991,
+            0.002319226,
+            -0.000192505
+          ],
+          [
+            -0.000125456,
+            -0.000192505,
+            0.00227194
+          ]
+        ],
+        "volume_m3": 0.000288192,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Mass not resolved: no cited model for a metal part named 'Eyepiece' (may be hollow). Fails the plausibility gate: no density or no reference range; no cited model for a metal part named 'Eyepiece' (may be hollow).",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "status": "unresolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "flags": [
+            "unresolved"
+          ],
+          "unresolved_reason": "no cited model for a metal part named 'Eyepiece' (may be hollow)",
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "fail",
+            "mass_follows_volume_basis": "fail"
+          },
+          "failed": [
+            "density_matches_material",
+            "mass_follows_volume_basis"
+          ],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 2.449635,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "eyepiece",
+        "source_nodes": [
+          "eyepiece_barrel"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "eyecup",
+      "name": "Eyecup",
+      "parent": "eyepiece",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "rubber",
+        "density_kg_m3": 920,
+        "mass_kg": 0.08667,
+        "center_of_mass_m": [
+          -0.362429,
+          -1.419501,
+          2.599339
+        ],
+        "inertia_kg_m2": [
+          [
+            6.8349e-05,
+            1.2502e-05,
+            1.4132e-05
+          ],
+          [
+            1.2502e-05,
+            7.9385e-05,
+            2.1684e-05
+          ],
+          [
+            1.4132e-05,
+            2.1684e-05,
+            8.4712e-05
+          ]
+        ],
+        "volume_m3": 9.4206e-05,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Natural rubber at 920 kg/m³ over the mesh's closed volume of 94.21 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "natural_rubber",
+          "material_basis": "'rubber'",
+          "density_reference_kg_m3": {
+            "min": 910,
+            "nominal": 920,
+            "max": 930
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 9.421058414101878e-05,
+          "mass_range_kg": [
+            0.0857316315683271,
+            0.08761584325114746
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_solids"
+          ],
+          "previous": {
+            "material": "rubber",
+            "mass_kg": 0.103626,
+            "density_kg_m3": 1100.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "eyepiece",
+        "source_nodes": [
+          "eyepiece_eye_cup"
+        ]
+      },
+      "triangles": 768
+    },
+    {
+      "id": "eyepiece_clamp",
+      "name": "Eyepiece clamp screw",
+      "parent": "drawtube",
+      "kind": "mechanical",
+      "role": "body",
+      "physics": {
+        "material": "brass",
+        "density_kg_m3": 8470,
+        "mass_kg": 0.1072,
+        "center_of_mass_m": [
+          -0.360191,
+          -1.323052,
+          2.60289
+        ],
+        "inertia_kg_m2": [
+          [
+            1.0612e-05,
+            7.57e-07,
+            -5.04e-07
+          ],
+          [
+            7.57e-07,
+            8.91e-06,
+            1.324e-06
+          ],
+          [
+            -5.04e-07,
+            1.324e-06,
+            1.0019e-05
+          ]
+        ],
+        "volume_m3": 1.2658e-05,
+        "stiffness": "rigid",
+        "source": "predicted",
+        "method": "native_asset_physics: source_node_closed_volume_with_explicit_material_density of the exact source-fitted solids x density prior",
+        "note": "Brass at 8,470 kg/m³ over the mesh's closed volume of 12.66 cm³.",
+        "sources": {
+          "mass_kg": "predicted",
+          "density_kg_m3": "assumed",
+          "material": "predicted"
+        },
+        "reconciliation": {
+          "model": "solid",
+          "status": "resolved",
+          "material_key": "brass",
+          "material_basis": "'brass'",
+          "density_reference_kg_m3": {
+            "min": 8400,
+            "nominal": 8470,
+            "max": 8730
+          },
+          "volume_basis": "closed metric mesh volume (closed surfaces)",
+          "material_volume_m3": 1.2657903362281475e-05,
+          "mass_range_kg": [
+            0.10632638824316439,
+            0.11050349635271728
+          ],
+          "checks": {
+            "material_identified": "pass",
+            "density_matches_material": "pass",
+            "mass_follows_volume_basis": "pass"
+          },
+          "failed": [],
+          "source_ids": [
+            "etb_metals"
+          ],
+          "previous": {
+            "material": "brass",
+            "mass_kg": 0.107592,
+            "density_kg_m3": 8500.0,
+            "source": "predicted"
+          },
+          "schema": "real2sim.physics_reconciliation.v1",
+          "evidence": "evidence/physics-plausibility.json"
+        }
+      },
+      "subsystem": "focuser",
+      "source": {
+        "link": "eyepiece_clamp",
+        "source_nodes": [
+          "eyepiece_clamp_screw"
+        ]
+      },
+      "triangles": 384
+    }
+  ],
+  "joints": [
+    {
+      "id": "pier_column_to_pier_access_door",
+      "type": "fixed",
+      "parent": "pier_column",
+      "child": "pier_access_door",
+      "axis": null,
+      "origin": [
+        0.882611,
+        -0.080392,
+        0.75
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link fixed_pier (reviewed source-node grouping)"
+    },
+    {
+      "id": "pier_column_to_north_bearing_pedestal",
+      "type": "fixed",
+      "parent": "pier_column",
+      "child": "north_bearing_pedestal",
+      "axis": null,
+      "origin": [
+        0.387121,
+        0.091863,
+        2.907615
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link fixed_pier (reviewed source-node grouping)"
+    },
+    {
+      "id": "north_bearing_pedestal_to_north_polar_bearing",
+      "type": "fixed",
+      "parent": "north_bearing_pedestal",
+      "child": "north_polar_bearing",
+      "axis": null,
+      "origin": [
+        0.387121,
+        0.091863,
+        3.24523
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link fixed_pier (reviewed source-node grouping)"
+    },
+    {
+      "id": "pier_column_to_south_bearing_pedestal",
+      "type": "fixed",
+      "parent": "pier_column",
+      "child": "south_bearing_pedestal",
+      "axis": null,
+      "origin": [
+        0.779894,
+        -0.044683,
+        2.692732
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link fixed_pier (reviewed source-node grouping)"
+    },
+    {
+      "id": "south_bearing_pedestal_to_south_polar_bearing",
+      "type": "fixed",
+      "parent": "south_bearing_pedestal",
+      "child": "south_polar_bearing",
+      "axis": null,
+      "origin": [
+        0.779894,
+        -0.044683,
+        2.815464
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link fixed_pier (reviewed source-node grouping)"
+    },
+    {
+      "id": "south_polar_bearing_to_south_bearing_end_ring",
+      "type": "fixed",
+      "parent": "south_polar_bearing",
+      "child": "south_bearing_end_ring",
+      "axis": null,
+      "origin": [
+        0.855426,
+        -0.070942,
+        2.732818
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link fixed_pier (reviewed source-node grouping)"
+    },
+    {
+      "id": "right_ascension",
+      "type": "revolute",
+      "parent": "pier_column",
+      "child": "polar_axis",
+      "axis": [
+        -0.656811,
+        0.2283365,
+        0.7186527
+      ],
+      "origin": [
+        0.32841,
+        0.112241,
+        3.309435
+      ],
+      "limits": [
+        -2.0943951023931953,
+        2.0943951023931953
+      ],
+      "name": "Right ascension (polar axis)",
+      "source": {
+        "urdf_joint": "fixed_pier_to_ra_carrier",
+        "basis": "native AA joint against source-fitted constraints; SI candidate URDF"
+      },
+      "drive": {
+        "stiffness": 6972310.525441024,
+        "damping": 139446.21050882048,
+        "effort_limit_sim": 20684.839163980774,
+        "velocity_limit_sim": 3.0,
+        "joint_type": "revolute",
+        "subtree_links": [
+          "ra_carrier",
+          "optical_carrier",
+          "focuser_drawtube",
+          "eyepiece_clamp",
+          "eyepiece",
+          "focus_knob",
+          "objective_cover"
+        ],
+        "subtree_mass_kg": 915.5535101919706,
+        "drive_capacity_prior": null,
+        "position_unit": "rad",
+        "effort_unit": "N*m",
+        "effective_inertia_kg_m2": 697.2310525441025,
+        "predictive_gravity_bound_nm": 1084.6876167927385
+      }
+    },
+    {
+      "id": "polar_axis_to_hour_circle",
+      "type": "fixed",
+      "parent": "polar_axis",
+      "child": "hour_circle",
+      "axis": null,
+      "origin": [
+        0.301736,
+        0.121547,
+        3.338656
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link ra_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "hour_circle_to_hour_circle_scale",
+      "type": "fixed",
+      "parent": "hour_circle",
+      "child": "hour_circle_scale",
+      "axis": null,
+      "origin": [
+        0.301736,
+        0.121547,
+        3.338656
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link ra_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "polar_axis_to_ra_wheel",
+      "type": "fixed",
+      "parent": "polar_axis",
+      "child": "ra_wheel",
+      "axis": null,
+      "origin": [
+        0.622262,
+        0.010117,
+        2.987943
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link ra_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "polar_axis_to_declination_housing",
+      "type": "fixed",
+      "parent": "polar_axis",
+      "child": "declination_housing",
+      "axis": null,
+      "origin": [
+        0.120627,
+        0.267157,
+        3.433808
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link ra_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "declination",
+      "type": "revolute",
+      "parent": "declination_housing",
+      "child": "declination_shaft",
+      "axis": [
+        -0.3019155,
+        0.7936952,
+        -0.5281051
+      ],
+      "origin": [
+        0.128164,
+        0.247349,
+        3.446991
+      ],
+      "limits": [
+        -2.0943951023931953,
+        2.0943951023931953
+      ],
+      "name": "Declination",
+      "source": {
+        "urdf_joint": "ra_carrier_to_optical_carrier",
+        "basis": "native AA joint against source-fitted constraints; SI candidate URDF"
+      },
+      "drive": {
+        "stiffness": 4432349.910065589,
+        "damping": 88646.99820131177,
+        "effort_limit_sim": 13126.5752916747,
+        "velocity_limit_sim": 3.0,
+        "joint_type": "revolute",
+        "subtree_links": [
+          "optical_carrier",
+          "focuser_drawtube",
+          "eyepiece_clamp",
+          "eyepiece",
+          "focus_knob",
+          "objective_cover"
+        ],
+        "subtree_mass_kg": 568.9823438526105,
+        "drive_capacity_prior": null,
+        "position_unit": "rad",
+        "effort_unit": "N*m",
+        "effective_inertia_kg_m2": 443.23499100655886,
+        "predictive_gravity_bound_nm": 681.9001721702431
+      }
+    },
+    {
+      "id": "declination_shaft_to_declination_circle",
+      "type": "fixed",
+      "parent": "declination_shaft",
+      "child": "declination_circle",
+      "axis": null,
+      "origin": [
+        -0.083825,
+        0.804631,
+        3.076188
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "declination_circle_to_declination_circle_scale",
+      "type": "fixed",
+      "parent": "declination_circle",
+      "child": "declination_circle_scale",
+      "axis": null,
+      "origin": [
+        -0.084428,
+        0.806218,
+        3.075131
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "declination_shaft_to_counterweight_inner",
+      "type": "fixed",
+      "parent": "declination_shaft",
+      "child": "counterweight_inner",
+      "axis": null,
+      "origin": [
+        -0.126093,
+        0.915748,
+        3.002253
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "declination_shaft_to_counterweight_middle",
+      "type": "fixed",
+      "parent": "declination_shaft",
+      "child": "counterweight_middle",
+      "axis": null,
+      "origin": [
+        -0.17138,
+        1.034803,
+        2.923037
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "declination_shaft_to_counterweight_outer",
+      "type": "fixed",
+      "parent": "declination_shaft",
+      "child": "counterweight_outer",
+      "axis": null,
+      "origin": [
+        -0.218177,
+        1.157825,
+        2.841181
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "declination_shaft_to_counterweight_nut",
+      "type": "fixed",
+      "parent": "declination_shaft",
+      "child": "counterweight_nut",
+      "axis": null,
+      "origin": [
+        -0.231763,
+        1.193542,
+        2.817417
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "declination_shaft_to_rear_rope_eye",
+      "type": "fixed",
+      "parent": "declination_shaft",
+      "child": "rear_rope_eye",
+      "axis": null,
+      "origin": [
+        -0.245639,
+        1.172251,
+        2.793351
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "declination_shaft_to_tube_saddle",
+      "type": "fixed",
+      "parent": "declination_shaft",
+      "child": "tube_saddle",
+      "axis": null,
+      "origin": [
+        0.347717,
+        -0.329832,
+        3.831029
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "tube_saddle_to_optical_tube",
+      "type": "fixed",
+      "parent": "tube_saddle",
+      "child": "optical_tube",
+      "axis": null,
+      "origin": [
+        0.431248,
+        -0.201659,
+        3.975908
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "optical_tube_to_objective_cell",
+      "type": "fixed",
+      "parent": "optical_tube",
+      "child": "objective_cell",
+      "axis": null,
+      "origin": [
+        1.06952,
+        0.777724,
+        5.082938
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "objective_cell_to_objective_lens",
+      "type": "fixed",
+      "parent": "objective_cell",
+      "child": "objective_lens",
+      "axis": null,
+      "origin": [
+        1.063574,
+        0.7686,
+        5.072625
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "objective_cell_to_objective_cover",
+      "type": "fixed",
+      "parent": "objective_cell",
+      "child": "objective_cover",
+      "axis": null,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "source": {
+        "urdf_joint": "optical_carrier_to_objective_cover",
+        "basis": "native AA joint against source-fitted constraints; SI candidate URDF"
+      }
+    },
+    {
+      "id": "optical_tube_to_front_rope_eye",
+      "type": "fixed",
+      "parent": "optical_tube",
+      "child": "front_rope_eye",
+      "axis": null,
+      "origin": [
+        0.814197,
+        0.611287,
+        4.639318
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "optical_tube_to_plate_camera_rear_ring",
+      "type": "fixed",
+      "parent": "optical_tube",
+      "child": "plate_camera_rear_ring",
+      "axis": null,
+      "origin": [
+        0.394948,
+        -0.561523,
+        3.870327
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "optical_tube_to_plate_camera_front_ring",
+      "type": "fixed",
+      "parent": "optical_tube",
+      "child": "plate_camera_front_ring",
+      "axis": null,
+      "origin": [
+        0.533702,
+        -0.348614,
+        4.110986
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "plate_camera_rear_ring_to_plate_camera",
+      "type": "fixed",
+      "parent": "plate_camera_rear_ring",
+      "child": "plate_camera",
+      "axis": null,
+      "origin": [
+        0.482846,
+        -0.487006,
+        4.066691
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "plate_camera_to_plate_camera_lens",
+      "type": "fixed",
+      "parent": "plate_camera",
+      "child": "plate_camera_lens",
+      "axis": null,
+      "origin": [
+        0.585921,
+        -0.328845,
+        4.245466
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "optical_tube_to_finder_rear_ring",
+      "type": "fixed",
+      "parent": "optical_tube",
+      "child": "finder_rear_ring",
+      "axis": null,
+      "origin": [
+        0.014152,
+        -1.020845,
+        2.981387
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "optical_tube_to_finder_front_ring",
+      "type": "fixed",
+      "parent": "optical_tube",
+      "child": "finder_front_ring",
+      "axis": null,
+      "origin": [
+        0.169558,
+        -0.782387,
+        3.250925
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "finder_rear_ring_to_finder",
+      "type": "fixed",
+      "parent": "finder_rear_ring",
+      "child": "finder",
+      "axis": null,
+      "origin": [
+        0.170414,
+        -0.901616,
+        3.073051
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "finder_to_finder_eyepiece",
+      "type": "fixed",
+      "parent": "finder",
+      "child": "finder_eyepiece",
+      "axis": null,
+      "origin": [
+        0.021748,
+        -1.129733,
+        2.815202
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "optical_tube_to_focuser_flange",
+      "type": "fixed",
+      "parent": "optical_tube",
+      "child": "focuser_flange",
+      "axis": null,
+      "origin": [
+        -0.207024,
+        -1.181042,
+        2.868877
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "focuser_flange_to_focuser_body",
+      "type": "fixed",
+      "parent": "focuser_flange",
+      "child": "focuser_body",
+      "axis": null,
+      "origin": [
+        -0.222881,
+        -1.205375,
+        2.841373
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "focuser_body_to_upper_pinion_bearing",
+      "type": "fixed",
+      "parent": "focuser_body",
+      "child": "upper_pinion_bearing",
+      "axis": null,
+      "origin": [
+        -0.323188,
+        -1.210515,
+        2.817386
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "focuser_body_to_lower_pinion_bearing",
+      "type": "fixed",
+      "parent": "focuser_body",
+      "child": "lower_pinion_bearing",
+      "axis": null,
+      "origin": [
+        -0.193139,
+        -1.21078,
+        2.742639
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link optical_carrier (reviewed source-node grouping)"
+    },
+    {
+      "id": "focus_pinion",
+      "type": "revolute",
+      "parent": "focuser_body",
+      "child": "focus_pinion_shaft",
+      "axis": [
+        0.8669908,
+        -0.0018031,
+        -0.498321
+      ],
+      "origin": [
+        -0.28366,
+        -1.210648,
+        2.735646
+      ],
+      "limits": [
+        0.0,
+        3.333333333333333
+      ],
+      "name": "Focus pinion",
+      "source": {
+        "urdf_joint": "optical_carrier_to_focus_knob",
+        "basis": "native AA joint against source-fitted constraints; SI candidate URDF"
+      },
+      "drive": {
+        "stiffness": 4.328373365582693,
+        "damping": 0.08656746731165386,
+        "effort_limit_sim": 0.010821063381621705,
+        "velocity_limit_sim": 3.0,
+        "joint_type": "revolute",
+        "subtree_links": [
+          "focus_knob"
+        ],
+        "subtree_mass_kg": 1.2292965283114656,
+        "drive_capacity_prior": null,
+        "position_unit": "rad",
+        "effort_unit": "N*m",
+        "effective_inertia_kg_m2": 0.0004328373365582693,
+        "predictive_gravity_bound_nm": 4.332255499072339e-08
+      }
+    },
+    {
+      "id": "focus_pinion_shaft_to_focus_pinion",
+      "type": "fixed",
+      "parent": "focus_pinion_shaft",
+      "child": "focus_pinion",
+      "axis": null,
+      "origin": [
+        -0.28366,
+        -1.210648,
+        2.735646
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link focus_knob (reviewed source-node grouping)"
+    },
+    {
+      "id": "focus_pinion_shaft_to_upper_focus_knob",
+      "type": "fixed",
+      "parent": "focus_pinion_shaft",
+      "child": "upper_focus_knob",
+      "axis": null,
+      "origin": [
+        -0.387699,
+        -1.210436,
+        2.795444
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link focus_knob (reviewed source-node grouping)"
+    },
+    {
+      "id": "focus_pinion_shaft_to_lower_focus_knob",
+      "type": "fixed",
+      "parent": "focus_pinion_shaft",
+      "child": "lower_focus_knob",
+      "axis": null,
+      "origin": [
+        -0.17962,
+        -1.21086,
+        2.675848
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link focus_knob (reviewed source-node grouping)"
+    },
+    {
+      "id": "focuser_rack",
+      "type": "prismatic",
+      "parent": "focuser_body",
+      "child": "drawtube",
+      "axis": [
+        -0.3964361,
+        -0.6083213,
+        -0.6875926
+      ],
+      "origin": [
+        -0.28433,
+        -1.299663,
+        2.734795
+      ],
+      "limits": [
+        0.0,
+        0.04
+      ],
+      "name": "Focuser rack (drawtube travel)",
+      "source": {
+        "urdf_joint": "optical_carrier_to_focuser_drawtube",
+        "basis": "native AA joint against source-fitted constraints; SI candidate URDF"
+      },
+      "drive": {
+        "stiffness": 2749847.1253938214,
+        "damping": 12416.20986211964,
+        "effort_limit_sim": 415.98095148669023,
+        "velocity_limit_sim": 0.1,
+        "joint_type": "prismatic",
+        "subtree_links": [
+          "focuser_drawtube",
+          "eyepiece_clamp",
+          "eyepiece"
+        ],
+        "subtree_mass_kg": 14.015530710468,
+        "drive_capacity_prior": null,
+        "position_unit": "m",
+        "effort_unit": "N",
+        "effective_mass_kg": 14.015530710468,
+        "predictive_gravity_bound_n": 137.49235626969107
+      },
+      "note": "rack and pinion: travel = 12 mm per radian of the focus pinion (40 mm over 3.333 rad, the run URDF coupling recorded in telescope-specimen.source.json)",
+      "mimic": {
+        "joint": "focus_pinion",
+        "multiplier": 0.012,
+        "offset": 0.0
+      }
+    },
+    {
+      "id": "drawtube_to_eyepiece",
+      "type": "fixed",
+      "parent": "drawtube",
+      "child": "eyepiece",
+      "axis": null,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "source": {
+        "urdf_joint": "focuser_drawtube_to_eyepiece",
+        "basis": "native AA joint against source-fitted constraints; SI candidate URDF"
+      }
+    },
+    {
+      "id": "eyepiece_to_eyecup",
+      "type": "fixed",
+      "parent": "eyepiece",
+      "child": "eyecup",
+      "axis": null,
+      "origin": [
+        -0.362429,
+        -1.419501,
+        2.599339
+      ],
+      "limits": null,
+      "source": "rigid sub-part of native link eyepiece (reviewed source-node grouping)"
+    },
+    {
+      "id": "eyepiece_clamp",
+      "type": "revolute",
+      "parent": "drawtube",
+      "child": "eyepiece_clamp",
+      "axis": [
+        -0.3019652,
+        0.7936641,
+        -0.5281234
+      ],
+      "origin": [
+        -0.360191,
+        -1.323052,
+        2.60289
+      ],
+      "limits": [
+        0.0,
+        12.566370614359172
+      ],
+      "name": "Eyepiece clamp screw",
+      "source": {
+        "urdf_joint": "focuser_drawtube_to_eyepiece_clamp",
+        "basis": "native AA joint against source-fitted constraints; SI candidate URDF"
+      },
+      "drive": {
+        "stiffness": 0.0774108238881735,
+        "damping": 0.0015482164777634699,
+        "effort_limit_sim": 0.002,
+        "velocity_limit_sim": 3.0,
+        "joint_type": "revolute",
+        "subtree_links": [
+          "eyepiece_clamp"
+        ],
+        "subtree_mass_kg": 0.10759182905040257,
+        "drive_capacity_prior": null,
+        "position_unit": "rad",
+        "effort_unit": "N*m",
+        "effective_inertia_kg_m2": 7.741082388817349e-06,
+        "predictive_gravity_bound_nm": 5.437610203675502e-09
+      }
+    }
+  ],
+  "motion": "motion.json",
+  "robots": null,
+  "teardown": {
+    "worthy": true,
+    "subsystems": [
+      {
+        "id": "pier",
+        "name": "Pier",
+        "parts": [
+          "pier_column",
+          "pier_access_door",
+          "north_bearing_pedestal",
+          "north_polar_bearing",
+          "south_bearing_pedestal",
+          "south_polar_bearing",
+          "south_bearing_end_ring"
+        ]
+      },
+      {
+        "id": "polar_axis",
+        "name": "Polar axis",
+        "parts": [
+          "polar_axis",
+          "hour_circle",
+          "hour_circle_scale",
+          "ra_wheel",
+          "declination_housing"
+        ]
+      },
+      {
+        "id": "declination_axis",
+        "name": "Declination axis and counterweights",
+        "parts": [
+          "declination_shaft",
+          "declination_circle",
+          "declination_circle_scale",
+          "counterweight_inner",
+          "counterweight_middle",
+          "counterweight_outer",
+          "counterweight_nut",
+          "rear_rope_eye"
+        ]
+      },
+      {
+        "id": "optical_tube",
+        "name": "Optical tube and objective",
+        "parts": [
+          "tube_saddle",
+          "optical_tube",
+          "objective_cell",
+          "objective_lens",
+          "objective_cover",
+          "front_rope_eye"
+        ]
+      },
+      {
+        "id": "plate_camera",
+        "name": "Plate camera",
+        "parts": [
+          "plate_camera_rear_ring",
+          "plate_camera_front_ring",
+          "plate_camera",
+          "plate_camera_lens"
+        ]
+      },
+      {
+        "id": "finder",
+        "name": "Finder",
+        "parts": [
+          "finder_rear_ring",
+          "finder_front_ring",
+          "finder",
+          "finder_eyepiece"
+        ]
+      },
+      {
+        "id": "focuser",
+        "name": "Focuser and eyepiece",
+        "parts": [
+          "focuser_flange",
+          "focuser_body",
+          "upper_pinion_bearing",
+          "lower_pinion_bearing",
+          "focus_pinion_shaft",
+          "focus_pinion",
+          "upper_focus_knob",
+          "lower_focus_knob",
+          "drawtube",
+          "eyepiece",
+          "eyecup",
+          "eyepiece_clamp"
+        ]
+      }
+    ]
+  },
+  "gate": {
+    "status": "fail",
+    "reviewed_at": "2026-11-27T02:10:00Z",
+    "checks": [
+      {
+        "name": "pipeline gates",
+        "result": "fail",
+        "evidence": "evidence/pipeline-gates.json",
+        "note": "2026-11-26: the run's own records are on the unmounted amaryl drive, so the run's source-fitted mechanism went through the native chain from its hash-bound web derivative: 61 components recovered byte for byte, native link handoff, native Articulate Anything against axes re-measured from the run's recorded poses (all five joints exact), native_asset_physics, exact convex cells, a local Isaac effort-driven run (numerical pass, 11,040 steps, no contacts), usd_contract_gate --native-candidate pass, link_drag_gate pass, post-alignment review against the run's Gaussian bodies pass. background_remnant_gate fails: on the run's published room splats 4 of 6 views keep object-coloured telescope residue (pier fragments, a loose white tube piece, dark circle fragments) that the run's 5 cm binding shell left in the room. The pipeline fix (gaussian_mask_ownership on a cropped region, then re-render) is queued on prime. The package installed now is the qwen3.6 AA chain; the qwen3.8-flash chain (identical candidate numbers) awaits its Isaac run.",
+        "evidence_more": [
+          "evidence/gates/background_remnant_gate.json",
+          "evidence/background-remnant.webp",
+          "evidence/gates/usd_contract_gate.json",
+          "evidence/gates/link_drag_gate.json",
+          "evidence/post-alignment-check.webp",
+          "evidence/isaac/review.json"
+        ]
+      },
+      {
+        "name": "parts match the object",
+        "result": "pass",
+        "evidence": "evidence/link-sheet.webp",
+        "note": "2026-11-26: looked at every row of the rebuilt link sheet. The 46 parts are the run's 61 closed source-fitted solids (now named after the run producer's components) grouped only where one rigid piece was split into primitives, inside the run's 8 links; the derived components overlay the run's capture render from camera 60 (pier, bearings, spoked declination circle, counterweights, saddle, tube, plate camera, finder, focuser, objective end). No slab or index cuts; no ground part. The run's Gaussian bodies lie on the fitted surfaces except the pier interior and plinth, the objective end (10-15 cm beyond the fitted cover) and the guide rope (post-alignment-check).",
+        "evidence_more": [
+          "evidence/grouping-review.json",
+          "evidence/reference-check.json",
+          "evidence/derivation/derivation-capture-overlay.webp",
+          "evidence/post-alignment-check.webp"
+        ]
+      },
+      {
+        "name": "joints move the right parts",
+        "result": "pass",
+        "evidence": "evidence/fk-sweep.webp",
+        "note": "2026-11-26: looked at all 15 stills from the rebuilt package. Right ascension turns the polar axis and everything it carries about the tilted polar axis; declination turns the shaft, circle, counterweights and tube; the focus pinion turns the knobs and racks the drawtube 40 mm (12 mm/rad); the rack slides the drawtube, eyepiece and clamp along the optical axis; the clamp screw turns about its own radial axis (a cylinder, so its stills look alike). fcl sweeps of the candidate's exact link meshes over each joint's full limits find no contact (least non-adjacent clearance 3 mm, knob to drawtube); the run URDF's independent +-120 deg limits let 5 of 49 RA x Dec grid poses put the tube into the pier, and no played pose does.",
+        "evidence_more": [
+          "evidence/sweep-collisions.json",
+          "evidence/mobility.urdf"
+        ]
+      },
+      {
+        "name": "motion matches the film",
+        "result": "pass",
+        "evidence": "evidence/run-film-compare.webp",
+        "note": "2026-11-26: no gallery film exists for this object, so the replay was reviewed against the run's own film (public/pipeline/observatory/observatory.mp4). The first 23 s are the run's recorded slew (continuous_episode_r4, film window from 76 s), re-measured about axes fitted to those poses: declination turns 3.1 -> 10.1 deg while the film's static camera from 84.0 to 87.4 s shows only the tube and declination circle moving; the viewpoints differ because the film camera was not recovered. After a marked cut, the local Isaac run plays: RA and Dec 69 deg swings, the pinion racking the drawtube out 40 mm and back, the clamp screw one turn; the actual PhysX joint trace tracks every command within 0.0084 deg / 0.07 mm (isaac-trace) and the stills show the right parts at those values (motion-sheet).",
+        "evidence_more": [
+          "evidence/motion-sheet.webp",
+          "evidence/isaac-trace.webp"
+        ]
+      },
+      {
+        "name": "viewer review",
+        "result": "pass",
+        "evidence": "evidence/viewer-sheet.webp",
+        "note": "2026-11-26: looked at the dev review copy (/gallery/observatory-telescope?review on localhost:3482) in headless Chrome at 1440x900 and 390x844 across the recorded slew and every Isaac phase, with the review notice hidden as in production. The telescope stands on its shadow at both widths, nothing clipped, floating, falling or sliced; tags and panels land on the selected parts (objective cover, declination circle, pier column, drawtube, middle counterweight) with the package names, materials and predicted physics. No floor stripes (no ground part). The page copy still says 12-inch (site text, not the package)."
+      },
+      {
+        "name": "physics plausible",
+        "result": "fail",
+        "evidence": "evidence/physics-plausibility.json",
+        "note": "23 of 47 rows fail the physics plausibility checks (Alvan Clark refractor, Declination circle, Drawtube, Eyepiece, Finder, Finder eyepiece, and more). Reasons per row in the evidence file."
+      }
+    ]
+  },
+  "spz": [
+    {
+      "file": "parts/pier_column.spz",
+      "part": "pier_column",
+      "covers": [
+        "pier_column",
+        "pier_access_door",
+        "north_bearing_pedestal",
+        "north_polar_bearing",
+        "south_bearing_pedestal",
+        "south_polar_bearing",
+        "south_bearing_end_ring"
+      ],
+      "run_link": "fixed_pier",
+      "frame": "package frame, rest pose, metres, Z up (attach under the part node after removing its rest origin)",
+      "source": "public/pipeline/observatory/body-03-fixed_pier-sh3-v3-10b4894bc5.spz",
+      "source_sha256": "adab0e04d288b988c30f8c9a1305bd0d962c7cbaaec6fb86d47c10cb24203b8e",
+      "rows": 151048,
+      "spz_version": 3,
+      "sh_degree": 3,
+      "scale_applied": 3.7028187232023315,
+      "scale_bytes_clipped": 0,
+      "bytes": 6714217
+    },
+    {
+      "file": "parts/polar_axis.spz",
+      "part": "polar_axis",
+      "covers": [
+        "polar_axis",
+        "hour_circle",
+        "hour_circle_scale",
+        "ra_wheel",
+        "declination_housing"
+      ],
+      "run_link": "ra_carrier",
+      "frame": "package frame, rest pose, metres, Z up (attach under the part node after removing its rest origin)",
+      "source": "public/pipeline/observatory/body-08-ra_carrier-sh3-v3-10b4894bc5.spz",
+      "source_sha256": "a2ff1842941c08e046fd6636fe566fe462f1347da92067512f00957f94700df8",
+      "rows": 33981,
+      "spz_version": 3,
+      "sh_degree": 3,
+      "scale_applied": 3.7028187232023315,
+      "scale_bytes_clipped": 0,
+      "bytes": 1528521
+    },
+    {
+      "file": "parts/declination_shaft.spz",
+      "part": "declination_shaft",
+      "covers": [
+        "declination_shaft",
+        "declination_circle",
+        "declination_circle_scale",
+        "counterweight_inner",
+        "counterweight_middle",
+        "counterweight_outer",
+        "counterweight_nut",
+        "rear_rope_eye",
+        "tube_saddle",
+        "optical_tube",
+        "objective_cell",
+        "objective_lens",
+        "front_rope_eye",
+        "plate_camera_rear_ring",
+        "plate_camera_front_ring",
+        "plate_camera",
+        "plate_camera_lens",
+        "finder_rear_ring",
+        "finder_front_ring",
+        "finder",
+        "finder_eyepiece",
+        "focuser_flange",
+        "focuser_body",
+        "upper_pinion_bearing",
+        "lower_pinion_bearing"
+      ],
+      "run_link": "optical_carrier",
+      "frame": "package frame, rest pose, metres, Z up (attach under the part node after removing its rest origin)",
+      "source": "public/pipeline/observatory/body-07-optical_carrier-sh3-v3-10b4894bc5.spz",
+      "source_sha256": "de9fb83946af2d998f779b408d9f2eeaebf022fd952a527bf3f500cf540d7e4f",
+      "rows": 165569,
+      "spz_version": 3,
+      "sh_degree": 3,
+      "scale_applied": 3.7028187232023315,
+      "scale_bytes_clipped": 0,
+      "bytes": 7538754
+    },
+    {
+      "file": "parts/objective_cover.spz",
+      "part": "objective_cover",
+      "covers": [
+        "objective_cover"
+      ],
+      "run_link": "objective_cover",
+      "frame": "package frame, rest pose, metres, Z up (attach under the part node after removing its rest origin)",
+      "source": "public/pipeline/observatory/body-06-objective_cover-sh3-v3-10b4894bc5.spz",
+      "source_sha256": "935214ccd33e87135737b39b768680021d11c93dd60b82ca44555ff3a960e7fb",
+      "rows": 7651,
+      "spz_version": 3,
+      "sh_degree": 3,
+      "scale_applied": 3.7028187232023315,
+      "scale_bytes_clipped": 0,
+      "bytes": 286160
+    },
+    {
+      "file": "parts/drawtube.spz",
+      "part": "drawtube",
+      "covers": [
+        "drawtube"
+      ],
+      "run_link": "focuser_drawtube",
+      "frame": "package frame, rest pose, metres, Z up (attach under the part node after removing its rest origin)",
+      "source": "public/pipeline/observatory/body-05-focuser_drawtube-sh3-v3-10b4894bc5.spz",
+      "source_sha256": "7170e983ba3f8d8284cda0f37706ea2ca965683d91516eab1098af85e9c31c08",
+      "rows": 8822,
+      "spz_version": 3,
+      "sh_degree": 3,
+      "scale_applied": 3.7028187232023315,
+      "scale_bytes_clipped": 0,
+      "bytes": 399377
+    },
+    {
+      "file": "parts/focus_pinion_shaft.spz",
+      "part": "focus_pinion_shaft",
+      "covers": [
+        "focus_pinion_shaft",
+        "focus_pinion",
+        "upper_focus_knob",
+        "lower_focus_knob"
+      ],
+      "run_link": "focus_knob",
+      "frame": "package frame, rest pose, metres, Z up (attach under the part node after removing its rest origin)",
+      "source": "public/pipeline/observatory/body-04-focus_knob-sh3-v3-10b4894bc5.spz",
+      "source_sha256": "ce85e4b93eb7797be443b8adcbc1d3bf3952fe554cd052a320ef663080b26d04",
+      "rows": 785,
+      "spz_version": 3,
+      "sh_degree": 3,
+      "scale_applied": 3.7028187232023315,
+      "scale_bytes_clipped": 0,
+      "bytes": 38740
+    },
+    {
+      "file": "parts/eyepiece.spz",
+      "part": "eyepiece",
+      "covers": [
+        "eyepiece",
+        "eyecup"
+      ],
+      "run_link": "eyepiece",
+      "frame": "package frame, rest pose, metres, Z up (attach under the part node after removing its rest origin)",
+      "source": "public/pipeline/observatory/body-01-eyepiece-sh3-v3-10b4894bc5.spz",
+      "source_sha256": "034244add55442fd983becabc350644d087d92c608e024573afff92387126a67",
+      "rows": 5820,
+      "spz_version": 3,
+      "sh_degree": 3,
+      "scale_applied": 3.7028187232023315,
+      "scale_bytes_clipped": 0,
+      "bytes": 272739
+    }
+  ],
+  "notes": [
+    "Geometry is the run's source-fitted parametric mechanism (closed primitives fitted to the Matterport/E57 capture and photos), not raw scan triangles; the captured appearance is in parts/*.spz.",
+    "Reference check: the fitted objective is 254 mm (10 in); Harvard's STAHR describes the Loomis-Michael telescope as a 10-inch refractor. The run and the catalog call it a 12-inch Alvan Clark; neither the maker nor 12 in could be confirmed.",
+    "The fitted polar axis rises 45.9 deg above the scene horizontal; the site latitude (Harvard Science Center, 42.4 N) implies 42.4 deg. Kept as fitted; flagged.",
+    "Physics are the pipeline's predictions (native_asset_physics: closed-volume integrals of each source-fitted solid x a material density prior; the pier as a 12 mm cast wall), not measurements."
+  ],
+  "gaps": [
+    "The run's own candidate.json, mobility.urdf, manifest.json, trace and publication gates are on the unmounted amaryl drive; this package re-runs the native chain from the run's hash-bound web derivative instead.",
+    "native_asset_motion drives the rack and the pinion separately to proportional targets; it has no gear constraint, so tooth contact is not simulated. The package couples them kinematically (mimic, 12 mm/rad).",
+    "Pier access door has no hinge in the run; it stays fixed.",
+    "No hand paddle, motor drive or clock drive geometry exists in the fitted mechanism; not added."
+  ],
+  "view": {
+    "azimuth_deg": 135,
+    "elevation_deg": 12
+  },
+  "readouts": [
+    "joint:declination",
+    "joint:right_ascension",
+    "joint:focuser_rack",
+    "joint:focus_pinion",
+    "joint:eyepiece_clamp"
+  ]
+}

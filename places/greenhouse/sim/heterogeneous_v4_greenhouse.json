@@ -1,0 +1,7030 @@
+{
+ "schema": "sceneagent.greenhouse_heterogeneous_rigidity.v1",
+ "checkpoint": "/models/real2sim_physics/heterogeneous_v4/heterogeneous_physics_v4_ensemble.pt",
+ "dense_v2_priors": [
+  "prime:~/scratch/places_greenhouse/scene/features/physics_priors_v2.npz",
+  "prime:~/scratch/places_greenhouse/pass2/features/physics_priors_v2.npz"
+ ],
+ "packed_splat_count": 770887,
+ "binary_layout": "uint8x4 per Gaussian in greenhouse_objects.spz order: [compliance_u8, flutter_u8, phase_u8, obj_idx_u8]",
+ "rudbeckia": {
+  "id": "rudbeckia",
+  "name": "Rudbeckia",
+  "boundary_mode": "grasped_cut_flower",
+  "anchor_local_z_m": 0.065,
+  "span_m": 0.165,
+  "grasp_attenuate_start_s": 11.4,
+  "grasp_attenuate_full_s": 12.5,
+  "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+  "youngs_modulus_base_mpa": 703.7,
+  "youngs_modulus_tip_mpa": 10.3,
+  "rigidity_base": 0.613,
+  "rigidity_tip": 0.199,
+  "flexural_compliance_ratio": 286.9,
+  "natural_freq_hz": 2.15,
+  "damping_ratio": 0.14,
+  "max_breeze_deflection_m": 0.011,
+  "parts": {
+   "stem": {
+    "material_v4": "fresh_plant_tissue",
+    "youngs_modulus_mpa": 703.7,
+    "rigidity": 0.613,
+    "density_kg_m3": 1000.0
+   },
+   "receptacle": {
+    "material_v4": "fresh_plant_tissue",
+    "youngs_modulus_mpa": 471.8,
+    "rigidity": 0.604,
+    "density_kg_m3": 1000.0
+   },
+   "disc": {
+    "material_v4": "fresh_plant_tissue",
+    "youngs_modulus_mpa": 237.4,
+    "rigidity": 0.552,
+    "density_kg_m3": 1000.0
+   },
+   "leaf_1": {
+    "material_v4": "fresh_plant_tissue",
+    "youngs_modulus_mpa": 55.1,
+    "rigidity": 0.392,
+    "density_kg_m3": 1000.0
+   },
+   "leaf_2": {
+    "material_v4": "fresh_plant_tissue",
+    "youngs_modulus_mpa": 75.7,
+    "rigidity": 0.44,
+    "density_kg_m3": 1000.0
+   },
+   "ray_petals": {
+    "material_v4": "fresh_plant_tissue",
+    "youngs_modulus_mpa": 10.3,
+    "rigidity": 0.199,
+    "density_kg_m3": 1000.0
+   }
+  }
+ },
+ "objects": [
+  {
+   "id": "gh_001",
+   "obj_idx": 0,
+   "name": "Pink water lily bloom",
+   "packed_offset": 0,
+   "packed_count": 294,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    4.5024,
+    -2.7527,
+    0.7274
+   ],
+   "span_m": 0.1,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 68.4,
+   "youngs_modulus_tip_mpa": 21.88,
+   "rigidity_base": 0.35,
+   "rigidity_tip": 0.284,
+   "flexural_compliance_ratio": 5.6,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0196,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 68.4,
+     "rigidity": 0.35,
+     "density_kg_m3": 455.21,
+     "mass_share": 0.25951
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 31.66,
+     "rigidity": 0.314,
+     "density_kg_m3": 564.07,
+     "mass_share": 0.67907
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 21.88,
+     "rigidity": 0.284,
+     "density_kg_m3": 2151.33,
+     "mass_share": 0.06142
+    }
+   ]
+  },
+  {
+   "id": "gh_002",
+   "obj_idx": 1,
+   "name": "Golden Victoria water lily pad",
+   "packed_offset": 294,
+   "packed_count": 272,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.5033,
+    -3.9911,
+    0.7249
+   ],
+   "span_m": 0.1,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 122.5,
+   "youngs_modulus_tip_mpa": 13.09,
+   "rigidity_base": 0.465,
+   "rigidity_tip": 0.278,
+   "flexural_compliance_ratio": 16.8,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0196,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 122.5,
+     "rigidity": 0.465,
+     "density_kg_m3": 1349.72,
+     "mass_share": 0.64084
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 57.49,
+     "rigidity": 0.416,
+     "density_kg_m3": 1611.83,
+     "mass_share": 0.34712
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 13.09,
+     "rigidity": 0.278,
+     "density_kg_m3": 1064.29,
+     "mass_share": 0.01204
+    }
+   ]
+  },
+  {
+   "id": "gh_003",
+   "obj_idx": 2,
+   "name": "White wooden garden bench",
+   "packed_offset": 566,
+   "packed_count": 303,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    1.025390625,
+    1.323974609375,
+    0.395263671875
+   ],
+   "span_m": 0.1,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 7857.4,
+   "youngs_modulus_tip_mpa": 5634.3,
+   "rigidity_base": 0.753,
+   "rigidity_tip": 0.687,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 5634.3,
+     "rigidity": 0.687,
+     "density_kg_m3": 417.88,
+     "mass_share": 0.79853
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 7857.4,
+     "rigidity": 0.753,
+     "density_kg_m3": 588.71,
+     "mass_share": 0.20147
+    }
+   ]
+  },
+  {
+   "id": "gh_004",
+   "obj_idx": 3,
+   "name": "Golden Victoria water lily pad",
+   "packed_offset": 869,
+   "packed_count": 510,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.4247,
+    -4.7125,
+    0.5117
+   ],
+   "span_m": 0.2538,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 124.7,
+   "youngs_modulus_tip_mpa": 9.98,
+   "rigidity_base": 0.456,
+   "rigidity_tip": 0.236,
+   "flexural_compliance_ratio": 22.5,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0221,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 124.7,
+     "rigidity": 0.456,
+     "density_kg_m3": 1030.25,
+     "mass_share": 0.04527
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 52.98,
+     "rigidity": 0.409,
+     "density_kg_m3": 965.75,
+     "mass_share": 0.39692
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 9.98,
+     "rigidity": 0.236,
+     "density_kg_m3": 635.22,
+     "mass_share": 0.55781
+    }
+   ]
+  },
+  {
+   "id": "gh_005",
+   "obj_idx": 4,
+   "name": "White water lily bloom",
+   "packed_offset": 1379,
+   "packed_count": 1028,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    4.3008,
+    -2.4308,
+    0.4915
+   ],
+   "span_m": 0.1373,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 99.97,
+   "youngs_modulus_tip_mpa": 5.1,
+   "rigidity_base": 0.423,
+   "rigidity_tip": 0.128,
+   "flexural_compliance_ratio": 82.3,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.195,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 99.97,
+     "rigidity": 0.423,
+     "density_kg_m3": 725.6,
+     "mass_share": 0.08196
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 51.41,
+     "rigidity": 0.393,
+     "density_kg_m3": 869.62,
+     "mass_share": 0.50402
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 6.0,
+     "rigidity": 0.158,
+     "density_kg_m3": 313.79,
+     "mass_share": 0.1463
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 5.1,
+     "rigidity": 0.128,
+     "density_kg_m3": 480.06,
+     "mass_share": 0.26772
+    }
+   ]
+  },
+  {
+   "id": "gh_006",
+   "obj_idx": 5,
+   "name": "Floating green lily pad",
+   "packed_offset": 2407,
+   "packed_count": 948,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.3911,
+    -3.1248,
+    0.5203
+   ],
+   "span_m": 0.1582,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 146.3,
+   "youngs_modulus_tip_mpa": 13.58,
+   "rigidity_base": 0.476,
+   "rigidity_tip": 0.267,
+   "flexural_compliance_ratio": 19.4,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0205,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 146.3,
+     "rigidity": 0.476,
+     "density_kg_m3": 1710.66,
+     "mass_share": 0.11851
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 57.08,
+     "rigidity": 0.425,
+     "density_kg_m3": 1412.45,
+     "mass_share": 0.73552
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 13.58,
+     "rigidity": 0.267,
+     "density_kg_m3": 948.2,
+     "mass_share": 0.14596
+    }
+   ]
+  },
+  {
+   "id": "gh_007",
+   "obj_idx": 6,
+   "name": "Terracotta flower pot",
+   "packed_offset": 3355,
+   "packed_count": 619,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    8.731689453125,
+    -1.091796875,
+    1.340087890625
+   ],
+   "span_m": 0.1,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 29788.2,
+   "youngs_modulus_tip_mpa": 22703.6,
+   "rigidity_base": 0.848,
+   "rigidity_tip": 0.832,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 22703.6,
+     "rigidity": 0.832,
+     "density_kg_m3": 990.84,
+     "mass_share": 0.88181
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 29788.2,
+     "rigidity": 0.848,
+     "density_kg_m3": 1178.93,
+     "mass_share": 0.11819
+    }
+   ]
+  },
+  {
+   "id": "gh_008",
+   "obj_idx": 7,
+   "name": "Glazed ceramic planter pot",
+   "packed_offset": 3974,
+   "packed_count": 781,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    3.872802734375,
+    -0.9072265625,
+    0.534423828125
+   ],
+   "span_m": 0.2673,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 37549.7,
+   "youngs_modulus_tip_mpa": 26640.9,
+   "rigidity_base": 0.899,
+   "rigidity_tip": 0.877,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 26640.9,
+     "rigidity": 0.877,
+     "density_kg_m3": 1875.76,
+     "mass_share": 0.96972
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 37549.7,
+     "rigidity": 0.899,
+     "density_kg_m3": 2962.71,
+     "mass_share": 0.03028
+    }
+   ]
+  },
+  {
+   "id": "gh_009",
+   "obj_idx": 8,
+   "name": "Golden Victoria water lily pad",
+   "packed_offset": 4755,
+   "packed_count": 922,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.1301,
+    -4.2571,
+    0.5076
+   ],
+   "span_m": 0.3421,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 136.7,
+   "youngs_modulus_tip_mpa": 15.37,
+   "rigidity_base": 0.462,
+   "rigidity_tip": 0.276,
+   "flexural_compliance_ratio": 16.0,
+   "natural_freq_hz": 0.79,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0235,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 136.7,
+     "rigidity": 0.462,
+     "density_kg_m3": 1074.56,
+     "mass_share": 0.18865
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 62.88,
+     "rigidity": 0.432,
+     "density_kg_m3": 1140.01,
+     "mass_share": 0.66386
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 15.37,
+     "rigidity": 0.276,
+     "density_kg_m3": 745.46,
+     "mass_share": 0.14748
+    }
+   ]
+  },
+  {
+   "id": "gh_010",
+   "obj_idx": 9,
+   "name": "Round green water lily pad",
+   "packed_offset": 5677,
+   "packed_count": 2055,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.2703,
+    -2.0527,
+    0.5288
+   ],
+   "span_m": 0.2107,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 140.1,
+   "youngs_modulus_tip_mpa": 14.6,
+   "rigidity_base": 0.474,
+   "rigidity_tip": 0.275,
+   "flexural_compliance_ratio": 17.3,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0214,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 140.1,
+     "rigidity": 0.474,
+     "density_kg_m3": 1510.79,
+     "mass_share": 0.08438
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "glass",
+     "youngs_modulus_mpa": 65.95,
+     "rigidity": 0.44,
+     "density_kg_m3": 1555.25,
+     "mass_share": 0.51371
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 14.6,
+     "rigidity": 0.275,
+     "density_kg_m3": 934.69,
+     "mass_share": 0.40191
+    }
+   ]
+  },
+  {
+   "id": "gh_011",
+   "obj_idx": 10,
+   "name": "Terracotta planter pot",
+   "packed_offset": 7732,
+   "packed_count": 1109,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    3.484375,
+    -0.806396484375,
+    0.618896484375
+   ],
+   "span_m": 0.2566,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 38811.0,
+   "youngs_modulus_tip_mpa": 28245.6,
+   "rigidity_base": 0.917,
+   "rigidity_tip": 0.862,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "ceramic",
+     "youngs_modulus_mpa": 28245.6,
+     "rigidity": 0.862,
+     "density_kg_m3": 1770.46,
+     "mass_share": 0.83962
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 38811.0,
+     "rigidity": 0.917,
+     "density_kg_m3": 2746.25,
+     "mass_share": 0.16038
+    }
+   ]
+  },
+  {
+   "id": "gh_012",
+   "obj_idx": 11,
+   "name": "Golden Victoria water lily pad",
+   "packed_offset": 8841,
+   "packed_count": 1214,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.6731,
+    -2.6106,
+    0.759
+   ],
+   "span_m": 0.1,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 144.3,
+   "youngs_modulus_tip_mpa": 15.86,
+   "rigidity_base": 0.469,
+   "rigidity_tip": 0.271,
+   "flexural_compliance_ratio": 16.4,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0196,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "aluminium_alloy",
+     "youngs_modulus_mpa": 144.3,
+     "rigidity": 0.469,
+     "density_kg_m3": 1859.22,
+     "mass_share": 0.1444
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "aluminium_alloy",
+     "youngs_modulus_mpa": 63.77,
+     "rigidity": 0.432,
+     "density_kg_m3": 1760.12,
+     "mass_share": 0.7868
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "aluminium_alloy",
+     "youngs_modulus_mpa": 15.86,
+     "rigidity": 0.271,
+     "density_kg_m3": 1235.64,
+     "mass_share": 0.0688
+    }
+   ]
+  },
+  {
+   "id": "gh_013",
+   "obj_idx": 12,
+   "name": "Golden Victoria water lily pad",
+   "packed_offset": 10055,
+   "packed_count": 1135,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.9697,
+    -3.7161,
+    0.5215
+   ],
+   "span_m": 0.2247,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 152.0,
+   "youngs_modulus_tip_mpa": 16.44,
+   "rigidity_base": 0.483,
+   "rigidity_tip": 0.302,
+   "flexural_compliance_ratio": 16.6,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0216,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 152.0,
+     "rigidity": 0.483,
+     "density_kg_m3": 2065.0,
+     "mass_share": 0.07766
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 68.77,
+     "rigidity": 0.446,
+     "density_kg_m3": 1831.99,
+     "mass_share": 0.52013
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 16.44,
+     "rigidity": 0.302,
+     "density_kg_m3": 1240.68,
+     "mass_share": 0.40221
+    }
+   ]
+  },
+  {
+   "id": "gh_014",
+   "obj_idx": 13,
+   "name": "Pondside wooden planter beam",
+   "packed_offset": 11190,
+   "packed_count": 1035,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    8.99609375,
+    -3.781005859375,
+    0.4306640625
+   ],
+   "span_m": 0.2144,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 10335.9,
+   "youngs_modulus_tip_mpa": 7449.4,
+   "rigidity_base": 0.812,
+   "rigidity_tip": 0.784,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 7449.4,
+     "rigidity": 0.784,
+     "density_kg_m3": 1568.08,
+     "mass_share": 0.95162
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 10335.9,
+     "rigidity": 0.812,
+     "density_kg_m3": 2335.28,
+     "mass_share": 0.04838
+    }
+   ]
+  },
+  {
+   "id": "gh_015",
+   "obj_idx": 14,
+   "name": "Botanical information plaque",
+   "packed_offset": 12225,
+   "packed_count": 954,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    3.1146240234375,
+    -2.45849609375,
+    0.972900390625
+   ],
+   "span_m": 0.3022,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 69619.8,
+   "youngs_modulus_tip_mpa": 62837.5,
+   "rigidity_base": 0.952,
+   "rigidity_tip": 0.915,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 62837.5,
+     "rigidity": 0.915,
+     "density_kg_m3": 1053.6,
+     "mass_share": 0.94554
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 69619.8,
+     "rigidity": 0.952,
+     "density_kg_m3": 2099.04,
+     "mass_share": 0.05446
+    }
+   ]
+  },
+  {
+   "id": "gh_016",
+   "obj_idx": 15,
+   "name": "Hanging wooden slat orchid basket",
+   "packed_offset": 13179,
+   "packed_count": 1236,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    3.667,
+    -4.1532,
+    1.7157
+   ],
+   "span_m": 1.0276,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 7975.3,
+   "youngs_modulus_tip_mpa": 39.72,
+   "rigidity_base": 0.733,
+   "rigidity_tip": 0.375,
+   "flexural_compliance_ratio": 843.3,
+   "natural_freq_hz": 0.61,
+   "damping_ratio": 0.157,
+   "max_breeze_deflection_m": 0.0343,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 7975.3,
+     "rigidity": 0.733,
+     "density_kg_m3": 990.19,
+     "mass_share": 0.27632
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 2752.4,
+     "rigidity": 0.7,
+     "density_kg_m3": 1045.83,
+     "mass_share": 0.25831
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 143.1,
+     "rigidity": 0.449,
+     "density_kg_m3": 1273.69,
+     "mass_share": 0.15484
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 39.72,
+     "rigidity": 0.375,
+     "density_kg_m3": 1034.9,
+     "mass_share": 0.31053
+    }
+   ]
+  },
+  {
+   "id": "gh_017",
+   "obj_idx": 16,
+   "name": "Overhead reflector grow light",
+   "packed_offset": 14415,
+   "packed_count": 1434,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    5.48193359375,
+    -4.1771240234375,
+    1.541259765625
+   ],
+   "span_m": 0.1553,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 68410.3,
+   "youngs_modulus_tip_mpa": 63023.5,
+   "rigidity_base": 0.932,
+   "rigidity_tip": 0.909,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 63023.5,
+     "rigidity": 0.909,
+     "density_kg_m3": 1246.81,
+     "mass_share": 0.90512
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 68410.3,
+     "rigidity": 0.932,
+     "density_kg_m3": 1910.06,
+     "mass_share": 0.09488
+    }
+   ]
+  },
+  {
+   "id": "gh_018",
+   "obj_idx": 17,
+   "name": "Floating green water lily pad",
+   "packed_offset": 15849,
+   "packed_count": 3158,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.3701,
+    -2.6802,
+    0.5249
+   ],
+   "span_m": 0.24,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 124.7,
+   "youngs_modulus_tip_mpa": 14.36,
+   "rigidity_base": 0.448,
+   "rigidity_tip": 0.264,
+   "flexural_compliance_ratio": 15.6,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0218,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 124.7,
+     "rigidity": 0.448,
+     "density_kg_m3": 1206.6,
+     "mass_share": 0.16651
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 56.63,
+     "rigidity": 0.418,
+     "density_kg_m3": 1284.17,
+     "mass_share": 0.61709
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 14.36,
+     "rigidity": 0.264,
+     "density_kg_m3": 983.05,
+     "mass_share": 0.2164
+    }
+   ]
+  },
+  {
+   "id": "gh_019",
+   "obj_idx": 18,
+   "name": "Pondside wooden deck bench",
+   "packed_offset": 19007,
+   "packed_count": 1289,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    3.128662109375,
+    -4.3916015625,
+    0.759033203125
+   ],
+   "span_m": 0.1,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 9121.1,
+   "youngs_modulus_tip_mpa": 6698.2,
+   "rigidity_base": 0.806,
+   "rigidity_tip": 0.75,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 6698.2,
+     "rigidity": 0.75,
+     "density_kg_m3": 571.04,
+     "mass_share": 0.96537
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 9121.1,
+     "rigidity": 0.806,
+     "density_kg_m3": 888.69,
+     "mass_share": 0.03463
+    }
+   ]
+  },
+  {
+   "id": "gh_020",
+   "obj_idx": 19,
+   "name": "Paired golden lily pads",
+   "packed_offset": 20296,
+   "packed_count": 2323,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.0554,
+    -3.0635,
+    0.52
+   ],
+   "span_m": 0.2324,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 119.6,
+   "youngs_modulus_tip_mpa": 13.8,
+   "rigidity_base": 0.432,
+   "rigidity_tip": 0.265,
+   "flexural_compliance_ratio": 15.6,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0217,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 119.6,
+     "rigidity": 0.432,
+     "density_kg_m3": 1406.45,
+     "mass_share": 0.0986
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 57.93,
+     "rigidity": 0.402,
+     "density_kg_m3": 1719.15,
+     "mass_share": 0.63913
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 13.8,
+     "rigidity": 0.265,
+     "density_kg_m3": 837.75,
+     "mass_share": 0.26227
+    }
+   ]
+  },
+  {
+   "id": "gh_021",
+   "obj_idx": 20,
+   "name": "Golden Victoria water lily pad",
+   "packed_offset": 22619,
+   "packed_count": 2032,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    5.9337,
+    -3.97,
+    0.5154
+   ],
+   "span_m": 0.2182,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 125.4,
+   "youngs_modulus_tip_mpa": 14.87,
+   "rigidity_base": 0.454,
+   "rigidity_tip": 0.284,
+   "flexural_compliance_ratio": 15.2,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0215,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 125.4,
+     "rigidity": 0.454,
+     "density_kg_m3": 1210.78,
+     "mass_share": 0.04515
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 60.15,
+     "rigidity": 0.424,
+     "density_kg_m3": 1296.71,
+     "mass_share": 0.39239
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 14.87,
+     "rigidity": 0.284,
+     "density_kg_m3": 869.36,
+     "mass_share": 0.56246
+    }
+   ]
+  },
+  {
+   "id": "gh_022",
+   "obj_idx": 21,
+   "name": "Boardwalk tropical fern",
+   "packed_offset": 24651,
+   "packed_count": 2915,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    1.61,
+    -2.8506,
+    0.9208
+   ],
+   "span_m": 1.2421,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1040.9,
+   "youngs_modulus_tip_mpa": 14.57,
+   "rigidity_base": 0.626,
+   "rigidity_tip": 0.245,
+   "flexural_compliance_ratio": 300.1,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.194,
+   "max_breeze_deflection_m": 0.0287,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1040.9,
+     "rigidity": 0.626,
+     "density_kg_m3": 1189.05,
+     "mass_share": 0.06532
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 811.9,
+     "rigidity": 0.596,
+     "density_kg_m3": 2694.61,
+     "mass_share": 0.14483
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 45.74,
+     "rigidity": 0.313,
+     "density_kg_m3": 311.28,
+     "mass_share": 0.1925
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 14.57,
+     "rigidity": 0.245,
+     "density_kg_m3": 558.82,
+     "mass_share": 0.59735
+    }
+   ]
+  },
+  {
+   "id": "gh_023",
+   "obj_idx": 22,
+   "name": "Floating wooden pond planter tray",
+   "packed_offset": 27566,
+   "packed_count": 2054,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    6.408203125,
+    -3.4765625,
+    1.36962890625
+   ],
+   "span_m": 0.1218,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 9039.0,
+   "youngs_modulus_tip_mpa": 6730.9,
+   "rigidity_base": 0.797,
+   "rigidity_tip": 0.753,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 6730.9,
+     "rigidity": 0.753,
+     "density_kg_m3": 836.38,
+     "mass_share": 0.55954
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 9039.0,
+     "rigidity": 0.797,
+     "density_kg_m3": 1085.45,
+     "mass_share": 0.44046
+    }
+   ]
+  },
+  {
+   "id": "gh_024",
+   "obj_idx": 23,
+   "name": "Large Victoria water lily pads",
+   "packed_offset": 29620,
+   "packed_count": 3045,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.5266,
+    -3.5081,
+    0.5208
+   ],
+   "span_m": 0.2913,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 137.8,
+   "youngs_modulus_tip_mpa": 16.45,
+   "rigidity_base": 0.458,
+   "rigidity_tip": 0.292,
+   "flexural_compliance_ratio": 15.1,
+   "natural_freq_hz": 0.86,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0227,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 137.8,
+     "rigidity": 0.458,
+     "density_kg_m3": 1567.98,
+     "mass_share": 0.04862
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "glass",
+     "youngs_modulus_mpa": 66.22,
+     "rigidity": 0.428,
+     "density_kg_m3": 1574.29,
+     "mass_share": 0.49935
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 16.45,
+     "rigidity": 0.292,
+     "density_kg_m3": 1118.97,
+     "mass_share": 0.45203
+    }
+   ]
+  },
+  {
+   "id": "gh_025",
+   "obj_idx": 24,
+   "name": "Pond-edge lily pad cluster",
+   "packed_offset": 32665,
+   "packed_count": 6194,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    5.0027,
+    -3.3934,
+    0.5175
+   ],
+   "span_m": 0.958,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 130.0,
+   "youngs_modulus_tip_mpa": 9.83,
+   "rigidity_base": 0.459,
+   "rigidity_tip": 0.225,
+   "flexural_compliance_ratio": 23.8,
+   "natural_freq_hz": 0.53,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0333,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 130.0,
+     "rigidity": 0.459,
+     "density_kg_m3": 682.69,
+     "mass_share": 0.207
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 65.17,
+     "rigidity": 0.429,
+     "density_kg_m3": 956.05,
+     "mass_share": 0.673
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 9.83,
+     "rigidity": 0.225,
+     "density_kg_m3": 492.2,
+     "mass_share": 0.12001
+    }
+   ]
+  },
+  {
+   "id": "gh_026",
+   "obj_idx": 25,
+   "name": "North walkway stone planter wall",
+   "packed_offset": 38859,
+   "packed_count": 13781,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    4.659423828125,
+    -0.611328125,
+    0.05517578125
+   ],
+   "span_m": 0.6086,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 48286.5,
+   "youngs_modulus_tip_mpa": 35933.3,
+   "rigidity_base": 0.904,
+   "rigidity_tip": 0.862,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 35933.3,
+     "rigidity": 0.862,
+     "density_kg_m3": 865.56,
+     "mass_share": 0.73942
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 48286.5,
+     "rigidity": 0.904,
+     "density_kg_m3": 1142.2,
+     "mass_share": 0.26058
+    }
+   ]
+  },
+  {
+   "id": "gh_027",
+   "obj_idx": 26,
+   "name": "Pondside broadleaf iris clump",
+   "packed_offset": 52640,
+   "packed_count": 28217,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    7.4895,
+    -0.925,
+    0.6125
+   ],
+   "span_m": 0.5555,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 976.8,
+   "youngs_modulus_tip_mpa": 15.29,
+   "rigidity_base": 0.611,
+   "rigidity_tip": 0.248,
+   "flexural_compliance_ratio": 268.3,
+   "natural_freq_hz": 0.98,
+   "damping_ratio": 0.199,
+   "max_breeze_deflection_m": 0.0152,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 976.8,
+     "rigidity": 0.611,
+     "density_kg_m3": 1092.87,
+     "mass_share": 0.12474
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 748.2,
+     "rigidity": 0.581,
+     "density_kg_m3": 1342.77,
+     "mass_share": 0.28337
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 58.12,
+     "rigidity": 0.336,
+     "density_kg_m3": 355.84,
+     "mass_share": 0.18219
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 15.29,
+     "rigidity": 0.248,
+     "density_kg_m3": 600.49,
+     "mass_share": 0.40971
+    }
+   ]
+  },
+  {
+   "id": "gh_028",
+   "obj_idx": 27,
+   "name": "Yellow-flowering groundcover shrub",
+   "packed_offset": 80857,
+   "packed_count": 40049,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    4.6162,
+    -1.3965,
+    0.5283
+   ],
+   "span_m": 0.6012,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 4178.5,
+   "youngs_modulus_tip_mpa": 37.73,
+   "rigidity_base": 0.723,
+   "rigidity_tip": 0.319,
+   "flexural_compliance_ratio": 465.1,
+   "natural_freq_hz": 1.56,
+   "damping_ratio": 0.189,
+   "max_breeze_deflection_m": 0.0158,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 4178.5,
+     "rigidity": 0.723,
+     "density_kg_m3": 1114.68,
+     "mass_share": 0.0619
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 3259.3,
+     "rigidity": 0.693,
+     "density_kg_m3": 1322.74,
+     "mass_share": 0.42833
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 84.69,
+     "rigidity": 0.349,
+     "density_kg_m3": 329.54,
+     "mass_share": 0.23276
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 37.73,
+     "rigidity": 0.319,
+     "density_kg_m3": 638.2,
+     "mass_share": 0.27701
+    }
+   ]
+  },
+  {
+   "id": "gh_029",
+   "obj_idx": 28,
+   "name": "Corridor raised stone planter wall",
+   "packed_offset": 120906,
+   "packed_count": 25612,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    7.29296875,
+    -0.652099609375,
+    0.05517578125
+   ],
+   "span_m": 0.6213,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 52549.3,
+   "youngs_modulus_tip_mpa": 37163.9,
+   "rigidity_base": 0.913,
+   "rigidity_tip": 0.86,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 37163.9,
+     "rigidity": 0.86,
+     "density_kg_m3": 762.57,
+     "mass_share": 0.71286
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 52549.3,
+     "rigidity": 0.913,
+     "density_kg_m3": 1297.68,
+     "mass_share": 0.28714
+    }
+   ]
+  },
+  {
+   "id": "gh_030",
+   "obj_idx": 29,
+   "name": "Pondside raised stone planter wall",
+   "packed_offset": 146518,
+   "packed_count": 28838,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    7.1405029296875,
+    -0.90771484375,
+    0.21240234375
+   ],
+   "span_m": 0.4639,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 60828.2,
+   "youngs_modulus_tip_mpa": 34153.9,
+   "rigidity_base": 0.946,
+   "rigidity_tip": 0.81,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 34153.9,
+     "rigidity": 0.81,
+     "density_kg_m3": 464.63,
+     "mass_share": 0.86167
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 60828.2,
+     "rigidity": 0.946,
+     "density_kg_m3": 2983.76,
+     "mass_share": 0.13833
+    }
+   ]
+  },
+  {
+   "id": "gh_031",
+   "obj_idx": 30,
+   "name": "East pondside green shrub",
+   "packed_offset": 175356,
+   "packed_count": 336,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    10.0016,
+    -7.772,
+    2.5106
+   ],
+   "span_m": 0.5309,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 2071.5,
+   "youngs_modulus_tip_mpa": 50.3,
+   "rigidity_base": 0.658,
+   "rigidity_tip": 0.402,
+   "flexural_compliance_ratio": 173.0,
+   "natural_freq_hz": 0.85,
+   "damping_ratio": 0.153,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 2071.5,
+     "rigidity": 0.658,
+     "density_kg_m3": 1901.75,
+     "mass_share": 0.08875
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1615.8,
+     "rigidity": 0.628,
+     "density_kg_m3": 1667.55,
+     "mass_share": 0.27257
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 121.3,
+     "rigidity": 0.432,
+     "density_kg_m3": 1242.71,
+     "mass_share": 0.35414
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 50.3,
+     "rigidity": 0.402,
+     "density_kg_m3": 1612.83,
+     "mass_share": 0.28454
+    }
+   ]
+  },
+  {
+   "id": "gh_032",
+   "obj_idx": 31,
+   "name": "Railing trailing green foliage",
+   "packed_offset": 175692,
+   "packed_count": 475,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    3.354,
+    -5.6287,
+    0.5017
+   ],
+   "span_m": 0.6489,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1242.7,
+   "youngs_modulus_tip_mpa": 24.47,
+   "rigidity_base": 0.653,
+   "rigidity_tip": 0.294,
+   "flexural_compliance_ratio": 213.3,
+   "natural_freq_hz": 1.61,
+   "damping_ratio": 0.185,
+   "max_breeze_deflection_m": 0.0161,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1242.7,
+     "rigidity": 0.653,
+     "density_kg_m3": 2548.52,
+     "mass_share": 0.13574
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 878.0,
+     "rigidity": 0.623,
+     "density_kg_m3": 2096.39,
+     "mass_share": 0.21937
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 72.58,
+     "rigidity": 0.367,
+     "density_kg_m3": 552.81,
+     "mass_share": 0.18558
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 24.47,
+     "rigidity": 0.294,
+     "density_kg_m3": 767.19,
+     "mass_share": 0.4593
+    }
+   ]
+  },
+  {
+   "id": "gh_033",
+   "obj_idx": 32,
+   "name": "Deck-edge low fern",
+   "packed_offset": 176167,
+   "packed_count": 461,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    3.667,
+    -3.4553,
+    0.6831
+   ],
+   "span_m": 0.4591,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1034.2,
+   "youngs_modulus_tip_mpa": 13.89,
+   "rigidity_base": 0.63,
+   "rigidity_tip": 0.246,
+   "flexural_compliance_ratio": 312.7,
+   "natural_freq_hz": 0.74,
+   "damping_ratio": 0.185,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1034.2,
+     "rigidity": 0.63,
+     "density_kg_m3": 1955.78,
+     "mass_share": 0.1469
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 734.0,
+     "rigidity": 0.6,
+     "density_kg_m3": 2011.32,
+     "mass_share": 0.24907
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 30.0,
+     "rigidity": 0.276,
+     "density_kg_m3": 280.77,
+     "mass_share": 0.14305
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 13.89,
+     "rigidity": 0.246,
+     "density_kg_m3": 570.64,
+     "mass_share": 0.46098
+    }
+   ]
+  },
+  {
+   "id": "gh_034",
+   "obj_idx": 33,
+   "name": "Central bed tropical banana shrub",
+   "packed_offset": 176628,
+   "packed_count": 620,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    -0.7815,
+    -2.5532,
+    2.8454
+   ],
+   "span_m": 1.0304,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 2161.0,
+   "youngs_modulus_tip_mpa": 37.31,
+   "rigidity_base": 0.667,
+   "rigidity_tip": 0.332,
+   "flexural_compliance_ratio": 243.3,
+   "natural_freq_hz": 0.61,
+   "damping_ratio": 0.167,
+   "max_breeze_deflection_m": 0.0359,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 2161.0,
+     "rigidity": 0.667,
+     "density_kg_m3": 1796.49,
+     "mass_share": 0.0993
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1685.6,
+     "rigidity": 0.637,
+     "density_kg_m3": 856.23,
+     "mass_share": 0.45277
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 79.94,
+     "rigidity": 0.362,
+     "density_kg_m3": 589.08,
+     "mass_share": 0.14787
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 37.31,
+     "rigidity": 0.332,
+     "density_kg_m3": 920.73,
+     "mass_share": 0.30006
+    }
+   ]
+  },
+  {
+   "id": "gh_035",
+   "obj_idx": 34,
+   "name": "Hanging epiphytic air plant",
+   "packed_offset": 177248,
+   "packed_count": 614,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    3.8767,
+    -2.6586,
+    2.0401
+   ],
+   "span_m": 0.2624,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1749.3,
+   "youngs_modulus_tip_mpa": 33.04,
+   "rigidity_base": 0.655,
+   "rigidity_tip": 0.348,
+   "flexural_compliance_ratio": 222.4,
+   "natural_freq_hz": 1.06,
+   "damping_ratio": 0.17,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1749.3,
+     "rigidity": 0.655,
+     "density_kg_m3": 1168.94,
+     "mass_share": 0.10937
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 422.0,
+     "rigidity": 0.582,
+     "density_kg_m3": 1521.64,
+     "mass_share": 0.194
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 89.02,
+     "rigidity": 0.387,
+     "density_kg_m3": 775.78,
+     "mass_share": 0.38028
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 33.04,
+     "rigidity": 0.348,
+     "density_kg_m3": 913.55,
+     "mass_share": 0.31634
+    }
+   ]
+  },
+  {
+   "id": "gh_036",
+   "obj_idx": 35,
+   "name": "North bed climbing philodendron",
+   "packed_offset": 177862,
+   "packed_count": 1856,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    7.2554,
+    -0.2075,
+    1.4253
+   ],
+   "span_m": 0.769,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 4589.7,
+   "youngs_modulus_tip_mpa": 41.11,
+   "rigidity_base": 0.727,
+   "rigidity_tip": 0.313,
+   "flexural_compliance_ratio": 468.9,
+   "natural_freq_hz": 1.47,
+   "damping_ratio": 0.176,
+   "max_breeze_deflection_m": 0.0197,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 4589.7,
+     "rigidity": 0.727,
+     "density_kg_m3": 1447.95,
+     "mass_share": 0.2603
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 3580.0,
+     "rigidity": 0.697,
+     "density_kg_m3": 2071.75,
+     "mass_share": 0.33153
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 75.0,
+     "rigidity": 0.343,
+     "density_kg_m3": 287.69,
+     "mass_share": 0.10314
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 41.11,
+     "rigidity": 0.313,
+     "density_kg_m3": 818.45,
+     "mass_share": 0.30504
+    }
+   ]
+  },
+  {
+   "id": "gh_037",
+   "obj_idx": 36,
+   "name": "Column climbing green vine",
+   "packed_offset": 179718,
+   "packed_count": 1796,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    2.8486,
+    -7.8462,
+    0.9779
+   ],
+   "span_m": 1.6593,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1164.7,
+   "youngs_modulus_tip_mpa": 22.58,
+   "rigidity_base": 0.643,
+   "rigidity_tip": 0.302,
+   "flexural_compliance_ratio": 216.6,
+   "natural_freq_hz": 0.93,
+   "damping_ratio": 0.173,
+   "max_breeze_deflection_m": 0.0358,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1164.7,
+     "rigidity": 0.643,
+     "density_kg_m3": 1721.19,
+     "mass_share": 0.17805
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 867.9,
+     "rigidity": 0.613,
+     "density_kg_m3": 2184.17,
+     "mass_share": 0.37035
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 71.39,
+     "rigidity": 0.364,
+     "density_kg_m3": 735.53,
+     "mass_share": 0.14613
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 22.58,
+     "rigidity": 0.302,
+     "density_kg_m3": 942.57,
+     "mass_share": 0.30547
+    }
+   ]
+  },
+  {
+   "id": "gh_038",
+   "obj_idx": 37,
+   "name": "Pondside green taro plant",
+   "packed_offset": 181514,
+   "packed_count": 2674,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    7.8794,
+    -2.4351,
+    1.373
+   ],
+   "span_m": 0.4666,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1097.2,
+   "youngs_modulus_tip_mpa": 38.33,
+   "rigidity_base": 0.612,
+   "rigidity_tip": 0.317,
+   "flexural_compliance_ratio": 120.2,
+   "natural_freq_hz": 2.45,
+   "damping_ratio": 0.162,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1097.2,
+     "rigidity": 0.612,
+     "density_kg_m3": 1516.91,
+     "mass_share": 0.1627
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 854.4,
+     "rigidity": 0.582,
+     "density_kg_m3": 2348.01,
+     "mass_share": 0.29398
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 66.65,
+     "rigidity": 0.347,
+     "density_kg_m3": 732.84,
+     "mass_share": 0.18299
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 38.33,
+     "rigidity": 0.317,
+     "density_kg_m3": 1464.28,
+     "mass_share": 0.36033
+    }
+   ]
+  },
+  {
+   "id": "gh_039",
+   "obj_idx": 38,
+   "name": "Walkway tall bamboo shrub",
+   "packed_offset": 184188,
+   "packed_count": 4219,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    4.3699,
+    1.6404,
+    2.69
+   ],
+   "span_m": 1.082,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1407.2,
+   "youngs_modulus_tip_mpa": 43.07,
+   "rigidity_base": 0.598,
+   "rigidity_tip": 0.345,
+   "flexural_compliance_ratio": 137.2,
+   "natural_freq_hz": 0.59,
+   "damping_ratio": 0.163,
+   "max_breeze_deflection_m": 0.0371,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1407.2,
+     "rigidity": 0.598,
+     "density_kg_m3": 745.95,
+     "mass_share": 0.07923
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 431.2,
+     "rigidity": 0.568,
+     "density_kg_m3": 1118.12,
+     "mass_share": 0.38024
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 88.13,
+     "rigidity": 0.375,
+     "density_kg_m3": 725.09,
+     "mass_share": 0.30764
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 43.07,
+     "rigidity": 0.345,
+     "density_kg_m3": 1061.99,
+     "mass_share": 0.23289
+    }
+   ]
+  },
+  {
+   "id": "gh_040",
+   "obj_idx": 39,
+   "name": "Planter-bed strap-leaf clump",
+   "packed_offset": 188407,
+   "packed_count": 4712,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.5519,
+    -0.9022,
+    0.6283
+   ],
+   "span_m": 0.4938,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 764.4,
+   "youngs_modulus_tip_mpa": 14.19,
+   "rigidity_base": 0.619,
+   "rigidity_tip": 0.239,
+   "flexural_compliance_ratio": 226.2,
+   "natural_freq_hz": 0.78,
+   "damping_ratio": 0.2,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 12968.2,
+     "rigidity": 0.808,
+     "density_kg_m3": 1979.23,
+     "mass_share": 0.19546
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 764.4,
+     "rigidity": 0.619,
+     "density_kg_m3": 1494.35,
+     "mass_share": 0.39391
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 45.91,
+     "rigidity": 0.316,
+     "density_kg_m3": 375.03,
+     "mass_share": 0.23949
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 14.19,
+     "rigidity": 0.239,
+     "density_kg_m3": 634.3,
+     "mass_share": 0.17115
+    }
+   ]
+  },
+  {
+   "id": "gh_041",
+   "obj_idx": 40,
+   "name": "Giant green taro clump",
+   "packed_offset": 193119,
+   "packed_count": 5183,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.4312,
+    -4.1665,
+    1.4561
+   ],
+   "span_m": 0.8851,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1140.7,
+   "youngs_modulus_tip_mpa": 16.41,
+   "rigidity_base": 0.65,
+   "rigidity_tip": 0.257,
+   "flexural_compliance_ratio": 292.0,
+   "natural_freq_hz": 0.78,
+   "damping_ratio": 0.193,
+   "max_breeze_deflection_m": 0.0215,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1140.7,
+     "rigidity": 0.65,
+     "density_kg_m3": 1637.32,
+     "mass_share": 0.09723
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 854.6,
+     "rigidity": 0.62,
+     "density_kg_m3": 1745.62,
+     "mass_share": 0.15154
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 52.73,
+     "rigidity": 0.335,
+     "density_kg_m3": 352.81,
+     "mass_share": 0.14205
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 16.41,
+     "rigidity": 0.257,
+     "density_kg_m3": 569.39,
+     "mass_share": 0.60917
+    }
+   ]
+  },
+  {
+   "id": "gh_042",
+   "obj_idx": 41,
+   "name": "Trellis climbing vine",
+   "packed_offset": 198302,
+   "packed_count": 4940,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    2.6733,
+    -5.5551,
+    0.982
+   ],
+   "span_m": 2.6565,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1071.7,
+   "youngs_modulus_tip_mpa": 20.53,
+   "rigidity_base": 0.641,
+   "rigidity_tip": 0.291,
+   "flexural_compliance_ratio": 219.2,
+   "natural_freq_hz": 0.66,
+   "damping_ratio": 0.177,
+   "max_breeze_deflection_m": 0.054,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1071.7,
+     "rigidity": 0.641,
+     "density_kg_m3": 1250.68,
+     "mass_share": 0.28371
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 783.6,
+     "rigidity": 0.611,
+     "density_kg_m3": 1548.69,
+     "mass_share": 0.39639
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 67.57,
+     "rigidity": 0.359,
+     "density_kg_m3": 481.63,
+     "mass_share": 0.11047
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 20.53,
+     "rigidity": 0.291,
+     "density_kg_m3": 702.13,
+     "mass_share": 0.20943
+    }
+   ]
+  },
+  {
+   "id": "gh_043",
+   "obj_idx": 42,
+   "name": "Hanging Spanish moss curtain",
+   "packed_offset": 203242,
+   "packed_count": 9383,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    5.5764,
+    -0.5276,
+    2.4535
+   ],
+   "span_m": 1.39,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1327.1,
+   "youngs_modulus_tip_mpa": 18.33,
+   "rigidity_base": 0.587,
+   "rigidity_tip": 0.314,
+   "flexural_compliance_ratio": 304.1,
+   "natural_freq_hz": 0.52,
+   "damping_ratio": 0.157,
+   "max_breeze_deflection_m": 0.0465,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1327.1,
+     "rigidity": 0.587,
+     "density_kg_m3": 763.55,
+     "mass_share": 0.12621
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 376.2,
+     "rigidity": 0.556,
+     "density_kg_m3": 1154.07,
+     "mass_share": 0.37982
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 52.01,
+     "rigidity": 0.344,
+     "density_kg_m3": 754.72,
+     "mass_share": 0.22035
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 18.33,
+     "rigidity": 0.314,
+     "density_kg_m3": 955.29,
+     "mass_share": 0.27363
+    }
+   ]
+  },
+  {
+   "id": "gh_044",
+   "obj_idx": 43,
+   "name": "Floating water lily pad cluster",
+   "packed_offset": 212625,
+   "packed_count": 12229,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    7.2976,
+    -1.9595,
+    0.5303
+   ],
+   "span_m": 0.64,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 140.5,
+   "youngs_modulus_tip_mpa": 15.84,
+   "rigidity_base": 0.46,
+   "rigidity_tip": 0.279,
+   "flexural_compliance_ratio": 16.0,
+   "natural_freq_hz": 0.6,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0282,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 140.5,
+     "rigidity": 0.46,
+     "density_kg_m3": 866.39,
+     "mass_share": 0.25143
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 65.28,
+     "rigidity": 0.43,
+     "density_kg_m3": 1035.23,
+     "mass_share": 0.6386
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 15.84,
+     "rigidity": 0.279,
+     "density_kg_m3": 775.3,
+     "mass_share": 0.10997
+    }
+   ]
+  },
+  {
+   "id": "gh_045",
+   "obj_idx": 44,
+   "name": "Purple-stemmed elephant ear plant",
+   "packed_offset": 224854,
+   "packed_count": 14018,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.9071,
+    -1.9718,
+    0.9042
+   ],
+   "span_m": 2.0908,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1000.7,
+   "youngs_modulus_tip_mpa": 13.41,
+   "rigidity_base": 0.619,
+   "rigidity_tip": 0.239,
+   "flexural_compliance_ratio": 313.4,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.196,
+   "max_breeze_deflection_m": 0.0467,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1000.7,
+     "rigidity": 0.619,
+     "density_kg_m3": 1001.66,
+     "mass_share": 0.12569
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 694.1,
+     "rigidity": 0.589,
+     "density_kg_m3": 842.85,
+     "mass_share": 0.49298
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 37.27,
+     "rigidity": 0.3,
+     "density_kg_m3": 247.2,
+     "mass_share": 0.1021
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 13.41,
+     "rigidity": 0.239,
+     "density_kg_m3": 472.1,
+     "mass_share": 0.27924
+    }
+   ]
+  },
+  {
+   "id": "gh_046",
+   "obj_idx": 45,
+   "name": "Pondside yellow flag iris clump",
+   "packed_offset": 238872,
+   "packed_count": 45274,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    5.9146,
+    -1.0427,
+    0.6389
+   ],
+   "span_m": 0.7211,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 970.9,
+   "youngs_modulus_tip_mpa": 11.24,
+   "rigidity_base": 0.624,
+   "rigidity_tip": 0.218,
+   "flexural_compliance_ratio": 362.8,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.199,
+   "max_breeze_deflection_m": 0.0185,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 970.9,
+     "rigidity": 0.624,
+     "density_kg_m3": 1260.36,
+     "mass_share": 0.11353
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 736.8,
+     "rigidity": 0.594,
+     "density_kg_m3": 1397.2,
+     "mass_share": 0.37429
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 32.64,
+     "rigidity": 0.28,
+     "density_kg_m3": 292.53,
+     "mass_share": 0.1127
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 11.24,
+     "rigidity": 0.218,
+     "density_kg_m3": 550.98,
+     "mass_share": 0.39948
+    }
+   ]
+  },
+  {
+   "id": "gh_047",
+   "obj_idx": 46,
+   "name": "Overhead tropical foliage canopy",
+   "packed_offset": 284146,
+   "packed_count": 65494,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    6.6062,
+    -0.6682,
+    2.3513
+   ],
+   "span_m": 0.8142,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1581.1,
+   "youngs_modulus_tip_mpa": 43.82,
+   "rigidity_base": 0.614,
+   "rigidity_tip": 0.384,
+   "flexural_compliance_ratio": 151.5,
+   "natural_freq_hz": 0.69,
+   "damping_ratio": 0.156,
+   "max_breeze_deflection_m": 0.0271,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 1581.1,
+     "rigidity": 0.614,
+     "density_kg_m3": 716.68,
+     "mass_share": 0.07615
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 448.3,
+     "rigidity": 0.584,
+     "density_kg_m3": 1087.37,
+     "mass_share": 0.32061
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 115.1,
+     "rigidity": 0.431,
+     "density_kg_m3": 775.06,
+     "mass_share": 0.31807
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 43.82,
+     "rigidity": 0.384,
+     "density_kg_m3": 1016.13,
+     "mass_share": 0.28518
+    }
+   ]
+  },
+  {
+   "id": "gh_048",
+   "obj_idx": 47,
+   "name": "Floating golden water lily pad",
+   "packed_offset": 349640,
+   "packed_count": 159,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    4.3191,
+    -2.7593,
+    0.7041
+   ],
+   "span_m": 0.12,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 122.0,
+   "youngs_modulus_tip_mpa": 5.1,
+   "rigidity_base": 0.447,
+   "rigidity_tip": 0.128,
+   "flexural_compliance_ratio": 100.5,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.24,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "elastomer",
+     "youngs_modulus_mpa": 122.0,
+     "rigidity": 0.447,
+     "density_kg_m3": 1302.02,
+     "mass_share": 0.17904
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 50.62,
+     "rigidity": 0.416,
+     "density_kg_m3": 1467.03,
+     "mass_share": 0.75323
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 6.0,
+     "rigidity": 0.158,
+     "density_kg_m3": 372.08,
+     "mass_share": 0.05141
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 5.1,
+     "rigidity": 0.128,
+     "density_kg_m3": 492.46,
+     "mass_share": 0.01632
+    }
+   ]
+  },
+  {
+   "id": "gh_049",
+   "obj_idx": 48,
+   "name": "Pink pond water lily bud",
+   "packed_offset": 349799,
+   "packed_count": 178,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    7.921,
+    -2.7374,
+    0.6891
+   ],
+   "span_m": 0.1,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 92.7,
+   "youngs_modulus_tip_mpa": 9.88,
+   "rigidity_base": 0.421,
+   "rigidity_tip": 0.233,
+   "flexural_compliance_ratio": 16.9,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0196,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 92.7,
+     "rigidity": 0.421,
+     "density_kg_m3": 860.44,
+     "mass_share": 0.63634
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 40.76,
+     "rigidity": 0.371,
+     "density_kg_m3": 938.75,
+     "mass_share": 0.34455
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 9.88,
+     "rigidity": 0.233,
+     "density_kg_m3": 703.5,
+     "mass_share": 0.01911
+    }
+   ]
+  },
+  {
+   "id": "gh_050",
+   "obj_idx": 49,
+   "name": "Hanging staghorn fern basket",
+   "packed_offset": 349977,
+   "packed_count": 203,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    -0.624,
+    -6.2655,
+    1.4894
+   ],
+   "span_m": 0.6801,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 8082.9,
+   "youngs_modulus_tip_mpa": 17.74,
+   "rigidity_base": 0.739,
+   "rigidity_tip": 0.314,
+   "flexural_compliance_ratio": 1913.7,
+   "natural_freq_hz": 0.75,
+   "damping_ratio": 0.156,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 8082.9,
+     "rigidity": 0.739,
+     "density_kg_m3": 1015.38,
+     "mass_share": 0.17559
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 377.8,
+     "rigidity": 0.553,
+     "density_kg_m3": 910.47,
+     "mass_share": 0.3097
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 54.98,
+     "rigidity": 0.352,
+     "density_kg_m3": 739.29,
+     "mass_share": 0.2168
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 17.74,
+     "rigidity": 0.314,
+     "density_kg_m3": 931.12,
+     "mass_share": 0.29791
+    }
+   ]
+  },
+  {
+   "id": "gh_051",
+   "obj_idx": 50,
+   "name": "Tall palm canopy",
+   "packed_offset": 350180,
+   "packed_count": 284,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    -0.3352,
+    -6.8521,
+    3.3193
+   ],
+   "span_m": 0.4151,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1355.3,
+   "youngs_modulus_tip_mpa": 48.93,
+   "rigidity_base": 0.572,
+   "rigidity_tip": 0.363,
+   "flexural_compliance_ratio": 116.3,
+   "natural_freq_hz": 0.96,
+   "damping_ratio": 0.154,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 1355.3,
+     "rigidity": 0.572,
+     "density_kg_m3": 618.6,
+     "mass_share": 0.06286
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1057.1,
+     "rigidity": 0.542,
+     "density_kg_m3": 1131.69,
+     "mass_share": 0.44535
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 97.62,
+     "rigidity": 0.393,
+     "density_kg_m3": 824.64,
+     "mass_share": 0.36019
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 48.93,
+     "rigidity": 0.363,
+     "density_kg_m3": 1344.29,
+     "mass_share": 0.1316
+    }
+   ]
+  },
+  {
+   "id": "gh_052",
+   "obj_idx": 51,
+   "name": "Floating golden water lily pad",
+   "packed_offset": 350464,
+   "packed_count": 922,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    4.2698,
+    -1.6886,
+    0.5061
+   ],
+   "span_m": 0.12,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 150.2,
+   "youngs_modulus_tip_mpa": 6.93,
+   "rigidity_base": 0.503,
+   "rigidity_tip": 0.175,
+   "flexural_compliance_ratio": 91.0,
+   "natural_freq_hz": 1.17,
+   "damping_ratio": 0.185,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 150.2,
+     "rigidity": 0.503,
+     "density_kg_m3": 1817.1,
+     "mass_share": 0.16661
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 61.82,
+     "rigidity": 0.442,
+     "density_kg_m3": 1463.21,
+     "mass_share": 0.53739
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 8.89,
+     "rigidity": 0.205,
+     "density_kg_m3": 451.51,
+     "mass_share": 0.12345
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 6.93,
+     "rigidity": 0.175,
+     "density_kg_m3": 541.99,
+     "mass_share": 0.17255
+    }
+   ]
+  },
+  {
+   "id": "gh_053",
+   "obj_idx": 52,
+   "name": "Hanging staghorn fern basket",
+   "packed_offset": 351386,
+   "packed_count": 367,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    -2.6057,
+    0.9897,
+    2.4165
+   ],
+   "span_m": 0.6713,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 6473.9,
+   "youngs_modulus_tip_mpa": 17.94,
+   "rigidity_base": 0.681,
+   "rigidity_tip": 0.32,
+   "flexural_compliance_ratio": 1515.6,
+   "natural_freq_hz": 0.75,
+   "damping_ratio": 0.157,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 6473.9,
+     "rigidity": 0.681,
+     "density_kg_m3": 595.59,
+     "mass_share": 0.15129
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 334.9,
+     "rigidity": 0.545,
+     "density_kg_m3": 965.34,
+     "mass_share": 0.2819
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 53.31,
+     "rigidity": 0.35,
+     "density_kg_m3": 885.17,
+     "mass_share": 0.29572
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 17.94,
+     "rigidity": 0.32,
+     "density_kg_m3": 1125.71,
+     "mass_share": 0.27109
+    }
+   ]
+  },
+  {
+   "id": "gh_054",
+   "obj_idx": 53,
+   "name": "Aerial-root pandanus trunk",
+   "packed_offset": 351753,
+   "packed_count": 423,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    2.3821,
+    -5.5532,
+    3.4306
+   ],
+   "span_m": 0.96,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1472.9,
+   "youngs_modulus_tip_mpa": 47.43,
+   "rigidity_base": 0.596,
+   "rigidity_tip": 0.365,
+   "flexural_compliance_ratio": 130.4,
+   "natural_freq_hz": 0.63,
+   "damping_ratio": 0.154,
+   "max_breeze_deflection_m": 0.0317,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1472.9,
+     "rigidity": 0.596,
+     "density_kg_m3": 999.71,
+     "mass_share": 0.13613
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1148.9,
+     "rigidity": 0.566,
+     "density_kg_m3": 1508.59,
+     "mass_share": 0.41584
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 101.8,
+     "rigidity": 0.395,
+     "density_kg_m3": 1083.34,
+     "mass_share": 0.20063
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 47.43,
+     "rigidity": 0.365,
+     "density_kg_m3": 1606.44,
+     "mass_share": 0.24741
+    }
+   ]
+  },
+  {
+   "id": "gh_055",
+   "obj_idx": 54,
+   "name": "Tall tropical understory tree canopy",
+   "packed_offset": 352176,
+   "packed_count": 403,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    0.2963,
+    -5.3005,
+    4.0292
+   ],
+   "span_m": 0.9178,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1969.6,
+   "youngs_modulus_tip_mpa": 45.89,
+   "rigidity_base": 0.661,
+   "rigidity_tip": 0.376,
+   "flexural_compliance_ratio": 180.3,
+   "natural_freq_hz": 0.65,
+   "damping_ratio": 0.157,
+   "max_breeze_deflection_m": 0.0307,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1969.6,
+     "rigidity": 0.661,
+     "density_kg_m3": 1250.82,
+     "mass_share": 0.17875
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1536.3,
+     "rigidity": 0.631,
+     "density_kg_m3": 1050.19,
+     "mass_share": 0.2731
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 104.1,
+     "rigidity": 0.406,
+     "density_kg_m3": 800.03,
+     "mass_share": 0.29751
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 45.89,
+     "rigidity": 0.376,
+     "density_kg_m3": 1226.34,
+     "mass_share": 0.25065
+    }
+   ]
+  },
+  {
+   "id": "gh_056",
+   "obj_idx": 55,
+   "name": "Floating golden water lily pad",
+   "packed_offset": 352579,
+   "packed_count": 449,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    5.0767,
+    -3.9375,
+    0.5105
+   ],
+   "span_m": 0.1963,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 128.9,
+   "youngs_modulus_tip_mpa": 12.45,
+   "rigidity_base": 0.471,
+   "rigidity_tip": 0.264,
+   "flexural_compliance_ratio": 18.6,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0211,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 128.9,
+     "rigidity": 0.471,
+     "density_kg_m3": 1580.55,
+     "mass_share": 0.4815
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 53.67,
+     "rigidity": 0.422,
+     "density_kg_m3": 1354.36,
+     "mass_share": 0.43402
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 12.45,
+     "rigidity": 0.264,
+     "density_kg_m3": 794.53,
+     "mass_share": 0.08448
+    }
+   ]
+  },
+  {
+   "id": "gh_057",
+   "obj_idx": 56,
+   "name": "Emergent aquatic reed clump",
+   "packed_offset": 353028,
+   "packed_count": 559,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.0828,
+    -5.4861,
+    1.2386
+   ],
+   "span_m": 0.457,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1128.0,
+   "youngs_modulus_tip_mpa": 40.48,
+   "rigidity_base": 0.616,
+   "rigidity_tip": 0.359,
+   "flexural_compliance_ratio": 117.0,
+   "natural_freq_hz": 2.45,
+   "damping_ratio": 0.157,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1128.0,
+     "rigidity": 0.616,
+     "density_kg_m3": 1545.62,
+     "mass_share": 0.24083
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 879.9,
+     "rigidity": 0.586,
+     "density_kg_m3": 2062.62,
+     "mass_share": 0.32541
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 101.1,
+     "rigidity": 0.389,
+     "density_kg_m3": 678.95,
+     "mass_share": 0.10679
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 40.48,
+     "rigidity": 0.359,
+     "density_kg_m3": 1312.05,
+     "mass_share": 0.32698
+    }
+   ]
+  },
+  {
+   "id": "gh_058",
+   "obj_idx": 57,
+   "name": "Hanging staghorn fern basket",
+   "packed_offset": 353587,
+   "packed_count": 533,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    -3.8909,
+    1.5007,
+    3.8872
+   ],
+   "span_m": 1.1222,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 6913.3,
+   "youngs_modulus_tip_mpa": 25.97,
+   "rigidity_base": 0.697,
+   "rigidity_tip": 0.341,
+   "flexural_compliance_ratio": 1118.1,
+   "natural_freq_hz": 0.58,
+   "damping_ratio": 0.134,
+   "max_breeze_deflection_m": 0.034,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 6913.3,
+     "rigidity": 0.697,
+     "density_kg_m3": 648.13,
+     "mass_share": 0.2855
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 340.5,
+     "rigidity": 0.534,
+     "density_kg_m3": 848.36,
+     "mass_share": 0.45515
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 64.21,
+     "rigidity": 0.371,
+     "density_kg_m3": 937.58,
+     "mass_share": 0.18137
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 25.97,
+     "rigidity": 0.341,
+     "density_kg_m3": 2397.03,
+     "mass_share": 0.07798
+    }
+   ]
+  },
+  {
+   "id": "gh_059",
+   "obj_idx": 58,
+   "name": "East bank giant taro clump",
+   "packed_offset": 354120,
+   "packed_count": 676,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    9.1743,
+    -4.8162,
+    0.6621
+   ],
+   "span_m": 0.8734,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1233.9,
+   "youngs_modulus_tip_mpa": 17.33,
+   "rigidity_base": 0.653,
+   "rigidity_tip": 0.259,
+   "flexural_compliance_ratio": 299.0,
+   "natural_freq_hz": 0.86,
+   "damping_ratio": 0.198,
+   "max_breeze_deflection_m": 0.0218,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1233.9,
+     "rigidity": 0.653,
+     "density_kg_m3": 1777.58,
+     "mass_share": 0.28941
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 842.9,
+     "rigidity": 0.623,
+     "density_kg_m3": 1756.45,
+     "mass_share": 0.54779
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 64.13,
+     "rigidity": 0.351,
+     "density_kg_m3": 419.11,
+     "mass_share": 0.06961
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 17.33,
+     "rigidity": 0.259,
+     "density_kg_m3": 679.53,
+     "mass_share": 0.09319
+    }
+   ]
+  },
+  {
+   "id": "gh_060",
+   "obj_idx": 59,
+   "name": "Bench-end potted fern clump",
+   "packed_offset": 354796,
+   "packed_count": 792,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    3.2540283203125,
+    1.068115234375,
+    0.065673828125
+   ],
+   "span_m": 0.354,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 8527.6,
+   "youngs_modulus_tip_mpa": 6359.3,
+   "rigidity_base": 0.776,
+   "rigidity_tip": 0.722,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 6359.3,
+     "rigidity": 0.722,
+     "density_kg_m3": 638.46,
+     "mass_share": 0.82032
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 8527.6,
+     "rigidity": 0.776,
+     "density_kg_m3": 879.51,
+     "mass_share": 0.17968
+    }
+   ]
+  },
+  {
+   "id": "gh_061",
+   "obj_idx": 60,
+   "name": "Floating golden water lily pad",
+   "packed_offset": 355588,
+   "packed_count": 1477,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    9.3712,
+    -3.2891,
+    2.3015
+   ],
+   "span_m": 0.4281,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 150.2,
+   "youngs_modulus_tip_mpa": 13.51,
+   "rigidity_base": 0.469,
+   "rigidity_tip": 0.255,
+   "flexural_compliance_ratio": 46.7,
+   "natural_freq_hz": 0.95,
+   "damping_ratio": 0.161,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 150.2,
+     "rigidity": 0.469,
+     "density_kg_m3": 1174.19,
+     "mass_share": 0.11419
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 71.62,
+     "rigidity": 0.439,
+     "density_kg_m3": 1440.33,
+     "mass_share": 0.44074
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 17.33,
+     "rigidity": 0.285,
+     "density_kg_m3": 957.67,
+     "mass_share": 0.20442
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 13.51,
+     "rigidity": 0.255,
+     "density_kg_m3": 949.62,
+     "mass_share": 0.24065
+    }
+   ]
+  },
+  {
+   "id": "gh_062",
+   "obj_idx": 61,
+   "name": "Corner bamboo thicket planter",
+   "packed_offset": 357065,
+   "packed_count": 1716,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    4.1696,
+    0.9513,
+    0.206
+   ],
+   "span_m": 0.3771,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 9905.5,
+   "youngs_modulus_tip_mpa": 35.49,
+   "rigidity_base": 0.776,
+   "rigidity_tip": 0.308,
+   "flexural_compliance_ratio": 1172.2,
+   "natural_freq_hz": 0.64,
+   "damping_ratio": 0.192,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 12699.4,
+     "rigidity": 0.806,
+     "density_kg_m3": 2083.32,
+     "mass_share": 0.14374
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 9905.5,
+     "rigidity": 0.776,
+     "density_kg_m3": 1345.86,
+     "mass_share": 0.54867
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 160.0,
+     "rigidity": 0.394,
+     "density_kg_m3": 283.13,
+     "mass_share": 0.11672
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 35.49,
+     "rigidity": 0.308,
+     "density_kg_m3": 515.03,
+     "mass_share": 0.19088
+    }
+   ]
+  },
+  {
+   "id": "gh_063",
+   "obj_idx": 62,
+   "name": "Pond surface floating duckweed mat",
+   "packed_offset": 358781,
+   "packed_count": 966,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    9.5922,
+    -7.708,
+    0.8269
+   ],
+   "span_m": 1.5013,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 159.9,
+   "youngs_modulus_tip_mpa": 8.57,
+   "rigidity_base": 0.499,
+   "rigidity_tip": 0.189,
+   "flexural_compliance_ratio": 78.4,
+   "natural_freq_hz": 0.81,
+   "damping_ratio": 0.191,
+   "max_breeze_deflection_m": 0.0344,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 159.9,
+     "rigidity": 0.499,
+     "density_kg_m3": 1332.8,
+     "mass_share": 0.16732
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 76.13,
+     "rigidity": 0.464,
+     "density_kg_m3": 1619.53,
+     "mass_share": 0.28724
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 10.99,
+     "rigidity": 0.219,
+     "density_kg_m3": 622.34,
+     "mass_share": 0.19999
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 8.57,
+     "rigidity": 0.189,
+     "density_kg_m3": 784.82,
+     "mass_share": 0.34545
+    }
+   ]
+  },
+  {
+   "id": "gh_064",
+   "obj_idx": 63,
+   "name": "Aquatic marginal reed cluster",
+   "packed_offset": 359747,
+   "packed_count": 1170,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.9073,
+    -6.3303,
+    0.6695
+   ],
+   "span_m": 0.9153,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 808.4,
+   "youngs_modulus_tip_mpa": 19.02,
+   "rigidity_base": 0.586,
+   "rigidity_tip": 0.243,
+   "flexural_compliance_ratio": 178.5,
+   "natural_freq_hz": 1.2,
+   "damping_ratio": 0.191,
+   "max_breeze_deflection_m": 0.0237,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 808.4,
+     "rigidity": 0.586,
+     "density_kg_m3": 855.06,
+     "mass_share": 0.09933
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 630.5,
+     "rigidity": 0.556,
+     "density_kg_m3": 1243.04,
+     "mass_share": 0.26881
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 30.0,
+     "rigidity": 0.273,
+     "density_kg_m3": 281.42,
+     "mass_share": 0.15689
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 19.02,
+     "rigidity": 0.243,
+     "density_kg_m3": 733.04,
+     "mass_share": 0.47498
+    }
+   ]
+  },
+  {
+   "id": "gh_065",
+   "obj_idx": 64,
+   "name": "Hanging epiphyte cluster on trunk",
+   "packed_offset": 360917,
+   "packed_count": 1126,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    3.1147,
+    -5.8457,
+    0.8022
+   ],
+   "span_m": 0.542,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1397.9,
+   "youngs_modulus_tip_mpa": 39.64,
+   "rigidity_base": 0.607,
+   "rigidity_tip": 0.365,
+   "flexural_compliance_ratio": 148.1,
+   "natural_freq_hz": 0.84,
+   "damping_ratio": 0.156,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1397.9,
+     "rigidity": 0.607,
+     "density_kg_m3": 731.65,
+     "mass_share": 0.04495
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 415.8,
+     "rigidity": 0.573,
+     "density_kg_m3": 1174.87,
+     "mass_share": 0.03995
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 99.49,
+     "rigidity": 0.395,
+     "density_kg_m3": 727.29,
+     "mass_share": 0.42998
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 39.64,
+     "rigidity": 0.365,
+     "density_kg_m3": 936.08,
+     "mass_share": 0.48512
+    }
+   ]
+  },
+  {
+   "id": "gh_066",
+   "obj_idx": 65,
+   "name": "Broad-leafed understory shrub",
+   "packed_offset": 362043,
+   "packed_count": 1315,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    1.7041,
+    -2.791,
+    1.1653
+   ],
+   "span_m": 0.8416,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 5446.9,
+   "youngs_modulus_tip_mpa": 50.81,
+   "rigidity_base": 0.759,
+   "rigidity_tip": 0.366,
+   "flexural_compliance_ratio": 450.2,
+   "natural_freq_hz": 2.33,
+   "damping_ratio": 0.176,
+   "max_breeze_deflection_m": 0.0207,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 5446.9,
+     "rigidity": 0.759,
+     "density_kg_m3": 1720.58,
+     "mass_share": 0.17263
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 4248.6,
+     "rigidity": 0.729,
+     "density_kg_m3": 1739.69,
+     "mass_share": 0.44424
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 145.1,
+     "rigidity": 0.41,
+     "density_kg_m3": 465.18,
+     "mass_share": 0.12999
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 50.81,
+     "rigidity": 0.366,
+     "density_kg_m3": 1010.66,
+     "mass_share": 0.25314
+    }
+   ]
+  },
+  {
+   "id": "gh_067",
+   "obj_idx": 66,
+   "name": "Aerial-root pandanus clump",
+   "packed_offset": 363358,
+   "packed_count": 1457,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    0.3157,
+    -0.8232,
+    0.2413
+   ],
+   "span_m": 1.6942,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 4891.5,
+   "youngs_modulus_tip_mpa": 31.86,
+   "rigidity_base": 0.75,
+   "rigidity_tip": 0.304,
+   "flexural_compliance_ratio": 644.8,
+   "natural_freq_hz": 0.67,
+   "damping_ratio": 0.191,
+   "max_breeze_deflection_m": 0.0377,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 4891.5,
+     "rigidity": 0.75,
+     "density_kg_m3": 1135.85,
+     "mass_share": 0.21475
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 3815.4,
+     "rigidity": 0.72,
+     "density_kg_m3": 1179.5,
+     "mass_share": 0.42772
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 104.0,
+     "rigidity": 0.379,
+     "density_kg_m3": 285.47,
+     "mass_share": 0.14882
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 31.86,
+     "rigidity": 0.304,
+     "density_kg_m3": 575.14,
+     "mass_share": 0.20871
+    }
+   ]
+  },
+  {
+   "id": "gh_068",
+   "obj_idx": 67,
+   "name": "Tall bamboo stalks in corner",
+   "packed_offset": 364815,
+   "packed_count": 1272,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    3.1436,
+    -7.6816,
+    3.9042
+   ],
+   "span_m": 1.4297,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1385.4,
+   "youngs_modulus_tip_mpa": 45.35,
+   "rigidity_base": 0.594,
+   "rigidity_tip": 0.37,
+   "flexural_compliance_ratio": 128.3,
+   "natural_freq_hz": 0.52,
+   "damping_ratio": 0.155,
+   "max_breeze_deflection_m": 0.0474,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1385.4,
+     "rigidity": 0.594,
+     "density_kg_m3": 634.53,
+     "mass_share": 0.12161
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 403.2,
+     "rigidity": 0.564,
+     "density_kg_m3": 881.45,
+     "mass_share": 0.35145
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 97.59,
+     "rigidity": 0.4,
+     "density_kg_m3": 668.51,
+     "mass_share": 0.32095
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 45.35,
+     "rigidity": 0.37,
+     "density_kg_m3": 949.19,
+     "mass_share": 0.20599
+    }
+   ]
+  },
+  {
+   "id": "gh_069",
+   "obj_idx": 68,
+   "name": "Giant elephant ear leaf",
+   "packed_offset": 366087,
+   "packed_count": 1796,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    9.2217,
+    -4.8943,
+    2.1822
+   ],
+   "span_m": 0.8492,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1916.7,
+   "youngs_modulus_tip_mpa": 29.01,
+   "rigidity_base": 0.665,
+   "rigidity_tip": 0.312,
+   "flexural_compliance_ratio": 277.5,
+   "natural_freq_hz": 0.67,
+   "damping_ratio": 0.174,
+   "max_breeze_deflection_m": 0.0304,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1916.7,
+     "rigidity": 0.665,
+     "density_kg_m3": 1344.65,
+     "mass_share": 0.10628
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 418.6,
+     "rigidity": 0.584,
+     "density_kg_m3": 1104.75,
+     "mass_share": 0.25132
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 64.04,
+     "rigidity": 0.342,
+     "density_kg_m3": 527.5,
+     "mass_share": 0.21824
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 29.01,
+     "rigidity": 0.312,
+     "density_kg_m3": 687.72,
+     "mass_share": 0.42416
+    }
+   ]
+  },
+  {
+   "id": "gh_070",
+   "obj_idx": 69,
+   "name": "White slatted wooden garden bench",
+   "packed_offset": 367883,
+   "packed_count": 1640,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    2.121826171875,
+    1.5653076171875,
+    0.072021484375
+   ],
+   "span_m": 0.8372,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 11193.2,
+   "youngs_modulus_tip_mpa": 5825.0,
+   "rigidity_base": 0.831,
+   "rigidity_tip": 0.691,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 5825.0,
+     "rigidity": 0.691,
+     "density_kg_m3": 403.73,
+     "mass_share": 0.88897
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 11193.2,
+     "rigidity": 0.831,
+     "density_kg_m3": 2962.07,
+     "mass_share": 0.11103
+    }
+   ]
+  },
+  {
+   "id": "gh_071",
+   "obj_idx": 70,
+   "name": "Fern fronds near walkway",
+   "packed_offset": 369523,
+   "packed_count": 1707,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    -1.0808,
+    -5.1499,
+    2.8188
+   ],
+   "span_m": 1.1591,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1310.1,
+   "youngs_modulus_tip_mpa": 21.8,
+   "rigidity_base": 0.578,
+   "rigidity_tip": 0.337,
+   "flexural_compliance_ratio": 252.4,
+   "natural_freq_hz": 0.57,
+   "damping_ratio": 0.154,
+   "max_breeze_deflection_m": 0.0383,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 1310.1,
+     "rigidity": 0.578,
+     "density_kg_m3": 363.94,
+     "mass_share": 0.06664
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 382.0,
+     "rigidity": 0.548,
+     "density_kg_m3": 820.22,
+     "mass_share": 0.12159
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 56.81,
+     "rigidity": 0.374,
+     "density_kg_m3": 674.95,
+     "mass_share": 0.2397
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 21.8,
+     "rigidity": 0.337,
+     "density_kg_m3": 976.8,
+     "mass_share": 0.57207
+    }
+   ]
+  },
+  {
+   "id": "gh_072",
+   "obj_idx": 71,
+   "name": "Low growing aquatic marginal plants",
+   "packed_offset": 371230,
+   "packed_count": 2994,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    2.343,
+    -1.9449,
+    0.3488
+   ],
+   "span_m": 0.7891,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1150.3,
+   "youngs_modulus_tip_mpa": 13.7,
+   "rigidity_base": 0.654,
+   "rigidity_tip": 0.234,
+   "flexural_compliance_ratio": 352.6,
+   "natural_freq_hz": 0.68,
+   "damping_ratio": 0.195,
+   "max_breeze_deflection_m": 0.0193,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1150.3,
+     "rigidity": 0.654,
+     "density_kg_m3": 1712.69,
+     "mass_share": 0.1077
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 766.2,
+     "rigidity": 0.624,
+     "density_kg_m3": 1352.61,
+     "mass_share": 0.1784
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 51.77,
+     "rigidity": 0.327,
+     "density_kg_m3": 291.67,
+     "mass_share": 0.28696
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 13.7,
+     "rigidity": 0.234,
+     "density_kg_m3": 525.16,
+     "mass_share": 0.42695
+    }
+   ]
+  },
+  {
+   "id": "gh_073",
+   "obj_idx": 72,
+   "name": "Floating golden water lily pad",
+   "packed_offset": 374224,
+   "packed_count": 3335,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.1042,
+    -2.71,
+    0.5242
+   ],
+   "span_m": 0.1867,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 121.5,
+   "youngs_modulus_tip_mpa": 12.6,
+   "rigidity_base": 0.451,
+   "rigidity_tip": 0.258,
+   "flexural_compliance_ratio": 17.4,
+   "natural_freq_hz": 0.88,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.021,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 121.5,
+     "rigidity": 0.451,
+     "density_kg_m3": 1172.21,
+     "mass_share": 0.13831
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 50.61,
+     "rigidity": 0.411,
+     "density_kg_m3": 1068.83,
+     "mass_share": 0.58254
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 12.6,
+     "rigidity": 0.258,
+     "density_kg_m3": 717.68,
+     "mass_share": 0.27915
+    }
+   ]
+  },
+  {
+   "id": "gh_074",
+   "obj_idx": 73,
+   "name": "Broad-leafed aquatic floating vegetation",
+   "packed_offset": 377559,
+   "packed_count": 2757,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    9.0182,
+    -1.4072,
+    0.8687
+   ],
+   "span_m": 0.5946,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 138.6,
+   "youngs_modulus_tip_mpa": 5.64,
+   "rigidity_base": 0.482,
+   "rigidity_tip": 0.15,
+   "flexural_compliance_ratio": 103.2,
+   "natural_freq_hz": 1.08,
+   "damping_ratio": 0.193,
+   "max_breeze_deflection_m": 0.0158,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 138.6,
+     "rigidity": 0.482,
+     "density_kg_m3": 1298.87,
+     "mass_share": 0.12632
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 73.95,
+     "rigidity": 0.452,
+     "density_kg_m3": 1593.31,
+     "mass_share": 0.46715
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 7.23,
+     "rigidity": 0.18,
+     "density_kg_m3": 309.58,
+     "mass_share": 0.16426
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 5.64,
+     "rigidity": 0.15,
+     "density_kg_m3": 615.43,
+     "mass_share": 0.24226
+    }
+   ]
+  },
+  {
+   "id": "gh_075",
+   "obj_idx": 74,
+   "name": "Hanging mossy epiphyte cluster",
+   "packed_offset": 380316,
+   "packed_count": 2327,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    -0.345,
+    -1.1677,
+    1.8337
+   ],
+   "span_m": 0.9848,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1384.5,
+   "youngs_modulus_tip_mpa": 19.74,
+   "rigidity_base": 0.583,
+   "rigidity_tip": 0.324,
+   "flexural_compliance_ratio": 294.6,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.156,
+   "max_breeze_deflection_m": 0.0329,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 1384.5,
+     "rigidity": 0.583,
+     "density_kg_m3": 556.73,
+     "mass_share": 0.21933
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 418.8,
+     "rigidity": 0.553,
+     "density_kg_m3": 1090.02,
+     "mass_share": 0.42657
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 56.19,
+     "rigidity": 0.354,
+     "density_kg_m3": 785.49,
+     "mass_share": 0.15229
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 19.74,
+     "rigidity": 0.324,
+     "density_kg_m3": 1103.22,
+     "mass_share": 0.20181
+    }
+   ]
+  },
+  {
+   "id": "gh_076",
+   "obj_idx": 75,
+   "name": "Tall grass-like aquatic reeds",
+   "packed_offset": 382643,
+   "packed_count": 2477,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    0.7932,
+    1.7256,
+    3.6055
+   ],
+   "span_m": 1.5999,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1228.7,
+   "youngs_modulus_tip_mpa": 44.31,
+   "rigidity_base": 0.567,
+   "rigidity_tip": 0.34,
+   "flexural_compliance_ratio": 116.5,
+   "natural_freq_hz": 0.49,
+   "damping_ratio": 0.158,
+   "max_breeze_deflection_m": 0.0537,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1228.7,
+     "rigidity": 0.567,
+     "density_kg_m3": 401.41,
+     "mass_share": 0.1209
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 397.2,
+     "rigidity": 0.537,
+     "density_kg_m3": 654.3,
+     "mass_share": 0.43428
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 84.53,
+     "rigidity": 0.37,
+     "density_kg_m3": 560.15,
+     "mass_share": 0.17708
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 44.31,
+     "rigidity": 0.34,
+     "density_kg_m3": 664.87,
+     "mass_share": 0.26775
+    }
+   ]
+  },
+  {
+   "id": "gh_077",
+   "obj_idx": 76,
+   "name": "Corridor mossy stone planter wall",
+   "packed_offset": 385120,
+   "packed_count": 2749,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    7.93115234375,
+    -0.5966796875,
+    0.065185546875
+   ],
+   "span_m": 0.6055,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "rigid_polymer",
+   "youngs_modulus_base_mpa": 47122.3,
+   "youngs_modulus_tip_mpa": 34670.7,
+   "rigidity_base": 0.906,
+   "rigidity_tip": 0.832,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 34670.7,
+     "rigidity": 0.832,
+     "density_kg_m3": 609.26,
+     "mass_share": 0.24603
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 47122.3,
+     "rigidity": 0.906,
+     "density_kg_m3": 901.38,
+     "mass_share": 0.75397
+    }
+   ]
+  },
+  {
+   "id": "gh_078",
+   "obj_idx": 77,
+   "name": "Trailing vine with small leaves",
+   "packed_offset": 387869,
+   "packed_count": 2538,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    2.9165,
+    -5.5959,
+    3.889
+   ],
+   "span_m": 1.8314,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1409.5,
+   "youngs_modulus_tip_mpa": 40.18,
+   "rigidity_base": 0.592,
+   "rigidity_tip": 0.374,
+   "flexural_compliance_ratio": 147.3,
+   "natural_freq_hz": 0.46,
+   "damping_ratio": 0.158,
+   "max_breeze_deflection_m": 0.0615,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1409.5,
+     "rigidity": 0.592,
+     "density_kg_m3": 642.85,
+     "mass_share": 0.26906
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 413.9,
+     "rigidity": 0.562,
+     "density_kg_m3": 1045.39,
+     "mass_share": 0.3209
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 103.9,
+     "rigidity": 0.404,
+     "density_kg_m3": 778.07,
+     "mass_share": 0.22598
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 40.18,
+     "rigidity": 0.374,
+     "density_kg_m3": 1009.73,
+     "mass_share": 0.18406
+    }
+   ]
+  },
+  {
+   "id": "gh_079",
+   "obj_idx": 78,
+   "name": "Fern frond extending over walkway",
+   "packed_offset": 390407,
+   "packed_count": 1597,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    2.241,
+    -3.1191,
+    1.4267
+   ],
+   "span_m": 0.4629,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1272.6,
+   "youngs_modulus_tip_mpa": 20.39,
+   "rigidity_base": 0.646,
+   "rigidity_tip": 0.291,
+   "flexural_compliance_ratio": 262.1,
+   "natural_freq_hz": 1.39,
+   "damping_ratio": 0.18,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1272.6,
+     "rigidity": 0.646,
+     "density_kg_m3": 2027.65,
+     "mass_share": 0.16074
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 856.2,
+     "rigidity": 0.616,
+     "density_kg_m3": 1771.81,
+     "mass_share": 0.21045
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 119.8,
+     "rigidity": 0.42,
+     "density_kg_m3": 856.26,
+     "mass_share": 0.06707
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 20.39,
+     "rigidity": 0.291,
+     "density_kg_m3": 732.22,
+     "mass_share": 0.56174
+    }
+   ]
+  },
+  {
+   "id": "gh_080",
+   "obj_idx": 79,
+   "name": "Upright aquatic reed clump",
+   "packed_offset": 392004,
+   "packed_count": 2888,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    1.9475,
+    -6.968,
+    0.5779
+   ],
+   "span_m": 1.4578,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1086.6,
+   "youngs_modulus_tip_mpa": 16.56,
+   "rigidity_base": 0.647,
+   "rigidity_tip": 0.252,
+   "flexural_compliance_ratio": 275.6,
+   "natural_freq_hz": 0.73,
+   "damping_ratio": 0.192,
+   "max_breeze_deflection_m": 0.0333,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1086.6,
+     "rigidity": 0.647,
+     "density_kg_m3": 1211.88,
+     "mass_share": 0.18006
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 749.4,
+     "rigidity": 0.617,
+     "density_kg_m3": 1189.51,
+     "mass_share": 0.21509
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 49.81,
+     "rigidity": 0.333,
+     "density_kg_m3": 334.16,
+     "mass_share": 0.15333
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 16.56,
+     "rigidity": 0.252,
+     "density_kg_m3": 544.7,
+     "mass_share": 0.45152
+    }
+   ]
+  },
+  {
+   "id": "gh_081",
+   "obj_idx": 80,
+   "name": "Floating duckweed pond surface",
+   "packed_offset": 394892,
+   "packed_count": 3153,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    7.2056,
+    -5.5989,
+    0.4963
+   ],
+   "span_m": 1.3068,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 105.9,
+   "youngs_modulus_tip_mpa": 9.63,
+   "rigidity_base": 0.417,
+   "rigidity_tip": 0.226,
+   "flexural_compliance_ratio": 19.8,
+   "natural_freq_hz": 0.49,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.036,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 105.9,
+     "rigidity": 0.417,
+     "density_kg_m3": 360.68,
+     "mass_share": 0.28256
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 48.03,
+     "rigidity": 0.387,
+     "density_kg_m3": 543.58,
+     "mass_share": 0.4986
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 9.63,
+     "rigidity": 0.226,
+     "density_kg_m3": 367.05,
+     "mass_share": 0.21885
+    }
+   ]
+  },
+  {
+   "id": "gh_082",
+   "obj_idx": 81,
+   "name": "Pandanus bed stone planter wall",
+   "packed_offset": 398045,
+   "packed_count": 3369,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    3.511474609375,
+    -0.796630859375,
+    0.319580078125
+   ],
+   "span_m": 0.5234,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 61648.0,
+   "youngs_modulus_tip_mpa": 37511.9,
+   "rigidity_base": 0.951,
+   "rigidity_tip": 0.834,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 37511.9,
+     "rigidity": 0.834,
+     "density_kg_m3": 756.21,
+     "mass_share": 0.8907
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 61648.0,
+     "rigidity": 0.951,
+     "density_kg_m3": 2529.43,
+     "mass_share": 0.1093
+    }
+   ]
+  },
+  {
+   "id": "gh_083",
+   "obj_idx": 82,
+   "name": "Hanging vine foliage cluster",
+   "packed_offset": 401414,
+   "packed_count": 2919,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    9.2151,
+    -4.5699,
+    2.034
+   ],
+   "span_m": 1.1003,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1614.5,
+   "youngs_modulus_tip_mpa": 45.23,
+   "rigidity_base": 0.616,
+   "rigidity_tip": 0.383,
+   "flexural_compliance_ratio": 149.9,
+   "natural_freq_hz": 0.59,
+   "damping_ratio": 0.155,
+   "max_breeze_deflection_m": 0.0366,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 1614.5,
+     "rigidity": 0.616,
+     "density_kg_m3": 796.28,
+     "mass_share": 0.09634
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 468.9,
+     "rigidity": 0.586,
+     "density_kg_m3": 1276.49,
+     "mass_share": 0.22389
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 109.2,
+     "rigidity": 0.413,
+     "density_kg_m3": 771.67,
+     "mass_share": 0.40008
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 45.23,
+     "rigidity": 0.383,
+     "density_kg_m3": 1143.06,
+     "mass_share": 0.27969
+    }
+   ]
+  },
+  {
+   "id": "gh_084",
+   "obj_idx": 83,
+   "name": "North pandanus sword-leaf crown",
+   "packed_offset": 404333,
+   "packed_count": 3331,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    2.6863,
+    0.385,
+    3.0354
+   ],
+   "span_m": 0.8222,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1499.1,
+   "youngs_modulus_tip_mpa": 37.27,
+   "rigidity_base": 0.607,
+   "rigidity_tip": 0.35,
+   "flexural_compliance_ratio": 168.9,
+   "natural_freq_hz": 0.68,
+   "damping_ratio": 0.16,
+   "max_breeze_deflection_m": 0.0279,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1499.1,
+     "rigidity": 0.607,
+     "density_kg_m3": 663.68,
+     "mass_share": 0.11447
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1169.3,
+     "rigidity": 0.577,
+     "density_kg_m3": 957.51,
+     "mass_share": 0.41371
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 89.48,
+     "rigidity": 0.38,
+     "density_kg_m3": 636.43,
+     "mass_share": 0.24223
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 37.27,
+     "rigidity": 0.35,
+     "density_kg_m3": 929.08,
+     "mass_share": 0.2296
+    }
+   ]
+  },
+  {
+   "id": "gh_085",
+   "obj_idx": 84,
+   "name": "Emergent aquatic stem group",
+   "packed_offset": 407664,
+   "packed_count": 3681,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    9.2573,
+    -3.645,
+    0.7275
+   ],
+   "span_m": 0.9988,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1231.9,
+   "youngs_modulus_tip_mpa": 24.9,
+   "rigidity_base": 0.657,
+   "rigidity_tip": 0.312,
+   "flexural_compliance_ratio": 207.8,
+   "natural_freq_hz": 1.52,
+   "damping_ratio": 0.178,
+   "max_breeze_deflection_m": 0.0241,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1231.9,
+     "rigidity": 0.657,
+     "density_kg_m3": 1935.45,
+     "mass_share": 0.13995
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 860.6,
+     "rigidity": 0.627,
+     "density_kg_m3": 1594.52,
+     "mass_share": 0.3051
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 75.11,
+     "rigidity": 0.363,
+     "density_kg_m3": 373.6,
+     "mass_share": 0.13596
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 24.9,
+     "rigidity": 0.312,
+     "density_kg_m3": 750.32,
+     "mass_share": 0.41899
+    }
+   ]
+  },
+  {
+   "id": "gh_086",
+   "obj_idx": 85,
+   "name": "Climbing ivy wall section",
+   "packed_offset": 411345,
+   "packed_count": 3038,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    -1.4285,
+    1.3987,
+    0.6105
+   ],
+   "span_m": 2.0485,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 868.5,
+   "youngs_modulus_tip_mpa": 16.39,
+   "rigidity_base": 0.605,
+   "rigidity_tip": 0.258,
+   "flexural_compliance_ratio": 222.6,
+   "natural_freq_hz": 0.72,
+   "damping_ratio": 0.188,
+   "max_breeze_deflection_m": 0.0445,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 868.5,
+     "rigidity": 0.605,
+     "density_kg_m3": 664.87,
+     "mass_share": 0.09537
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 633.3,
+     "rigidity": 0.575,
+     "density_kg_m3": 878.2,
+     "mass_share": 0.28009
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 45.14,
+     "rigidity": 0.317,
+     "density_kg_m3": 298.54,
+     "mass_share": 0.26336
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 16.39,
+     "rigidity": 0.258,
+     "density_kg_m3": 545.8,
+     "mass_share": 0.36118
+    }
+   ]
+  },
+  {
+   "id": "gh_087",
+   "obj_idx": 86,
+   "name": "Aquatic marginal plant leaf",
+   "packed_offset": 414383,
+   "packed_count": 3558,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.1782,
+    -2.5017,
+    1.4975
+   ],
+   "span_m": 0.5914,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1244.9,
+   "youngs_modulus_tip_mpa": 12.44,
+   "rigidity_base": 0.659,
+   "rigidity_tip": 0.225,
+   "flexural_compliance_ratio": 420.3,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.2,
+   "max_breeze_deflection_m": 0.0153,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1244.9,
+     "rigidity": 0.659,
+     "density_kg_m3": 2119.07,
+     "mass_share": 0.19425
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 888.9,
+     "rigidity": 0.629,
+     "density_kg_m3": 2125.46,
+     "mass_share": 0.24077
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 42.99,
+     "rigidity": 0.31,
+     "density_kg_m3": 360.34,
+     "mass_share": 0.27159
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 12.44,
+     "rigidity": 0.225,
+     "density_kg_m3": 499.25,
+     "mass_share": 0.29339
+    }
+   ]
+  },
+  {
+   "id": "gh_088",
+   "obj_idx": 87,
+   "name": "Floating aquatic plant cluster",
+   "packed_offset": 417941,
+   "packed_count": 961,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.7634,
+    -4.3505,
+    0.7276
+   ],
+   "span_m": 0.8411,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 167.4,
+   "youngs_modulus_tip_mpa": 12.26,
+   "rigidity_base": 0.513,
+   "rigidity_tip": 0.229,
+   "flexural_compliance_ratio": 57.3,
+   "natural_freq_hz": 1.39,
+   "damping_ratio": 0.183,
+   "max_breeze_deflection_m": 0.0207,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 167.4,
+     "rigidity": 0.513,
+     "density_kg_m3": 1854.67,
+     "mass_share": 0.2501
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 81.03,
+     "rigidity": 0.475,
+     "density_kg_m3": 2021.72,
+     "mass_share": 0.31803
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 15.71,
+     "rigidity": 0.259,
+     "density_kg_m3": 529.81,
+     "mass_share": 0.14972
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 12.26,
+     "rigidity": 0.229,
+     "density_kg_m3": 781.95,
+     "mass_share": 0.28216
+    }
+   ]
+  },
+  {
+   "id": "gh_089",
+   "obj_idx": 88,
+   "name": "Corridor evergreen wall shrub",
+   "packed_offset": 418902,
+   "packed_count": 5491,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    5.54,
+    0.6948,
+    1.2298
+   ],
+   "span_m": 0.4786,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 4066.1,
+   "youngs_modulus_tip_mpa": 28.24,
+   "rigidity_base": 0.72,
+   "rigidity_tip": 0.298,
+   "flexural_compliance_ratio": 604.7,
+   "natural_freq_hz": 0.91,
+   "damping_ratio": 0.19,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 4066.1,
+     "rigidity": 0.72,
+     "density_kg_m3": 922.12,
+     "mass_share": 0.12599
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 3171.6,
+     "rigidity": 0.69,
+     "density_kg_m3": 1233.63,
+     "mass_share": 0.52791
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 93.77,
+     "rigidity": 0.361,
+     "density_kg_m3": 364.32,
+     "mass_share": 0.06111
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 28.24,
+     "rigidity": 0.298,
+     "density_kg_m3": 560.6,
+     "mass_share": 0.285
+    }
+   ]
+  },
+  {
+   "id": "gh_090",
+   "obj_idx": 89,
+   "name": "Floating golden water lily pad",
+   "packed_offset": 424393,
+   "packed_count": 2545,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.4438,
+    -5.8611,
+    0.4917
+   ],
+   "span_m": 1.3346,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 128.2,
+   "youngs_modulus_tip_mpa": 13.71,
+   "rigidity_base": 0.439,
+   "rigidity_tip": 0.273,
+   "flexural_compliance_ratio": 16.8,
+   "natural_freq_hz": 0.48,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.036,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 128.2,
+     "rigidity": 0.439,
+     "density_kg_m3": 534.71,
+     "mass_share": 0.26769
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 54.94,
+     "rigidity": 0.409,
+     "density_kg_m3": 674.44,
+     "mass_share": 0.60429
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 13.71,
+     "rigidity": 0.273,
+     "density_kg_m3": 546.82,
+     "mass_share": 0.12803
+    }
+   ]
+  },
+  {
+   "id": "gh_091",
+   "obj_idx": 90,
+   "name": "Aquatic marginal vegetation clump",
+   "packed_offset": 426938,
+   "packed_count": 1820,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    8.7772,
+    -2.588,
+    1.8008
+   ],
+   "span_m": 0.3649,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1949.6,
+   "youngs_modulus_tip_mpa": 25.19,
+   "rigidity_base": 0.664,
+   "rigidity_tip": 0.3,
+   "flexural_compliance_ratio": 325.1,
+   "natural_freq_hz": 1.02,
+   "damping_ratio": 0.178,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1949.6,
+     "rigidity": 0.664,
+     "density_kg_m3": 1386.41,
+     "mass_share": 0.17747
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 433.8,
+     "rigidity": 0.58,
+     "density_kg_m3": 1174.85,
+     "mass_share": 0.38259
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 100.2,
+     "rigidity": 0.403,
+     "density_kg_m3": 727.35,
+     "mass_share": 0.17198
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 25.19,
+     "rigidity": 0.3,
+     "density_kg_m3": 602.52,
+     "mass_share": 0.26797
+    }
+   ]
+  },
+  {
+   "id": "gh_092",
+   "obj_idx": 91,
+   "name": "Emergent aquatic reed cluster",
+   "packed_offset": 428758,
+   "packed_count": 5599,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    8.6882,
+    -0.7007,
+    2.8555
+   ],
+   "span_m": 0.7133,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1721.5,
+   "youngs_modulus_tip_mpa": 42.58,
+   "rigidity_base": 0.641,
+   "rigidity_tip": 0.37,
+   "flexural_compliance_ratio": 169.8,
+   "natural_freq_hz": 0.73,
+   "damping_ratio": 0.164,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1721.5,
+     "rigidity": 0.641,
+     "density_kg_m3": 1249.6,
+     "mass_share": 0.17078
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 403.6,
+     "rigidity": 0.577,
+     "density_kg_m3": 1248.9,
+     "mass_share": 0.3811
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 104.6,
+     "rigidity": 0.401,
+     "density_kg_m3": 935.29,
+     "mass_share": 0.26051
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 42.58,
+     "rigidity": 0.37,
+     "density_kg_m3": 1072.04,
+     "mass_share": 0.1876
+    }
+   ]
+  },
+  {
+   "id": "gh_093",
+   "obj_idx": 92,
+   "name": "Hanging basket with trailing foliage",
+   "packed_offset": 434357,
+   "packed_count": 7828,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    6.5415,
+    0.7688,
+    0.6985
+   ],
+   "span_m": 0.4618,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 7652.4,
+   "youngs_modulus_tip_mpa": 39.29,
+   "rigidity_base": 0.721,
+   "rigidity_tip": 0.331,
+   "flexural_compliance_ratio": 818.0,
+   "natural_freq_hz": 0.91,
+   "damping_ratio": 0.164,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 7652.4,
+     "rigidity": 0.721,
+     "density_kg_m3": 947.47,
+     "mass_share": 0.08709
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 364.9,
+     "rigidity": 0.553,
+     "density_kg_m3": 1044.17,
+     "mass_share": 0.1932
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 76.44,
+     "rigidity": 0.361,
+     "density_kg_m3": 714.4,
+     "mass_share": 0.31234
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 39.29,
+     "rigidity": 0.331,
+     "density_kg_m3": 1025.81,
+     "mass_share": 0.40737
+    }
+   ]
+  },
+  {
+   "id": "gh_094",
+   "obj_idx": 93,
+   "name": "North corridor low shrub border",
+   "packed_offset": 442185,
+   "packed_count": 8794,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    4.7755,
+    0.8516,
+    0.2509
+   ],
+   "span_m": 0.9553,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 4014.9,
+   "youngs_modulus_tip_mpa": 30.65,
+   "rigidity_base": 0.713,
+   "rigidity_tip": 0.302,
+   "flexural_compliance_ratio": 550.2,
+   "natural_freq_hz": 0.86,
+   "damping_ratio": 0.193,
+   "max_breeze_deflection_m": 0.0237,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 4014.9,
+     "rigidity": 0.713,
+     "density_kg_m3": 763.56,
+     "mass_share": 0.16407
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 3131.6,
+     "rigidity": 0.683,
+     "density_kg_m3": 1075.27,
+     "mass_share": 0.62992
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 84.74,
+     "rigidity": 0.353,
+     "density_kg_m3": 267.44,
+     "mass_share": 0.07582
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 30.65,
+     "rigidity": 0.302,
+     "density_kg_m3": 614.61,
+     "mass_share": 0.13019
+    }
+   ]
+  },
+  {
+   "id": "gh_095",
+   "obj_idx": 94,
+   "name": "Floating duckweed mat",
+   "packed_offset": 450979,
+   "packed_count": 7342,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    7.8594,
+    -2.7458,
+    0.5242
+   ],
+   "span_m": 0.8909,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 147.7,
+   "youngs_modulus_tip_mpa": 17.34,
+   "rigidity_base": 0.464,
+   "rigidity_tip": 0.292,
+   "flexural_compliance_ratio": 15.3,
+   "natural_freq_hz": 0.54,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0323,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 147.7,
+     "rigidity": 0.464,
+     "density_kg_m3": 749.89,
+     "mass_share": 0.12852
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 65.97,
+     "rigidity": 0.433,
+     "density_kg_m3": 752.57,
+     "mass_share": 0.66874
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 17.34,
+     "rigidity": 0.292,
+     "density_kg_m3": 545.83,
+     "mass_share": 0.20274
+    }
+   ]
+  },
+  {
+   "id": "gh_096",
+   "obj_idx": 95,
+   "name": "Pondside mossy stone planter wall",
+   "packed_offset": 458321,
+   "packed_count": 6218,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    7.018798828125,
+    -0.9385986328125,
+    0.065185546875
+   ],
+   "span_m": 0.4866,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 55094.8,
+   "youngs_modulus_tip_mpa": 38761.5,
+   "rigidity_base": 0.923,
+   "rigidity_tip": 0.844,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 38761.5,
+     "rigidity": 0.844,
+     "density_kg_m3": 1195.53,
+     "mass_share": 0.47971
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "rigid_polymer",
+     "youngs_modulus_mpa": 55094.8,
+     "rigidity": 0.923,
+     "density_kg_m3": 1948.96,
+     "mass_share": 0.52029
+    }
+   ]
+  },
+  {
+   "id": "gh_097",
+   "obj_idx": 96,
+   "name": "Corridor stone planter and ferns",
+   "packed_offset": 464539,
+   "packed_count": 11838,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    5.2363,
+    -0.3889,
+    0.3621
+   ],
+   "span_m": 0.7364,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 749.2,
+   "youngs_modulus_tip_mpa": 10.96,
+   "rigidity_base": 0.619,
+   "rigidity_tip": 0.211,
+   "flexural_compliance_ratio": 287.1,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.206,
+   "max_breeze_deflection_m": 0.0195,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 13489.1,
+     "rigidity": 0.825,
+     "density_kg_m3": 2638.58,
+     "mass_share": 0.22316
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 749.2,
+     "rigidity": 0.619,
+     "density_kg_m3": 1851.14,
+     "mass_share": 0.2803
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 30.0,
+     "rigidity": 0.274,
+     "density_kg_m3": 196.75,
+     "mass_share": 0.25163
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 10.96,
+     "rigidity": 0.211,
+     "density_kg_m3": 491.41,
+     "mass_share": 0.24491
+    }
+   ]
+  },
+  {
+   "id": "gh_098",
+   "obj_idx": 97,
+   "name": "Floating aquatic plant cluster",
+   "packed_offset": 476377,
+   "packed_count": 9612,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.825,
+    -1.0789,
+    0.6178
+   ],
+   "span_m": 1.6919,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 134.1,
+   "youngs_modulus_tip_mpa": 7.05,
+   "rigidity_base": 0.471,
+   "rigidity_tip": 0.184,
+   "flexural_compliance_ratio": 79.9,
+   "natural_freq_hz": 0.95,
+   "damping_ratio": 0.186,
+   "max_breeze_deflection_m": 0.0381,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 134.1,
+     "rigidity": 0.471,
+     "density_kg_m3": 794.43,
+     "mass_share": 0.38982
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 70.05,
+     "rigidity": 0.441,
+     "density_kg_m3": 1265.39,
+     "mass_share": 0.19638
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 9.04,
+     "rigidity": 0.214,
+     "density_kg_m3": 412.6,
+     "mass_share": 0.12323
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 7.05,
+     "rigidity": 0.184,
+     "density_kg_m3": 600.06,
+     "mass_share": 0.29057
+    }
+   ]
+  },
+  {
+   "id": "gh_099",
+   "obj_idx": 98,
+   "name": "Pond-edge golden fern clump",
+   "packed_offset": 485989,
+   "packed_count": 18344,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    5.7371,
+    -1.5535,
+    0.5105
+   ],
+   "span_m": 0.5331,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1149.7,
+   "youngs_modulus_tip_mpa": 29.46,
+   "rigidity_base": 0.638,
+   "rigidity_tip": 0.272,
+   "flexural_compliance_ratio": 163.9,
+   "natural_freq_hz": 2.45,
+   "damping_ratio": 0.182,
+   "max_breeze_deflection_m": 0.0141,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1149.7,
+     "rigidity": 0.638,
+     "density_kg_m3": 1892.95,
+     "mass_share": 0.18523
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 896.7,
+     "rigidity": 0.608,
+     "density_kg_m3": 1884.31,
+     "mass_share": 0.48563
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 42.88,
+     "rigidity": 0.302,
+     "density_kg_m3": 495.6,
+     "mass_share": 0.1998
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 29.46,
+     "rigidity": 0.272,
+     "density_kg_m3": 1006.95,
+     "mass_share": 0.12933
+    }
+   ]
+  },
+  {
+   "id": "gh_100",
+   "obj_idx": 99,
+   "name": "Floating lily pad colony",
+   "packed_offset": 504333,
+   "packed_count": 13815,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    7.7407,
+    -1.3916,
+    0.5349
+   ],
+   "span_m": 0.689,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 115.3,
+   "youngs_modulus_tip_mpa": 12.75,
+   "rigidity_base": 0.451,
+   "rigidity_tip": 0.256,
+   "flexural_compliance_ratio": 16.3,
+   "natural_freq_hz": 0.58,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.029,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 115.3,
+     "rigidity": 0.451,
+     "density_kg_m3": 623.44,
+     "mass_share": 0.33079
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 59.27,
+     "rigidity": 0.421,
+     "density_kg_m3": 826.58,
+     "mass_share": 0.56799
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 12.75,
+     "rigidity": 0.256,
+     "density_kg_m3": 529.87,
+     "mass_share": 0.10122
+    }
+   ]
+  },
+  {
+   "id": "gh_101",
+   "obj_idx": 100,
+   "name": "Corridor doorway banana palm",
+   "packed_offset": 518148,
+   "packed_count": 22579,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    7.4048,
+    -0.3245,
+    2.437
+   ],
+   "span_m": 0.8445,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1332.3,
+   "youngs_modulus_tip_mpa": 40.35,
+   "rigidity_base": 0.595,
+   "rigidity_tip": 0.348,
+   "flexural_compliance_ratio": 138.7,
+   "natural_freq_hz": 0.67,
+   "damping_ratio": 0.158,
+   "max_breeze_deflection_m": 0.0284,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1332.3,
+     "rigidity": 0.595,
+     "density_kg_m3": 524.32,
+     "mass_share": 0.06668
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1039.2,
+     "rigidity": 0.565,
+     "density_kg_m3": 683.24,
+     "mass_share": 0.5578
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 83.45,
+     "rigidity": 0.378,
+     "density_kg_m3": 531.8,
+     "mass_share": 0.26455
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 40.35,
+     "rigidity": 0.348,
+     "density_kg_m3": 898.72,
+     "mass_share": 0.11097
+    }
+   ]
+  },
+  {
+   "id": "gh_102",
+   "obj_idx": 101,
+   "name": "Floating central pond lily pad raft",
+   "packed_offset": 540727,
+   "packed_count": 20044,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    6.7559,
+    -2.5967,
+    0.5266
+   ],
+   "span_m": 0.5487,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 146.3,
+   "youngs_modulus_tip_mpa": 17.81,
+   "rigidity_base": 0.472,
+   "rigidity_tip": 0.292,
+   "flexural_compliance_ratio": 14.8,
+   "natural_freq_hz": 0.64,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0268,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "glass",
+     "youngs_modulus_mpa": 146.3,
+     "rigidity": 0.472,
+     "density_kg_m3": 855.38,
+     "mass_share": 0.26019
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 65.41,
+     "rigidity": 0.436,
+     "density_kg_m3": 978.38,
+     "mass_share": 0.57701
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 17.81,
+     "rigidity": 0.292,
+     "density_kg_m3": 713.4,
+     "mass_share": 0.1628
+    }
+   ]
+  },
+  {
+   "id": "gh_103",
+   "obj_idx": 102,
+   "name": "North pond stone planter border",
+   "packed_offset": 560771,
+   "packed_count": 2268,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    6.426025390625,
+    -1.025390625,
+    0.26611328125
+   ],
+   "span_m": 0.4185,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 61301.8,
+   "youngs_modulus_tip_mpa": 38035.7,
+   "rigidity_base": 0.939,
+   "rigidity_tip": 0.836,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 38035.7,
+     "rigidity": 0.836,
+     "density_kg_m3": 1002.14,
+     "mass_share": 0.85276
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 61301.8,
+     "rigidity": 0.939,
+     "density_kg_m3": 3620.03,
+     "mass_share": 0.14724
+    }
+   ]
+  },
+  {
+   "id": "gh_104",
+   "obj_idx": 103,
+   "name": "Pondside yellow-green fern bank",
+   "packed_offset": 563039,
+   "packed_count": 24798,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    7.907,
+    -1.1809,
+    0.5032
+   ],
+   "span_m": 0.5338,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1082.4,
+   "youngs_modulus_tip_mpa": 18.17,
+   "rigidity_base": 0.632,
+   "rigidity_tip": 0.252,
+   "flexural_compliance_ratio": 250.2,
+   "natural_freq_hz": 1.18,
+   "damping_ratio": 0.195,
+   "max_breeze_deflection_m": 0.0144,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1082.4,
+     "rigidity": 0.632,
+     "density_kg_m3": 1779.64,
+     "mass_share": 0.10109
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 843.2,
+     "rigidity": 0.602,
+     "density_kg_m3": 1623.8,
+     "mass_share": 0.52534
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 32.16,
+     "rigidity": 0.282,
+     "density_kg_m3": 325.89,
+     "mass_share": 0.14979
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 18.17,
+     "rigidity": 0.252,
+     "density_kg_m3": 684.87,
+     "mass_share": 0.22378
+    }
+   ]
+  },
+  {
+   "id": "gh_105",
+   "obj_idx": 104,
+   "name": "South pond floating lily pad mat",
+   "packed_offset": 587837,
+   "packed_count": 47926,
+   "boundary_mode": "floating_pad",
+   "anchor_xyz": [
+    5.3394,
+    -2.0713,
+    0.5288
+   ],
+   "span_m": 0.7429,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 111.8,
+   "youngs_modulus_tip_mpa": 10.32,
+   "rigidity_base": 0.433,
+   "rigidity_tip": 0.219,
+   "flexural_compliance_ratio": 19.5,
+   "natural_freq_hz": 0.57,
+   "damping_ratio": 0.42,
+   "max_breeze_deflection_m": 0.0299,
+   "zones": [
+    {
+     "zone_id": "central_petiole_umbilicus",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 111.8,
+     "rigidity": 0.433,
+     "density_kg_m3": 576.48,
+     "mass_share": 0.20591
+    },
+    {
+     "zone_id": "floating_pad_mid_rib",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 58.65,
+     "rigidity": 0.403,
+     "density_kg_m3": 763.09,
+     "mass_share": 0.57685
+    },
+    {
+     "zone_id": "floating_pad_upturned_rim",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 10.32,
+     "rigidity": 0.219,
+     "density_kg_m3": 479.6,
+     "mass_share": 0.21723
+    }
+   ]
+  },
+  {
+   "id": "gh_106",
+   "obj_idx": 105,
+   "name": "Hanging epiphytic bromeliad cluster",
+   "packed_offset": 635763,
+   "packed_count": 23842,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    8.0541,
+    -0.604,
+    2.7312
+   ],
+   "span_m": 0.9636,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1500.9,
+   "youngs_modulus_tip_mpa": 38.03,
+   "rigidity_base": 0.606,
+   "rigidity_tip": 0.364,
+   "flexural_compliance_ratio": 165.8,
+   "natural_freq_hz": 0.63,
+   "damping_ratio": 0.161,
+   "max_breeze_deflection_m": 0.0328,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 1500.9,
+     "rigidity": 0.606,
+     "density_kg_m3": 703.88,
+     "mass_share": 0.07049
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 366.6,
+     "rigidity": 0.557,
+     "density_kg_m3": 767.07,
+     "mass_share": 0.37123
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 89.23,
+     "rigidity": 0.394,
+     "density_kg_m3": 633.64,
+     "mass_share": 0.36441
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 38.03,
+     "rigidity": 0.364,
+     "density_kg_m3": 835.27,
+     "mass_share": 0.19387
+    }
+   ]
+  },
+  {
+   "id": "gh_107",
+   "obj_idx": 106,
+   "name": "Upper canopy tree branches",
+   "packed_offset": 659605,
+   "packed_count": 752,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    0.8081,
+    -2.3684,
+    1.0916
+   ],
+   "span_m": 0.5094,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 4194.2,
+   "youngs_modulus_tip_mpa": 28.4,
+   "rigidity_base": 0.725,
+   "rigidity_tip": 0.295,
+   "flexural_compliance_ratio": 620.3,
+   "natural_freq_hz": 0.89,
+   "damping_ratio": 0.192,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 4194.2,
+     "rigidity": 0.725,
+     "density_kg_m3": 880.69,
+     "mass_share": 0.23585
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 3271.5,
+     "rigidity": 0.695,
+     "density_kg_m3": 1359.38,
+     "mass_share": 0.3541
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 75.0,
+     "rigidity": 0.341,
+     "density_kg_m3": 251.01,
+     "mass_share": 0.11343
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 28.4,
+     "rigidity": 0.295,
+     "density_kg_m3": 550.3,
+     "mass_share": 0.29662
+    }
+   ]
+  },
+  {
+   "id": "gh_108",
+   "obj_idx": 107,
+   "name": "Tall bamboo stalk cluster",
+   "packed_offset": 660357,
+   "packed_count": 648,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    -2.797,
+    -6.3835,
+    3.4738
+   ],
+   "span_m": 1.8864,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1466.3,
+   "youngs_modulus_tip_mpa": 45.46,
+   "rigidity_base": 0.609,
+   "rigidity_tip": 0.385,
+   "flexural_compliance_ratio": 135.5,
+   "natural_freq_hz": 0.45,
+   "damping_ratio": 0.149,
+   "max_breeze_deflection_m": 0.061,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1466.3,
+     "rigidity": 0.609,
+     "density_kg_m3": 932.52,
+     "mass_share": 0.06607
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 410.6,
+     "rigidity": 0.557,
+     "density_kg_m3": 1372.87,
+     "mass_share": 0.28585
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 116.2,
+     "rigidity": 0.415,
+     "density_kg_m3": 1039.12,
+     "mass_share": 0.25107
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 45.46,
+     "rigidity": 0.385,
+     "density_kg_m3": 1607.19,
+     "mass_share": 0.39701
+    }
+   ]
+  },
+  {
+   "id": "gh_109",
+   "obj_idx": 108,
+   "name": "Broad-leafed understory shrub",
+   "packed_offset": 661005,
+   "packed_count": 771,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    0.0282,
+    -5.6667,
+    1.0506
+   ],
+   "span_m": 0.7275,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 4484.5,
+   "youngs_modulus_tip_mpa": 33.8,
+   "rigidity_base": 0.738,
+   "rigidity_tip": 0.304,
+   "flexural_compliance_ratio": 557.2,
+   "natural_freq_hz": 1.1,
+   "damping_ratio": 0.192,
+   "max_breeze_deflection_m": 0.0179,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 4484.5,
+     "rigidity": 0.738,
+     "density_kg_m3": 1297.06,
+     "mass_share": 0.1063
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 3497.9,
+     "rigidity": 0.708,
+     "density_kg_m3": 1387.69,
+     "mass_share": 0.20793
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 101.1,
+     "rigidity": 0.37,
+     "density_kg_m3": 358.8,
+     "mass_share": 0.23462
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 33.8,
+     "rigidity": 0.304,
+     "density_kg_m3": 614.69,
+     "mass_share": 0.45115
+    }
+   ]
+  },
+  {
+   "id": "gh_110",
+   "obj_idx": 109,
+   "name": "Upper corridor pandanus rosette",
+   "packed_offset": 661776,
+   "packed_count": 1048,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    4.9236,
+    -0.0114,
+    2.7109
+   ],
+   "span_m": 0.5751,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1261.8,
+   "youngs_modulus_tip_mpa": 52.06,
+   "rigidity_base": 0.571,
+   "rigidity_tip": 0.406,
+   "flexural_compliance_ratio": 101.8,
+   "natural_freq_hz": 0.82,
+   "damping_ratio": 0.154,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1261.8,
+     "rigidity": 0.571,
+     "density_kg_m3": 607.86,
+     "mass_share": 0.07389
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1020.0,
+     "rigidity": 0.541,
+     "density_kg_m3": 989.34,
+     "mass_share": 0.09446
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 139.1,
+     "rigidity": 0.455,
+     "density_kg_m3": 1308.68,
+     "mass_share": 0.15938
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 52.06,
+     "rigidity": 0.406,
+     "density_kg_m3": 1470.24,
+     "mass_share": 0.67226
+    }
+   ]
+  },
+  {
+   "id": "gh_111",
+   "obj_idx": 110,
+   "name": "Hanging vine and leaf cluster",
+   "packed_offset": 662824,
+   "packed_count": 968,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    1.0771,
+    -4.3196,
+    1.6982
+   ],
+   "span_m": 0.8329,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1958.4,
+   "youngs_modulus_tip_mpa": 46.69,
+   "rigidity_base": 0.653,
+   "rigidity_tip": 0.396,
+   "flexural_compliance_ratio": 176.2,
+   "natural_freq_hz": 0.68,
+   "damping_ratio": 0.151,
+   "max_breeze_deflection_m": 0.0272,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1958.4,
+     "rigidity": 0.653,
+     "density_kg_m3": 1266.5,
+     "mass_share": 0.07122
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 494.9,
+     "rigidity": 0.599,
+     "density_kg_m3": 1356.68,
+     "mass_share": 0.38835
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 143.0,
+     "rigidity": 0.461,
+     "density_kg_m3": 1039.01,
+     "mass_share": 0.32668
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 46.69,
+     "rigidity": 0.396,
+     "density_kg_m3": 1089.91,
+     "mass_share": 0.21375
+    }
+   ]
+  },
+  {
+   "id": "gh_112",
+   "obj_idx": 111,
+   "name": "Emergent aquatic reed clump",
+   "packed_offset": 663792,
+   "packed_count": 1880,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    8.9907,
+    -2.1453,
+    2.5258
+   ],
+   "span_m": 0.4012,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 2169.7,
+   "youngs_modulus_tip_mpa": 41.78,
+   "rigidity_base": 0.681,
+   "rigidity_tip": 0.36,
+   "flexural_compliance_ratio": 218.1,
+   "natural_freq_hz": 0.98,
+   "damping_ratio": 0.165,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 2169.7,
+     "rigidity": 0.681,
+     "density_kg_m3": 2075.33,
+     "mass_share": 0.17285
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 482.5,
+     "rigidity": 0.592,
+     "density_kg_m3": 1714.43,
+     "mass_share": 0.3429
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 99.72,
+     "rigidity": 0.39,
+     "density_kg_m3": 879.33,
+     "mass_share": 0.30425
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 41.78,
+     "rigidity": 0.36,
+     "density_kg_m3": 1227.81,
+     "mass_share": 0.18001
+    }
+   ]
+  },
+  {
+   "id": "gh_113",
+   "obj_idx": 112,
+   "name": "East bank heart-leaf taro",
+   "packed_offset": 665672,
+   "packed_count": 1419,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.3756,
+    -1.9364,
+    0.9312
+   ],
+   "span_m": 0.278,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 836.9,
+   "youngs_modulus_tip_mpa": 14.69,
+   "rigidity_base": 0.571,
+   "rigidity_tip": 0.245,
+   "flexural_compliance_ratio": 239.3,
+   "natural_freq_hz": 1.14,
+   "damping_ratio": 0.206,
+   "max_breeze_deflection_m": 0.014,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "elastomer",
+     "youngs_modulus_mpa": 836.9,
+     "rigidity": 0.571,
+     "density_kg_m3": 1046.68,
+     "mass_share": 0.19289
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 652.8,
+     "rigidity": 0.541,
+     "density_kg_m3": 1745.44,
+     "mass_share": 0.39279
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 30.0,
+     "rigidity": 0.275,
+     "density_kg_m3": 363.54,
+     "mass_share": 0.11834
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 14.69,
+     "rigidity": 0.245,
+     "density_kg_m3": 764.81,
+     "mass_share": 0.29597
+    }
+   ]
+  },
+  {
+   "id": "gh_114",
+   "obj_idx": 113,
+   "name": "Low fern ground cover",
+   "packed_offset": 667091,
+   "packed_count": 1947,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.9656,
+    1.1902,
+    0.3303
+   ],
+   "span_m": 0.7945,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1068.3,
+   "youngs_modulus_tip_mpa": 18.9,
+   "rigidity_base": 0.634,
+   "rigidity_tip": 0.264,
+   "flexural_compliance_ratio": 237.4,
+   "natural_freq_hz": 1.16,
+   "damping_ratio": 0.193,
+   "max_breeze_deflection_m": 0.0198,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1068.3,
+     "rigidity": 0.634,
+     "density_kg_m3": 1527.43,
+     "mass_share": 0.12367
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 781.4,
+     "rigidity": 0.604,
+     "density_kg_m3": 1394.46,
+     "mass_share": 0.49144
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 39.36,
+     "rigidity": 0.303,
+     "density_kg_m3": 311.59,
+     "mass_share": 0.15117
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 18.9,
+     "rigidity": 0.264,
+     "density_kg_m3": 665.26,
+     "mass_share": 0.23372
+    }
+   ]
+  },
+  {
+   "id": "gh_115",
+   "obj_idx": 114,
+   "name": "Ferns growing on rock mound",
+   "packed_offset": 669038,
+   "packed_count": 1731,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    2.9261,
+    -1.9772,
+    0.615
+   ],
+   "span_m": 0.5522,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1088.4,
+   "youngs_modulus_tip_mpa": 10.98,
+   "rigidity_base": 0.64,
+   "rigidity_tip": 0.215,
+   "flexural_compliance_ratio": 416.3,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.204,
+   "max_breeze_deflection_m": 0.0148,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1088.4,
+     "rigidity": 0.64,
+     "density_kg_m3": 1644.34,
+     "mass_share": 0.16454
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 732.5,
+     "rigidity": 0.61,
+     "density_kg_m3": 1186.04,
+     "mass_share": 0.47116
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 37.7,
+     "rigidity": 0.297,
+     "density_kg_m3": 257.47,
+     "mass_share": 0.19843
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 10.98,
+     "rigidity": 0.215,
+     "density_kg_m3": 497.18,
+     "mass_share": 0.16587
+    }
+   ]
+  },
+  {
+   "id": "gh_116",
+   "obj_idx": 115,
+   "name": "Ground cover plants near path",
+   "packed_offset": 670769,
+   "packed_count": 2142,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    1.5632,
+    -2.3311,
+    0.5216
+   ],
+   "span_m": 0.5781,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1044.8,
+   "youngs_modulus_tip_mpa": 14.16,
+   "rigidity_base": 0.644,
+   "rigidity_tip": 0.235,
+   "flexural_compliance_ratio": 309.9,
+   "natural_freq_hz": 0.84,
+   "damping_ratio": 0.195,
+   "max_breeze_deflection_m": 0.015,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1044.8,
+     "rigidity": 0.644,
+     "density_kg_m3": 1530.82,
+     "mass_share": 0.02199
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 712.0,
+     "rigidity": 0.614,
+     "density_kg_m3": 1003.68,
+     "mass_share": 0.37929
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 52.95,
+     "rigidity": 0.329,
+     "density_kg_m3": 358.4,
+     "mass_share": 0.24218
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 14.16,
+     "rigidity": 0.235,
+     "density_kg_m3": 533.59,
+     "mass_share": 0.35654
+    }
+   ]
+  },
+  {
+   "id": "gh_117",
+   "obj_idx": 116,
+   "name": "East wall tall elephant ear leaf",
+   "packed_offset": 672911,
+   "packed_count": 4035,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    7.7802,
+    -1.6864,
+    2.134
+   ],
+   "span_m": 0.2048,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1840.0,
+   "youngs_modulus_tip_mpa": 34.92,
+   "rigidity_base": 0.646,
+   "rigidity_tip": 0.349,
+   "flexural_compliance_ratio": 221.3,
+   "natural_freq_hz": 1.06,
+   "damping_ratio": 0.169,
+   "max_breeze_deflection_m": 0.025,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1840.0,
+     "rigidity": 0.646,
+     "density_kg_m3": 875.48,
+     "mass_share": 0.1343
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 391.2,
+     "rigidity": 0.563,
+     "density_kg_m3": 780.71,
+     "mass_share": 0.47274
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 91.19,
+     "rigidity": 0.38,
+     "density_kg_m3": 547.35,
+     "mass_share": 0.2025
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 34.92,
+     "rigidity": 0.349,
+     "density_kg_m3": 699.42,
+     "mass_share": 0.19046
+    }
+   ]
+  },
+  {
+   "id": "gh_118",
+   "obj_idx": 117,
+   "name": "Northwest giant bird's-nest fern",
+   "packed_offset": 676946,
+   "packed_count": 2239,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    -4.1177,
+    -1.105,
+    1.2073
+   ],
+   "span_m": 2.5215,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1064.6,
+   "youngs_modulus_tip_mpa": 17.28,
+   "rigidity_base": 0.635,
+   "rigidity_tip": 0.265,
+   "flexural_compliance_ratio": 258.8,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.176,
+   "max_breeze_deflection_m": 0.0503,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 1064.6,
+     "rigidity": 0.635,
+     "density_kg_m3": 1045.7,
+     "mass_share": 0.22349
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 786.8,
+     "rigidity": 0.605,
+     "density_kg_m3": 1238.79,
+     "mass_share": 0.2342
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 62.62,
+     "rigidity": 0.352,
+     "density_kg_m3": 334.94,
+     "mass_share": 0.32026
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 17.28,
+     "rigidity": 0.265,
+     "density_kg_m3": 589.57,
+     "mass_share": 0.22205
+    }
+   ]
+  },
+  {
+   "id": "gh_119",
+   "obj_idx": 118,
+   "name": "Shrub by pond edge",
+   "packed_offset": 679185,
+   "packed_count": 3433,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    3.7029,
+    -2.7407,
+    0.5159
+   ],
+   "span_m": 0.7614,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 5129.3,
+   "youngs_modulus_tip_mpa": 24.87,
+   "rigidity_base": 0.758,
+   "rigidity_tip": 0.277,
+   "flexural_compliance_ratio": 866.2,
+   "natural_freq_hz": 0.62,
+   "damping_ratio": 0.199,
+   "max_breeze_deflection_m": 0.0192,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 5129.3,
+     "rigidity": 0.758,
+     "density_kg_m3": 1932.75,
+     "mass_share": 0.19693
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 4000.8,
+     "rigidity": 0.728,
+     "density_kg_m3": 1383.32,
+     "mass_share": 0.4535
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 93.62,
+     "rigidity": 0.358,
+     "density_kg_m3": 295.62,
+     "mass_share": 0.14283
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 24.87,
+     "rigidity": 0.277,
+     "density_kg_m3": 524.42,
+     "mass_share": 0.20674
+    }
+   ]
+  },
+  {
+   "id": "gh_120",
+   "obj_idx": 119,
+   "name": "Plant in background alcove",
+   "packed_offset": 682618,
+   "packed_count": 2748,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    8.9209,
+    -2.2185,
+    1.28
+   ],
+   "span_m": 1.1718,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 932.3,
+   "youngs_modulus_tip_mpa": 15.79,
+   "rigidity_base": 0.611,
+   "rigidity_tip": 0.252,
+   "flexural_compliance_ratio": 248.0,
+   "natural_freq_hz": 0.79,
+   "damping_ratio": 0.199,
+   "max_breeze_deflection_m": 0.0288,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 932.3,
+     "rigidity": 0.611,
+     "density_kg_m3": 861.68,
+     "mass_share": 0.07323
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 687.3,
+     "rigidity": 0.581,
+     "density_kg_m3": 1118.79,
+     "mass_share": 0.53669
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "foam",
+     "youngs_modulus_mpa": 39.76,
+     "rigidity": 0.296,
+     "density_kg_m3": 308.48,
+     "mass_share": 0.07301
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 15.79,
+     "rigidity": 0.252,
+     "density_kg_m3": 607.32,
+     "mass_share": 0.31707
+    }
+   ]
+  },
+  {
+   "id": "gh_121",
+   "obj_idx": 120,
+   "name": "Vines climbing support structure",
+   "packed_offset": 685366,
+   "packed_count": 2966,
+   "boundary_mode": "cantilever_rooted",
+   "anchor_xyz": [
+    -0.0148,
+    -3.2655,
+    0.9823
+   ],
+   "span_m": 1.6051,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1036.1,
+   "youngs_modulus_tip_mpa": 17.52,
+   "rigidity_base": 0.633,
+   "rigidity_tip": 0.271,
+   "flexural_compliance_ratio": 248.4,
+   "natural_freq_hz": 0.92,
+   "damping_ratio": 0.181,
+   "max_breeze_deflection_m": 0.0357,
+   "zones": [
+    {
+     "zone_id": "basal_root_or_planter",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1036.1,
+     "rigidity": 0.633,
+     "density_kg_m3": 796.69,
+     "mass_share": 0.09576
+    },
+    {
+     "zone_id": "lower_woody_stem",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 708.2,
+     "rigidity": 0.603,
+     "density_kg_m3": 778.3,
+     "mass_share": 0.18501
+    },
+    {
+     "zone_id": "mid_petiole_rachis",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 57.99,
+     "rigidity": 0.346,
+     "density_kg_m3": 301.32,
+     "mass_share": 0.32744
+    },
+    {
+     "zone_id": "distal_leaf_lamina",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 17.52,
+     "rigidity": 0.271,
+     "density_kg_m3": 453.17,
+     "mass_share": 0.39179
+    }
+   ]
+  },
+  {
+   "id": "gh_122",
+   "obj_idx": 121,
+   "name": "West pandanus aerial prop-root bundle",
+   "packed_offset": 688332,
+   "packed_count": 4086,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    3.250244140625,
+    -1.5252685546875,
+    0.638671875
+   ],
+   "span_m": 1.1599,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 11784.6,
+   "youngs_modulus_tip_mpa": 10474.9,
+   "rigidity_base": 0.814,
+   "rigidity_tip": 0.78,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 10474.9,
+     "rigidity": 0.78,
+     "density_kg_m3": 843.31,
+     "mass_share": 0.71234
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 11784.6,
+     "rigidity": 0.814,
+     "density_kg_m3": 997.66,
+     "mass_share": 0.28766
+    }
+   ]
+  },
+  {
+   "id": "gh_123",
+   "obj_idx": 122,
+   "name": "Hanging epiphytic fern cluster",
+   "packed_offset": 692418,
+   "packed_count": 4607,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    2.9558,
+    -3.3809,
+    3.9067
+   ],
+   "span_m": 1.5957,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1504.3,
+   "youngs_modulus_tip_mpa": 20.63,
+   "rigidity_base": 0.603,
+   "rigidity_tip": 0.324,
+   "flexural_compliance_ratio": 306.3,
+   "natural_freq_hz": 0.49,
+   "damping_ratio": 0.156,
+   "max_breeze_deflection_m": 0.0531,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1504.3,
+     "rigidity": 0.603,
+     "density_kg_m3": 798.99,
+     "mass_share": 0.13799
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 375.7,
+     "rigidity": 0.556,
+     "density_kg_m3": 1017.75,
+     "mass_share": 0.37649
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 67.42,
+     "rigidity": 0.396,
+     "density_kg_m3": 922.45,
+     "mass_share": 0.30653
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 20.63,
+     "rigidity": 0.324,
+     "density_kg_m3": 1125.25,
+     "mass_share": 0.17898
+    }
+   ]
+  },
+  {
+   "id": "gh_124",
+   "obj_idx": 123,
+   "name": "Upper canopy tree branches",
+   "packed_offset": 697025,
+   "packed_count": 9186,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    3.0975,
+    -2.2993,
+    3.5441
+   ],
+   "span_m": 1.7953,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1263.0,
+   "youngs_modulus_tip_mpa": 44.86,
+   "rigidity_base": 0.581,
+   "rigidity_tip": 0.367,
+   "flexural_compliance_ratio": 118.2,
+   "natural_freq_hz": 0.46,
+   "damping_ratio": 0.157,
+   "max_breeze_deflection_m": 0.0601,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1263.0,
+     "rigidity": 0.581,
+     "density_kg_m3": 442.18,
+     "mass_share": 0.13877
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1020.0,
+     "rigidity": 0.551,
+     "density_kg_m3": 639.92,
+     "mass_share": 0.54879
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 91.55,
+     "rigidity": 0.397,
+     "density_kg_m3": 481.86,
+     "mass_share": 0.18564
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 44.86,
+     "rigidity": 0.367,
+     "density_kg_m3": 803.54,
+     "mass_share": 0.1268
+    }
+   ]
+  },
+  {
+   "id": "gh_125",
+   "obj_idx": 124,
+   "name": "Tall palm trunk and fronds",
+   "packed_offset": 706211,
+   "packed_count": 4078,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    3.6274,
+    -1.7231,
+    3.3747
+   ],
+   "span_m": 1.134,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1575.0,
+   "youngs_modulus_tip_mpa": 43.99,
+   "rigidity_base": 0.612,
+   "rigidity_tip": 0.379,
+   "flexural_compliance_ratio": 150.4,
+   "natural_freq_hz": 0.58,
+   "damping_ratio": 0.162,
+   "max_breeze_deflection_m": 0.0387,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1575.0,
+     "rigidity": 0.612,
+     "density_kg_m3": 930.32,
+     "mass_share": 0.12615
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1228.5,
+     "rigidity": 0.582,
+     "density_kg_m3": 944.3,
+     "mass_share": 0.59007
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 106.9,
+     "rigidity": 0.409,
+     "density_kg_m3": 832.69,
+     "mass_share": 0.20554
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 43.99,
+     "rigidity": 0.379,
+     "density_kg_m3": 1147.18,
+     "mass_share": 0.07824
+    }
+   ]
+  },
+  {
+   "id": "gh_126",
+   "obj_idx": 125,
+   "name": "Botanical plant label stake",
+   "packed_offset": 710289,
+   "packed_count": 473,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    7.986083984375,
+    -1.027587890625,
+    0.7705078125
+   ],
+   "span_m": 0.1,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 69265.0,
+   "youngs_modulus_tip_mpa": 64892.7,
+   "rigidity_base": 0.939,
+   "rigidity_tip": 0.928,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 64892.7,
+     "rigidity": 0.928,
+     "density_kg_m3": 1849.12,
+     "mass_share": 0.87852
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "ferrous_metal",
+     "youngs_modulus_mpa": 69265.0,
+     "rigidity": 0.939,
+     "density_kg_m3": 2567.75,
+     "mass_share": 0.12148
+    }
+   ]
+  },
+  {
+   "id": "gh_127",
+   "obj_idx": 126,
+   "name": "Banyan-form pandanus aerial prop roots",
+   "packed_offset": 710762,
+   "packed_count": 11483,
+   "boundary_mode": "rigid_fixture",
+   "anchor_xyz": [
+    3.515869140625,
+    -1.41748046875,
+    0.544921875
+   ],
+   "span_m": 1.6519,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 11801.0,
+   "youngs_modulus_tip_mpa": 10383.7,
+   "rigidity_base": 0.816,
+   "rigidity_tip": 0.781,
+   "flexural_compliance_ratio": 1.0,
+   "natural_freq_hz": 0.0,
+   "damping_ratio": 0.05,
+   "max_breeze_deflection_m": 0.0,
+   "zones": [
+    {
+     "zone_id": "rigid_structural_body",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 10383.7,
+     "rigidity": 0.781,
+     "density_kg_m3": 697.0,
+     "mass_share": 0.64523
+    },
+    {
+     "zone_id": "base_contact_support",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 11801.0,
+     "rigidity": 0.816,
+     "density_kg_m3": 947.95,
+     "mass_share": 0.35477
+    }
+   ]
+  },
+  {
+   "id": "gh_128",
+   "obj_idx": 127,
+   "name": "Overhead pandanus screwpine canopy",
+   "packed_offset": 722245,
+   "packed_count": 24130,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    5.959,
+    -1.2603,
+    3.7502
+   ],
+   "span_m": 1.419,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "ferrous_metal",
+   "youngs_modulus_base_mpa": 1167.0,
+   "youngs_modulus_tip_mpa": 36.77,
+   "rigidity_base": 0.566,
+   "rigidity_tip": 0.36,
+   "flexural_compliance_ratio": 133.3,
+   "natural_freq_hz": 0.52,
+   "damping_ratio": 0.162,
+   "max_breeze_deflection_m": 0.0485,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 1167.0,
+     "rigidity": 0.566,
+     "density_kg_m3": 433.8,
+     "mass_share": 0.08266
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1020.0,
+     "rigidity": 0.536,
+     "density_kg_m3": 736.66,
+     "mass_share": 0.42361
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 90.1,
+     "rigidity": 0.392,
+     "density_kg_m3": 520.67,
+     "mass_share": 0.31474
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 36.77,
+     "rigidity": 0.36,
+     "density_kg_m3": 741.91,
+     "mass_share": 0.17899
+    }
+   ]
+  },
+  {
+   "id": "gh_129",
+   "obj_idx": 128,
+   "name": "Spanish moss and aerial-root trunk",
+   "packed_offset": 746375,
+   "packed_count": 24512,
+   "boundary_mode": "pendulous_curtain",
+   "anchor_xyz": [
+    4.2571,
+    -1.0574,
+    1.9251
+   ],
+   "span_m": 1.5354,
+   "inference_mode": "neural_heterogeneous_v4:heterogeneous_physics_v4_ensemble.pt",
+   "surface_material_v4": "solid_wood",
+   "youngs_modulus_base_mpa": 1268.0,
+   "youngs_modulus_tip_mpa": 15.48,
+   "rigidity_base": 0.583,
+   "rigidity_tip": 0.277,
+   "flexural_compliance_ratio": 344.0,
+   "natural_freq_hz": 0.5,
+   "damping_ratio": 0.159,
+   "max_breeze_deflection_m": 0.0519,
+   "zones": [
+    {
+     "zone_id": "upper_suspension_hook",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 1268.0,
+     "rigidity": 0.583,
+     "density_kg_m3": 384.91,
+     "mass_share": 0.19027
+    },
+    {
+     "zone_id": "upper_crown_stems",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 341.9,
+     "rigidity": 0.542,
+     "density_kg_m3": 572.61,
+     "mass_share": 0.68534
+    },
+    {
+     "zone_id": "mid_pendulous_strands",
+     "material_v4": "textile_upholstery",
+     "youngs_modulus_mpa": 38.62,
+     "rigidity": 0.307,
+     "density_kg_m3": 437.0,
+     "mass_share": 0.05127
+    },
+    {
+     "zone_id": "distal_curtain_tips",
+     "material_v4": "solid_wood",
+     "youngs_modulus_mpa": 15.48,
+     "rigidity": 0.277,
+     "density_kg_m3": 639.66,
+     "mass_share": 0.07311
+    }
+   ]
+  }
+ ]
+}

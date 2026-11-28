@@ -1,0 +1,1547 @@
+{
+ "slug": "extension-lead",
+ "name": "Electric extension lead",
+ "source": {
+  "machine": "trantor (partition and package build, containers gsim-extension-lead-*); pgx (unwind rerun)",
+  "run": "unwind_rerun_v1: Newton 1.8.0 SolverVBD rerun of the deformables_1 Isaac Lab twin cable_reel_cable.usd (settle 1.5 s, plug pulled 0.4 m/s for 6 s, 180 frames at 24 fps)",
+  "paths": [
+   "/home/pgx/gallery_sim_work/reel/unwind_rerun_v1 (copy: gallery_sim_work/extension-lead/runs/unwind_rerun_v1/body_poses.npz, run.json)",
+   "data/deformables_1_native_sources/electric_extension_lead_cable/capture.glb (sha256 5da8aef389e9484f64569638314d1edb7f4288d5a5b2286f079f956aecc03c41)",
+   "data/deformables_1_scenes/electric_extension_lead_cable/real2sim/isaac_lab_twin_cable_short/reel_cable_manifest.json and cable_reel_cable.usd (sha256 73510c511204f40fceefb7dec3262265c1fe781a7038f7cb3da27a8e8525d350)",
+   "data/deformables_1_scenes/electric_extension_lead_cable/real2sim/deformable_scanbody/scan_body.json",
+   "trantor:/home/trantor/gallery_sim_work/extension-lead/scratch/reel_labels_v5.npy (reviewed source-face labels, partition_v5.py) and reel_lineage_v5.npz"
+  ],
+  "pipeline_commit": "real2sim 5ff5c64843b391c6e7c58d923c6a30a5a23008cd (branch physics-plausibility-20261126) for link_drag_gate; the deformables_1 twin binds its inputs by sha256",
+  "capture": "Polycam photogrammetry 'Electric extension lead' by sisamm (96,862 source faces, one 4096 px texture set)",
+  "route": "real2sim native capture conversion -> deformable scan body -> Isaac Lab twin (cable rod + drum revolute) -> Newton VBD unwind rerun; reviewed source-face partition of the scan into the reel's parts (gallery_sim_work/extension-lead/partition_v5.py) with exact plane clipping and barycentric lineage (reelcap_tools/meshutil.py)",
+  "excluded_capture_faces": "54,461 faces of the captured cable coil and the yellow plug lying on it: the run replaces them with its generated 629-segment cable rod and box plug, which the package plays"
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "hierarchy": "parts.glb nodes nest by part parent; each part node sits on its joint origin with identity rotation; the mesh hangs on <id>__geom",
+  "joint_frame": "joint origin and axis are in the object root frame at rest, which equals the part node's local frame"
+ },
+ "view": {
+  "azimuth_deg": 35,
+  "elevation_deg": 18
+ },
+ "parts": [
+  {
+   "id": "stand",
+   "name": "Tubular steel stand",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 11178,
+   "physics": {
+    "mass_kg": 0.6316,
+    "density_kg_m3": 7850,
+    "material": "powder-coated mild steel tube",
+    "source": "predicted",
+    "note": "Carbon steel tube 22 mm across (measured), walls 1-3 mm (the EN 10305 sizes for that diameter) over 0.0536 m² of tube surface. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'powder-coated mild steel tube'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "tube surface (22 mm outside diameter measured as 4 x volume / area) x cited wall (steel tube 22mm)",
+     "material_volume_m3": 8.045972927137511e-05,
+     "area_m2": 0.05363981951425007,
+     "wall_thickness_m": {
+      "min": 0.001,
+      "nominal": 0.0015,
+      "max": 0.003
+     },
+     "wall_ref": "steel_tube_22mm",
+     "tube_diameter_m": 0.02207343453210398,
+     "mass_range_kg": [
+      0.41946338860143556,
+      1.2632177495605892
+     ],
+     "flags": [
+      "tube_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids",
+      "pipeflow_en10305_22"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "powder-coated mild steel tube",
+      "observed": "A black coated round tube bent into the stand's side frames and foot; the part's name says tubular steel.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "carry_grip",
+   "name": "Carry grip",
+   "parent": "stand",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 3704,
+   "physics": {
+    "mass_kg": 0.03075,
+    "density_kg_m3": 960,
+    "material": "moulded plastic; polymer not identified",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0178 m² of shell. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 3.2034003240101836e-05,
+     "area_m2": 0.01783630469938855,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.010193448135700557,
+      0.12685179902205138
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "A black ribbed grip sleeve over the stand's top bar.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "drum",
+   "name": "Rear drum flange",
+   "parent": "stand",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 6823,
+   "physics": {
+    "mass_kg": 0.0885,
+    "density_kg_m3": 960,
+    "material": "moulded plastic; polymer not identified",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0513 m² of shell. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_flat",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "one face of a flat part (half its hull area) x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 9.21835836772723e-05,
+     "area_m2": 0.05132716240382644,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.02933347331378681,
+      0.36503877901601367
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "The yellow moulded rear flange of the drum.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "front_flange",
+   "name": "Front drum flange",
+   "parent": "drum",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 11223,
+   "physics": {
+    "mass_kg": 0.09065,
+    "density_kg_m3": 960,
+    "material": "moulded plastic; polymer not identified",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0526 m² of shell. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_flat",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "one face of a flat part (half its hull area) x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 9.442249701424924e-05,
+     "area_m2": 0.05257377339323454,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.03004591149423354,
+      0.37390467637268404
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "The yellow moulded front flange with printed labels.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "rear_hub",
+   "name": "Rear hub cap",
+   "parent": "drum",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 2262,
+   "physics": {
+    "mass_kg": 0.04899,
+    "density_kg_m3": 960,
+    "material": "moulded plastic; polymer not identified",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0284 m² of shell. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 5.1031203346782345e-05,
+     "area_m2": 0.028413810326716225,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.01623849260171832,
+      0.20207901904360578
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "The moulded hub cap at the centre of the rear flange.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "socket_housing",
+   "name": "Socket face plate",
+   "parent": "front_flange",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 2454,
+   "physics": {
+    "mass_kg": 0.06566,
+    "density_kg_m3": 960,
+    "material": "moulded plastic; polymer not identified",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0381 m² of shell. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 6.83980216322096e-05,
+     "area_m2": 0.03808353097561782,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.021764737952565585,
+      0.2708500722985939
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "The grey-white moulded plate that carries the two sockets.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "upper_socket",
+   "name": "Upper 16 A socket",
+   "parent": "socket_housing",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 1340,
+   "physics": {
+    "mass_kg": 0.09965,
+    "density_kg_m3": null,
+    "material": "thermoplastic 16 A 110 V socket (IEC 60309)",
+    "source": "assumed",
+    "note": "Published weight of a product this size (MCG CXN163P110PA 16A 2P+E 110V panel mounted angled socket IP44 (with its lid)); not integrated from this scan. Less its upper socket lid (13.4 g), which is its own part. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "assumed",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "reference_product",
+     "status": "reference",
+     "material_key": "hdpe",
+     "material_basis": "'thermoplastic 16 A 110 V socket (IEC 60309)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "published weight of the size-matched product, less its upper socket lid (13.4 g), which is its own part",
+     "less_parts": [
+      {
+       "key": "upper_socket_lid",
+       "name": "Upper socket lid",
+       "mass_kg": 0.01335163268535087
+      }
+     ],
+     "mass_range_kg": [
+      0.09964836731464913,
+      0.09964836731464913
+     ],
+     "flags": [
+      "reference_value_not_integrated_from_geometry"
+     ],
+     "reference_products": [
+      {
+       "name": "MCG CXN163P110PA 16A 2P+E 110V panel mounted angled socket IP44 (with its lid)",
+       "mass_kg": 0.113,
+       "source_id": "mcg_cxn163p110pa"
+      }
+     ],
+     "nearest_product": "MCG CXN163P110PA 16A 2P+E 110V panel mounted angled socket IP44 (with its lid)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "mcg_cxn163p110pa",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "thermoplastic 16 A 110 V socket (IEC 60309)",
+      "observed": "A yellow 16 A 110 V industrial socket body (IEC 60309 colour code for 110 V).",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "lower_socket",
+   "name": "Lower 16 A socket",
+   "parent": "socket_housing",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 1241,
+   "physics": {
+    "mass_kg": 0.09918,
+    "density_kg_m3": null,
+    "material": "thermoplastic 16 A 110 V socket (IEC 60309)",
+    "source": "assumed",
+    "note": "Published weight of a product this size (MCG CXN163P110PA 16A 2P+E 110V panel mounted angled socket IP44 (with its lid)); not integrated from this scan. Less its lower socket lid (13.8 g), which is its own part. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "assumed",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "reference_product",
+     "status": "reference",
+     "material_key": "hdpe",
+     "material_basis": "'thermoplastic 16 A 110 V socket (IEC 60309)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "published weight of the size-matched product, less its lower socket lid (13.8 g), which is its own part",
+     "less_parts": [
+      {
+       "key": "lower_socket_lid",
+       "name": "Lower socket lid",
+       "mass_kg": 0.013824633660250546
+      }
+     ],
+     "mass_range_kg": [
+      0.09917536633974945,
+      0.09917536633974945
+     ],
+     "flags": [
+      "reference_value_not_integrated_from_geometry"
+     ],
+     "reference_products": [
+      {
+       "name": "MCG CXN163P110PA 16A 2P+E 110V panel mounted angled socket IP44 (with its lid)",
+       "mass_kg": 0.113,
+       "source_id": "mcg_cxn163p110pa"
+      }
+     ],
+     "nearest_product": "MCG CXN163P110PA 16A 2P+E 110V panel mounted angled socket IP44 (with its lid)",
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "mcg_cxn163p110pa",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "thermoplastic 16 A 110 V socket (IEC 60309)",
+      "observed": "A yellow 16 A 110 V industrial socket body.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "upper_socket_lid",
+   "name": "Upper socket lid",
+   "parent": "upper_socket",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 743,
+   "physics": {
+    "mass_kg": 0.01335,
+    "density_kg_m3": 960,
+    "material": "moulded plastic; polymer not identified",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.00774 m² of shell. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 1.3907950713907155e-05,
+     "area_m2": 0.0077438478362512,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.004425609038417561,
+      0.05507424581141854
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "The yellow hinged lid of the upper socket.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "lower_socket_lid",
+   "name": "Lower socket lid",
+   "parent": "lower_socket",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 773,
+   "physics": {
+    "mass_kg": 0.01382,
+    "density_kg_m3": 960,
+    "material": "moulded plastic; polymer not identified",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.00802 m² of shell. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 1.4400660062760986e-05,
+     "area_m2": 0.008018184890178722,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.00458239266473714,
+      0.05702533093895107
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "The yellow hinged lid of the lower socket.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "winding_knob",
+   "name": "Winding handle",
+   "parent": "front_flange",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "capture",
+   "source_faces": 660,
+   "physics": {
+    "mass_kg": 0.006653,
+    "density_kg_m3": 960,
+    "material": "moulded plastic; polymer not identified",
+    "source": "predicted",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.00386 m² of shell. Material identified from the capture (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic; polymer not identified': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 6.929831570344101e-06,
+     "area_m2": 0.0038584808298129736,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.0022051217942381145,
+      0.02744151566162987
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "moulded plastic; polymer not identified",
+      "observed": "A black moulded knob on the front flange.",
+      "from": "capture",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "cable",
+   "name": "Cable",
+   "parent": "stand",
+   "kind": "cable",
+   "role": "body",
+   "geometry_source": "generated",
+   "note": "Generated simulation body: the run's 629-segment rod (12.73 m, 2 layers x 15 turns on an assumed 58 mm core). The captured coil surface is not part of the run and is not in this package.",
+   "physics": {
+    "mass_kg": 1.247,
+    "density_kg_m3": null,
+    "material": "PVC-sheathed copper flex, H05VV-F 3G1.5 class",
+    "source": "predicted",
+    "note": "0.096-0.1 kg/m (H05VV-F 3G1.5 flex) over the 12.73 m the run declares (its tube mesh measures 13.6 m). Material identified from the run's own declaration (the package stated none).",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "linear",
+     "status": "resolved",
+     "material_key": "copper",
+     "material_basis": "'PVC-sheathed copper flex, H05VV-F 3G1.5 class': mixed copper, pvc rigid; range spans them",
+     "density_reference_kg_m3": {
+      "min": 1330,
+      "nominal": 8940,
+      "max": 8940
+     },
+     "volume_basis": "length the run declares x cited h05vvf 3g1 5 flex",
+     "mesh_length_m": 13.568268468401756,
+     "linear_density_kg_m": {
+      "min": 0.096,
+      "nominal": 0.098,
+      "max": 0.1
+     },
+     "linear_ref": "h05vvf_3g1_5_flex",
+     "length_m": 12.72562726347835,
+     "mass_range_kg": [
+      1.2216602172939215,
+      1.272562726347835
+     ],
+     "material_mixed": true,
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "nexans_h05vvf_3g15_fr",
+      "nexans_h05vvf_3g15_it",
+      "nyrstar_zamak",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "PVC-sheathed copper flex, H05VV-F 3G1.5 class",
+      "observed": "The run's generated cable; the run declares an H05VV-F 3G1.5 class flex (8 mm) of 12.73 m. 110 V site reels carry this cable (MCG CX2515FSTS datasheet).",
+      "from": "run",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  },
+  {
+   "id": "plug",
+   "name": "Plug",
+   "parent": "cable",
+   "kind": "mechanical",
+   "role": "body",
+   "geometry_source": "generated",
+   "note": "Generated simulation body: the run's 60 x 40 x 24 mm box. The capture's yellow 16 A plug rests on the coil and was excluded with it.",
+   "physics": {
+    "mass_kg": 0.113,
+    "density_kg_m3": null,
+    "material": "thermoplastic 16 A 110 V plug (the run's stand-in box)",
+    "source": "assumed",
+    "note": "Published weight of the product (MCG CXN163P110P 16A 2P+E 110V plug IP44); its size is not compared with this part's shape. Material identified from the run's own declaration (the package stated none).",
+    "sources": {
+     "mass_kg": "assumed",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "reference_product",
+     "status": "reference",
+     "material_key": "hdpe",
+     "material_basis": "'thermoplastic 16 A 110 V plug (the run's stand-in box)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "median published weight of the category (no product dimensions to compare)",
+     "mass_range_kg": [
+      0.113,
+      0.113
+     ],
+     "flags": [
+      "reference_value_not_integrated_from_geometry",
+      "size_not_compared"
+     ],
+     "reference_products": [
+      {
+       "name": "MCG CXN163P110P 16A 2P+E 110V plug IP44",
+       "mass_kg": 0.113,
+       "source_id": "mcg_cxn163p110p"
+      }
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "mcg_cxn163p110p",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {},
+     "identification": {
+      "material": "thermoplastic 16 A 110 V plug (the run's stand-in box)",
+      "observed": "The run's 60 x 40 x 24 mm box stands in for the capture's yellow 16 A plug, which rested on the coil and was excluded with it.",
+      "from": "run",
+      "evidence": [
+       "public/gallery/sim/extension-lead/evidence/link-sheet.webp",
+       "public/gallery/sim/extension-lead/evidence/link-views.webp",
+       "public/gallery/sim/extension-lead/package.json run_bodies"
+      ],
+      "identified_by": "agent review in a Claude Code session (subscription login; no paid API), 2026-11-26",
+      "method": "Visual identification from the capture's own texture in the package's link sheet, and the run's own declarations for its generated cable and plug. The package states no materials. Used only where a part states none.",
+      "file": "real2sim/docs/physics_reference/identifications/gallery-extension-lead.json"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "carry_grip_mount",
+   "type": "fixed",
+   "parent": "stand",
+   "child": "carry_grip",
+   "axis": null,
+   "origin": [
+    -0.02386,
+    -0.00652,
+    0.31267
+   ],
+   "limits": null,
+   "basis": "ribbed sleeve pressed onto the top tube"
+  },
+  {
+   "id": "drum_axle",
+   "type": "continuous",
+   "parent": "stand",
+   "child": "drum",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -0.000756,
+    0.003602,
+    0.154301
+   ],
+   "limits": null,
+   "basis": "the run's drum revolute (twin /CableReel/joints/drum_axle, axis X through the fitted axle centre); played from the recorded drum body rotation"
+  },
+  {
+   "id": "rear_hub_mount",
+   "type": "fixed",
+   "parent": "drum",
+   "child": "rear_hub",
+   "axis": null,
+   "origin": [
+    -0.06773,
+    -0.00091,
+    0.15269
+   ],
+   "limits": null,
+   "basis": "one rigid body with the drum in the run"
+  },
+  {
+   "id": "front_flange_mount",
+   "type": "fixed",
+   "parent": "drum",
+   "child": "front_flange",
+   "axis": null,
+   "origin": [
+    0.07034,
+    -0.00038,
+    0.16568
+   ],
+   "limits": null,
+   "basis": "one rigid body with the drum in the run"
+  },
+  {
+   "id": "socket_housing_mount",
+   "type": "fixed",
+   "parent": "front_flange",
+   "child": "socket_housing",
+   "axis": null,
+   "origin": [
+    0.07709,
+    0.00585,
+    0.17178
+   ],
+   "limits": null,
+   "basis": "one rigid body with the drum in the run"
+  },
+  {
+   "id": "upper_socket_mount",
+   "type": "fixed",
+   "parent": "socket_housing",
+   "child": "upper_socket",
+   "axis": null,
+   "origin": [
+    0.09249,
+    -0.01972,
+    0.17743
+   ],
+   "limits": null,
+   "basis": "one rigid body with the drum in the run"
+  },
+  {
+   "id": "lower_socket_mount",
+   "type": "fixed",
+   "parent": "socket_housing",
+   "child": "lower_socket",
+   "axis": null,
+   "origin": [
+    0.09242,
+    0.00981,
+    0.12119
+   ],
+   "limits": null,
+   "basis": "one rigid body with the drum in the run"
+  },
+  {
+   "id": "winding_handle_spin",
+   "type": "continuous",
+   "parent": "front_flange",
+   "child": "winding_knob",
+   "axis": [
+    0.999015,
+    -0.03505,
+    -0.02723
+   ],
+   "origin": [
+    0.07014,
+    -0.10375,
+    0.10355
+   ],
+   "limits": null,
+   "basis": "free-spinning handle on its pin: axis from the handle's side-face normals (2.5 deg from the drum axis), foot on the flange face; the unwind run welds it to the drum, so the recorded motion leaves it at 0"
+  },
+  {
+   "id": "upper_socket_lid_hinge",
+   "type": "revolute",
+   "parent": "upper_socket",
+   "child": "upper_socket_lid",
+   "axis": [
+    -0.022621,
+    -0.999744,
+    0.0
+   ],
+   "origin": [
+    0.1109,
+    -0.01944,
+    0.19665
+   ],
+   "limits": [
+    0.0,
+    1.75
+   ],
+   "basis": "Hinge along the lid's top back edge, perpendicular to the socket axis (source-fitted). The upper limit 1.75 rad (100 deg) is an assumed spring-lid opening: the unwind run never opens the lids, and the captured surfaces give no stop before it. Swept about this hinge, the captured lid first meets captured geometry (upper_socket) at 161.0 deg (scratch/lid_sweep.json: 0.6 mm surface samples, contact = 1 mm, new contacts only).",
+   "limits_basis": "assumed (no observed or simulated stop); captured-geometry sweep clears it up to 161.0 deg"
+  },
+  {
+   "id": "lower_socket_lid_hinge",
+   "type": "revolute",
+   "parent": "lower_socket",
+   "child": "lower_socket_lid",
+   "axis": [
+    -0.03743,
+    -0.999299,
+    0.0
+   ],
+   "origin": [
+    0.11058,
+    0.00953,
+    0.14318
+   ],
+   "limits": [
+    0.0,
+    1.75
+   ],
+   "basis": "Hinge along the lid's top back edge, perpendicular to the socket axis (source-fitted). The upper limit 1.75 rad (100 deg) is an assumed spring-lid opening: the unwind run never opens the lids. Swept about this hinge, the lid's back lip comes within 1 mm of the scanned socket housing at 9.5 deg and then grazes it at 0.03-0.4 mm: the hinge knuckle is fused in the scan, so the capture gives no usable stop (scratch/lid_sweep.json).",
+   "limits_basis": "assumed (no observed or simulated stop); the scanned hinge knuckle is fused, so no geometric stop can be measured"
+  },
+  {
+   "id": "cable_on_drum",
+   "type": "free",
+   "parent": "stand",
+   "child": "cable",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "basis": "the rod's vertices are recorded (vertex_motion); in the run its inner end hangs on the drum by a hard ball joint (see attachments)"
+  },
+  {
+   "id": "plug_on_cable",
+   "type": "ball",
+   "parent": "cable",
+   "child": "plug",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "basis": "hard ball joint from the rod's last point to the plug in the run; posed by vertex_motion"
+  }
+ ],
+ "motion": "motion.json",
+ "vertex_motion": [
+  {
+   "part": "cable",
+   "model": "tube of radius 4 mm through the 629 recorded cable segment bodies",
+   "file": "motion/cable.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "duration_s": 7.4583334603812546,
+   "frames": 180,
+   "min": [
+    -0.117268,
+    -0.07771577388418402,
+    -0.0020253685053788053
+   ],
+   "max": [
+    16.266482,
+    16.306034226115816,
+    16.38172463149462
+   ],
+   "vertex_order": "rows 0..(630*8+1): cable tube rings (8 per joint point between recorded segments, drum end first) and two end-cap centres; then the plug's 8 box corners; each GLB vertex reads row _VID (meshopt reorders vertices)",
+   "frame": "package root frame; the cable and plug part nodes sit at the root origin with identity rotation",
+   "particles": 1264,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 5050,
+    "influences": 4,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cable.skin.bin"
+   },
+   "particle_model": "1,264 particles rebuilt from the recorded rows by the viewer agent: a centre and a marker per tube station and four plug corners (gallery_sim_work/extension-lead/motion_skinned/build_cable_skin.py); every mesh row is skinned from them",
+   "decode_check": {
+    "frames": 180,
+    "rows": 5050,
+    "particles": 1264,
+    "max_mm": 1.479,
+    "mean_mm": 0.2717,
+    "p99_mm": 0.701,
+    "reference": "the package's previously recorded rows (uint16 rows of the unwind rerun's tube and plug, motion/cable.vtx.bin)",
+    "checked_with": "gallery_sim_work/reelcap_tools/vm_skin.py verify-reel (Python mirror of vtx.ts decodeTrack and skinRows)"
+   }
+  },
+  {
+   "part": "plug",
+   "model": "the run's plug box, 8 recorded corners",
+   "file": "motion/cable.particles.bin",
+   "fps": 24.0,
+   "t0_s": 0.0,
+   "duration_s": 7.4583334603812546,
+   "frames": 180,
+   "min": [
+    -0.117268,
+    -0.07771577388418402,
+    -0.0020253685053788053
+   ],
+   "max": [
+    16.266482,
+    16.306034226115816,
+    16.38172463149462
+   ],
+   "vertex_order": "rows 0..(630*8+1): cable tube rings (8 per joint point between recorded segments, drum end first) and two end-cap centres; then the plug's 8 box corners; each GLB vertex reads row _VID (meshopt reorders vertices)",
+   "frame": "package root frame; the cable and plug part nodes sit at the root origin with identity rotation",
+   "particles": 1264,
+   "encoding": "pred2-gzip",
+   "format": "uint16 xyz, little-endian, frame-major; position = min + q / 65535 * (max - min)",
+   "max_quantization_error_m": 0.000125,
+   "skin": {
+    "rows": 5050,
+    "influences": 4,
+    "index_type": "uint16",
+    "normal_offset": true,
+    "encoding": "gzip",
+    "file": "motion/cable.skin.bin"
+   },
+   "particle_model": "1,264 particles rebuilt from the recorded rows by the viewer agent: a centre and a marker per tube station and four plug corners (gallery_sim_work/extension-lead/motion_skinned/build_cable_skin.py); every mesh row is skinned from them",
+   "decode_check": {
+    "frames": 180,
+    "rows": 5050,
+    "particles": 1264,
+    "max_mm": 1.479,
+    "mean_mm": 0.2717,
+    "p99_mm": 0.701,
+    "reference": "the package's previously recorded rows (uint16 rows of the unwind rerun's tube and plug, motion/cable.vtx.bin)",
+    "checked_with": "gallery_sim_work/reelcap_tools/vm_skin.py verify-reel (Python mirror of vtx.ts decodeTrack and skinRows)"
+   }
+  }
+ ],
+ "attachments": [
+  {
+   "part": "cable",
+   "to": "drum",
+   "type": "ball",
+   "source": "run: first rod point -> drum (hard ball)"
+  },
+  {
+   "part": "plug",
+   "to": "cable",
+   "type": "ball",
+   "source": "run: last rod point -> plug (hard ball)"
+  }
+ ],
+ "run_bodies": {
+  "note": "The unwind run's own simulation bodies, copied verbatim from the run inputs (not split per part, not edited). Several package parts share one run body.",
+  "manifest": "src/isaac_lab_twin_cable_short/reel_cable_manifest.json (real2sim_isaac_lab.reel_cable_manifest.v1, sha256 recorded in source.paths)",
+  "bodies": [
+   {
+    "body": "frame",
+    "parts": [
+     "stand",
+     "carry_grip"
+    ],
+    "static": true,
+    "collision": {
+     "method": "coacd",
+     "threshold": 0.05,
+     "max_convex_hull": 24,
+     "preprocess_mode": "auto",
+     "resolution": 2000,
+     "seed": 0,
+     "hulls": 25,
+     "hull_vertices_total": 1338,
+     "seconds": 9.305841207504272,
+     "input_faces": 4419,
+     "label": "frame",
+     "hull_vertices_total_after_decimation": 388
+    }
+   },
+   {
+    "body": "drum",
+    "parts": [
+     "drum",
+     "rear_hub",
+     "front_flange",
+     "winding_knob",
+     "socket_housing",
+     "upper_socket",
+     "lower_socket",
+     "upper_socket_lid",
+     "lower_socket_lid"
+    ],
+    "mass_kg": 0.7244221611707422,
+    "center_of_mass_m_local": [
+     0.020190830174872595,
+     -0.011304318855929866,
+     -0.008540347892019197
+    ],
+    "principal_inertia_kg_m2": [
+     0.006066402124070403,
+     0.006703688230082821,
+     0.007976023425006352
+    ],
+    "collision": {
+     "method": "analytic",
+     "core": {
+      "radius_m": 0.058,
+      "length_m": 0.123
+     },
+     "flanges": {
+      "radius_m": 0.128,
+      "thickness_m": 0.008,
+      "x_m": [
+       -0.0655,
+       0.0655
+      ]
+     },
+     "socket_block": "visual only (no collider)"
+    },
+    "joint": {
+     "prim": "/CableReel/joints/drum_axle",
+     "type": "revolute to world",
+     "axis": "X",
+     "center_m": [
+      -0.0007559991208836436,
+      0.003602069104090333,
+      0.15430082414081786
+     ]
+    }
+   },
+   {
+    "body": "cable",
+    "parts": [
+     "cable"
+    ],
+    "diameter_m": 0.008,
+    "diameter_source": "assumed: H05VV-F 3G1.5 class flex cable (the scan's winding pitch was not resolvable)",
+    "segments": 629,
+    "segment_m": 0.02,
+    "total_length_m": 12.72562726347835,
+    "density_kg_m3": 2000.0,
+    "line_density_kg_m": 0.10053096491487337,
+    "stretch_modulus_pa": 200000000.0,
+    "bend_modulus_pa": 150000000.0,
+    "flexural_rigidity_Nm2": 0.030159289474462017,
+    "rest_shape": "as wound (Newton initialises cable rest bend/twist from the authored curve): the unwound cable keeps a coil memory",
+    "attachments": [
+     "first point -> drum (ball, hard)",
+     "last point -> plug (ball, hard)"
+    ]
+   },
+   {
+    "body": "plug",
+    "parts": [
+     "plug"
+    ],
+    "half_extents_m": [
+     0.03,
+     0.02,
+     0.012
+    ],
+    "mass_kg": 0.08,
+    "note": "nominal, not measured"
+   }
+  ],
+  "contact": {
+   "friction_mu": 0.45
+  }
+ },
+ "robots": null,
+ "teardown": {
+  "worthy": true,
+  "subsystems": [
+   {
+    "id": "stand",
+    "name": "Stand",
+    "parts": [
+     "stand",
+     "carry_grip"
+    ]
+   },
+   {
+    "id": "drum",
+    "name": "Drum",
+    "parts": [
+     "drum",
+     "rear_hub",
+     "front_flange",
+     "winding_knob"
+    ]
+   },
+   {
+    "id": "sockets",
+    "name": "Socket outlet",
+    "parts": [
+     "socket_housing",
+     "upper_socket",
+     "upper_socket_lid",
+     "lower_socket",
+     "lower_socket_lid"
+    ]
+   },
+   {
+    "id": "lead",
+    "name": "Cable and plug",
+    "parts": [
+     "cable",
+     "plug"
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "status": "pass",
+  "reviewed_at": "2026-11-27T01:00:00Z",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "pass",
+    "evidence": "evidence/pipeline-gates.json",
+    "note": "link_drag_gate and usd_contract_gate both pass on the run's rigid bodies (real2sim export_scene to USD, then the contract gate: types, axes, pivots, limits, masses, colliders and pose all match). The segmentation review was accepted. background_remnant_gate does not apply (no Gaussian background). The export used unsafe_allow_unaligned: an isolated capture has no scene ground alignment."
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "note": "11 captured parts from reviewed source-face labels (exact plane clip at the grip flare, area error 4e-14), each highlighted on the capture; plus the run's generated cable and plug. The captured coil and the plug lying on it are not parts: the run replaced them with its cable rod. Holes remain where the coil hid the flanges and where the lids hide the socket mouths (never captured)."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "note": "The drum axle turns both flanges, the hub cap, the socket block, the lids and the handle about X while the stand stays; the handle spins on its pin; each lid swings up from its top back edge. Lid travel 0-1.75 rad is an assumed spring-lid opening with its basis on each joint: the run never opens the lids; a sweep of the captured lid finds no stop before 161 deg (upper) and a fused hinge knuckle that gives no measurable stop (lower), evidence/lid_sweep.json."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/film-compare.webp",
+    "note": "Package replay (review harness with vertex_motion) at nine film times with cord.mp4's camera: the plug's fall, the pull, the drum's pay-out and the cable path agree."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "note": "Viewer viewer commit 4fb7aca: glass context fades out towards the plate edges; soft parts are framed by the space their particle tracks actually cover, not the quantisation range; their name tags, cards and isolated views follow their moving vertices. Checked at 1440 and 390 px with the repacked particle tracks (cable.particles.bin, cable.skin.bin). Home view at 0, 2, 4 and 7.4 s: no part off the plate, and the reel fills most of the plate at the start. Guided tour, including the Stand view at 0:03 to 0:06: the stand fills the plate and the glass cable fades before the edge. Rear drum flange, Upper socket lid and Plug selected: the card never covers the selected part (beside the plate at 1440 px, below it at 390 px). Stand, drum, sockets and lead, isolated and taken apart: no part off the plate, centred, filling at least 75 % of the short side. Taken apart at 4 s: no part off the plate.",
+    "reviewed_at": "2026-11-27T00:48:10Z"
+   },
+   {
+    "name": "physics plausible",
+    "result": "pass",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "All 14 rows pass: material, density, volume basis, published mass range, part sum and size."
+   }
+  ]
+ }
+}

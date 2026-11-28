@@ -1,0 +1,2112 @@
+{
+ "slug": "kitchen-blender",
+ "name": "Countertop blender",
+ "source": {
+  "machine": "NAS archive of the kitchen 17-2 workstation run (read through prime); native chain on siracusa (AA) and trantor (physics, Isaac, gates, package)",
+  "run": "kitchens_sample_17_2_clean object 18 (SAM3D blender) -> gallery native chain v3 (17 links, 10 joints, Isaac run_03)",
+  "paths": [
+   "/volume1/homes/seldon/archives/computational_robotics/kitchen_17_2_20260926T034148Z/workspace/data/kitchens_sample_17_2_clean/isaac_lab_scene/sam3d_outputs/18/mesh.glb",
+   "/volume1/homes/seldon/archives/computational_robotics/kitchen_17_2_20260926T034148Z/workspace/data/kitchens_sample_17_2_clean/isaac_lab_scene/part_decomposition_outputs/18--4ec9599fc2/roots/b391caa9d0b170b2/parts.json",
+   "/volume1/homes/seldon/archives/computational_robotics/kitchen_17_2_20260926T034148Z/workspace/data/kitchens_sample_17_2_clean/real2sim/whole_scene_conversion/blender_removable_native_v1/partition/partition.json",
+   "/volume1/homes/seldon/archives/computational_robotics/kitchen_17_2_20260926T034148Z/workspace/data/kitchens_sample_17_2_clean/real2sim/cameras/cameras.json",
+   "/private/tmp/claude-501/-Users-lrh-Research-computational-robotics/c692d8af-025d-43b6-bffa-e222a32f2d9c/scratchpad/mech5/kitchen-blender/chain/v3/native/partition/partition.json",
+   "/private/tmp/claude-501/-Users-lrh-Research-computational-robotics/c692d8af-025d-43b6-bffa-e222a32f2d9c/scratchpad/mech5/kitchen-blender/chain/v3/native/handoff/handoff.json",
+   "/private/tmp/claude-501/-Users-lrh-Research-computational-robotics/c692d8af-025d-43b6-bffa-e222a32f2d9c/scratchpad/mech5/kitchen-blender/chain/v3/aa/aa_v3_attempt_01/articulation.json",
+   "/private/tmp/claude-501/-Users-lrh-Research-computational-robotics/c692d8af-025d-43b6-bffa-e222a32f2d9c/scratchpad/mech5/kitchen-blender/chain/v3/physics/candidate.json",
+   "/private/tmp/claude-501/-Users-lrh-Research-computational-robotics/c692d8af-025d-43b6-bffa-e222a32f2d9c/scratchpad/mech5/kitchen-blender/chain/v3/isaac/run_03/review.json",
+   "/private/tmp/claude-501/-Users-lrh-Research-computational-robotics/c692d8af-025d-43b6-bffa-e222a32f2d9c/scratchpad/mech5/kitchen-blender/chain/v3/isaac/run_03/motion_trace.npz",
+   "trantor:~/scratch/gsim_mech5/kitchen-blender/mac/chain (mirror of the chain records at the same paths, used by the physics, Isaac, gate and package containers)"
+  ],
+  "pipeline_commit": "real2sim gallery-kitchen-blender-chain-20261126 @ f90d870 (worktree real2sim-gallery-kitchen-blender-2; AA worker 4341e5b)"
+ },
+ "frame": {
+  "up": "z",
+  "units": "m",
+  "node_origins": "each part node sits on its joint origin; rest pose"
+ },
+ "parts": [
+  {
+   "id": "motor_base",
+   "name": "Motor base",
+   "parent": null,
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.1627,
+    "center_of_mass_m": [
+     -0.000166,
+     0.002952,
+     0.042988
+    ],
+    "inertia_kg_m2": [
+     [
+      0.000908777149769044,
+      -1.387598416315771e-06,
+      7.642570174686468e-06
+     ],
+     [
+      -1.3875984163157705e-06,
+      0.0009148238225107909,
+      -3.266473302859388e-05
+     ],
+     [
+      7.642570174686474e-06,
+      -3.266473302859387e-05,
+      0.0010902379672064323
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0943 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 0.0001694321451030413,
+     "area_m2": 0.0943386108591544,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.05391451610600674,
+      0.6709362004303061
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.229227,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "base",
+   "triangles": 137429
+  },
+  {
+   "id": "chrome_band",
+   "name": "Chrome trim",
+   "parent": "motor_base",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.1193,
+    "center_of_mass_m": [
+     -0.000194,
+     0.013887,
+     0.104531
+    ],
+    "inertia_kg_m2": [
+     [
+      0.0001651473542738349,
+      3.24211995771504e-07,
+      8.465788078171386e-07
+     ],
+     [
+      3.242119957715053e-07,
+      0.0002143947693156347,
+      1.0625112222034661e-05
+     ],
+     [
+      8.465788078171371e-07,
+      1.0625112222034661e-05,
+      0.00030843394999421474
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0692 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 0.0001242235725105239,
+     "area_m2": 0.06916679983882176,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.03952882610788664,
+      0.4919142804537004
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.061574,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "base",
+   "triangles": 41335
+  },
+  {
+   "id": "control_panel",
+   "name": "Control panel",
+   "parent": "chrome_band",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.02945,
+    "center_of_mass_m": [
+     -0.002037,
+     -0.065563,
+     0.094632
+    ],
+    "inertia_kg_m2": [
+     [
+      5.066116387244538e-06,
+      -1.7020772999342066e-07,
+      -1.2431295528881692e-06
+     ],
+     [
+      -1.702077299934207e-07,
+      1.8379799075598487e-05,
+      -4.601792700644114e-07
+     ],
+     [
+      -1.243129552888169e-06,
+      -4.6017927006441816e-07,
+      1.5069802275624624e-05
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0171 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 3.0671964577108445e-05,
+     "area_m2": 0.01707793127901361,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.009760037725956277,
+      0.12145824725634478
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.013379,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "triangles": 8593
+  },
+  {
+   "id": "jar_seat",
+   "name": "Jar seat",
+   "parent": "motor_base",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.02183,
+    "center_of_mass_m": [
+     0.000244,
+     6.7e-05,
+     0.148565
+    ],
+    "inertia_kg_m2": [
+     [
+      2.661035651932653e-05,
+      -9.043174581449983e-08,
+      6.48525559905525e-08
+     ],
+     [
+      -9.043174581450001e-08,
+      2.3974163124233804e-05,
+      2.6263664371685523e-08
+     ],
+     [
+      6.485255599055334e-08,
+      2.6263664371690655e-08,
+      5.0047081710419705e-05
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0127 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_flat",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "one face of a flat part (half its hull area) x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 2.2739468326339095e-05,
+     "area_m2": 0.012661173901079674,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.007235860884467034,
+      0.09004626878447865
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.017061,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "base",
+   "triangles": 10238
+  },
+  {
+   "id": "glass_jar",
+   "name": "Glass jar",
+   "parent": "jar_seat",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "soda lime glass",
+    "density_kg_m3": 2500,
+    "mass_kg": 0.6769,
+    "center_of_mass_m": [
+     -0.00081,
+     -0.000252,
+     0.297053
+    ],
+    "inertia_kg_m2": [
+     [
+      0.004788925962945601,
+      -1.737589704324711e-06,
+      -6.766735872150263e-06
+     ],
+     [
+      -1.7375897043247059e-06,
+      0.005065463809904417,
+      -3.2520075497099196e-06
+     ],
+     [
+      -6.766735872149721e-06,
+      -3.2520075497099467e-06,
+      0.003360230825132573
+     ]
+    ],
+    "shell_thickness_m": 0.0025,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Soda lime glass walls 2.4-3.2 mm thick over 0.0924 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "soda_lime_glass",
+     "material_basis": "part name 'Glass jar'",
+     "density_reference_kg_m3": {
+      "min": 2400.0,
+      "nominal": 2500.0,
+      "max": 2800.0
+     },
+     "volume_basis": "hull area less the open top x cited wall thickness (glass wine bottle wall)",
+     "material_volume_m3": 0.0002707702324083938,
+     "area_m2": 0.09241304860354738,
+     "wall_thickness_m": {
+      "min": 0.00241,
+      "nominal": 0.00293,
+      "max": 0.00319
+     },
+     "wall_ref": "glass_wine_bottle_wall",
+     "mass_range_kg": [
+      0.534517073122918,
+      0.8254333501268852
+     ],
+     "flags": [
+      "material_from_part_name"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "laposa2023_oenoone",
+      "nga_fm05_12"
+     ],
+     "previous": {
+      "material": "glass (predictive prior: property stage, verifier-corrected)",
+      "mass_kg": 1.003549,
+      "density_kg_m3": 2500.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "jar",
+   "triangles": 186601
+  },
+  {
+   "id": "jar_handle",
+   "name": "Jar handle",
+   "parent": "glass_jar",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "glass (predictive prior: property stage, verifier-corrected)",
+    "density_kg_m3": 2500,
+    "mass_kg": 0.2504,
+    "center_of_mass_m": [
+     0.080732,
+     0.00025,
+     0.305732
+    ],
+    "inertia_kg_m2": [
+     [
+      0.00024465211081688154,
+      -2.7063703573582746e-07,
+      -2.1225267877694664e-05
+     ],
+     [
+      -2.706370357358266e-07,
+      0.0002607814268059597,
+      5.967929317234339e-07
+     ],
+     [
+      -2.1225267877694664e-05,
+      5.967929317234272e-07,
+      3.476881413069559e-05
+     ]
+    ],
+    "shell_thickness_m": 0.0025,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Soda lime glass at 2,500 kg/m³ over the mesh's closed volume of 100.1 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "soda_lime_glass",
+     "material_basis": "'glass (predictive prior: property stage, verifier-corrected)'",
+     "density_reference_kg_m3": {
+      "min": 2400,
+      "nominal": 2500,
+      "max": 2800
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped)",
+     "material_volume_m3": 0.00010014768703568406,
+     "mass_range_kg": [
+      0.24035444888564172,
+      0.28041352369991535
+     ],
+     "flags": [
+      "solid_glass_or_ceramic_member"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_solids",
+      "nga_fm05_12"
+     ],
+     "previous": {
+      "material": "glass (predictive prior: property stage, verifier-corrected)",
+      "mass_kg": 0.098541,
+      "density_kg_m3": 2500.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "jar",
+   "triangles": 20050
+  },
+  {
+   "id": "jar_collar",
+   "name": "Threaded jar collar",
+   "parent": "glass_jar",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.06491,
+    "center_of_mass_m": [
+     -0.001077,
+     -0.000143,
+     0.183303
+    ],
+    "inertia_kg_m2": [
+     [
+      0.00011977059620527523,
+      -2.3969021181147765e-07,
+      8.883681502589493e-10
+     ],
+     [
+      -2.396902118114772e-07,
+      0.00011363810933827671,
+      8.561951390867784e-08
+     ],
+     [
+      8.883681502674197e-10,
+      8.561951390866555e-08,
+      0.00019668240842631466
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) walls 0.64-5.1 mm thick over 0.0376 m² of shell.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "shell_envelope",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "hull area x cited wall thickness (moulded plastic wall)",
+     "material_volume_m3": 6.761110518135718e-05,
+     "area_m2": 0.03764538150409642,
+     "wall_thickness_m": {
+      "min": 0.000635,
+      "nominal": 0.001796,
+      "max": 0.00508
+     },
+     "wall_ref": "moulded_plastic_wall",
+     "mass_range_kg": [
+      0.021514335529591106,
+      0.2677339532571338
+     ],
+     "flags": [
+      "moulded_wall_design_range"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc",
+      "protolabs_wall"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.071435,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "jar",
+   "triangles": 42656
+  },
+  {
+   "id": "blade_assembly",
+   "name": "Blade assembly",
+   "parent": "blade_base",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "steel (predictive prior)",
+    "density_kg_m3": 7850,
+    "mass_kg": 0.1183,
+    "center_of_mass_m": [
+     0.000376,
+     7e-06,
+     0.201862
+    ],
+    "inertia_kg_m2": [
+     [
+      1.7139445477353332e-05,
+      1.6617649825575874e-07,
+      4.3996741780996995e-07
+     ],
+     [
+      1.6617649825575884e-07,
+      1.5665799008706315e-05,
+      1.5536236395710195e-07
+     ],
+     [
+      4.3996741780996995e-07,
+      1.5536236395710205e-07,
+      9.648923508939051e-06
+     ]
+    ],
+    "shell_thickness_m": 0.001,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Carbon steel at 7,850 kg/m³ over the mesh's closed volume of 15.07 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "carbon_steel",
+     "material_basis": "'steel (predictive prior)'",
+     "density_reference_kg_m3": {
+      "min": 7820,
+      "nominal": 7850,
+      "max": 7850
+     },
+     "volume_basis": "closed metric mesh volume (1 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 1.5071245129367182e-05,
+     "mass_range_kg": [
+      0.11785713691165135,
+      0.11830927426553238
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_metals",
+      "etb_solids"
+     ],
+     "previous": {
+      "material": "steel (predictive prior)",
+      "mass_kg": 0.060868,
+      "density_kg_m3": 7800.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "blades",
+   "note": "The hub dome SAM3D predicted where the steel blades show through the glass, with the hollows beneath it; SAM3D did not resolve the wings.",
+   "triangles": 7966
+  },
+  {
+   "id": "button_1",
+   "name": "Left top button",
+   "parent": "control_panel",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.0001349,
+    "center_of_mass_m": [
+     -0.026584,
+     -0.067021,
+     0.101499
+    ],
+    "inertia_kg_m2": [
+     [
+      5.008430237069705e-08,
+      4.000507119259114e-08,
+      -1.9101409856633577e-08
+     ],
+     [
+      4.000507119259156e-08,
+      1.0704145783796406e-07,
+      7.583641907460481e-09
+     ],
+     [
+      -1.9101409856633577e-08,
+      7.583641907460481e-09,
+      1.172241582033052e-07
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.1406 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 1.4057216207405906e-07,
+     "mass_range_kg": [
+      0.00012651494586665316,
+      0.00019680102690368268
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.001346,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "triangles": 887
+  },
+  {
+   "id": "button_2",
+   "name": "Left middle button",
+   "parent": "control_panel",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.000115,
+    "center_of_mass_m": [
+     -0.02755,
+     -0.06961,
+     0.086585
+    ],
+    "inertia_kg_m2": [
+     [
+      3.907661666008706e-08,
+      3.670611064895219e-08,
+      -1.896245215859321e-08
+     ],
+     [
+      3.670611064895219e-08,
+      9.352211570155512e-08,
+      9.118032363316328e-09
+     ],
+     [
+      -1.8962452158593e-08,
+      9.118032363317175e-09,
+      1.0625794224510423e-07
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.1198 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 1.1976080624051545e-07,
+     "mass_range_kg": [
+      0.0001077847256164639,
+      0.00016766512873672164
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.001121,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "triangles": 691
+  },
+  {
+   "id": "button_3",
+   "name": "Left bottom button",
+   "parent": "control_panel",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.0001849,
+    "center_of_mass_m": [
+     -0.031166,
+     -0.069776,
+     0.072448
+    ],
+    "inertia_kg_m2": [
+     [
+      6.797724133747202e-08,
+      6.378705639106164e-08,
+      -3.076767814531725e-08
+     ],
+     [
+      6.378705639106122e-08,
+      1.438767153909202e-07,
+      1.7424215307956037e-08
+     ],
+     [
+      -3.076767814531725e-08,
+      1.7424215307956037e-08,
+      1.697700167692077e-07
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.1926 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (3 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 1.925818317890178e-07,
+     "mass_range_kg": [
+      0.00017332364861011602,
+      0.0002696145645046249
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.001409,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "triangles": 898
+  },
+  {
+   "id": "button_4",
+   "name": "Centre top button",
+   "parent": "control_panel",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.0001196,
+    "center_of_mass_m": [
+     0.004281,
+     -0.073979,
+     0.095885
+    ],
+    "inertia_kg_m2": [
+     [
+      4.1364811399217894e-08,
+      -1.193599399880612e-09,
+      -5.2939458916978225e-09
+     ],
+     [
+      -1.1935993998805327e-09,
+      9.554713297979721e-08,
+      -3.7202313445872085e-09
+     ],
+     [
+      -5.293945891697743e-09,
+      -3.7202313445872085e-09,
+      7.622730628337785e-08
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.1246 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 1.2457444576000708e-07,
+     "mass_range_kg": [
+      0.00011211700118400637,
+      0.0001744042240640099
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.00142,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "triangles": 788
+  },
+  {
+   "id": "button_5",
+   "name": "Centre bottom button",
+   "parent": "control_panel",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.0002196,
+    "center_of_mass_m": [
+     0.003949,
+     -0.076805,
+     0.076803
+    ],
+    "inertia_kg_m2": [
+     [
+      6.028256295684707e-08,
+      -2.125662195906224e-09,
+      -1.4151453885631039e-08
+     ],
+     [
+      -2.125662195906065e-09,
+      1.656966220554537e-07,
+      -9.380473063198382e-10
+     ],
+     [
+      -1.4151453885631039e-08,
+      -9.380473063198382e-10,
+      1.312600552544707e-07
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.2288 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 2.2877780410043925e-07,
+     "mass_range_kg": [
+      0.0002059000236903953,
+      0.000320288925740615
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.001821,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "triangles": 958
+  },
+  {
+   "id": "button_6",
+   "name": "Right top button",
+   "parent": "control_panel",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 8.623e-05,
+    "center_of_mass_m": [
+     0.033857,
+     -0.06251,
+     0.102975
+    ],
+    "inertia_kg_m2": [
+     [
+      4.5655766084339514e-08,
+      -2.768934446095846e-08,
+      5.24090458553162e-10
+     ],
+     [
+      -2.7689344460958673e-08,
+      6.986768425258123e-08,
+      -6.507627690620709e-10
+     ],
+     [
+      5.24090458553162e-10,
+      -6.507627690620709e-10,
+      8.305335288705764e-08
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.08982 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 8.982133800072811e-08,
+     "mass_range_kg": [
+      8.08392042006553e-05,
+      0.00012574987320101934
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.001249,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "triangles": 855
+  },
+  {
+   "id": "button_7",
+   "name": "Right middle button",
+   "parent": "control_panel",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 8.26e-05,
+    "center_of_mass_m": [
+     0.035462,
+     -0.064814,
+     0.088818
+    ],
+    "inertia_kg_m2": [
+     [
+      4.204913098865661e-08,
+      -2.5725296453427188e-08,
+      8.309986829303815e-10
+     ],
+     [
+      -2.5725296453426976e-08,
+      6.419924965124089e-08,
+      3.2542914436114794e-10
+     ],
+     [
+      8.309986829303815e-10,
+      3.2542914436114794e-10,
+      7.76061505948796e-08
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.08604 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 8.604037690849073e-08,
+     "mass_range_kg": [
+      7.743633921764166e-05,
+      0.00012045652767188702
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.001183,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "triangles": 803
+  },
+  {
+   "id": "button_8",
+   "name": "Right bottom button",
+   "parent": "control_panel",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 9.218e-05,
+    "center_of_mass_m": [
+     0.036732,
+     -0.066369,
+     0.075308
+    ],
+    "inertia_kg_m2": [
+     [
+      4.329235795173453e-08,
+      -2.58551811245827e-08,
+      6.976812497539146e-10
+     ],
+     [
+      -2.58551811245827e-08,
+      6.707366707349754e-08,
+      1.613010649060089e-09
+     ],
+     [
+      6.976812497539146e-10,
+      1.613010649060089e-09,
+      8.05553855292145e-08
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 0.09602 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (2 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 9.601743122107373e-08,
+     "mass_range_kg": [
+      8.641568809896635e-05,
+      0.00013442440370950323
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.001196,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "controls",
+   "triangles": 777
+  },
+  {
+   "id": "blade_base",
+   "name": "Blade base",
+   "parent": "jar_collar",
+   "kind": "mechanical",
+   "role": "body",
+   "physics": {
+    "material": "moulded plastic (predictive prior)",
+    "density_kg_m3": 960,
+    "mass_kg": 0.02874,
+    "center_of_mass_m": [
+     -0.00136,
+     -0.00025,
+     0.180878
+    ],
+    "inertia_kg_m2": [
+     [
+      4.189473810257727e-06,
+      -3.211001482283571e-08,
+      1.7133118340429022e-07
+     ],
+     [
+      -3.211001482283567e-08,
+      4.061413695924176e-06,
+      1.334396214470488e-08
+     ],
+     [
+      1.7133118340429032e-07,
+      1.33439621447048e-08,
+      5.500558286408822e-06
+     ]
+    ],
+    "shell_thickness_m": 0.002,
+    "stiffness": "rigid",
+    "source": "predicted",
+    "method": "native_asset_physics: exact source-surface shell integral x predictive thickness x density prior",
+    "note": "Moulded plastic (polymer not identified) at 960 kg/m³ over the mesh's closed volume of 29.94 cm³.",
+    "sources": {
+     "mass_kg": "predicted",
+     "density_kg_m3": "assumed",
+     "material": "predicted"
+    },
+    "reconciliation": {
+     "model": "solid",
+     "status": "resolved",
+     "material_key": "hdpe",
+     "material_basis": "'moulded plastic (predictive prior)': class range",
+     "density_reference_kg_m3": {
+      "min": 900,
+      "nominal": 960,
+      "max": 1400
+     },
+     "volume_basis": "closed metric mesh volume (3 open cut loops capped; inner cavity surfaces not subtracted)",
+     "material_volume_m3": 2.993917270184649e-05,
+     "mass_range_kg": [
+      0.02694525543166184,
+      0.04191484178258508
+     ],
+     "flags": [
+      "unobserved_interior_filled"
+     ],
+     "checks": {
+      "material_identified": "pass",
+      "density_matches_material": "pass",
+      "mass_follows_volume_basis": "pass"
+     },
+     "failed": [],
+     "source_ids": [
+      "etb_polymers",
+      "etb_solids",
+      "etb_thermoplastics",
+      "perspex_rigid_pvc"
+     ],
+     "previous": {
+      "material": "moulded plastic (predictive prior)",
+      "mass_kg": 0.01215,
+      "density_kg_m3": 950.0,
+      "source": "predicted"
+     },
+     "schema": "real2sim.physics_reconciliation.v1",
+     "evidence": "evidence/physics-plausibility.json"
+    }
+   },
+   "subsystem": "blades",
+   "note": "Bowl floor around the blade and the underside seated in the collar (the rest of PartSAM part_005); stationary.",
+   "triangles": 8311
+  }
+ ],
+ "joints": [
+  {
+   "id": "motor_base_to_chrome_band",
+   "type": "fixed",
+   "parent": "motor_base",
+   "child": "chrome_band",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment (native handoff), SI candidate URDF"
+  },
+  {
+   "id": "chrome_band_to_control_panel",
+   "type": "fixed",
+   "parent": "chrome_band",
+   "child": "control_panel",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment (native handoff), SI candidate URDF"
+  },
+  {
+   "id": "motor_base_to_jar_seat",
+   "type": "fixed",
+   "parent": "motor_base",
+   "child": "jar_seat",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment (native handoff), SI candidate URDF"
+  },
+  {
+   "id": "jar_seat_to_glass_jar",
+   "type": "prismatic",
+   "parent": "jar_seat",
+   "child": "glass_jar",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.12000000000000001
+   ],
+   "name": "Jar lift",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 244571.74343454515,
+    "damping": 1104.2992407779384,
+    "effort_limit_sim": 36.99739727389042,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "glass_jar",
+     "jar_collar",
+     "blade_base",
+     "blade_assembly",
+     "jar_handle"
+    ],
+    "subtree_mass_kg": 1.2465430348345827,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 1.2465430348345827,
+    "predictive_gravity_bound_n": 12.228587171727257
+   }
+  },
+  {
+   "id": "glass_jar_to_jar_handle",
+   "type": "fixed",
+   "parent": "glass_jar",
+   "child": "jar_handle",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment (native handoff), SI candidate URDF"
+  },
+  {
+   "id": "glass_jar_to_jar_collar",
+   "type": "fixed",
+   "parent": "glass_jar",
+   "child": "jar_collar",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment (native handoff), SI candidate URDF"
+  },
+  {
+   "id": "blade_base_to_blade_assembly",
+   "type": "continuous",
+   "parent": "blade_base",
+   "child": "blade_assembly",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -0.001498,
+    -0.000142,
+    0.189979
+   ],
+   "limits": null,
+   "name": "Blade spin",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 0.3740953886509631,
+    "damping": 0.003841903455370886,
+    "effort_limit_sim": 0.003613457069509371,
+    "velocity_limit_sim": 3.0,
+    "joint_type": "continuous",
+    "subtree_links": [
+     "blade_assembly"
+    ],
+    "subtree_mass_kg": 0.06086836628061407,
+    "drive_capacity_prior": null,
+    "position_unit": "rad",
+    "effort_unit": "N*m",
+    "effective_inertia_kg_m2": 9.86394286602813e-06,
+    "predictive_gravity_bound_nm": 0.0011222861659528894
+   }
+  },
+  {
+   "id": "control_panel_to_button_1",
+   "type": "prismatic",
+   "parent": "control_panel",
+   "child": "button_1",
+   "axis": [
+    0.4092776,
+    0.8929974,
+    -0.1872096
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0015
+   ],
+   "name": "Left top button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 264.11889283719484,
+    "damping": 1.1925592414697028,
+    "effort_limit_sim": 0.03995437685732896,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "button_1"
+    ],
+    "subtree_mass_kg": 0.0013461717269989543,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0013461717269989543,
+    "predictive_gravity_bound_n": 0.013205944641859741
+   }
+  },
+  {
+   "id": "control_panel_to_button_2",
+   "type": "prismatic",
+   "parent": "control_panel",
+   "child": "button_2",
+   "axis": [
+    0.4099909,
+    0.8972005,
+    -0.1641302
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0015
+   ],
+   "name": "Left middle button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 219.8983344693116,
+    "damping": 0.9928929662628163,
+    "effort_limit_sim": 0.03326494682491932,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "button_2"
+    ],
+    "subtree_mass_kg": 0.0011207866180902733,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0011207866180902733,
+    "predictive_gravity_bound_n": 0.010994916723465581
+   }
+  },
+  {
+   "id": "control_panel_to_button_3",
+   "type": "prismatic",
+   "parent": "control_panel",
+   "child": "button_3",
+   "axis": [
+    0.4310661,
+    0.8949999,
+    -0.1147048
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0015
+   ],
+   "name": "Left bottom button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 276.538090736791,
+    "damping": 1.248634856007183,
+    "effort_limit_sim": 0.041833081208297436,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "button_3"
+    ],
+    "subtree_mass_kg": 0.0014094703911151426,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0014094703911151426,
+    "predictive_gravity_bound_n": 0.01382690453683955
+   }
+  },
+  {
+   "id": "control_panel_to_button_4",
+   "type": "prismatic",
+   "parent": "control_panel",
+   "child": "button_4",
+   "axis": [
+    -0.053106,
+    0.9809292,
+    -0.1869695
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0015
+   ],
+   "name": "Centre top button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 278.6555742230045,
+    "damping": 1.2581957945414057,
+    "effort_limit_sim": 0.042153401849840844,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "button_4"
+    ],
+    "subtree_mass_kg": 0.0014202628655606753,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0014202628655606753,
+    "predictive_gravity_bound_n": 0.013932778711150225
+   }
+  },
+  {
+   "id": "control_panel_to_button_5",
+   "type": "prismatic",
+   "parent": "control_panel",
+   "child": "button_5",
+   "axis": [
+    -0.0590251,
+    0.9936418,
+    -0.0958752
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0015
+   ],
+   "name": "Centre bottom button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 357.2751135077406,
+    "damping": 1.6131816008460533,
+    "effort_limit_sim": 0.05404651054490185,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "button_5"
+    ],
+    "subtree_mass_kg": 0.0018209740749630002,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0018209740749630002,
+    "predictive_gravity_bound_n": 0.017863755675387033
+   }
+  },
+  {
+   "id": "control_panel_to_button_6",
+   "type": "prismatic",
+   "parent": "control_panel",
+   "child": "button_6",
+   "axis": [
+    -0.4988686,
+    0.8439993,
+    -0.1969651
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0015
+   ],
+   "name": "Right top button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 244.9628958399933,
+    "damping": 1.1060653863608214,
+    "effort_limit_sim": 0.03705656854501021,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "button_6"
+    ],
+    "subtree_mass_kg": 0.0012485366760448182,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0012485366760448182,
+    "predictive_gravity_bound_n": 0.012248144791999666
+   }
+  },
+  {
+   "id": "control_panel_to_button_7",
+   "type": "prismatic",
+   "parent": "control_panel",
+   "child": "button_7",
+   "axis": [
+    -0.4992841,
+    0.8470397,
+    -0.1823159
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0015
+   ],
+   "name": "Right middle button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 232.1540950560847,
+    "damping": 1.0482306226947085,
+    "effort_limit_sim": 0.03511892732550762,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "button_7"
+    ],
+    "subtree_mass_kg": 0.0011832522683796365,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0011832522683796365,
+    "predictive_gravity_bound_n": 0.011607704752804236
+   }
+  },
+  {
+   "id": "control_panel_to_button_8",
+   "type": "prismatic",
+   "parent": "control_panel",
+   "child": "button_8",
+   "axis": [
+    -0.4992525,
+    0.8527695,
+    -0.153399
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0015
+   ],
+   "name": "Right bottom button press",
+   "source": "native AA joint (source-fitted constraints), SI candidate URDF",
+   "drive": {
+    "stiffness": 234.69800100791323,
+    "damping": 1.0597169594716573,
+    "effort_limit_sim": 0.035503754688658844,
+    "velocity_limit_sim": 0.1,
+    "joint_type": "prismatic",
+    "subtree_links": [
+     "button_8"
+    ],
+    "subtree_mass_kg": 0.0011962181498874273,
+    "drive_capacity_prior": null,
+    "position_unit": "m",
+    "effort_unit": "N",
+    "effective_mass_kg": 0.0011962181498874273,
+    "predictive_gravity_bound_n": 0.011734900050395663
+   }
+  },
+  {
+   "id": "jar_collar_to_blade_base",
+   "type": "fixed",
+   "parent": "jar_collar",
+   "child": "blade_base",
+   "axis": null,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limits": null,
+   "source": "reviewed fixed attachment (native handoff), SI candidate URDF"
+  }
+ ],
+ "motion": "motion.json",
+ "robots": null,
+ "teardown": {
+  "worthy": true,
+  "subsystems": [
+   {
+    "id": "base",
+    "name": "Motor base",
+    "parts": [
+     "motor_base",
+     "chrome_band",
+     "jar_seat"
+    ]
+   },
+   {
+    "id": "controls",
+    "name": "Controls",
+    "parts": [
+     "control_panel",
+     "button_1",
+     "button_2",
+     "button_3",
+     "button_4",
+     "button_5",
+     "button_6",
+     "button_7",
+     "button_8"
+    ]
+   },
+   {
+    "id": "jar",
+    "name": "Jar",
+    "parts": [
+     "glass_jar",
+     "jar_handle",
+     "jar_collar"
+    ]
+   },
+   {
+    "id": "blades",
+    "name": "Blades",
+    "parts": [
+     "blade_base",
+     "blade_assembly"
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "status": "fail",
+  "reviewed_at": "2026-11-26T23:10:00Z",
+  "reviewer": "kitchen-blender chain agent (Claude); looked at every evidence file listed",
+  "checks": [
+   {
+    "name": "pipeline gates",
+    "result": "fail",
+    "evidence": "evidence/pipeline-gates.json",
+    "note": "This package's own chain passes end to end: native Articulate Anything (1 call, all 10 joints within the source-fitted constraints), native_asset_physics, the Isaac effort-driven run (numerical_pass_requires_visual_review, all six checks true), link_drag_gate (pass; the jar floor and collar are reported as a stationary housing around the blade) and usd_contract_gate --native-candidate (pass, 17 bodies, 16 joints). It fails on the two scene-level gates that apply because the blender came from the kitchen 17-2 scene run: the run never accepted its post-alignment review of the blender (scale and pose here are this package's own reviewed camera-silhouette refit) and never reached background preparation, so background_remnant_gate never ran (canonical_publication_blockers_20260922.json).",
+    "evidence_more": [
+     "evidence/link-drag-gate.json",
+     "evidence/link-drag-sheet.webp",
+     "evidence/usd-contract-gate.json",
+     "evidence/scale-fit.webp",
+     "evidence/blade-crease-split.webp"
+    ]
+   },
+   {
+    "name": "parts match the object",
+    "result": "pass",
+    "evidence": "evidence/link-sheet.webp",
+    "note": "Compared with camera 95 and capture frame 0421: glass jar with spout and handle, black threaded collar, black jar seat, chrome trim, black control panel with eight buttons in the photographed 3-2-3 layout, black lower base. The blade region is split at the only boundary the SAM3D surface has, the crease where the hub dome meets the bowl floor: the dome (blade lump) turns, the floor and underside (blade base) stay on the collar. Left-column buttons re-cut with the photographed gaps. 17 parts, all 469,836 faces owned once. Not in the surface and not modelled: blade wings (SAM3D made a lump), power cord, feet, the hidden motor; no lid in the photos. Panel and button edges are face-level saw-tooth; SAM3D's own panel relief does not match the photographed layout and stays in the chrome trim."
+   },
+   {
+    "name": "joints move the right parts",
+    "result": "pass",
+    "evidence": "evidence/fk-sweep.webp",
+    "note": "Jar lift raises the jar, handle, collar, blade base and blade together and leaves the seat and base; blade spin turns only the blade lump about the vertical collar axis; each button press moves only its own button 1.5 mm into the panel along its inward normal (the sunk edge shows in the grazing views). Nothing else moves; nothing passes through anything apart from the intended press into the panel."
+   },
+   {
+    "name": "motion matches the film",
+    "result": "pass",
+    "evidence": "evidence/motion-sheet.webp",
+    "note": "No gallery film exists for this object. Reviewed the replay against the run's own recording instead: the force-driven Isaac trace (run_03, 22 s) rendered on the package at seven moments (rest, left top button pressed, centre bottom button pressed, blade at 3.0 and 5.9 rad, jar lifted 0.12 m, back on the seat) beside the plot of every joint against its target. The replay shows what the trace records. The blade turns 338 degrees, not a spin: PhysX wraps an unlimited revolute angle at 2 pi and the runner drives by position."
+   },
+   {
+    "name": "viewer review",
+    "result": "pass",
+    "evidence": "evidence/viewer-sheet.webp",
+    "note": "Reviewed /gallery/kitchen-blender?review at 1440 px and 390 px with the final manifest (headless Chrome over CDP, review tag hidden), in the normal and the tour's X-ray view: tags land on the selected parts (Centre bottom button and Left middle button on the panel, Threaded jar collar on the collar, Blade assembly at the jar bottom where the blade sits inside the jar); the lifted jar stays inside the plate at both widths; nothing floats, falls or is sliced; no ground part and no floor striping. The blade is inside the opaque jar, so its turn shows only in the readout (0.94 turns)."
+   },
+   {
+    "name": "physics plausible",
+    "result": "pass",
+    "evidence": "evidence/physics-plausibility.json",
+    "note": "All 18 rows pass: material, density, volume basis, published mass range, part sum and size."
+   }
+  ]
+ },
+ "notes": [
+  "Geometry is the kitchen run's SAM3D prediction of the blender (469,836 faces, all kept), registered to the capture; it is not observed surface.",
+  "Scale and pose: the run registration (unreviewed corrective placement, silhouette review rejected) was refitted to the run's own SAM masks in four LiDAR-calibrated cameras: scale x0.829, yaw -21 deg, IoU 0.92-0.94 (from 0.54-0.60); height 0.393 m; 0.3923 m per source unit (native_camera_silhouette_scale asset-scale, reviewed).",
+  "Joints are native Articulate Anything output (qwen3.6-35b-a3b) validated against source-fitted constraints; masses are native_asset_physics shell integrals with predictive material priors; motion is the force-driven Isaac (PhysX) trace."
+ ],
+ "gaps": [
+  "No lid in the source photos; none is modelled.",
+  "No feet or power cord in the surface.",
+  "Blade wings are not resolved in the SAM3D surface; the turning part is the predicted blade lump inside the hub-dome crease.",
+  "The hidden motor is not in the surface and not in the physics (total 1.58 kg is the surfaces alone).",
+  "The Isaac runner drives the blade by position and PhysX wraps an unlimited revolute angle at 2 pi, so the recorded blade motion is one 338 degree turn, not a spin.",
+  "Button functions are unresolved (labels unreadable in the capture).",
+  "Panel and button boundaries are face-level (saw-tooth) on the SAM3D surface.",
+  "The kitchen run never accepted its post-alignment review of the blender; the scale and pose here are this package's own camera-silhouette refit."
+ ]
+}
