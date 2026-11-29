@@ -1,20 +1,29 @@
 {
-  "schema": "sceneagent.policy_sister_spz_export.v1",
-  "label": "yam_workcell",
   "source": {
-    "path": "/home/prime/Research/computational_robotics/data_processed/yam_arms_polycam/3dgs/yam_arms_polycam_background_only.ply",
+    "file": "yam_arms_polycam_background_only.ply",
     "sha256": "c6a08020b6957ebe6bd3113302e88ae75edcdb10f9992878f044edc726e053f1",
-    "bytes": 159697113,
-    "totalGaussians": 643933
+    "gaussianCount": 643933
   },
   "output": {
     "file": "yam-workcell.spz",
-    "sha256": "ced301566afe648db03856099f39f62424e13630247cd858cc5d33fbead14ba8",
-    "bytes": 8579450,
-    "gaussianCount": 380000
+    "sha256": "b3254817f20a365e8883de59b79baeb1e5ed7e99484acda63aa01cf6cb4ee734",
+    "bytes": 13645540,
+    "gaussianCount": 600000
   },
-  "nearWorkcellGaussiansRetained100Pct": 188400,
   "uniformScale": 2.1940290533231064,
   "shDegree": 1,
-  "fractionalBits": 15
+  "fractionalBits": 16,
+  "supportCenterMetres": [
+    -0.1,
+    -0.145,
+    0.794
+  ],
+  "supportHalfExtentMetres": [
+    0.17,
+    0.15
+  ],
+  "supportYawDeg": 0,
+  "seatedTabletopGaussians": 6082,
+  "rejectedBySpatialFilter": 34828,
+  "sampledAway": 9105
 }

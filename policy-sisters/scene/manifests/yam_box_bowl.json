@@ -974,20 +974,41 @@
   },
   "background": {
     "file": "background/yam-workcell.spz",
-    "gaussianCount": 380000,
+    "gaussianCount": 600000,
+    "sha256": "b3254817f20a365e8883de59b79baeb1e5ed7e99484acda63aa01cf6cb4ee734",
+    "bytes": 13645540,
+    "shDegree": 1,
     "transform": {
       "position_xyz": [
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0
       ],
       "rotation_wxyz": [
-        1.0,
-        0.0,
-        0.0,
-        0.0
+        1,
+        0,
+        0,
+        0
       ],
       "uniform_scale": 2.1940290533231064
+    },
+    "source": {
+      "file": "yam_arms_polycam_background_only.ply",
+      "sha256": "c6a08020b6957ebe6bd3113302e88ae75edcdb10f9992878f044edc726e053f1",
+      "gaussianCount": 643933
+    },
+    "diagnostics": "background/yam-workcell.diagnostics.json",
+    "support": {
+      "center": [
+        -0.1,
+        -0.145,
+        0.794
+      ],
+      "halfExtent": [
+        0.17,
+        0.15
+      ],
+      "yaw": 0
     }
   },
   "displayAlignment": {

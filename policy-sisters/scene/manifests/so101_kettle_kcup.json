@@ -585,6 +585,28 @@
     {
       "id": "so101_left",
       "name": "SO-101 Left Follower Arm",
+      "fixtures": [
+        {
+          "link_name": "gripper_link",
+          "mesh": "context_so101/fixtures/left_gripper_link.glb"
+        },
+        {
+          "link_name": "lower_arm_link",
+          "mesh": "context_so101/fixtures/left_lower_arm_link.glb"
+        },
+        {
+          "link_name": "shoulder_link",
+          "mesh": "context_so101/fixtures/left_shoulder_link.glb"
+        },
+        {
+          "link_name": "upper_arm_link",
+          "mesh": "context_so101/fixtures/left_upper_arm_link.glb"
+        },
+        {
+          "link_name": "wrist_link",
+          "mesh": "context_so101/fixtures/left_wrist_link.glb"
+        }
+      ],
       "joints": [
         0.95,
         -0.82,
@@ -611,6 +633,31 @@
     {
       "id": "so101_right",
       "name": "SO-101 Right Follower Arm",
+      "fixtures": [
+        {
+          "link_name": "gripper_link",
+          "mesh": "context_so101/fixtures/right_gripper_link.glb"
+        },
+        {
+          "link_name": "lower_arm_link",
+          "mesh": "context_so101/fixtures/right_lower_arm_link.glb"
+        },
+        {
+          "link_name": "shoulder_link",
+          "mesh": "context_so101/fixtures/right_shoulder_link.glb"
+        },
+        {
+          "link_name": "upper_arm_link",
+          "mesh": "context_so101/fixtures/right_upper_arm_link.glb"
+        },
+        {
+          "link_name": "wrist_link",
+          "mesh": "context_so101/fixtures/right_wrist_link.glb"
+        }
+      ],
+      "linkMeshOverrides": {
+        "moving_jaw_so101_v1_link": "robot_so101/right_moving_jaw.glb"
+      },
       "joints": [
         -0.05,
         -0.78,
@@ -658,6 +705,29 @@
           1.0
         ]
       }
+    },
+    {
+      "id": "desk_props",
+      "name": "Plant and shells",
+      "mesh": "context_so101/so101_desk_props.glb",
+      "transform": {
+        "position_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale_xyz": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
     }
   ],
   "cameraProps": [],
@@ -675,6 +745,18 @@
     "fov": 42,
     "autoFit": false
   },
+  "workspaceAppearance": {
+    "hiddenContext": [
+      "desk_props"
+    ],
+    "mesh": "context_so101/fixtures/right_gripper_link.glb",
+    "material": "Neutral grey printed polymer",
+    "color": [
+      0.08,
+      0.22,
+      0.55
+    ]
+  },
   "title": "Dual SO-101 \u00b7 K-Cup in kettle",
   "embodiment": "so101",
   "task": "kettle_kcup",
@@ -686,19 +768,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -714,15 +796,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -738,15 +820,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -814,19 +896,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -842,15 +924,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -866,15 +948,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -942,19 +1024,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -970,15 +1052,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -994,15 +1076,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -1070,19 +1152,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1098,15 +1180,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1122,15 +1204,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -1198,19 +1280,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1226,15 +1308,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1250,15 +1332,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -1326,19 +1408,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1354,15 +1436,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1378,15 +1460,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -1454,19 +1536,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1482,15 +1564,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1506,15 +1588,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -1582,19 +1664,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1610,15 +1692,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1634,15 +1716,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -1710,19 +1792,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1738,15 +1820,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1762,15 +1844,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -1840,19 +1922,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1868,15 +1950,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1892,15 +1974,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               0.95,
@@ -1968,19 +2050,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -1996,15 +2078,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2020,15 +2102,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               0.95,
@@ -2096,19 +2178,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2124,15 +2206,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2148,15 +2230,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               0.95,
@@ -2224,19 +2306,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2252,15 +2334,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2276,15 +2358,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               0.95,
@@ -2352,19 +2434,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2380,15 +2462,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2404,15 +2486,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               0.95,
@@ -2480,19 +2562,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2508,15 +2590,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2532,15 +2614,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               0.95,
@@ -2608,19 +2690,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2636,15 +2718,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2660,15 +2742,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               0.95,
@@ -2736,19 +2818,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2764,15 +2846,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2788,15 +2870,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               0.95,
@@ -2864,19 +2946,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2892,15 +2974,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -2916,15 +2998,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               0.95,
@@ -2994,19 +3076,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3022,15 +3104,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3046,15 +3128,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.05,
@@ -3122,19 +3204,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3150,15 +3232,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3174,15 +3256,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.05,
@@ -3250,19 +3332,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3278,15 +3360,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3302,15 +3384,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.05,
@@ -3378,19 +3460,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3406,15 +3488,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3430,15 +3512,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.05,
@@ -3506,19 +3588,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3534,15 +3616,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3558,15 +3640,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.05,
@@ -3634,19 +3716,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3662,15 +3744,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3686,15 +3768,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.05,
@@ -3762,19 +3844,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3790,15 +3872,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3814,15 +3896,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.05,
@@ -3890,19 +3972,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3918,15 +4000,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -3942,15 +4024,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.05,
@@ -4018,19 +4100,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4046,15 +4128,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4070,15 +4152,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.05,
@@ -4148,19 +4230,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4176,15 +4258,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4200,15 +4282,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -4276,19 +4358,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4304,15 +4386,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4328,15 +4410,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -4404,19 +4486,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4432,15 +4514,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4456,15 +4538,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -4532,19 +4614,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4560,15 +4642,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4584,15 +4666,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -4660,19 +4742,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4688,15 +4770,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4712,15 +4794,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -4788,19 +4870,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4816,15 +4898,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4840,15 +4922,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -4916,19 +4998,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4944,15 +5026,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -4968,15 +5050,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -5044,19 +5126,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5072,15 +5154,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5096,15 +5178,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -5172,19 +5254,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5200,15 +5282,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5224,15 +5306,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -5302,19 +5384,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5330,15 +5412,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5354,15 +5436,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -5430,19 +5512,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5458,15 +5540,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5482,15 +5564,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -5558,19 +5640,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5586,15 +5668,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5610,15 +5692,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -5686,19 +5768,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5714,15 +5796,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5738,15 +5820,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -5814,19 +5896,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5842,15 +5924,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5866,15 +5948,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -5942,19 +6024,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5970,15 +6052,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -5994,15 +6076,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -6070,19 +6152,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6098,15 +6180,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6122,15 +6204,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -6198,19 +6280,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6226,15 +6308,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6250,15 +6332,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -6326,19 +6408,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6354,15 +6436,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6378,15 +6460,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -6456,19 +6538,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6484,15 +6566,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6508,15 +6590,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -6584,19 +6666,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6612,15 +6694,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6636,15 +6718,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -6712,19 +6794,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6740,15 +6822,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6764,15 +6846,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -6840,19 +6922,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6868,15 +6950,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6892,15 +6974,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -6968,19 +7050,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -6996,15 +7078,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -7020,15 +7102,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -7096,19 +7178,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -7124,15 +7206,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -7148,15 +7230,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -7224,19 +7306,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -7252,15 +7334,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -7276,15 +7358,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -7352,19 +7434,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -7380,15 +7462,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -7404,15 +7486,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,
@@ -7480,19 +7562,19 @@
         {
           "id": "power_base",
           "name": "Kettle Power Base",
-          "mesh": "objects/power_base_twin.glb",
+          "mesh": "objects/power_base_so101_dock.glb",
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
+              0.39493,
+              0.19999,
               -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -7508,15 +7590,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.394,
-              0.205,
-              -0.0037
+              0.39493,
+              0.19999,
+              -0.025
             ],
             "rotation_wxyz": [
+              0.01562569,
               0.0,
               0.0,
-              0.0,
-              1.0
+              0.99987791
             ],
             "scale_xyz": [
               1.0,
@@ -7532,15 +7614,15 @@
           "visualYawDeg": 0.0,
           "transform": {
             "position_xyz": [
-              0.282,
-              0.068,
-              0.0008
+              0.29009,
+              0.07999,
+              0.0005
             ],
             "rotation_wxyz": [
-              1.0,
+              0.98306386,
               0.0,
               0.0,
-              0.0
+              -0.18326335
             ],
             "scale_xyz": [
               1.0,

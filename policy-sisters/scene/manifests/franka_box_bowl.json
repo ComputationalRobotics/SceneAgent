@@ -580,20 +580,41 @@
   },
   "background": {
     "file": "background/hcrg-black-table.spz",
-    "gaussianCount": 440000,
+    "gaussianCount": 800000,
+    "sha256": "941e8b0f2b16453393128e9022f1fa20c2471d7bc69d336128c69e46c1b8e0f1",
+    "bytes": 17326923,
+    "shDegree": 1,
     "transform": {
       "position_xyz": [
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0
       ],
       "rotation_wxyz": [
-        1.0,
-        0.0,
-        0.0,
-        0.0
+        1,
+        0,
+        0,
+        0
       ],
       "uniform_scale": 6.360569763987192
+    },
+    "source": {
+      "file": "black_table_room.ply",
+      "sha256": "73cfa24941ad0f93acdfcdac1db35e65bec725d525637137bffd4c4eaa75259d",
+      "gaussianCount": 2137740
+    },
+    "diagnostics": "background/hcrg-black-table.diagnostics.json",
+    "support": {
+      "center": [
+        1.13,
+        1.88,
+        0.845
+      ],
+      "halfExtent": [
+        0.595,
+        0.595
+      ],
+      "yaw": 22.3
     }
   },
   "displayAlignment": {

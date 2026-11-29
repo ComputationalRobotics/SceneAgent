@@ -1,0 +1,29 @@
+{
+  "source": {
+    "file": "mr_ur5e_workcell_background_only.ply",
+    "sha256": "a7cd343e1ce169f4e27630c08671dbccbca6d0b96b6c83529b3f9265e0562015",
+    "gaussianCount": 541571
+  },
+  "output": {
+    "file": "mr-ur5e-workcell-orbit.spz",
+    "sha256": "20b0302327a5eb271ccbc1a37d428b739f6b8f4c357dae9183f3277952009bcf",
+    "bytes": 15661664,
+    "gaussianCount": 444825
+  },
+  "uniformScale": 3.799536631762485,
+  "shDegree": 3,
+  "fractionalBits": 16,
+  "supportCenterMetres": [
+    -0.205,
+    0.145,
+    0.9234
+  ],
+  "supportHalfExtentMetres": [
+    0.185,
+    0.14
+  ],
+  "supportYawDeg": 0,
+  "seatedTabletopGaussians": 823,
+  "rejectedBySpatialFilter": 96746,
+  "sampledAway": 0
+}

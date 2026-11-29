@@ -513,17 +513,11 @@
     ]
   },
   "background": {
-    "file": "background/mr-ur5e-workcell.spz",
-    "format": "spz",
-    "sha256": "e3ee9bbb9295ff31484e28e950c1d5372f3cc1be69d10f9666cd3491945d443e",
-    "bytes": 19594493,
-    "gaussianCount": 541571,
+    "file": "background/mr-ur5e-workcell-orbit.spz",
+    "gaussianCount": 444825,
+    "sha256": "20b0302327a5eb271ccbc1a37d428b739f6b8f4c357dae9183f3277952009bcf",
+    "bytes": 15661664,
     "shDegree": 3,
-    "source": {
-      "path": "data_processed/mr_ur5e_workcell/3dgs/mr_ur5e_workcell_background_only.ply",
-      "sha256": "a7cd343e1ce169f4e27630c08671dbccbca6d0b96b6c83529b3f9265e0562015",
-      "bytes": 134311337
-    },
     "transform": {
       "position_xyz": [
         0.0,
@@ -538,9 +532,24 @@
       ],
       "uniform_scale": 3.799536631762485
     },
-    "encoding": "SPZ v3; full SH3 with no optional 5/4-bit SH reduction; 16 fractional position bits. Numerical quantization is explicit; the original PLY is unchanged.",
-    "quantizationDiagnostics": "background/mr-ur5e-workcell.diagnostics.json",
-    "registration": "Exact metric_world_z_up registration from mr_ur5e_workcell/scene.json applied once."
+    "source": {
+      "file": "mr_ur5e_workcell_background_only.ply",
+      "sha256": "a7cd343e1ce169f4e27630c08671dbccbca6d0b96b6c83529b3f9265e0562015",
+      "gaussianCount": 541571
+    },
+    "diagnostics": "background/mr-ur5e-workcell-orbit.diagnostics.json",
+    "support": {
+      "center": [
+        -0.205,
+        0.145,
+        0.9234
+      ],
+      "halfExtent": [
+        0.185,
+        0.14
+      ],
+      "yaw": 0
+    }
   },
   "displayAlignment": {
     "schema": "sceneagent.workcell_rig_alignment.v1",
@@ -1022,17 +1031,17 @@
   ],
   "camera": {
     "position": [
-      -0.68,
-      0.88,
-      1.62
+      -1.2,
+      0.65,
+      1.88
     ],
     "target": [
       -0.18,
-      0.12,
-      1.12
+      -0.04,
+      1.18
     ],
-    "fov": 43,
-    "purpose": "Free presentation view from the captured ZED 2i stereo camera side of the MassRobotics UR5e workcell."
+    "fov": 51,
+    "autoFit": false
   },
   "title": "UR5e \u00b7 Pick white box into bowl",
   "embodiment": "ur5e",
