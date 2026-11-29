@@ -18,7 +18,7 @@
   "notes": [
    "Full-density SH3 room background (cleared.spz: 1,408,088 Gaussians; cleared-phone.spz: 780,000 Gaussians) with all 1,105,055 segmented object/part Gaussians strictly subtracted.",
    "All 255 room objects and fixtures classified for specific HCRG lab naming and physical_reference_v1.json materials via qwen/qwen3.8-flash on 2-panel context + close-up views.",
-   "24 multi-part articulated objects (9-part Bessey bar clamp 1244 driven by the 30.25 s MuJoCo contact run, plus 23 sweep-articulated room cabinets, drawers, doors, swivel chairs, stools, monitors, Franka Emika Panda arms, Nederman fume arms and bench clamps).",
+   "The recorded robot and Bessey clamp replay the tightening task. Room fixtures and hardwood blocks stay in their rest poses.",
    "Per-Gaussian static/dynamic friction and restitution fused from physics_priors_v2.npz; masses and densities reconciled via scripts/physics-plausibility.py."
   ]
  },
@@ -910,7 +910,7 @@
    "track_body": "native_object_000",
    "split": false,
    "unsplit_reason": "Single solid hardwood test block clamped between the jaws.",
-   "simulated": "Compressed between the fixed jaw pad and swivel pad during the recorded clamping run",
+   "simulated": "Hardwood block held at its initial pose between the clamp pads",
    "parts": [
     {
      "id": "body",
@@ -1075,7 +1075,7 @@
    "track_body": "native_object_001",
    "split": false,
    "unsplit_reason": "Single solid hardwood test block clamped between the jaws.",
-   "simulated": "Compressed between the fixed jaw pad and swivel pad during the recorded clamping run",
+   "simulated": "Hardwood block held at its initial pose between the clamp pads",
    "parts": [
     {
      "id": "body",
@@ -1524,7 +1524,7 @@
     "swivel_seat_assembly": "parts/1073_swivel_seat_assembly.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "caster_star_base",
@@ -1673,7 +1673,7 @@
       -0.42,
       0.42
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Vertical gas-lift column axis"
     }
    ],
@@ -2010,7 +2010,7 @@
     "lower_drawer": "parts/1077_lower_drawer.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "cabinet_case",
@@ -2178,7 +2178,7 @@
       0.0,
       0.28
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "HCRG_Cabinet1077_SourceFit03 slide rail"
     },
     {
@@ -2201,7 +2201,7 @@
       0.0,
       0.3
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "HCRG_Cabinet1077_SourceFit03 slide rail"
     }
    ],
@@ -2630,7 +2630,7 @@
     "right_hinged_door": "parts/1082_right_hinged_door.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "flight_case_body",
@@ -2843,7 +2843,7 @@
       0.0,
       1.35
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Flight-case side piano hinge"
     },
     {
@@ -2866,7 +2866,7 @@
       -1.35,
       0.0
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Flight-case side piano hinge"
     }
    ],
@@ -2956,7 +2956,7 @@
     "right_door": "parts/1087_right_door.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "cabinet_case",
@@ -3124,7 +3124,7 @@
       -1.52,
       0.0
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "HCRG_Cabinet1087_SourceFit hinge axis"
     },
     {
@@ -3147,7 +3147,7 @@
       0.0,
       1.52
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "HCRG_Cabinet1087_SourceFit hinge axis"
     }
    ],
@@ -3754,7 +3754,7 @@
     "lower_boom_and_hood": "parts/1096_lower_boom_and_hood.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "upper_boom_and_mount",
@@ -3902,7 +3902,7 @@
       -0.35,
       0.35
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Nederman friction swivel joint"
     }
    ],
@@ -4331,7 +4331,7 @@
     "display_panel": "parts/1102_display_panel.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "monitor_stand",
@@ -4465,7 +4465,7 @@
       -0.2,
       0.26
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "VESA display tilt pivot"
     }
    ],
@@ -4568,7 +4568,7 @@
     "display_panel": "parts/1103_display_panel.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "monitor_stand",
@@ -4702,7 +4702,7 @@
       -0.2,
       0.26
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "VESA display tilt pivot"
     }
    ],
@@ -4805,7 +4805,7 @@
     "swivel_seat_assembly": "parts/1106_swivel_seat_assembly.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "caster_star_base",
@@ -4945,7 +4945,7 @@
       -0.42,
       0.42
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Vertical gas-lift column axis"
     }
    ],
@@ -5034,7 +5034,7 @@
     "swivel_seat_assembly": "parts/1108_swivel_seat_assembly.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "caster_star_base",
@@ -5174,7 +5174,7 @@
       -0.42,
       0.42
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Vertical gas-lift column axis"
     }
    ],
@@ -5265,7 +5265,7 @@
     "swivel_seat_assembly": "parts/1115_swivel_seat_assembly.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "caster_star_base",
@@ -5414,7 +5414,7 @@
       -0.42,
       0.42
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Vertical gas-lift column axis"
     }
    ],
@@ -5995,7 +5995,7 @@
     "display_panel": "parts/1127_display_panel.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "monitor_stand",
@@ -6129,7 +6129,7 @@
       -0.2,
       0.26
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "VESA display tilt pivot"
     }
    ],
@@ -6649,7 +6649,7 @@
     "wrist_and_gripper": "parts/1133_wrist_and_gripper.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "base_and_shoulder",
@@ -6814,7 +6814,7 @@
       -0.38,
       0.38
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Franka Panda J1 vertical axis"
     },
     {
@@ -6837,7 +6837,7 @@
       -0.32,
       0.32
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Franka Panda distal pitch axis"
     }
    ],
@@ -6925,7 +6925,7 @@
     "wrist_and_gripper": "parts/1134_wrist_and_gripper.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "base_and_shoulder",
@@ -7090,7 +7090,7 @@
       -0.38,
       0.38
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Franka Panda J1 vertical axis"
     },
     {
@@ -7113,7 +7113,7 @@
       -0.32,
       0.32
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Franka Panda distal pitch axis"
     }
    ],
@@ -7200,7 +7200,7 @@
     "glazed_door_leaf": "parts/1150_glazed_door_leaf.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "door_frame_jamb",
@@ -7319,7 +7319,7 @@
       -1.25,
       0.0
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Partition jamb vertical hinge"
     }
    ],
@@ -7833,7 +7833,7 @@
     "right_cabinet_door": "parts/1170_right_cabinet_door.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "counter_and_carcass",
@@ -8001,7 +8001,7 @@
       -1.42,
       0.0
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Under-sink vertical jamb hinge"
     },
     {
@@ -8024,7 +8024,7 @@
       0.0,
       1.42
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Under-sink vertical jamb hinge"
     }
    ],
@@ -8112,7 +8112,7 @@
     "right_door": "parts/1171_right_door.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "cabinet_case",
@@ -8280,7 +8280,7 @@
       -1.52,
       0.0
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "HCRG_Cabinet1171_SourceFit hinge axis"
     },
     {
@@ -8303,7 +8303,7 @@
       0.0,
       1.52
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "HCRG_Cabinet1171_SourceFit hinge axis"
     }
    ],
@@ -8552,7 +8552,7 @@
     "bottom_drawer": "parts/1173_bottom_drawer.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "cabinet_housing",
@@ -8768,7 +8768,7 @@
       0.0,
       0.3
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Workbench wall normal drawer slide"
     },
     {
@@ -8791,7 +8791,7 @@
       0.0,
       0.3
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Workbench wall normal drawer slide"
     },
     {
@@ -8814,7 +8814,7 @@
       0.0,
       0.3
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Workbench wall normal drawer slide"
     }
    ],
@@ -8904,7 +8904,7 @@
     "bottom_drawer": "parts/1175_bottom_drawer.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "cabinet_housing",
@@ -9120,7 +9120,7 @@
       0.0,
       0.3
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Workbench wall normal drawer slide"
     },
     {
@@ -9143,7 +9143,7 @@
       0.0,
       0.3
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Workbench wall normal drawer slide"
     },
     {
@@ -9166,7 +9166,7 @@
       0.0,
       0.3
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Workbench wall normal drawer slide"
     }
    ],
@@ -9254,7 +9254,7 @@
     "lower_boom_and_hood": "parts/1176_lower_boom_and_hood.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "upper_boom_and_mount",
@@ -9402,7 +9402,7 @@
       -0.35,
       0.35
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Nederman friction swivel joint"
     }
    ],
@@ -11788,7 +11788,7 @@
     "sliding_jaw_and_screw": "parts/1242_sliding_jaw_and_screw.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "bar_and_fixed_jaw",
@@ -11916,7 +11916,7 @@
       0.0,
       0.06
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Principal clamp rail axis"
     }
    ],
@@ -35884,7 +35884,7 @@
     "sliding_jaw_and_screw": "parts/30081_sliding_jaw_and_screw.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "bar_and_fixed_jaw",
@@ -36012,7 +36012,7 @@
       0.0,
       0.06
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Principal clamp rail axis"
     }
    ],
@@ -38843,7 +38843,7 @@
     "swivel_seat_assembly": "parts/59001_swivel_seat_assembly.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "caster_star_base",
@@ -38992,7 +38992,7 @@
       -0.42,
       0.42
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Vertical gas-lift column axis"
     }
    ],
@@ -41084,7 +41084,7 @@
     "glazed_door_leaf": "parts/southwest_partition_door_glazed_door_leaf.spz"
    },
    "split": true,
-   "simulated": "Multi-part articulated laboratory fixture; select to inspect parts, joint axes and constitutive physics",
+   "simulated": "Shown in its captured pose with inferred joint axes and ranges",
    "parts": [
     {
      "id": "door_frame_jamb",
@@ -41203,7 +41203,7 @@
       -1.25,
       0.0
      ],
-     "driven_by": "sweep",
+     "driven_by": "static",
      "source": "Partition jamb vertical hinge"
     }
    ],
@@ -43139,7 +43139,7 @@
    {
     "name": "recorded_workcell_sync",
     "result": "pass",
-    "note": "726-frame dual-Sharpa tightening run synced to 9-part bar clamp 1244 and wood coupons."
+    "note": "726-frame dual-Sharpa tightening run drives the robot and nine-part clamp."
    }
   ]
  }
