@@ -1,0 +1,39 @@
+{
+  "source": "Geary Blvd, San Francisco — DJI aerial capture (1.8 km corridor, hog_20m.ply)",
+  "camera": {
+    "position_xyz": [
+      -1.15,
+      -1.75,
+      0.85
+    ],
+    "target_xyz": [
+      0.0,
+      0.0,
+      0.02
+    ],
+    "fov_deg": 42
+  },
+  "splat": "geary/hero-full.spz",
+  "background_splats": [
+    "geary/hero-full.spz",
+    "geary/background-outer.spz"
+  ],
+  "objects": [
+    {
+      "id": "geary_block",
+      "name": "Star of the Sea Church",
+      "mesh": "geary/geary-block.glb?v=zup-1"
+    }
+  ],
+  "capture": {
+    "name": "Star of the Sea Church",
+    "mesh": "geary/geary-block.glb?v=zup-1",
+    "rotation_wxyz": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "robots": []
+}
