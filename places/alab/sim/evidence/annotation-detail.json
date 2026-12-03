@@ -1,0 +1,31 @@
+{
+  "original_objects_reviewed": 272,
+  "updated_or_new_objects": 110,
+  "updated_original_objects": 90,
+  "object_count": 292,
+  "source_rows": 1577793,
+  "parts": 580,
+  "recovered_original_rows": 28450,
+  "individual_books": 27,
+  "individual_boxes": 6,
+  "instrument_and_case_features": 113,
+  "knobs": 50,
+  "static_objects": 291,
+  "animated_finger_joints": 15,
+  "photo_features": 146,
+  "photo_center_hits": 145,
+  "photo_features_hit": 146,
+  "second_camera_book_and_box_hits": 33,
+  "hand_asset_files_preserved": 44,
+  "all_object_and_part_capture_bytes_verified": true,
+  "native_source_ids_verified": true,
+  "native_cycle": {
+    "final_open_error_degrees": 0.19415192249099011,
+    "minimum_finger_joint_travel_degrees": 49.03321944338648,
+    "actuators": 40,
+    "joints": 40,
+    "compiled_bodies": 581,
+    "compiled_meshes": 580
+  },
+  "stationary_homepage_diagram_panels": 7
+}

@@ -1,0 +1,14 @@
+{
+  "original_registered": 549,
+  "additional_source_rig_poses": 21,
+  "registered_views_tested": 519,
+  "p95_translation_m_and_rotation_deg": [
+    0.006522780661727519,
+    0.13086051514441435
+  ],
+  "elevation_step_m": [
+    -0.003850461726903422,
+    0.0012926091572446478,
+    0.6991503352253063
+  ]
+}

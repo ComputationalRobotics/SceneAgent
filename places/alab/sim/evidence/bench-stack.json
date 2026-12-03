@@ -1,0 +1,87 @@
+{
+  "revision": 8,
+  "ownership_changes": {
+    "-2 to 86": 15,
+    "-2 to 3015": 1196,
+    "-2 to 4045": 835,
+    "20 to 3015": 159,
+    "86 to 4045": 13,
+    "86 to 6098": 4,
+    "3015 to 20": 14,
+    "3015 to 95": 3,
+    "3015 to 6098": 15,
+    "4045 to 86": 46,
+    "4045 to 95": 40,
+    "4045 to 3015": 479,
+    "4045 to 6098": 26,
+    "6098 to 3015": 23
+  },
+  "source": {
+    "source_rows": 1549343,
+    "objects": 272,
+    "parts": 387,
+    "spz_files_compared_with_original_ply": 437,
+    "all_source_bytes_match": true,
+    "all_source_ids_unique": true,
+    "stack": {
+      "86": {
+        "rows": 5301,
+        "parts": 18
+      },
+      "3015": {
+        "rows": 3571,
+        "parts": 6
+      },
+      "4045": {
+        "rows": 1776,
+        "parts": 6
+      }
+    }
+  },
+  "photographic_surface_picks": {
+    "correct": 61,
+    "total": 61
+  },
+  "photo_opacity": {
+    "correct": 60,
+    "total": 61,
+    "exception": "At the left transparent edge of the lower bulb in frame 0295, the background contributes more opacity than the glass. The pick hits the glass."
+  },
+  "native": {
+    "native_links_checked": 30,
+    "native_samples": 301,
+    "native_peak_transform_change": 0.0,
+    "joints": 40,
+    "engine": "3.13.0",
+    "motion": "Replay of the recorded room joint coordinates with the manually operable stopcock at its captured rest angle."
+  },
+  "browser": {
+    "parts": [
+      18,
+      6,
+      6
+    ],
+    "cycle_seconds": 9.5,
+    "sample_times": [
+      0,
+      0.6,
+      1.2,
+      1.8,
+      2.4,
+      3,
+      3.6,
+      4.2,
+      4.8,
+      5.4,
+      6,
+      6.6,
+      7.2,
+      7.8,
+      8.4,
+      9,
+      9.5
+    ],
+    "zero_surface_displacement": true,
+    "direct_clicks": 16
+  }
+}

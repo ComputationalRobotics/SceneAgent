@@ -1,0 +1,9 @@
+{
+  "scene_objects": 292,
+  "links": 580,
+  "source_rows": 1577793,
+  "oriented_contact_shapes": 37651,
+  "articulated_joints": 40,
+  "meters_per_unit": 1.0,
+  "up_axis": "Z"
+}

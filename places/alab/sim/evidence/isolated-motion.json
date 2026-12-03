@@ -1,0 +1,242 @@
+[
+  {
+    "object": 5,
+    "joint": "leaf_joint",
+    "achieved_fraction": 1.0000001332190473,
+    "commanded": -0.41250000000000003
+  },
+  {
+    "object": 9,
+    "joint": "lid_joint",
+    "achieved_fraction": 0.9922180605242927,
+    "commanded": 0.6375
+  },
+  {
+    "object": 20,
+    "joint": "upper_drawer_joint",
+    "achieved_fraction": 1.0000002804512549,
+    "commanded": 0.165
+  },
+  {
+    "object": 20,
+    "joint": "lower_door_joint",
+    "achieved_fraction": 1.0007757598524443,
+    "commanded": -0.5625
+  },
+  {
+    "object": 44,
+    "joint": "left_door_joint",
+    "achieved_fraction": 1.0001657306021554,
+    "commanded": -0.54
+  },
+  {
+    "object": 44,
+    "joint": "center_door_joint",
+    "achieved_fraction": 1.000001561129052,
+    "commanded": 0.48750000000000004
+  },
+  {
+    "object": 44,
+    "joint": "upper_drawer_joint",
+    "achieved_fraction": 1.0000004047917377,
+    "commanded": 0.135
+  },
+  {
+    "object": 44,
+    "joint": "middle_drawer_joint",
+    "achieved_fraction": 1.000000404780742,
+    "commanded": 0.135
+  },
+  {
+    "object": 44,
+    "joint": "lower_drawer_joint",
+    "achieved_fraction": 1.0000004048456184,
+    "commanded": 0.135
+  },
+  {
+    "object": 65,
+    "joint": "palm_joint",
+    "achieved_fraction": 1.0063418931271453,
+    "commanded": 0.09375
+  },
+  {
+    "object": 65,
+    "joint": "thumb_metacarpal_joint",
+    "achieved_fraction": 0.9920288546590947,
+    "commanded": 0.24
+  },
+  {
+    "object": 65,
+    "joint": "thumb_proximal_joint",
+    "achieved_fraction": 1.004643936923681,
+    "commanded": 0.34500000000000003
+  },
+  {
+    "object": 65,
+    "joint": "thumb_distal_joint",
+    "achieved_fraction": 1.0012727188278088,
+    "commanded": 0.3525
+  },
+  {
+    "object": 65,
+    "joint": "index_proximal_joint",
+    "achieved_fraction": 1.0047881130037315,
+    "commanded": 0.5549999999999999
+  },
+  {
+    "object": 65,
+    "joint": "index_middle_joint",
+    "achieved_fraction": 1.006920520796891,
+    "commanded": 0.705
+  },
+  {
+    "object": 65,
+    "joint": "index_distal_joint",
+    "achieved_fraction": 1.000539093707006,
+    "commanded": 0.41250000000000003
+  },
+  {
+    "object": 65,
+    "joint": "middle_proximal_joint",
+    "achieved_fraction": 1.0318764242402245,
+    "commanded": 0.6000000000000001
+  },
+  {
+    "object": 65,
+    "joint": "middle_middle_joint",
+    "achieved_fraction": 1.0082904377871373,
+    "commanded": 0.75
+  },
+  {
+    "object": 65,
+    "joint": "middle_distal_joint",
+    "achieved_fraction": 1.0008746102324422,
+    "commanded": 0.44999999999999996
+  },
+  {
+    "object": 65,
+    "joint": "ring_proximal_joint",
+    "achieved_fraction": 1.026071581584961,
+    "commanded": 0.6375
+  },
+  {
+    "object": 65,
+    "joint": "ring_middle_joint",
+    "achieved_fraction": 1.0060735787924364,
+    "commanded": 0.78
+  },
+  {
+    "object": 65,
+    "joint": "ring_distal_joint",
+    "achieved_fraction": 1.000589484508062,
+    "commanded": 0.47250000000000003
+  },
+  {
+    "object": 65,
+    "joint": "little_proximal_joint",
+    "achieved_fraction": 1.0172418194241517,
+    "commanded": 0.675
+  },
+  {
+    "object": 65,
+    "joint": "little_middle_joint",
+    "achieved_fraction": 1.0044710486120116,
+    "commanded": 0.7725
+  },
+  {
+    "object": 65,
+    "joint": "little_distal_joint",
+    "achieved_fraction": 1.0003016447595163,
+    "commanded": 0.48
+  },
+  {
+    "object": 86,
+    "joint": "tap_plug_joint",
+    "achieved_fraction": 1.0000100248887789,
+    "commanded": 0.5249999999999999
+  },
+  {
+    "object": 105,
+    "joint": "gate_joint",
+    "achieved_fraction": 1.0000000219891978,
+    "commanded": 0.48750000000000004
+  },
+  {
+    "object": 121,
+    "joint": "boom_joint",
+    "achieved_fraction": 1.0026357281955762,
+    "commanded": 0.18
+  },
+  {
+    "object": 121,
+    "joint": "head_joint",
+    "achieved_fraction": 1.0106245063409138,
+    "commanded": -0.255
+  },
+  {
+    "object": 126,
+    "joint": "west_wing_joint",
+    "achieved_fraction": 0.9999999999999996,
+    "commanded": -0.22499999999999998
+  },
+  {
+    "object": 126,
+    "joint": "south_wing_joint",
+    "achieved_fraction": 0.9999999999999996,
+    "commanded": 0.24
+  },
+  {
+    "object": 2006,
+    "joint": "upper_drawer_joint",
+    "achieved_fraction": 1.00000078159896,
+    "commanded": 0.09
+  },
+  {
+    "object": 2006,
+    "joint": "middle_drawer_joint",
+    "achieved_fraction": 1.0000007815781236,
+    "commanded": 0.09
+  },
+  {
+    "object": 2006,
+    "joint": "lower_drawer_joint",
+    "achieved_fraction": 1.0000007815673972,
+    "commanded": 0.09
+  },
+  {
+    "object": 3096,
+    "joint": "arm_joint",
+    "achieved_fraction": 0.9662966463573331,
+    "commanded": 0.17250000000000001
+  },
+  {
+    "object": 3096,
+    "joint": "head_joint",
+    "achieved_fraction": 1.00464039600939,
+    "commanded": -0.255
+  },
+  {
+    "object": 3102,
+    "joint": "jaw_joint",
+    "achieved_fraction": 1.0000978543134065,
+    "commanded": 0.01575
+  },
+  {
+    "object": 3102,
+    "joint": "tommy_bar_joint",
+    "achieved_fraction": 0.9930483157215371,
+    "commanded": 0.5249999999999999
+  },
+  {
+    "object": 4040,
+    "joint": "boom_joint",
+    "achieved_fraction": 1.0055692882981782,
+    "commanded": 0.18
+  },
+  {
+    "object": 4040,
+    "joint": "head_joint",
+    "achieved_fraction": 0.9858568227040699,
+    "commanded": -0.255
+  }
+]

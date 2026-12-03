@@ -1,0 +1,48 @@
+{
+  "partition": {
+    "served_source_rows": 1577793,
+    "every_served_row_drawn_exactly_once": true,
+    "total_objects": 292,
+    "total_parts": 580,
+    "total_joints": 40,
+    "objects_with_joints": 13,
+    "room_structure_rows": 679216,
+    "unresolved_interior_rows": 4641,
+    "outside_or_subfloor_rows": 3617,
+    "completion_rows": 5301,
+    "source_sha256": "69f8466b338b6488390c9f024bb1034861232c8e268e790a5bf3578524cc8bf0",
+    "annotation_rows_by_class": {
+      "object": 883490,
+      "unresolved_reconstruction": 8258,
+      "architectural_surface": 679216,
+      "grouped_clutter": 6829
+    }
+  },
+  "converted_meshes": 157,
+  "verified_hover_overlays": 1,
+  "hand": {
+    "links": 17,
+    "joints": 16,
+    "capture_rows": 8990,
+    "blended_rows": 2769,
+    "inferred_joint_lining": 0,
+    "fist_validation": "hand-fist.json",
+    "fitted_bend_surface_samples": 28250
+  },
+  "isolated_drive_min_fraction": 0.9662966463573331,
+  "scene_drive_below_90_percent": [
+    "o5_leaf",
+    "o9_lid",
+    "o44_left_door",
+    "o105_gate",
+    "o121_boom",
+    "o126_west_wing",
+    "o126_south_wing",
+    "o3096_arm"
+  ],
+  "full_scene_hand_min_fraction": 0.9994520656030823,
+  "sam2_mask_observations": 1354,
+  "bench_stack": "bench-stack.json",
+  "annotation_detail": "annotation-detail.json",
+  "website_playback": "website-motion.json"
+}

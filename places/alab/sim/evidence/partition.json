@@ -1,0 +1,19 @@
+{
+  "served_source_rows": 1577793,
+  "every_served_row_drawn_exactly_once": true,
+  "total_objects": 292,
+  "total_parts": 580,
+  "total_joints": 40,
+  "objects_with_joints": 13,
+  "room_structure_rows": 679216,
+  "unresolved_interior_rows": 4641,
+  "outside_or_subfloor_rows": 3617,
+  "completion_rows": 5301,
+  "source_sha256": "69f8466b338b6488390c9f024bb1034861232c8e268e790a5bf3578524cc8bf0",
+  "annotation_rows_by_class": {
+    "object": 883490,
+    "unresolved_reconstruction": 8258,
+    "architectural_surface": 679216,
+    "grouped_clutter": 6829
+  }
+}

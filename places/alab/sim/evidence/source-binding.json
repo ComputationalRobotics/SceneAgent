@@ -1,0 +1,15 @@
+{
+  "source_rows": 1577793,
+  "exclusive_owner_count": 292,
+  "exclusive_part_count": 580,
+  "every_object_spz_matches_exact_source_rows": true,
+  "every_part_spz_matches_its_source_rows": true,
+  "max_xyz_quantization_error_m": 0.0001220703125,
+  "each_part_has_surface_pick": true,
+  "distinct_capture_views_checked": 570,
+  "registered_median_psnr_db": 24.28,
+  "recovered_median_psnr_db": 26.33,
+  "fixed_skin_weight_sum": 255,
+  "skin_weights_checked": 8990,
+  "urdf_axes_and_parents_checked": 40
+}

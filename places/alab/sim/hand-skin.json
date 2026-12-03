@@ -1,0 +1,141 @@
+{
+  "object": "65",
+  "bones": [
+    "forearm",
+    "palm",
+    "thumb_metacarpal",
+    "thumb_proximal",
+    "thumb_distal",
+    "index_proximal",
+    "index_middle",
+    "index_distal",
+    "middle_proximal",
+    "middle_middle",
+    "middle_distal",
+    "ring_proximal",
+    "ring_middle",
+    "ring_distal",
+    "little_proximal",
+    "little_middle",
+    "little_distal"
+  ],
+  "parts": {
+    "forearm": [
+      0,
+      2880
+    ],
+    "palm": [
+      2880,
+      1358
+    ],
+    "thumb_metacarpal": [
+      4238,
+      445
+    ],
+    "thumb_proximal": [
+      4683,
+      240
+    ],
+    "thumb_distal": [
+      4923,
+      137
+    ],
+    "index_proximal": [
+      5060,
+      273
+    ],
+    "index_middle": [
+      5333,
+      376
+    ],
+    "index_distal": [
+      5709,
+      290
+    ],
+    "middle_proximal": [
+      5999,
+      388
+    ],
+    "middle_middle": [
+      6387,
+      371
+    ],
+    "middle_distal": [
+      6758,
+      299
+    ],
+    "ring_proximal": [
+      7057,
+      361
+    ],
+    "ring_middle": [
+      7418,
+      319
+    ],
+    "ring_distal": [
+      7737,
+      235
+    ],
+    "little_proximal": [
+      7972,
+      474
+    ],
+    "little_middle": [
+      8446,
+      331
+    ],
+    "little_distal": [
+      8777,
+      213
+    ]
+  },
+  "binary": "hand-skin.bin",
+  "method": "Dual quaternion blending along the measured finger chains",
+  "blended_samples": 2769,
+  "flex_appearance": {
+    "palm": "objects/65--palm-flex.spz",
+    "thumb_metacarpal": "objects/65--thumb_metacarpal-flex.spz",
+    "thumb_proximal": "objects/65--thumb_proximal-flex.spz",
+    "thumb_distal": "objects/65--thumb_distal-flex.spz",
+    "index_proximal": "objects/65--index_proximal-flex.spz",
+    "index_middle": "objects/65--index_middle-flex.spz",
+    "index_distal": "objects/65--index_distal-flex.spz",
+    "middle_proximal": "objects/65--middle_proximal-flex.spz",
+    "middle_middle": "objects/65--middle_middle-flex.spz",
+    "middle_distal": "objects/65--middle_distal-flex.spz",
+    "ring_proximal": "objects/65--ring_proximal-flex.spz",
+    "ring_middle": "objects/65--ring_middle-flex.spz",
+    "ring_distal": "objects/65--ring_distal-flex.spz",
+    "little_proximal": "objects/65--little_proximal-flex.spz",
+    "little_middle": "objects/65--little_middle-flex.spz",
+    "little_distal": "objects/65--little_distal-flex.spz"
+  },
+  "flex_support": {
+    "thumb": {
+      "splat": "objects/65--thumb-bend-surface.spz",
+      "offset": 0,
+      "count": 5100
+    },
+    "index": {
+      "splat": "objects/65--index-bend-surface.spz",
+      "offset": 5100,
+      "count": 6250
+    },
+    "middle": {
+      "splat": "objects/65--middle-bend-surface.spz",
+      "offset": 11350,
+      "count": 6250
+    },
+    "ring": {
+      "splat": "objects/65--ring-bend-surface.spz",
+      "offset": 17600,
+      "count": 5750
+    },
+    "little": {
+      "splat": "objects/65--little-bend-surface.spz",
+      "offset": 23350,
+      "count": 4900
+    }
+  },
+  "flex_support_weights": "hand-bend-weights.bin"
+}

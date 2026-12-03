@@ -1,0 +1,71 @@
+{
+  "65": {
+    "restored_raw_rows": 3833,
+    "before": 5157,
+    "after": 8990,
+    "new_part_counts": {
+      "ring_distal": 235,
+      "ring_proximal": 361,
+      "index_proximal": 273,
+      "middle_proximal": 388,
+      "palm": 1358,
+      "forearm": 2880,
+      "index_middle": 376,
+      "thumb_metacarpal": 445,
+      "index_distal": 290,
+      "middle_middle": 371,
+      "thumb_distal": 137,
+      "ring_middle": 319,
+      "middle_distal": 299,
+      "little_distal": 213,
+      "little_proximal": 474,
+      "little_middle": 331,
+      "thumb_proximal": 240
+    },
+    "reassigned_to": {},
+    "reassigned_from": {
+      "-2": 3833
+    }
+  },
+  "tag_source_views": [
+    255,
+    237,
+    443,
+    413
+  ],
+  "86": {
+    "restored_raw_rows": 1352,
+    "before": 3623,
+    "after": 5257,
+    "new_part_counts": {
+      "middle": 917,
+      "lower": 310,
+      "notice": 1141,
+      "dip_tube": 271,
+      "upper": 883,
+      "tap_body": 91,
+      "trap_upper": 296,
+      "side_arm": 96,
+      "lower_plug": 64,
+      "stopper": 158,
+      "mouth": 44,
+      "upper_neck": 292,
+      "trap_lower": 339,
+      "tap_plug": 48,
+      "lower_neck": 150,
+      "trap_waist": 64,
+      "trap_rim": 54,
+      "outlet": 39
+    },
+    "reassigned_to": {
+      "20": 11,
+      "6098": 15,
+      "4045": 27,
+      "3015": 14
+    },
+    "reassigned_from": {
+      "-2": 1352,
+      "4045": 349
+    }
+  }
+}

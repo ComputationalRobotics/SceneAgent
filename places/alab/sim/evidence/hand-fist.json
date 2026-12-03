@@ -1,0 +1,149 @@
+{
+  "hand_source_rows": 8990,
+  "independently_driven_finger_joints": 15,
+  "native_period_s": 4.75,
+  "digit_motion": {
+    "thumb": {
+      "closed_degrees": [
+        61.13,
+        67.04,
+        49.03
+      ],
+      "isaac_closed_degrees": [
+        61.0,
+        61.02,
+        44.9
+      ],
+      "tip_travel_mm": 72.3,
+      "links": {
+        "thumb_metacarpal": {
+          "rows": 445,
+          "median_travel_mm": 24.82
+        },
+        "thumb_proximal": {
+          "rows": 240,
+          "median_travel_mm": 53.08
+        },
+        "thumb_distal": {
+          "rows": 137,
+          "median_travel_mm": 66.47
+        }
+      }
+    },
+    "index": {
+      "closed_degrees": [
+        80.26,
+        95.97,
+        64.97
+      ],
+      "isaac_closed_degrees": [
+        72.46,
+        76.88,
+        60.18
+      ],
+      "tip_travel_mm": 153.74,
+      "links": {
+        "index_proximal": {
+          "rows": 273,
+          "median_travel_mm": 24.59
+        },
+        "index_middle": {
+          "rows": 376,
+          "median_travel_mm": 83.73
+        },
+        "index_distal": {
+          "rows": 290,
+          "median_travel_mm": 131.63
+        }
+      }
+    },
+    "middle": {
+      "closed_degrees": [
+        84.13,
+        98.39,
+        67.14
+      ],
+      "isaac_closed_degrees": [
+        83.29,
+        97.86,
+        67.22
+      ],
+      "tip_travel_mm": 169.42,
+      "links": {
+        "middle_proximal": {
+          "rows": 388,
+          "median_travel_mm": 45.58
+        },
+        "middle_middle": {
+          "rows": 371,
+          "median_travel_mm": 101.48
+        },
+        "middle_distal": {
+          "rows": 299,
+          "median_travel_mm": 155.51
+        }
+      }
+    },
+    "ring": {
+      "closed_degrees": [
+        87.27,
+        105.88,
+        67.96
+      ],
+      "isaac_closed_degrees": [
+        87.0,
+        105.88,
+        67.99
+      ],
+      "tip_travel_mm": 156.6,
+      "links": {
+        "ring_proximal": {
+          "rows": 361,
+          "median_travel_mm": 44.8
+        },
+        "ring_middle": {
+          "rows": 319,
+          "median_travel_mm": 105.72
+        },
+        "ring_distal": {
+          "rows": 235,
+          "median_travel_mm": 145.09
+        }
+      }
+    },
+    "little": {
+      "closed_degrees": [
+        90.23,
+        109.88,
+        71.98
+      ],
+      "isaac_closed_degrees": [
+        90.0,
+        109.9,
+        72.0
+      ],
+      "tip_travel_mm": 128.28,
+      "links": {
+        "little_proximal": {
+          "rows": 474,
+          "median_travel_mm": 28.9
+        },
+        "little_middle": {
+          "rows": 331,
+          "median_travel_mm": 86.56
+        },
+        "little_distal": {
+          "rows": 213,
+          "median_travel_mm": 121.33
+        }
+      }
+    }
+  },
+  "max_gaussian_reopen_error_mm": 0.361,
+  "wrist_pivot_drift_mm": 0.0,
+  "isaac_max_reopen_angle_deg": 0.18,
+  "mujoco_max_reopen_angle_deg": 0.194,
+  "fitted_bend_samples": 28250,
+  "appearance": "All original Gaussian centers and skin weights are retained. During flexion their local footprints and diffuse colors adapt. A fitted surface sampled from the photographed finger cross sections supplies coverage where flexion exposes skin.",
+  "motion_evidence": "The captured hand is static. The fist is an authored motion driven and recorded in the assembled MuJoCo room and separately checked in Isaac Sim."
+}

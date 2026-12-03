@@ -1,0 +1,145 @@
+{
+  "244": {
+    "fit_inliers": 329,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 418,
+    "median_old_and_refit_error_px": [
+      7.28883500624991,
+      0.6057026984727245
+    ],
+    "refit_used": true
+  },
+  "251": {
+    "fit_inliers": 998,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 1023,
+    "median_old_and_refit_error_px": [
+      1.5477342723607441,
+      0.3629163846885773
+    ],
+    "refit_used": true
+  },
+  "248": {
+    "fit_inliers": 198,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 255,
+    "median_old_and_refit_error_px": [
+      5.301256771745142,
+      0.5589742883962058
+    ],
+    "refit_used": true
+  },
+  "259": {
+    "fit_inliers": 794,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 823,
+    "median_old_and_refit_error_px": [
+      5.3339547884032195,
+      0.35445945531203854
+    ],
+    "refit_used": true
+  },
+  "543": {
+    "fit_inliers": 627,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 666,
+    "median_old_and_refit_error_px": [
+      3.219762898650786,
+      0.41737821949627885
+    ],
+    "refit_used": true
+  },
+  "544": {
+    "fit_inliers": 1009,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 1048,
+    "median_old_and_refit_error_px": [
+      4.5499887363696505,
+      0.3462383962999641
+    ],
+    "refit_used": true
+  },
+  "255": {
+    "fit_inliers": 678,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 733,
+    "median_old_and_refit_error_px": [
+      2.8673897997977122,
+      0.4176094380064923
+    ],
+    "refit_used": true
+  },
+  "237": {
+    "fit_inliers": 566,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 612,
+    "median_old_and_refit_error_px": [
+      3.0012625719667327,
+      0.4472871094231555
+    ],
+    "refit_used": true
+  },
+  "443": {
+    "fit_inliers": 708,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 735,
+    "median_old_and_refit_error_px": [
+      3.0144340505635405,
+      0.34773901444988237
+    ],
+    "refit_used": true
+  },
+  "413": {
+    "fit_inliers": 551,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 580,
+    "median_old_and_refit_error_px": [
+      3.835192905375882,
+      0.403082951373091
+    ],
+    "refit_used": true
+  },
+  "295": {
+    "fit_inliers": 483,
+    "excluded_targets": [
+      65,
+      86
+    ],
+    "held_out_points": 515,
+    "median_old_and_refit_error_px": [
+      2.4045893787916057,
+      0.38434757607333486
+    ],
+    "refit_used": true
+  }
+}

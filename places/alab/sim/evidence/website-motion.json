@@ -1,0 +1,21 @@
+{
+  "duration_s": 4.75,
+  "animated_object": "65",
+  "rigid_object_tracks": 0,
+  "driven_finger_joints": 15,
+  "fixed_object_count": 291,
+  "fixed_pick_surface_count": 563,
+  "checks_s": [
+    0,
+    0.95,
+    2.4,
+    3.55,
+    4.74
+  ],
+  "manual_reopen": true,
+  "mobile": true,
+  "entry_points": [
+    "/places/alab",
+    "/#scene-alab"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "source_view": 259,
+  "method": "All pixels within the conservatively traced visible digit regions. Unseen or overlapping regions outside the traces are excluded. The winning digit must contribute at least 0.098 opacity.",
+  "per_digit": {
+    "index": {
+      "visible_roi_pixels": 2687,
+      "matching_pixels": 2687,
+      "fraction": 1.0
+    },
+    "middle": {
+      "visible_roi_pixels": 2127,
+      "matching_pixels": 2127,
+      "fraction": 1.0
+    },
+    "ring": {
+      "visible_roi_pixels": 2129,
+      "matching_pixels": 2129,
+      "fraction": 1.0
+    },
+    "little": {
+      "visible_roi_pixels": 1295,
+      "matching_pixels": 1295,
+      "fraction": 1.0
+    },
+    "thumb": {
+      "visible_roi_pixels": 1463,
+      "matching_pixels": 1463,
+      "fraction": 1.0
+    }
+  }
+}

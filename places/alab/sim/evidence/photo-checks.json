@@ -1,0 +1,182 @@
+{
+  "method": "Center and both sides of visible width at multiple heights in independent photographs. Counts require the expected part to dominate the opacity-composited source-Gaussian rendering.",
+  "per_view": {
+    "244": {
+      "thumb": {
+        "correct": 18,
+        "samples": 18,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "index": {
+        "correct": 18,
+        "samples": 18,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "middle": {
+        "correct": 21,
+        "samples": 21,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "ring": {
+        "correct": 21,
+        "samples": 21,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "little": {
+        "correct": 18,
+        "samples": 18,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "251": {
+      "thumb": {
+        "correct": 15,
+        "samples": 15,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "index": {
+        "correct": 21,
+        "samples": 21,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "middle": {
+        "correct": 18,
+        "samples": 18,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "ring": {
+        "correct": 18,
+        "samples": 18,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "little": {
+        "correct": 15,
+        "samples": 15,
+        "matches_per_band_tip_to_base": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "295": {
+      "trap_upper": {
+        "correct": 2,
+        "samples": 2
+      },
+      "stopper": {
+        "correct": 2,
+        "samples": 2
+      },
+      "upper": {
+        "correct": 3,
+        "samples": 3
+      },
+      "upper_neck": {
+        "correct": 1,
+        "samples": 1
+      },
+      "middle": {
+        "correct": 3,
+        "samples": 3
+      },
+      "lower_neck": {
+        "correct": 1,
+        "samples": 1
+      },
+      "side_arm": {
+        "correct": 1,
+        "samples": 1
+      },
+      "notice": {
+        "correct": 3,
+        "samples": 3
+      },
+      "lower_plug": {
+        "correct": 1,
+        "samples": 1
+      },
+      "lower": {
+        "correct": 1,
+        "samples": 2
+      }
+    }
+  },
+  "disagreements": [
+    [
+      295,
+      "lower",
+      116,
+      212,
+      "notice",
+      29.6
+    ]
+  ]
+}

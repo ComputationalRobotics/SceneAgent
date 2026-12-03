@@ -1,6 +1,6 @@
 {
   "source": "Animal Logic ALab v2.3.0 \u00b7 ASWF DPEL (CC-BY-4.0)",
-  "splat": "../places/alab/sim/background.spz",
+  "splat": "alab/context/background.spz",
   "background": {
     "position_xyz": [
       0.0,
@@ -32,7 +32,7 @@
     {
       "id": "4",
       "name": "Flower pot",
-      "mesh": "../places/alab/sim/objects/4.glb",
+      "mesh": "alab/context/objects/4.glb",
       "matrix": [
         -0.1385463,
         -0.00473,
@@ -56,7 +56,7 @@
     {
       "id": "5",
       "name": "Wooden door",
-      "mesh": "../places/alab/sim/objects/5.glb",
+      "mesh": "alab/context/objects/5.glb",
       "matrix": [
         1.8060572,
         0.1057365,
@@ -80,7 +80,7 @@
     {
       "id": "7",
       "name": "Soccer ball",
-      "mesh": "../places/alab/sim/objects/7.glb",
+      "mesh": "alab/context/objects/7.glb",
       "matrix": [
         -0.1816159,
         0.0693956,
@@ -104,7 +104,7 @@
     {
       "id": "9",
       "name": "Cooler",
-      "mesh": "../places/alab/sim/objects/9.glb",
+      "mesh": "alab/context/objects/9.glb",
       "matrix": [
         0.3486542,
         0.0,
@@ -123,12 +123,25 @@
         0.0,
         1.0
       ],
+      "motion_origin": {
+        "position_xyz": [
+          1.73136,
+          -2.4463,
+          0.13574
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "still": false
     },
     {
       "id": "13",
       "name": "Storage container",
-      "mesh": "../places/alab/sim/objects/13.glb",
+      "mesh": "alab/context/objects/13.glb",
       "matrix": [
         -0.0631446,
         0.0,
@@ -151,7 +164,7 @@
     {
       "id": "14",
       "name": "Orange hanging square lantern",
-      "mesh": "../places/alab/sim/objects/14.glb",
+      "mesh": "alab/context/objects/14.glb",
       "matrix": [
         0.3678778,
         0.0926131,
@@ -175,7 +188,7 @@
     {
       "id": "15",
       "name": "Hanging macrame terracotta planter",
-      "mesh": "../places/alab/sim/objects/15.glb",
+      "mesh": "alab/context/objects/15.glb",
       "matrix": [
         0.0433568,
         0.06415,
@@ -199,7 +212,7 @@
     {
       "id": "20",
       "name": "Workbench cabinet",
-      "mesh": "../places/alab/sim/objects/20.glb",
+      "mesh": "alab/context/objects/20.glb",
       "matrix": [
         2.8739098,
         -0.0390066,
@@ -222,7 +235,7 @@
     {
       "id": "22",
       "name": "Coiled cable",
-      "mesh": "../places/alab/sim/objects/22.glb",
+      "mesh": "alab/context/objects/22.glb",
       "matrix": [
         0.1573918,
         0.0,
@@ -240,12 +253,25 @@
         0.0,
         0.0,
         1.0
-      ]
+      ],
+      "motion_origin": {
+        "position_xyz": [
+          -0.90346,
+          0.76744,
+          0.1841
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "id": "23",
       "name": "Coiled dark bench cable",
-      "mesh": "../places/alab/sim/objects/23.glb",
+      "mesh": "alab/context/objects/23.glb",
       "matrix": [
         -0.0253132,
         -0.0541654,
@@ -268,7 +294,7 @@
     {
       "id": "24",
       "name": "Cardboard box",
-      "mesh": "../places/alab/sim/objects/24.glb",
+      "mesh": "alab/context/objects/24.glb",
       "matrix": [
         -0.3292525,
         0.0648129,
@@ -286,12 +312,25 @@
         0.0,
         0.0,
         1.0
-      ]
+      ],
+      "motion_origin": {
+        "position_xyz": [
+          -1.16843,
+          0.78235,
+          0.31297
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "id": "27",
       "name": "Bar stool",
-      "mesh": "../places/alab/sim/objects/27.glb",
+      "mesh": "alab/context/objects/27.glb",
       "matrix": [
         -0.0301123,
         -0.0019041,
@@ -309,12 +348,25 @@
         0.0,
         0.0,
         1.0
-      ]
+      ],
+      "motion_origin": {
+        "position_xyz": [
+          -0.59025,
+          0.16567,
+          0.31528
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "id": "28",
       "name": "Fire extinguisher",
-      "mesh": "../places/alab/sim/objects/28.glb",
+      "mesh": "alab/context/objects/28.glb",
       "matrix": [
         -0.4381384,
         -0.0676353,
@@ -338,7 +390,7 @@
     {
       "id": "40",
       "name": "Television",
-      "mesh": "../places/alab/sim/objects/40.glb",
+      "mesh": "alab/context/objects/40.glb",
       "matrix": [
         -0.0996675,
         0.0,
@@ -357,12 +409,25 @@
         0.0,
         1.0
       ],
+      "motion_origin": {
+        "position_xyz": [
+          2.19954,
+          -2.40105,
+          1.0941
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "still": false
     },
     {
       "id": "42",
       "name": "Watering can",
-      "mesh": "../places/alab/sim/objects/42.glb",
+      "mesh": "alab/context/objects/42.glb",
       "matrix": [
         0.4212721,
         0.0,
@@ -381,12 +446,25 @@
         0.0,
         1.0
       ],
+      "motion_origin": {
+        "position_xyz": [
+          2.39857,
+          -2.09516,
+          1.12638
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "still": false
     },
     {
       "id": "43",
       "name": "Glass bottle",
-      "mesh": "../places/alab/sim/objects/43.glb",
+      "mesh": "alab/context/objects/43.glb",
       "matrix": [
         0.2730584,
         -0.0025333,
@@ -410,7 +488,7 @@
     {
       "id": "44",
       "name": "Green sink cabinet",
-      "mesh": "../places/alab/sim/objects/44.glb",
+      "mesh": "alab/context/objects/44.glb",
       "matrix": [
         0.1577079,
         0.0,
@@ -434,7 +512,7 @@
     {
       "id": "45",
       "name": "Planter box",
-      "mesh": "../places/alab/sim/objects/45.glb",
+      "mesh": "alab/context/objects/45.glb",
       "matrix": [
         -0.0386206,
         0.0052201,
@@ -458,7 +536,7 @@
     {
       "id": "52",
       "name": "Metal workbench",
-      "mesh": "../places/alab/sim/objects/52.glb",
+      "mesh": "alab/context/objects/52.glb",
       "matrix": [
         0.1995514,
         0.0,
@@ -481,7 +559,7 @@
     {
       "id": "55",
       "name": "Fire extinguisher",
-      "mesh": "../places/alab/sim/objects/55.glb",
+      "mesh": "alab/context/objects/55.glb",
       "matrix": [
         0.2016366,
         0.0,
@@ -505,7 +583,7 @@
     {
       "id": "56",
       "name": "Wooden stand",
-      "mesh": "../places/alab/sim/objects/56.glb",
+      "mesh": "alab/context/objects/56.glb",
       "matrix": [
         0.3377389,
         0.0,
@@ -523,12 +601,25 @@
         0.0,
         0.0,
         1.0
-      ]
+      ],
+      "motion_origin": {
+        "position_xyz": [
+          1.23473,
+          0.97702,
+          1.10673
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "id": "58",
       "name": "Tall teal windowsill glass bottle",
-      "mesh": "../places/alab/sim/objects/58.glb",
+      "mesh": "alab/context/objects/58.glb",
       "matrix": [
         0.0032187,
         0.0096417,
@@ -552,7 +643,7 @@
     {
       "id": "60",
       "name": "Tesla coil",
-      "mesh": "../places/alab/sim/objects/60.glb",
+      "mesh": "alab/context/objects/60.glb",
       "matrix": [
         -0.3118405,
         0.0229328,
@@ -575,7 +666,7 @@
     {
       "id": "62",
       "name": "Oscilloscope",
-      "mesh": "../places/alab/sim/objects/62.glb",
+      "mesh": "alab/context/objects/62.glb",
       "matrix": [
         0.0899685,
         0.0,
@@ -598,7 +689,7 @@
     {
       "id": "65",
       "name": "Mannequin hand",
-      "mesh": "../places/alab/sim/objects/65.glb",
+      "mesh": "alab/context/objects/65.glb",
       "matrix": [
         0.4228915,
         0.0,
@@ -644,7 +735,7 @@
     {
       "id": "67",
       "name": "Glass bottle",
-      "mesh": "../places/alab/sim/objects/67.glb",
+      "mesh": "alab/context/objects/67.glb",
       "matrix": [
         0.0593066,
         0.0139226,
@@ -667,7 +758,7 @@
     {
       "id": "68",
       "name": "Glass flask",
-      "mesh": "../places/alab/sim/objects/68.glb",
+      "mesh": "alab/context/objects/68.glb",
       "matrix": [
         0.1245973,
         -0.0292187,
@@ -690,7 +781,7 @@
     {
       "id": "78",
       "name": "Glass bottle",
-      "mesh": "../places/alab/sim/objects/78.glb",
+      "mesh": "alab/context/objects/78.glb",
       "matrix": [
         0.1519487,
         0.0,
@@ -708,12 +799,25 @@
         0.0,
         0.0,
         1.0
-      ]
+      ],
+      "motion_origin": {
+        "position_xyz": [
+          -1.26669,
+          1.21945,
+          1.13329
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "id": "80",
       "name": "Notebook",
-      "mesh": "../places/alab/sim/objects/80.glb",
+      "mesh": "alab/context/objects/80.glb",
       "matrix": [
         0.1374684,
         0.0101821,
@@ -736,7 +840,7 @@
     {
       "id": "84",
       "name": "Glass bottle",
-      "mesh": "../places/alab/sim/objects/84.glb",
+      "mesh": "alab/context/objects/84.glb",
       "matrix": [
         -0.0978497,
         0.0,
@@ -759,7 +863,7 @@
     {
       "id": "86",
       "name": "Glass apparatus",
-      "mesh": "../places/alab/sim/objects/86.glb",
+      "mesh": "alab/context/objects/86.glb",
       "matrix": [
         -0.3419918,
         -0.0634775,
@@ -777,12 +881,25 @@
         0.0,
         0.0,
         1.0
-      ]
+      ],
+      "motion_origin": {
+        "position_xyz": [
+          -0.9064,
+          0.91353,
+          1.22126
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "id": "88",
       "name": "Glass flask",
-      "mesh": "../places/alab/sim/objects/88.glb",
+      "mesh": "alab/context/objects/88.glb",
       "matrix": [
         -0.1469403,
         0.0132073,
@@ -805,7 +922,7 @@
     {
       "id": "89",
       "name": "Glass bottle",
-      "mesh": "../places/alab/sim/objects/89.glb",
+      "mesh": "alab/context/objects/89.glb",
       "matrix": [
         0.0910577,
         -0.0224885,
@@ -828,7 +945,7 @@
     {
       "id": "90",
       "name": "Glass bottle",
-      "mesh": "../places/alab/sim/objects/90.glb",
+      "mesh": "alab/context/objects/90.glb",
       "matrix": [
         0.0119593,
         0.0067221,
@@ -851,7 +968,7 @@
     {
       "id": "91",
       "name": "Glass flask",
-      "mesh": "../places/alab/sim/objects/91.glb",
+      "mesh": "alab/context/objects/91.glb",
       "matrix": [
         0.0959263,
         -0.0150548,
@@ -874,7 +991,7 @@
     {
       "id": "95",
       "name": "Glass jar",
-      "mesh": "../places/alab/sim/objects/95.glb",
+      "mesh": "alab/context/objects/95.glb",
       "matrix": [
         -0.179145,
         0.0,
@@ -892,12 +1009,25 @@
         0.0,
         0.0,
         1.0
-      ]
+      ],
+      "motion_origin": {
+        "position_xyz": [
+          -0.7709,
+          0.89885,
+          1.07431
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "id": "97",
       "name": "Wooden tripod",
-      "mesh": "../places/alab/sim/objects/97.glb",
+      "mesh": "alab/context/objects/97.glb",
       "matrix": [
         -0.2043137,
         0.017901,
@@ -920,7 +1050,7 @@
     {
       "id": "99",
       "name": "Water dispenser",
-      "mesh": "../places/alab/sim/objects/99.glb",
+      "mesh": "alab/context/objects/99.glb",
       "matrix": [
         -0.3935116,
         0.0007777,
@@ -939,12 +1069,25 @@
         0.0,
         1.0
       ],
+      "motion_origin": {
+        "position_xyz": [
+          -2.68322,
+          1.05976,
+          1.35513
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "still": false
     },
     {
       "id": "100",
       "name": "Shelving unit",
-      "mesh": "../places/alab/sim/objects/100.glb",
+      "mesh": "alab/context/objects/100.glb",
       "matrix": [
         -0.2488945,
         -0.0105739,
@@ -967,7 +1110,7 @@
     {
       "id": "105",
       "name": "Wooden gate",
-      "mesh": "../places/alab/sim/objects/105.glb",
+      "mesh": "alab/context/objects/105.glb",
       "matrix": [
         1.7286908,
         0.2905668,
@@ -991,7 +1134,7 @@
     {
       "id": "108",
       "name": "Welding cart",
-      "mesh": "../places/alab/sim/objects/108.glb",
+      "mesh": "alab/context/objects/108.glb",
       "matrix": [
         1.3401063,
         0.0,
@@ -1010,12 +1153,25 @@
         0.0,
         1.0
       ],
+      "motion_origin": {
+        "position_xyz": [
+          1.91282,
+          -0.76038,
+          0.57452
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "still": false
     },
     {
       "id": "116",
       "name": "Draped furniture",
-      "mesh": "../places/alab/sim/objects/116.glb",
+      "mesh": "alab/context/objects/116.glb",
       "matrix": [
         -0.3017791,
         0.0,
@@ -1039,7 +1195,7 @@
     {
       "id": "126",
       "name": "Room divider",
-      "mesh": "../places/alab/sim/objects/126.glb",
+      "mesh": "alab/context/objects/126.glb",
       "matrix": [
         -0.6233656,
         0.0,
@@ -1063,7 +1219,7 @@
     {
       "id": "141",
       "name": "Toy figure",
-      "mesh": "../places/alab/sim/objects/141.glb",
+      "mesh": "alab/context/objects/141.glb",
       "matrix": [
         -0.0242614,
         -0.177759,
@@ -1086,7 +1242,7 @@
     {
       "id": "121",
       "name": "Parabolic studio reflector on C-stand",
-      "mesh": "../places/alab/sim/objects/121.glb",
+      "mesh": "alab/context/objects/121.glb",
       "matrix": [
         0.2171982,
         0.0,
@@ -1110,7 +1266,7 @@
     {
       "id": "123",
       "name": "Studio strobe power pack",
-      "mesh": "../places/alab/sim/objects/123.glb",
+      "mesh": "alab/context/objects/123.glb",
       "matrix": [
         0.0115272,
         -0.2147817,
@@ -1134,7 +1290,7 @@
     {
       "id": "1001",
       "name": "Metal garden shovel",
-      "mesh": "../places/alab/sim/objects/1001.glb",
+      "mesh": "alab/context/objects/1001.glb",
       "matrix": [
         0.1316131,
         0.0,
@@ -1158,7 +1314,7 @@
     {
       "id": "1013",
       "name": "Pink ceramic piggy bank",
-      "mesh": "../places/alab/sim/objects/1013.glb",
+      "mesh": "alab/context/objects/1013.glb",
       "matrix": [
         0.1473143,
         0.0,
@@ -1182,7 +1338,7 @@
     {
       "id": "1015",
       "name": "White mannequin head with Brodie helmet",
-      "mesh": "../places/alab/sim/objects/1015.glb",
+      "mesh": "alab/context/objects/1015.glb",
       "matrix": [
         0.3821508,
         0.0,
@@ -1205,7 +1361,7 @@
     {
       "id": "1024",
       "name": "Floral insulated thermos flask",
-      "mesh": "../places/alab/sim/objects/1024.glb",
+      "mesh": "alab/context/objects/1024.glb",
       "matrix": [
         -0.3218926,
         0.0,
@@ -1224,12 +1380,25 @@
         0.0,
         1.0
       ],
+      "motion_origin": {
+        "position_xyz": [
+          2.20023,
+          -0.25182,
+          1.45035
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "still": false
     },
     {
       "id": "2009",
       "name": "Science Box dial signal generator",
-      "mesh": "../places/alab/sim/objects/2009.glb",
+      "mesh": "alab/context/objects/2009.glb",
       "matrix": [
         0.2350639,
         0.0,
@@ -1252,7 +1421,7 @@
     {
       "id": "2048",
       "name": "Spacelab board game box",
-      "mesh": "../places/alab/sim/objects/2048.glb",
+      "mesh": "alab/context/objects/2048.glb",
       "matrix": [
         0.3134153,
         0.0,
@@ -1275,7 +1444,7 @@
     {
       "id": "2049",
       "name": "Orange metal toolbox",
-      "mesh": "../places/alab/sim/objects/2049.glb",
+      "mesh": "alab/context/objects/2049.glb",
       "matrix": [
         0.2530854,
         0.0,
@@ -1293,12 +1462,25 @@
         0.0,
         0.0,
         1.0
-      ]
+      ],
+      "motion_origin": {
+        "position_xyz": [
+          -0.23749,
+          1.29456,
+          1.07219
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "id": "2053",
       "name": "Vintage yellow floral fertilizer tin",
-      "mesh": "../places/alab/sim/objects/2053.glb",
+      "mesh": "alab/context/objects/2053.glb",
       "matrix": [
         -0.1037458,
         0.0,
@@ -1317,12 +1499,25 @@
         0.0,
         1.0
       ],
+      "motion_origin": {
+        "position_xyz": [
+          2.28625,
+          -1.23401,
+          1.09634
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "still": false
     },
     {
       "id": "2081",
       "name": "Black plastic seedling tray",
-      "mesh": "../places/alab/sim/objects/2081.glb",
+      "mesh": "alab/context/objects/2081.glb",
       "matrix": [
         0.2309798,
         0.0,
@@ -1341,12 +1536,25 @@
         0.0,
         1.0
       ],
+      "motion_origin": {
+        "position_xyz": [
+          1.7591,
+          -2.45558,
+          0.40777
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "still": false
     },
     {
       "id": "3000",
       "name": "Compound laboratory microscope",
-      "mesh": "../places/alab/sim/objects/3000.glb",
+      "mesh": "alab/context/objects/3000.glb",
       "matrix": [
         -0.016178,
         0.0,
@@ -1369,7 +1577,7 @@
     {
       "id": "3015",
       "name": "Magnetic hotplate stirrer",
-      "mesh": "../places/alab/sim/objects/3015.glb",
+      "mesh": "alab/context/objects/3015.glb",
       "matrix": [
         0.0771304,
         -0.0044178,
@@ -1387,12 +1595,25 @@
         0.0,
         0.0,
         1.0
-      ]
+      ],
+      "motion_origin": {
+        "position_xyz": [
+          -0.90451,
+          0.85438,
+          1.02018
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "id": "3033",
       "name": "Portable retro CRT monitor",
-      "mesh": "../places/alab/sim/objects/3033.glb",
+      "mesh": "alab/context/objects/3033.glb",
       "matrix": [
         0.2095363,
         0.0,
@@ -1415,7 +1636,7 @@
     {
       "id": "3096",
       "name": "Articulated magnifying desk lamp",
-      "mesh": "../places/alab/sim/objects/3096.glb",
+      "mesh": "alab/context/objects/3096.glb",
       "matrix": [
         -0.3830294,
         0.0,
@@ -1438,7 +1659,7 @@
     {
       "id": "3102",
       "name": "Cast-iron swivel bench vise",
-      "mesh": "../places/alab/sim/objects/3102.glb",
+      "mesh": "alab/context/objects/3102.glb",
       "matrix": [
         0.0238225,
         0.0,

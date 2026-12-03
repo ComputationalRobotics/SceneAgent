@@ -1,0 +1,102 @@
+{
+  "original_ply_rows": 2274589,
+  "hand_rows": 8990,
+  "raw_rows_searched_in_finger_region": 5332,
+  "rows_within_20mm_above_z_1_30m": 5332,
+  "raw_rows_in_that_envelope_missing_from_hand": 0,
+  "fingers": {
+    "thumb": 822,
+    "index": 939,
+    "middle": 1058,
+    "ring": 915,
+    "little": 1018
+  },
+  "heldout_matching_pixels": 9701,
+  "heldout_tested_pixels": 9701,
+  "negative_interdigital_probes": {
+    "view": 244,
+    "crop_pixels_xy_and_digit_opacity_255": [
+      [
+        110,
+        68,
+        0
+      ],
+      [
+        110,
+        78,
+        0
+      ],
+      [
+        110,
+        90,
+        0
+      ],
+      [
+        110,
+        103,
+        0
+      ],
+      [
+        110,
+        114,
+        0
+      ],
+      [
+        139,
+        66,
+        0
+      ],
+      [
+        139,
+        78,
+        1
+      ],
+      [
+        139,
+        91,
+        2
+      ],
+      [
+        139,
+        105,
+        5
+      ],
+      [
+        139,
+        119,
+        8
+      ],
+      [
+        139,
+        133,
+        11
+      ],
+      [
+        168,
+        100,
+        0
+      ],
+      [
+        168,
+        112,
+        0
+      ],
+      [
+        168,
+        123,
+        0
+      ],
+      [
+        168,
+        134,
+        0
+      ],
+      [
+        168,
+        145,
+        0
+      ]
+    ],
+    "all_below_half_opacity": true
+  }
+}

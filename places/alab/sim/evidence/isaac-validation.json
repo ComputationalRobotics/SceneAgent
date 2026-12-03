@@ -1,0 +1,127 @@
+{
+  "engine": "Isaac Sim PhysX",
+  "stage_opened": true,
+  "hand_joints": 16,
+  "joint_names": [
+    "joint_palm",
+    "joint_thumb_metacarpal",
+    "joint_index_proximal",
+    "joint_middle_proximal",
+    "joint_ring_proximal",
+    "joint_little_proximal",
+    "joint_thumb_proximal",
+    "joint_index_middle",
+    "joint_middle_middle",
+    "joint_ring_middle",
+    "joint_little_middle",
+    "joint_thumb_distal",
+    "joint_index_distal",
+    "joint_middle_distal",
+    "joint_ring_distal",
+    "joint_little_distal"
+  ],
+  "drives": {
+    "thumb": {
+      "commanded": [
+        0.17600001394748688,
+        0.2529999911785126,
+        0.25850000977516174
+      ],
+      "radians": [
+        0.17494608461856842,
+        0.25382858514785767,
+        0.2587960958480835
+      ],
+      "achieved_fraction": [
+        0.9940117597579956,
+        1.0032750368118286,
+        1.001145362854004
+      ],
+      "max_undriven_radians": 0.0001363283663522452
+    },
+    "index": {
+      "commanded": [
+        0.40700000524520874,
+        0.5170000195503235,
+        0.30250000953674316
+      ],
+      "radians": [
+        0.4168253242969513,
+        0.5227718353271484,
+        0.30309057235717773
+      ],
+      "achieved_fraction": [
+        1.0241408348083496,
+        1.0111640691757202,
+        1.0019522905349731
+      ],
+      "max_undriven_radians": 0.00022059095499571413
+    },
+    "middle": {
+      "commanded": [
+        0.4400000274181366,
+        0.550000011920929,
+        0.33000001311302185
+      ],
+      "radians": [
+        0.45702818036079407,
+        0.557859480381012,
+        0.33073368668556213
+      ],
+      "achieved_fraction": [
+        1.0387003421783447,
+        1.0142899751663208,
+        1.002223253250122
+      ],
+      "max_undriven_radians": 0.0003002553712576628
+    },
+    "ring": {
+      "commanded": [
+        0.4675000011920929,
+        0.5719999670982361,
+        0.3465000092983246
+      ],
+      "radians": [
+        0.4821063280105591,
+        0.5776973962783813,
+        0.34703585505485535
+      ],
+      "achieved_fraction": [
+        1.0312434434890747,
+        1.0099605321884155,
+        1.0015465021133423
+      ],
+      "max_undriven_radians": 0.00025176742929033935
+    },
+    "little": {
+      "commanded": [
+        0.4950000047683716,
+        0.5665000081062317,
+        0.35200002789497375
+      ],
+      "radians": [
+        0.5053131580352783,
+        0.5704627633094788,
+        0.35233330726623535
+      ],
+      "achieved_fraction": [
+        1.0208346843719482,
+        1.0069952011108398,
+        1.0009467601776123
+      ],
+      "max_undriven_radians": 0.00020539015531539917
+    },
+    "stopcock": {
+      "commanded": [
+        0.38499999046325684
+      ],
+      "radians": [
+        0.3849998712539673
+      ],
+      "achieved_fraction": [
+        0.9999997019767761
+      ],
+      "max_undriven_radians": 0.0
+    }
+  }
+}
