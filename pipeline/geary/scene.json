@@ -17,13 +17,13 @@
   "annotation_manifest": "geary/geary-scene-objects.json",
   "background_splats": [
     "geary/hero-full.spz",
-    "geary/background-outer.spz"
+    "geary/background-corridor.spz"
   ],
   "objects": [
     {
       "id": "geary_block",
       "name": "Star of the Sea Church",
-      "mesh": "geary/geary-block.glb?v=zup-1"
+      "mesh": "geary/star-of-the-sea-textured.glb"
     }
   ],
   "capture": {
