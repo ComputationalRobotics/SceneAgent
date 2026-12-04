@@ -6,6 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
         <base href="">
         <link rel="stylesheet" href="./index.css">
+        <link rel="stylesheet" href="./inspector.css">
         <script type="module">
             const createImage = (url) => {
                 const img = new Image();
@@ -563,6 +564,8 @@
                 const canvas = document.getElementById('application-canvas');
                 const settingsJson = await settings;
                 const viewer = await main(canvas, settingsJson, config);
+                const { attachGarageInspector } = await import('./inspector.js');
+                await attachGarageInspector(viewer, canvas);
             });
         </script>
     </body>

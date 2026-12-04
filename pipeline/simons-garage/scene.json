@@ -1,0 +1,48 @@
+{
+  "source": "Garage v2 by simonbethke, CC BY 4.0",
+  "camera": {
+    "position_xyz": [
+      -4,
+      -6,
+      3.3
+    ],
+    "target_xyz": [
+      0,
+      0,
+      0
+    ],
+    "fov_deg": 48
+  },
+  "objects": [
+    {
+      "id": "registered",
+      "name": "16 accepted primary-graph garage objects",
+      "mesh": "simons-garage/registered-objects.glb"
+    },
+    {
+      "id": "bucket",
+      "name": "Blue bucket and wire handle",
+      "mesh": "simons-garage/bucket.glb",
+      "still": false
+    }
+  ],
+  "capture": {
+    "name": "Blue bucket and wire handle",
+    "mesh": "simons-garage/bucket.glb",
+    "rotation_wxyz": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "articulated": {
+    "object": "bucket",
+    "window_s": [
+      0.01,
+      8.01
+    ]
+  },
+  "motion": "simons-garage/motion.json",
+  "robots": []
+}

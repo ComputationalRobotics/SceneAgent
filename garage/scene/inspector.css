@@ -1,0 +1,43 @@
+#garage-tools, #garage-card, #garage-hover {
+  --paper: #faf9f5;
+  --ink: #20201d;
+  --accent: #981e36;
+  color: var(--ink);
+  font: 14px/1.4 Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+#garage-tools *, #garage-card * { box-sizing: border-box; touch-action: manipulation; }
+#garage-tools { position: fixed; z-index: 8; left: 12px; top: 12px; max-width: calc(100% - 24px); }
+#garage-bar { display:flex; gap: 4px; align-items: stretch; flex-wrap:wrap; }
+#garage-tools button, #garage-tools input, #garage-card button {
+  font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); padding: 6px 10px; border-radius: 0;
+}
+#garage-tools button, #garage-card button { cursor:pointer; }
+#garage-tools [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#garage-tools input { width: clamp(120px,22vw,230px); }
+#garage-tools button:disabled { opacity:.7; cursor: wait; }
+#garage-tools :focus-visible, #garage-card :focus-visible { outline: 3px solid #d77b35; outline-offset: 1px; }
+#garage-results { max-width: 310px; max-height: min(250px,42vh); background: var(--paper); border:1px solid var(--ink); margin-top:4px; overflow:auto; overscroll-behavior: contain; touch-action:pan-y; }
+#garage-results button { display:block; width:100%; border:0; border-bottom:1px solid #d5d0c9; text-align:left; touch-action:pan-y; }
+#garage-results button:hover { text-decoration:underline; }
+#garage-results p, #garage-status { padding:5px 8px; }
+#garage-status { width:fit-content; background:var(--paper); margin-top:4px; }
+#garage-card { position:fixed; z-index:7; top:12px; right:12px; width:min(305px,42%); max-height:calc(100% - 74px); overflow:auto; padding:12px 14px; border:1px solid var(--ink); border-top:3px solid var(--accent); background:var(--paper); overscroll-behavior:contain; touch-action:pan-y; }
+#garage-card * { touch-action:pan-y; }
+#garage-card header { display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+#garage-card h2 { margin:0; font-size:19px; line-height:1.2; }
+#garage-card button { font-size:12px; padding:2px 6px; }
+#garage-card dl { display:grid; grid-template-columns:minmax(5em,auto) minmax(0,1fr); column-gap:12px; row-gap:5px; margin-top:10px; }
+#garage-card dt { color:#615d55; } #garage-card dd { margin:0; overflow-wrap:anywhere; }
+#garage-card details { margin-top:10px; border-top:1px solid #c4c0b6; padding-top:7px; }
+#garage-card summary { cursor:pointer; font-weight:600; }
+#garage-card li { margin:6px 0 0 16px; }
+#garage-hover { position:fixed; z-index:9; padding:4px 7px; background:var(--paper); border:1px solid var(--ink); pointer-events:none; max-width:230px; }
+#garage-tools [hidden], #garage-card[hidden], #garage-hover[hidden] { display:none !important; }
+@media(max-width:640px) {
+  #garage-tools {top:6px;left:6px;max-width:calc(100% - 12px)}
+  #garage-tools input {width:128px}
+  #garage-tools button,#garage-tools input {padding:5px 6px;font-size:13px}
+  #garage-card {top:49px;right:6px;width:min(255px,64%);max-height:calc(100% - 95px);font-size:12px;padding:8px 10px}
+  #garage-card h2 {font-size:15px}
+}

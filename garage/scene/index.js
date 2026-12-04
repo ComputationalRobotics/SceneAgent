@@ -32686,7 +32686,7 @@ void main(void) {
 	color.xyz *= uColorMultiply;
 	writeSplat(worldCenter, worldRotation, worldScale, color);
 	#ifdef GSPLAT_ID
-		writePcId(uvec4(uId, 0u, 0u, 0u));
+		writePcId(uvec4(originalIndex + 1u, 0u, 0u, 0u));
 	#endif
 }
 `;
@@ -61381,6 +61381,9 @@ varying mediump vec4 gaussianColor;
 #ifdef PICK_PASS
 	#include "pickPS"
 #endif
+#if defined(GSPLAT_UNIFIED_ID) && defined(PICK_PASS)
+    uniform float garageOwnerPass;
+#endif
 const float EXP4 = exp(-4.0);
 const float INV_EXP4 = 1.0 / (1.0 - EXP4);
 float normExp(float x) {
@@ -61392,6 +61395,21 @@ void main(void) {
 		discard;
 	}
 	mediump float alpha = normExp(A) * gaussianColor.a;
+    #if defined(GSPLAT_UNIFIED_ID) && defined(PICK_PASS)
+        if (garageOwnerPass > 0.5) {
+            // Stochastic coverage follows the same alpha / transmittance law as
+            // the color compositor. The retained native row is a sample of the
+            // actual visible contributions, including unassigned surfaces.
+            uint seed = vPickId ^ (uint(gl_FragCoord.x) * 747796405u)
+                                ^ (uint(gl_FragCoord.y) * 2891336453u);
+            seed = ((seed >> ((seed >> 28u) + 4u)) ^ seed) * 277803737u;
+            seed = (seed >> 22u) ^ seed;
+            if (alpha <= float(seed >> 8u) / 16777216.0) discard;
+            uvec3 bytes = (uvec3(vPickId) >> uvec3(0u, 8u, 16u)) & uvec3(255u);
+            pcFragColor0 = vec4(vec3(bytes) / 255.0, 1.0);
+            return;
+        }
+    #endif
 	#if defined(SHADOW_PASS) || defined(PICK_PASS) || defined(PREPASS_PASS)
 		if (alpha < alphaClip) {
 			discard;
@@ -85645,5 +85663,8 @@ const main = async (canvas, settingsJson, config) => {
 };
 console.log(`SuperSplat Viewer v${version} | Engine v${version$1} (${revision})`);
 
-export { main };
+export {
+    main, Texture, RenderTarget, RenderPassPicker, Color, Vec3,
+    PIXELFORMAT_R16U, PIXELFORMAT_RGBA8, FILTER_NEAREST, ADDRESS_CLAMP_TO_EDGE
+};
 //# sourceMappingURL=index.js.map
