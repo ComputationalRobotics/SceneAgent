@@ -67,7 +67,7 @@ export async function createGaragePicker(viewer, owners) {
     let texture, target, pass, cachedPixels, destroyed = false, cachedView, cachedProjection, lastWidth, lastHeight;
     const pendingPick = device.scope.resolve('garageOwnerPass');
     const worldLayer = app.scene.layers.getLayerByName('World');
-    let queue = Promise.resolve();
+    const inFlight = new Set();
     const identical = (a,b) => a && a.every((value,index) => value === b[index]);
     const prepare = () => {
         const ratio = Math.min(1, 1280 / Math.max(device.width, device.height));
@@ -104,16 +104,26 @@ export async function createGaragePicker(viewer, owners) {
         const height = Math.min(lastHeight-1, py+radius) - bottom + 1;
         // One bounded readback per camera pose. Later hover and tap samples
         // are local CPU lookups, even on high-density displays.
+        // WebGL queues the pixel copy to a dedicated pack buffer immediately.
+        // Bind both the pose's row stride and its readback promise before the
+        // first await. A later hover or camera move cannot replace this sample.
+        const stride = lastWidth;
         if (!cachedPixels) {
-            cachedPixels = await texture.read(0, 0, lastWidth, lastHeight, {renderTarget:target, immediate:true});
+            const readback = texture.read(0, 0, stride, lastHeight, {renderTarget:target, immediate:true});
+            cachedPixels = readback;
+            inFlight.add(readback);
+            readback.then(() => inFlight.delete(readback), () => {
+                inFlight.delete(readback);
+                if (cachedPixels === readback) cachedPixels = null;
+            });
         }
-        const rgba = cachedPixels;
+        const rgba = await cachedPixels;
         // Vote over a tiny screen footprint to resolve overlapping, partially
         // transparent splats. Unknown rows participate and can win the vote.
         const weights = new Map();
         for (let iy=0; iy<height; iy++) {
             for (let ix=0; ix<width; ix++) {
-                const offset = 4 * ((bottom + iy) * lastWidth + left + ix);
+                const offset = 4 * ((bottom + iy) * stride + left + ix);
                 const row = rgba[offset] + (rgba[offset+1] << 8) + (rgba[offset+2] << 16) - 1;
                 const owner = owners[row] || 0;
                 const dx = left+ix-px, dy = bottom+iy-py;
@@ -136,11 +146,7 @@ export async function createGaragePicker(viewer, owners) {
     await new Promise(resolve => { app.once('frameend',resolve); app.renderNextFrame=true; });
 
     return {
-        async pick(x,y) {
-            const result=queue.then(()=>pickOwner(x,y));
-            queue=result.catch(()=>0);
-            return result;
-        },
+        pick: pickOwner,
         display({labels=false, selected=0, hovered=0}={}) {
             if (selection[0]===Number(labels) && selection[1]===selected && selection[2]===hovered) return;
             selection.set([Number(labels),selected,hovered]);
@@ -165,7 +171,7 @@ export async function createGaragePicker(viewer, owners) {
             material.deleteParameter('garageOwners');
             material.update();
             sceneSplats.enableIds=false;
-            queue.finally(()=>{pass?.destroy();target?.destroy();texture?.destroy();ownerMap.destroy();});
+            Promise.allSettled(inFlight).then(()=>{pass?.destroy();target?.destroy();texture?.destroy();ownerMap.destroy();});
         }
     };
 }

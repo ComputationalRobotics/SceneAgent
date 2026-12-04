@@ -25,6 +25,14 @@ function describe(value) {
 }
 
 export async function attachGarageInspector(viewer, canvas) {
+  // The stock viewer invents a moving camera track for scans with no animation.
+  // Inspection starts with a stationary camera; orbit, pan and zoom remain live.
+  const { config, state, events } = viewer.global;
+  config.noanim = true;
+  state.animationPaused = true;
+  const startOrbit = () => { state.cameraMode = 'orbit'; };
+  if (state.loaded) startOrbit();
+  else events.once('firstFrame', startOrbit);
   document.body.insertAdjacentHTML('beforeend', `
     <div id="garage-tools" aria-label="Garage annotation controls">
       <div id="garage-bar">
@@ -56,6 +64,10 @@ export async function attachGarageInspector(viewer, canvas) {
     if (owners.length !== catalog.sourceRows || !Array.isArray(catalog.objects)) throw new Error('Object map does not match scan');
     const objects = catalog.objects;
     const picker = await createGaragePicker(viewer, owners);
+    // Single taps inspect a splat. Keep the touch controller for drag and pinch
+    // but do not also run SuperSplat’s independent single-tap navigation action.
+    const navigation = viewer.inputController?._navInteraction;
+    if (navigation) events.off('mobileTap', navigation._onMobileTap);
     const byAnchor = new Map();
     const searchable = [];
     objects.forEach((item, index) => {
@@ -65,20 +77,24 @@ export async function attachGarageInspector(viewer, canvas) {
         searchable.push({index, words:[item.name,item.material,item.id].join(' ').toLowerCase()});
       }
     });
-    let selected = 0, hovered = 0, labels = false;
+    let selected = 0, hovered = 0, labels = false, selectionVersion = 0, hoverPoint = null;
     const refresh = () => picker.display({ labels, selected, hovered });
 
     function clearHover() {
+      hoverPoint = null;
+      delete chip.dataset.owner;
       if (hovered) { hovered = 0; refresh(); }
       chip.hidden = true;
     }
     function clearCard() {
+      selectionVersion++;
       selected = 0;
       card.hidden = true;
       delete card.dataset.owner;
       refresh();
     }
     function showObject(index, focus) {
+      selectionVersion++;
       const item = objects[index];
       if (!item) { clearCard(); return; }
       selected = index;
@@ -166,7 +182,7 @@ export async function attachGarageInspector(viewer, canvas) {
         const index = await picker.pick(here.x,here.y);
         if (request !== generation || down) return;
         if (!objects[index]) { clearHover(); return; }
-        hovered = index; refresh();
+        hovered = index; hoverPoint = here; chip.dataset.owner = String(index); refresh();
         chip.textContent = objects[index].name;
         chip.hidden = false;
         chip.style.left = Math.max(0,Math.min(innerWidth-chip.offsetWidth-4,here.clientX+12))+'px';
@@ -177,27 +193,46 @@ export async function attachGarageInspector(viewer, canvas) {
       }
     }
     function cancelHover() { generation++; pending = null; clearHover(); }
+    function cancelPress() {
+      selectionVersion++;
+      down = null;
+      cancelHover();
+    }
+    const near = (a, b, tolerance) => Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY) <= tolerance;
     canvas.addEventListener('pointermove',e => {
-      if (down) {
-        if (Math.hypot(e.clientX-down.x,e.clientY-down.y)>6) down.dragged = true;
-        return;
-      }
-      if (e.pointerType !== 'mouse') return;
+      if (down || e.buttons || e.pointerType !== 'mouse') return;
       pending = point(e); generation++; sampleHover();
     });
     canvas.addEventListener('pointerleave',cancelHover);
-    canvas.addEventListener('pointercancel',() => { down = null; cancelHover(); });
-    canvas.addEventListener('pointerdown',e => {
-      results.hidden = true; cancelHover();
-      if (e.isPrimary && e.button === 0) down = {id:e.pointerId,x:e.clientX,y:e.clientY,dragged:false};
+    canvas.addEventListener('wheel',cancelHover,{passive:true});
+    // Capture before the camera controller can move the viewpoint or capture
+    // the pointer. The owner under a displayed hover is already a GPU result.
+    document.addEventListener('pointerdown',e => {
+      if (down) { cancelPress(); return; } // A second contact belongs to a two-finger gesture.
+      if (e.target !== canvas || !e.isPrimary || e.button !== 0) return;
+      const start = point(e);
+      const shown = e.pointerType === 'mouse' && hoverPoint && near(start,hoverPoint,2) ? hovered : 0;
+      const token = ++selectionVersion;
+      results.hidden = true;
+      cancelHover();
+      down = { id:e.pointerId, start, token, shown, dragged:false,
+        picked:shown ? null : picker.pick(start.x,start.y).catch(() => 0) };
     },true);
-    canvas.addEventListener('pointerup',async e => {
+    document.addEventListener('pointermove', e => {
+      if (down && e.pointerId === down.id && !near(down.start,e,6)) down.dragged = true;
+    },true);
+    document.addEventListener('pointercancel', e => {
+      if (down?.id === e.pointerId) cancelPress();
+    },true);
+    document.addEventListener('pointerup',async e => {
       if (!down || down.id !== e.pointerId) return;
-      const press = down; down = null;
-      if (press.dragged || Math.hypot(e.clientX-press.x,e.clientY-press.y)>6) return;
-      const pos = point(e); const index = await picker.pick(pos.x,pos.y);
-      showObject(index,false);
+      const press = down;
+      down = null;
+      if (press.dragged || !near(press.start,e,6)) return;
+      const index = press.shown || await press.picked;
+      if (press.token === selectionVersion) showObject(index,false);
     },true);
+    window.addEventListener('blur',cancelPress);
     window.addEventListener('pagehide',e => { if (!e.persisted) picker.destroy(); },{once:true});
     search.disabled = colors.disabled = reset.disabled = false;
     status.hidden = true;
