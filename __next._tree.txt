@@ -1,11 +1,12 @@
-:HL["./_next/static/chunks/1x9agovnw7mzm.css","style"]
+:HL["./_next/static/chunks/2iw8abqn6prjv.css","style"]
 :HL["./_next/static/media/PlexMono_Regular-s.p.2x6m9-apme3b_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["./_next/static/media/Silkscreen_Regular-s.p.3es8zrs5x_4vu.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["./_next/static/chunks/1z_fkcua47ctm.css","style"]
+:HL["./_next/static/chunks/18-zvhvtaltfg.css","style"]
+:HL["./_next/static/chunks/1ou7s_j-hxym3.css","style"]
 :HL["./branding/computational-robotics.jpg","image"]
 :HL["./branding/harvard-seas.png","image"]
 :HL["./branding/nvidia.svg","image"]
 :HL["./branding/stanford.svg","image"]
 :HL["./branding/nsf-logo.png","image"]
 :HL["./branding/onr-logo.png","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"Wa86_tTEVz3eQ2E-j-jUI"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"zeVlmcylaZR9JzXEvvaLX"}
